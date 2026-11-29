@@ -30,7 +30,8 @@ type NewsRef = { id: string; slug: string; title: string; publishedAt: string; c
 type ProjectRef = { id: string; slug: string; name: string; prefecture?: string; outputMw?: number; capacityMwh?: number };
 type ExplainerRef = { id: string; slug: string; title: string; lead?: string };
 // Op9: 関与案件（保有ではない）。役割ラベルを必ず伴う。
-type InvolvedProjectRef = ProjectRef & { roles: string[] };
+// ownerUnknown: 案件の事業者の欄が空（一次に持ち主の記載が無い）。precompute-operators-detail.ts が付ける（2026-11-29・_QUEUE.md 147 行）
+type InvolvedProjectRef = ProjectRef & { roles: string[]; ownerUnknown?: boolean };
 type OperatorLite = { id: string; slug: string; name: string; description?: string };
 type OperatorRaw = {
   id: string; name: string; slug: string; nameEn?: string; category: string[];
@@ -244,8 +245,13 @@ export default async function OperatorDetailPage({
           {involvedProjects.length > 0 && (
             <section className="op-detail-section">
               <h3 className="related-h3">{operator.name}が関与する案件（保有以外）</h3>
+              {/* 2026-11-29（_QUEUE.md 147 行・EDAさん裁定）: 持ち主の欄が空の案件（ownerUnknown）が 1 つでもあれば、
+                  「保有していません」と言い切らない文にする（一次に持ち主の記載が無い＝保有していないとは言えない）。
+                  1 つも無ければ今までの文のまま */}
               <p className="op-detail-note" style={{ margin: '0 0 8px', fontSize: 14, color: '#6b7280' }}>
-                {operator.name}はこれらの案件を保有していません。各行の役割で関わっています。
+                {involvedProjects.some((p) => p.ownerUnknown)
+                  ? `${operator.name}は、各行の役割でこれらの案件に関わっています。「持ち主は未記載」の印がある案件は、発表などの一次資料に持ち主（保有者）の記載が無く、当サイトでは持ち主を載せていない案件です。それ以外の案件は、${operator.name}の保有ではありません。`
+                  : `${operator.name}はこれらの案件を保有していません。各行の役割で関わっています。`}
               </p>
               <ul className="related-project-list">
                 {involvedProjects.map((p) => {
@@ -259,6 +265,11 @@ export default async function OperatorDetailPage({
                         <span className="op-involve-roles" style={{ display: 'inline-block', marginRight: 8, padding: '1px 8px', fontSize: 12, fontWeight: 700, color: '#3730a3', background: '#eef2ff', border: '1px solid #c7d2fe', borderRadius: 999 }}>
                           {p.roles.join('・')}
                         </span>
+                        {p.ownerUnknown && (
+                          <span className="op-involve-owner-unknown" style={{ display: 'inline-block', marginRight: 8, padding: '1px 8px', fontSize: 12, fontWeight: 700, color: '#4b5563', background: '#f3f4f6', border: '1px solid #d1d5db', borderRadius: 999 }}>
+                            持ち主は未記載
+                          </span>
+                        )}
                         <span className="related-project-name">{p.name}</span>
                         {meta.length > 0 && (
                           <span className="related-project-meta">{meta.join(' / ')}</span>

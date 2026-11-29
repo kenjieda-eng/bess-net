@@ -33,7 +33,7 @@ import {
   explainerSlugsForOperator,
   OPERATOR_EXPLAINER_LIMIT,
 } from '../src/lib/operator-explainer-routing';
-import { involvementRolesFor, type InvolvementRole } from '../src/lib/project-involvement';
+import { involvementRolesFor, fieldText, type InvolvementRole } from '../src/lib/project-involvement';
 import * as path from 'node:path';
 import {
   client,
@@ -67,7 +67,10 @@ type ProjectRef = { id: string; slug: string; name: string; prefecture?: string;
 type ExplainerRef = { id: string; slug: string; title: string; lead?: string };
 type OperatorLite = { id: string; slug: string; name: string; description?: string };
 // Op9: 関与案件（保有ではない）。役割ラベルを必ず伴う。
-type InvolvedProjectRef = ProjectRef & { roles: InvolvementRole[] };
+// ownerUnknown（2026-11-29・_QUEUE.md 147 行）: 案件の事業者の欄（projects.operator）が空＝一次に持ち主の記載が無い案件。
+//   ページの「◯◯が関与する案件（保有以外）」の文を書き分け、行に「持ち主は未記載」の札を付けるために使う（判定は変えない）。
+//   空の判定は project-involvement.ts の fieldText と同じ（11/22 の裁定の「事業者の欄が空」と同じ）。
+type InvolvedProjectRef = ProjectRef & { roles: InvolvementRole[]; ownerUnknown: boolean };
 
 type OperatorDetailEntry = {
   operator: Record<string, any>;   // page が描画する素フィールド
@@ -349,6 +352,7 @@ async function main(): Promise<void> {
       .map(({ p, roles }) => ({
         id: p.id, slug: p.slug, name: p.name, prefecture: p.prefecture,
         outputMw: p.outputMw, capacityMwh: p.capacityMwh, roles,
+        ownerUnknown: fieldText(p.operator) === '',
       }));
 
     // Op8(2026-08-09) relatedExplainers: カテゴリ・ルーティング（全社に必ず付く）。
