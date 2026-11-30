@@ -1,0 +1,39 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 2
+ },
+ "counts": {
+  "patched": 1,
+  "posted": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "subsidies/nagasaki-city-bess-2026",
+   "id": "vkbxloufen9",
+   "result": "dry",
+   "fields": [
+    "status",
+    "deadline"
+   ],
+   "before": {
+    "status": [
+     "公募中"
+    ],
+    "deadline": "令和8年11月30日（月曜日）まで"
+   },
+   "after": {
+    "status": [
+     "受付終了"
+    ],
+    "deadline": "令和8年11月30日（月曜日）まで（※長崎市のページ〔更新日：2026年10月2日更新〕の「(お知らせ)補助金の受付終了について」に「R8.10.1」「予算に到達したため補助金の受付を終了しました。」と掲示＝申請期限より前に予算到達で受付終了）"
+   }
+  }
+ ]
+}
