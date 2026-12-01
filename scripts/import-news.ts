@@ -222,6 +222,18 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'powerx-averroes-gcc-partnership-2026-11': '海外',                              // パワーエックス×Averroes 中東湾岸の共同販売（powerx-energy-vault-partnership-2026-11 に合わせる）
   'digitalgrid-jukyu-150mw-2026-11': '市場統計',                                  // 需給調整市場に参入した運用受託の容量 150MW 突破（既存 digitalgrid-bess-250mw-2026-11 に合わせる）
   'hanwha-japan-teiatsu-bess-2026-11': '開発計画',                                // ハンファジャパン 低圧系統用蓄電池事業へ参入（2 本を統合）
+  // 月次バッチ 12/1（2026-12-01 起草・対象 11/20 12:00〜11/30 配信）— 各件の _category（ユウ原稿）を正とする
+  'nc-fuji-obuchi-setti-2026-11': '開発計画',                                     // NC富士市大渕 蓄電池設置開始（nc-izumo-minamiaizu-setti-2026-11 に合わせる。既定のマッピングでは決まらない）
+  'green-energy-togo-baibai-2026-11': '投資',                                     // 愛知県東郷町の蓄電所の売買契約（蓄電所の売買。second-foundation-ray8-4projects-2026-11 に合わせる）
+  'cosmo-shodoshima-heisetsu-2026-11': '開発計画',                                // 小豆島太陽光発電所への再エネ併設型蓄電池の導入（事業開始の発表）
+  'billion-afterai-fcr-offline-vpp-test-2026-11': '技術',                         // 一次調整力（オフライン枠）向け VPP の実機検証（事前審査を想定した自主試験）
+  'tess-kokuei-okayama-bess-order-2026-11': '技術',                               // TESS コクエイ 岡山市の設置工事を受注（tess-yasugi-kani-bess-orders-2026-10 に合わせる）
+  'nc-izumo-aisho-juden-2026-11': '連系',                                         // NC出雲市国富町・NC愛知郡愛荘町 受電開始（2 本を統合）
+  'nc-omaezaki-ikeshinden-jukyu-2026-11': '連系',                                 // NC御前崎市池新田 需給調整市場での運用開始
+  'nc-karatsu-ochi-juden-2026-11': '連系',                                        // NC相知町長部田 受電開始（NC唐津市相知町蓄電所とは別の設備）
+  'taoke-nishimurayama-hiki-renkei-2026-11': '連系',                              // TAOKE 西村山郡・比企郡 連系完了（受電日 11/13・連系の日付は一次に無い）
+  'taoke-tahara-ota-jukyu-2026-11': '連系',                                       // TAOKE 田原市・太田市 需給調整市場で運用開始（2 本を統合）
+  'kuradashi-gero-namegawa-start-2026-11': '連系',                                // クラダシ 岐阜下呂・埼玉滑川 稼働開始（クラダシ・Sustech の 2 本を統合）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
