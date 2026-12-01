@@ -72,22 +72,45 @@ projects を全件 GET（20:56・**425 件**・id の重複 0）して照らし�
 - ビリオン電機×AfterAI の 1 件は特定の設備を含まないので対象外（便のとおり）。
 - 新規 POST／PATCH はこの便ではしていない（ユウの裁定の後、projects 便で）。
 
-## ■3 本番照合 — **未了**（Vercel の challenge で素の curl が 403）
+## ■3 本番照合（素の URL・script を除いた初期 DOM）
 
-- 最後の POST（21:15:16）の後のビルドが本番に出たかを、`/build-info.json` の builtAt（21:15:16 より後になるか）で 20 秒ごとに見ていた（21:15:20〜・1 本ずつ）。21:15 台の取得までは JSON が返っていた（builtAt 2026-12-01T21:08:14+09:00＝151 行の報告の push の前のビルド）。
-- **21:28:22 の取得から、bess-net.jp が素の curl に `HTTP 403`・`X-Vercel-Mitigated: challenge`・「Vercel Security Checkpoint」（「We're verifying your browser」）を返す**ようになった（`/`・`/build-info.json` とも）。気づいた時点で見張りのループを止めた（21:28）。5 分あけて 1 回だけ取り直した（21:34:24）が同じ 403。
-- `vercel firewall overview`（読むだけ・21:29）: 「Firewall: Not configured」「System Bypass: 0 IPs」「Attack Mode: Off」「System Mitigations: Active」＝プロジェクトのルールではなく、Vercel 側の自動の緩和（System Mitigations）が、この PC の curl を確かめの対象にしているとみられる。始まった時刻は 21:15〜21:28 の間（その間、この PC から 20 秒ごとに `/build-info.json` を取っていた）。原因は分からない。
-- **抜け道は使っていない**: ブラウザのふりをする UA を付けない・System Bypass などの設定は変えない・内蔵ブラウザで確かめのページを通さない（CAPTCHA・bot 判定は通さない決まり）。
-- Vercel（`vercel ls`・21:34）: 最後の webhook のビルド（`bess-7j9u1qxgm`）は Building のまま。
-- **そのため、新規 11 件の `/news/{slug}`・`/news` の本番照合はしていない**（microCMS の GET での照合は ■1 の 7 で 11 件とも全欄一致）。
+### 経緯（21:28〜22:00 は素の curl が 403）
 
-## IndexNow — **未了**
+- 最後の POST（21:15:16）の後のビルドが本番に出たかを、`/build-info.json` の builtAt で 20 秒ごとに見ていた（21:15:20〜・1 本ずつ）。21:15 台の取得までは JSON が返っていた。
+- **21:28:22 の取得から、bess-net.jp が素の curl に `HTTP 403`・`X-Vercel-Mitigated: challenge`・「Vercel Security Checkpoint」を返した**（`/`・`/build-info.json` とも）。見張りのループを止め（21:28）、5 分あけて 1 回だけ取り直した（21:34:24）が同じ 403。
+- `vercel firewall overview`（読むだけ・21:29）: 「Firewall: Not configured」「System Bypass: 0 IPs」「Attack Mode: Off」「System Mitigations: Active」＝プロジェクトのルールではなく Vercel 側の自動の緩和とみられる。始まった時刻は 21:15〜21:28 の間（その間この PC から 20 秒ごとに `/build-info.json` を取っていた・約 38 回）。原因は分からない。
+- 抜け道は使っていない（ブラウザのふりをする UA・System Bypass などの設定の変更・内蔵ブラウザで確かめのページを通すこと、のどれもしていない）。
+- EDAさんの「今は本番が開けるようなので」（22:00 頃）を受けて 1 回取り直し: **22:00:48 `/build-info.json` HTTP 200**（PRERENDER・age 0・builtAt **2026-12-01T21:38:30+09:00**＝最後の POST より後に始まったビルド。`vercel ls` で `bess-20fttr2cm`〔`4f2d0d8` の push・Ready・6 分〕が本番）。
 
-本番の確認の後に送る決まり（便・CLAUDE.md 2-4）なので、送っていない。`scripts/indexnow-submit.ts` は送る前に本番の鍵のファイルを取りにいくので、今の 403 のままでは dry run も通らない。送る URL の一覧（新規 11 件＋`/news`・12 行）は `reports/monthly-news-2026-12-01.indexnow-urls.txt` に書いておいた（まだ送っていない）。
+### 照合（22:01:11〜22:01:42・1 本ずつ 2 秒あけ・1 回だけ）
+
+ふだんは同じ URL をもう一度取って HIT を確かめるが、403 の後なので往復は 1 回にした。
+
+| ページ | HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/news` | 200・STALE・383 | 新規 11 件の題名が script の外に 11/11。件数の表示 **1,230 件**（ユウの下調べ時の 1,219 件＋11） |
+| `/news/nc-fuji-obuchi-setti-2026-11` | 200・HIT・363 | 下の共通の確かめ |
+| `/news/green-energy-togo-baibai-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/cosmo-shodoshima-heisetsu-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/billion-afterai-fcr-offline-vpp-test-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/tess-kokuei-okayama-bess-order-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/nc-izumo-aisho-juden-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/nc-omaezaki-ikeshinden-jukyu-2026-11` | 200・HIT・380 | 同上 |
+| `/news/nc-karatsu-ochi-juden-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/taoke-nishimurayama-hiki-renkei-2026-11` | 200・STALE・654 | 同上 |
+| `/news/taoke-tahara-ota-jukyu-2026-11` | 200・PRERENDER・0 | 同上 |
+| `/news/kuradashi-gero-namegawa-start-2026-11` | 200・PRERENDER・0 | 同上 |
+
+- 共通の確かめ（11 本とも）: `<title>` に記事の題名を含む・題名と lead が script の外の本文にある・title／lead／body に出る数字と数字＋単位・日付（計 83 個）がすべて script の外の本文にある（欠け 0）。
+- HIT・STALE の age（363〜654 秒）は、21:38 のビルドの公開（21:42 頃）より後にほかの人（ユウの確かめか）が開いたときのキャッシュ＝このデプロイの内容。STALE は TTL を過ぎた印で、中身は新規 11 件を含んでいた。
+
+## IndexNow
+
+`reports/monthly-news-2026-12-01.indexnow-urls.txt` の 12 URL（新規 11 件＋`/news`）。dry run（12 件・鍵 `605d`…・本番の鍵のファイル 200 一致）→ `--apply`（22:02:15）→ **1〜12 件目 HTTP 200（受理）**。記録 `reports/monthly-news-2026-12-01.indexnow.json`。
 
 ## 申告
 
 - 停止条件の操作 0（rm 系・push --force・.env の表示 0。`.env.local` は読み込みだけ）。microCMS の書込は news の POST 11 だけ。
 - 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\nw1201\`）にだけ作った（一次 14 本・projects／news の全件 GET・照合のスクリプト）。消していない。
-- `_QUEUE.md` の 152 行は DONE にしていない（本番照合と IndexNow が未了）。行の末尾に今の状態を書いた。
+- `_QUEUE.md` の 152 行を DONE にした（21:35 に一度「本番照合と IndexNow は未了」と書き、22:02 に完了へ書き換えた）。30 分後の確かめはユウ。CC は 1 回見て終えた。
 - この PC の curl が 21:15〜21:28 の間に Vercel の確かめの対象になった。その間に、この PC から `/build-info.json` を 20 秒ごとに取っていた（約 38 回）。それが引き金かは分からない。
