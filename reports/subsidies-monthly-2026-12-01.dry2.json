@@ -1,0 +1,35 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 3,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "subsidies/gifu-bess-2026",
+   "id": "xkd6qnm6d-s",
+   "result": "skip_idempotent"
+  },
+  {
+   "kind": "patch",
+   "target": "subsidies/kanagawa-bess-2026",
+   "id": "vt8z-pwlu7lq",
+   "result": "skip_idempotent"
+  },
+  {
+   "kind": "patch",
+   "target": "subsidies/nagasaki-bess-2026",
+   "id": "xtqimjx7o6",
+   "result": "skip_idempotent"
+  }
+ ]
+}
