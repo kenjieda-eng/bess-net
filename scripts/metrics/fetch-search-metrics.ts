@@ -25,7 +25,12 @@
  *   Bing GetPageStats／GetQueryStats  https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi
  *   認証 google-auth-library（Node.js・公式）  https://github.com/googleapis/google-cloud-node-core/tree/main/packages/google-auth-library-nodejs
  *
- * 実行: set -a && . ./.env.local && set +a && npx tsx scripts/metrics/fetch-search-metrics.ts --from 2026-10-31 --to 2026-11-26 [--compare] [--only=gsc,ga4,bing]
+ * 実行: set -a && . ./.env.local && set +a && npx tsx scripts/metrics/fetch-search-metrics.ts --from 2026-10-31 --to 2026-11-26 [--compare] [--only=gsc,ga4,bing] [--query-contains=変電所 …]
+ *
+ * --query-contains=<語>（何度でも・2026-12-01・_QUEUE.md 149 行）: 指定があるときだけ、GSC の「ページ＋検索語」を
+ *   検索語に <語> を含むものに絞って全部取る（行の上限 25,000 ごとに分けて最後まで・1 秒あけ）。出力 gsc-page-query-contains-<語>.csv／.json。
+ *   summary の gsc.query_contains[<語>] に、行数と、絞った条件での合計（ディメンションなし＝ページ×検索語の足し算ではない）を書く。
+ *   上位 1,000 行（gsc-page-query）では拾い切れない語の集計のため。指定が無ければ今までと同じ動き。
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -41,6 +46,12 @@ const FROM = arg('from');
 const TO = arg('to');
 const COMPARE = process.argv.includes('--compare');
 const ONLY = new Set((arg('only') ?? 'gsc,ga4,bing').split(',').filter(Boolean));
+// --query-contains は何度でも指定できる（--query-contains=語 と --query-contains 語 の両方）
+const QUERY_CONTAINS = [...new Set(process.argv.flatMap((x, i, a) => {
+  if (x.startsWith('--query-contains=')) return [x.slice('--query-contains='.length)];
+  if (x === '--query-contains' && a[i + 1] && !a[i + 1].startsWith('--')) return [a[i + 1]];
+  return [];
+}).map((s) => s.trim()).filter(Boolean))];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 if (!FROM || !TO || !ISO.test(FROM) || !ISO.test(TO) || FROM > TO) {
   console.error('使い方: --from YYYY-MM-DD --to YYYY-MM-DD [--compare] [--only=gsc,ga4,bing]');
@@ -136,7 +147,29 @@ async function fetchGsc(p: Period, dir: string): Promise<Summary> {
   calls++;
   const pq = (r3.rows ?? []).map((x) => ({ page: x.keys?.[0], query: x.keys?.[1], clicks: x.clicks, impressions: x.impressions, ctr: x.ctr, position: x.position }));
   save(dir, 'gsc-page-query', pq, ['page', 'query', 'clicks', 'impressions', 'ctr', 'position']);
-  return { ok: true, calls, rows_page: pages.length, rows_page_query: pq.length, clicks: t.clicks, impressions: t.impressions, ctr: t.ctr, position: t.position };
+  // (4) --query-contains: 検索語に <語> を含むものだけの「ページ＋検索語」を全部（2026-12-01・149 行）
+  const queryContains: Record<string, unknown> = {};
+  for (const term of QUERY_CONTAINS) {
+    await sleep(1000);
+    const dimensionFilterGroups = [{ filters: [{ dimension: 'query', operator: 'contains', expression: term }] }];
+    const ct = await gpost<{ rows?: GscRow[] }>(url, { ...base, dimensionFilterGroups });
+    calls++;
+    const tt = ct.rows?.[0] ?? { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+    const rows: Record<string, unknown>[] = [];
+    for (let start = 0; ; start += 25000) {
+      await sleep(1000);
+      const r = await gpost<{ rows?: GscRow[] }>(url, { ...base, dimensions: ['page', 'query'], dimensionFilterGroups, rowLimit: 25000, startRow: start });
+      calls++;
+      for (const x of r.rows ?? []) rows.push({ page: x.keys?.[0], query: x.keys?.[1], clicks: x.clicks, impressions: x.impressions, ctr: x.ctr, position: x.position });
+      if (!r.rows || r.rows.length < 25000) break;
+    }
+    save(dir, `gsc-page-query-contains-${term.replace(/[\\/:*?"<>|\s]/g, '_')}`, rows, ['page', 'query', 'clicks', 'impressions', 'ctr', 'position']);
+    queryContains[term] = { rows: rows.length, clicks: tt.clicks, impressions: tt.impressions, ctr: tt.ctr, position: tt.position };
+  }
+  return {
+    ok: true, calls, rows_page: pages.length, rows_page_query: pq.length, clicks: t.clicks, impressions: t.impressions, ctr: t.ctr, position: t.position,
+    ...(QUERY_CONTAINS.length ? { query_contains: queryContains } : {}),
+  };
 }
 
 type Ga4Resp = { rows?: { dimensionValues?: { value: string }[]; metricValues?: { value: string }[] }[]; rowCount?: number; totals?: { metricValues?: { value: string }[] }[] };
