@@ -2314,44 +2314,6 @@
     ]
   },
   {
-    "id": "sendai-self-consumption-2026",
-    "slug": "sendai-self-consumption-2026",
-    "name": "仙台市 自家消費・蓄電池補助金",
-    "organization": "仙台市環境局",
-    "category": [
-      "蓄電池"
-    ],
-    "status": [
-      "公募中"
-    ],
-    "subsidyRate_raw": "1/2",
-    "subsidyRate_max_pct": 50,
-    "upperLimit_raw": "1,000万円",
-    "targetEntity_raw": "市内事業者・住宅",
-    "applicationStart": "2026年4月",
-    "deadline_raw": "予算到達まで",
-    "is_rolling": false,
-    "no_schedule": false,
-    "fiscalYear": "令和8年度（2026年度）",
-    "sourceUrl": "https://www.city.sendai.jp/index.html",
-    "updatedAt": "2026-05-03T23:44:53.494Z",
-    "scheme": "仙台市の自家消費型太陽光・蓄電池補助金。東日本大震災後のレジリエンス強化政策。",
-    "applicable_prefs": [
-      "宮城"
-    ],
-    "applicable_use_cases": [
-      "self_consumption",
-      "industrial"
-    ],
-    "applicable_entities": [
-      "individual",
-      "corporate"
-    ],
-    "kind": [
-      "subsidy"
-    ]
-  },
-  {
     "id": "occto-ltdc-auction-results",
     "slug": "occto-ltdc-auction-results",
     "name": "OCCTO 長期脱炭素電源オークション 約定結果一覧（第1〜6回）",
@@ -2748,42 +2710,6 @@
     "applicable_use_cases": [
       "grid"
     ],
-    "applicable_entities": [
-      "corporate",
-      "municipal"
-    ],
-    "kind": [
-      "subsidy"
-    ]
-  },
-  {
-    "id": "aomori-wind-bess-2026",
-    "slug": "aomori-wind-bess-2026",
-    "name": "青森県 風力併設蓄電池導入支援",
-    "organization": "青森県エネルギー総合対策局",
-    "category": [
-      "蓄電池",
-      "再エネ統合"
-    ],
-    "status": [
-      "公募中"
-    ],
-    "subsidyRate_raw": "1/3",
-    "subsidyRate_max_pct": 33.33333333333333,
-    "upperLimit_raw": "5,000万円",
-    "targetEntity_raw": "県内事業者・自治体",
-    "applicationStart": "2026年5月",
-    "deadline_raw": "予算到達まで",
-    "is_rolling": false,
-    "no_schedule": false,
-    "fiscalYear": "令和8年度（2026年度）",
-    "sourceUrl": "https://www.pref.aomori.lg.jp/soshiki/kankyo/energy/",
-    "updatedAt": "2026-09-22T11:48:36.409Z",
-    "scheme": "青森県の風力併設蓄電池導入支援。風力大量連系・洋上風力大規模連系時代の系統安定化拠点。",
-    "applicable_prefs": [
-      "青森"
-    ],
-    "applicable_use_cases": [],
     "applicable_entities": [
       "corporate",
       "municipal"

@@ -11,6 +11,7 @@
  *
  * 理由はすべて reports/ck1-approval-2026-09-21.md「0-1. 補助金 18 件」の該当行（slug が行 id）。
  * ただし末尾の fukushima-renewable-storage-2026 は補助金直し便 10-16 の裁定（reports/subsidies-fix-2026-10-16.md・2026-10-17 実行）。
+ * 末尾の sendai-self-consumption-2026・aomori-wind-bess-2026 は月次バッチ 12/1 の公募中の総点検（reports/subsidies-exclude-2026-12-01.md）。
  * いずれも一次（各自治体の制度一覧・担当課ページ）で、名称・所管・補助率・上限の揃う制度を確認できなかった。
  * 「公募終了」と書き換えるのも制度の実在を示せない以上は捏造になるため、書き換えずに外す。
  * 実在する制度への作り直しは Ck-2 で個別に裁定する。
@@ -43,6 +44,8 @@ export const SUBSIDIES_EXCLUDED: readonly ExcludedSubsidy[] = [
   { slug: 'shizuoka-bess-2026', row: '§0-1 shizuoka-bess-2026', reason: '静岡県の補助制度一覧に同名制度なし。産業政策課は補助事業を持たない' },
   { slug: 'regional-bank-green-loans', row: '§0-1 regional-bank-green-loans', reason: '単一の制度ではなく各地銀のグリーンローンの総称。出典の全銀協ページは存在した形跡がない' },
   { slug: 'fukushima-renewable-storage-2026', row: 'ユウ裁定 2026-10-16（reports/subsidies-fix-2026-10-16.md）', reason: '福島県エネルギー課の令和8年度の補助事業一覧に同名の制度がなく、補助率1/2・上限1億円・5月〜9月末の揃う制度も無い。sourceUrl は原子力防災課（環境放射線モニタリング）のページで、制度の記載が無い' },
+  { slug: 'sendai-self-consumption-2026', row: 'ユウ（月次バッチ 12/1）2026-12-01（reports/subsidies-exclude-2026-12-01.md）', reason: '仙台市の事業者向け補助に「自家消費・蓄電池補助金」（補助率1/2・上限1,000万円）の制度が無い。sourceUrl は市のトップページで、制度の記載が無い。近い実在の制度は「仙台市事業所用太陽光発電システム導入支援補助金」（定置用蓄電池は補助対象経費の3分の1以内・上限100万円・太陽光と同時導入）で、名称・補助率・上限が一致しない' },
+  { slug: 'aomori-wind-bess-2026', row: 'ユウ（月次バッチ 12/1）2026-12-01（reports/subsidies-exclude-2026-12-01.md）', reason: '青森県に「風力併設蓄電池導入支援」（補助率1/3・上限5,000万円）の制度が無い。sourceUrl はエネルギー・脱炭素政策課のトップページで、風力・蓄電池の記載が無い。県の令和8年度の近い制度は「青森県事業用自家消費型太陽光発電設備等導入支援事業費補助金」（蓄電池は太陽光に付帯・3分の1以内・上限530万円）で、名称・対象・上限が一致しない' },
 ];
 
 export const SUBSIDIES_EXCLUDED_SLUGS: ReadonlySet<string> = new Set(SUBSIDIES_EXCLUDED.map((s) => s.slug));

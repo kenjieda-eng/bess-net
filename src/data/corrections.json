@@ -13723,6 +13723,42 @@
     }
    ],
    "internalRef": "reports/projects-au-jpn-3sites-2026-11-26.md"
+  },
+  {
+   "id": "20261201-01",
+   "date": "2026-12-01",
+   "kind": "表示の停止",
+   "path": "/subsidies/sendai-self-consumption-2026",
+   "record": "subsidies/sendai-self-consumption-2026",
+   "targetTitle": "仙台市 自家消費・蓄電池補助金",
+   "before": "補助率1/2・上限1,000万円・2026年4月〜予算到達までの仙台市の補助金として掲載",
+   "after": "仙台市の事業者向けの補助制度に該当する制度が無く、出典のリンク先が市のトップページだったため、表示を止めました（近い制度の「仙台市事業所用太陽光発電システム導入支援補助金」は、蓄電池の補助率・上限が異なります）",
+   "basis": [
+    {
+     "name": "仙台市事業所用太陽光発電システム導入支援補助金【令和8年度申請受付開始】",
+     "publisher": "仙台市",
+     "url": "https://www.city.sendai.jp/ondanka/jigyosha/actionprogram/hojokin/pv.html"
+    }
+   ],
+   "internalRef": "reports/subsidies-exclude-2026-12-01.md"
+  },
+  {
+   "id": "20261201-02",
+   "date": "2026-12-01",
+   "kind": "表示の停止",
+   "path": "/subsidies/aomori-wind-bess-2026",
+   "record": "subsidies/aomori-wind-bess-2026",
+   "targetTitle": "青森県 風力併設蓄電池導入支援",
+   "before": "補助率1/3・上限5,000万円・2026年5月〜予算到達までの青森県の補助金として掲載",
+   "after": "青森県のエネルギー・脱炭素政策課のページと県の補助金の公募に該当する制度が無く、出典のリンク先が課のトップページだったため、表示を止めました",
+   "basis": [
+    {
+     "name": "エネルギー・脱炭素政策課",
+     "publisher": "青森県",
+     "url": "https://www.pref.aomori.lg.jp/soshiki/kankyo/energy/"
+    }
+   ],
+   "internalRef": "reports/subsidies-exclude-2026-12-01.md"
   }
  ]
 }
