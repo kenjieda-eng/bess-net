@@ -1,8 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * scripts/build-projects-posts-2026-12-02.ts — 12/2 の projects 便（_QUEUE.md 154 行「TAOKE の 2 件の直しと新規 3 件」＝--part=N）の POST の計画を作る（読むだけ）。scripts/build-projects-posts-2026-11-28.ts の写し（表だけ替えた）
+ * scripts/build-projects-posts-2026-12-02.ts — 12/2 の projects 便（_QUEUE.md 154 行「TAOKE の 2 件の直しと新規 3 件」＝--part=N／155 行「新規 3 件 埼玉滑川・岡山・小豆島」＝--part=O）の POST の計画を作る（読むだけ）。scripts/build-projects-posts-2026-11-28.ts の写し（表だけ替えた）
  *
- * 計画: reports/projects-plan-2026-12-02-N_ユウ.json（sha256 先頭 16 桁 fb7dab813ce65212）＝OneDrive の正本の写し。
+ * 計画: reports/projects-plan-2026-12-02-N_ユウ.json（sha256 先頭 16 桁 fb7dab813ce65212）／…-O_ユウ.json（59fd1215fc9e89b5）＝OneDrive の正本の写し。
  * やること（microCMS は GET だけ・書込 0）: posts の slug が microCMS に無いことを確かめ、applier（scripts/apply-projects-2026-12-02.ts → runApplier）の形に書く。
  * slug が既にあれば、その件は計画に入れない（problems に書く）。--skip=<key,…> で一次が合わなかった件を外せる。
  *
@@ -17,6 +17,7 @@ if (!KEY) { console.error('MICROCMS_API_KEY 未設定'); process.exit(1); }
 const PART = process.argv.find((x) => x.startsWith('--part='))?.slice(7) ?? 'N';
 const PARTS: Record<string, [out: string, label: string]> = {
   N: ['reports/projects-taoke-nc-posts-2026-12-02.json', 'TAOKE の 2 件の直しと新規 3 件の便（_QUEUE.md 154 行）'],
+  O: ['reports/projects-new3-posts-2026-12-02.json', '新規 3 件（埼玉滑川・岡山市コクエイ・小豆島の併設蓄電池）の便（_QUEUE.md 155 行）'],
 };
 if (!PARTS[PART]) { console.error(`--part=${Object.keys(PARTS).join('|')}`); process.exit(1); }
 const PLAN_IN = `reports/projects-plan-2026-12-02-${PART}_ユウ.json`;

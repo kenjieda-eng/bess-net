@@ -1,0 +1,38 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 3
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 3,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/kuradashi-namegawa-bess",
+   "row_id": "P1",
+   "result": "skip_exists",
+   "id": "n8cl9ga6ueim"
+  },
+  {
+   "kind": "post",
+   "target": "projects/kokuei-okayama-bess",
+   "row_id": "P2",
+   "result": "skip_exists",
+   "id": "vubxy037g"
+  },
+  {
+   "kind": "post",
+   "target": "projects/cosmo-shodoshima-heisetsu-bess",
+   "row_id": "P3",
+   "result": "skip_exists",
+   "id": "dx8wgmgbmx9"
+  }
+ ]
+}
