@@ -26,11 +26,22 @@
  *   認証 google-auth-library（Node.js・公式）  https://github.com/googleapis/google-cloud-node-core/tree/main/packages/google-auth-library-nodejs
  *
  * 実行: set -a && . ./.env.local && set +a && npx tsx scripts/metrics/fetch-search-metrics.ts --from 2026-10-31 --to 2026-11-26 [--compare] [--only=gsc,ga4,bing] [--query-contains=変電所 …]
+ *   毎週（2026-12-02〜）: scripts/metrics/weekly.ps1 が --last-week --compare --query-contains=変電所 --accumulate で動かす（PC の予約は register-weekly.ps1）
  *
  * --query-contains=<語>（何度でも・2026-12-01・_QUEUE.md 149 行）: 指定があるときだけ、GSC の「ページ＋検索語」を
  *   検索語に <語> を含むものに絞って全部取る（行の上限 25,000 ごとに分けて最後まで・1 秒あけ）。出力 gsc-page-query-contains-<語>.csv／.json。
  *   summary の gsc.query_contains[<語>] に、行数と、絞った条件での合計（ディメンションなし＝ページ×検索語の足し算ではない）を書く。
  *   上位 1,000 行（gsc-page-query）では拾い切れない語の集計のため。指定が無ければ今までと同じ動き。
+ *
+ * --last-week（2026-12-02・_QUEUE.md 153 行）: --from／--to の代わり（両方の指定はエラー）。今日（JST）から 3 日以上前の
+ *   日曜日のうち、いちばん新しい日を週の終わりにし、その週の月曜〜日曜の 7 日を期間にする（GSC の数は 2〜3 日遅れて固まるため）。
+ *   例: 12/2（水）に動かすと 11/23〜11/29、12/9（水）なら 11/30〜12/6。--compare と一緒なら、その前の週も取る。
+ * --accumulate（同じ便）: 取り終えたら <METRICS_OUT_DIR>/_累積/ に 3 つを書く（同じキーの行は新しい取得で置き換え＝取り直しても増えない）。
+ *   週次の一覧.csv … 1 週 1 行（キーは from）。月曜〜日曜の 7 日の期間だけを書く（ほかの期間は書かずに summary に理由）。
+ *     取れなかった取り先（summary の errors）の列は、前の行の値を残す（空で上書きしない）。
+ *   bing-page.csv・bing-query.csv … API が返した全部の行を（ページ or 検索語, 週の日付）で 1 行にして貯める。列に fetchedAt。
+ *   書いた行数（足した／置き換えた）は、いまの期間の summary.json の accumulate に書く。
+ *   ★Excel でファイルを開いたままだと書けない（EBUSY）＝summary の errors に書いて終了コード 2。
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -42,8 +53,24 @@ const arg = (k: string): string | undefined => {
   if (i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--')) return process.argv[i + 1];
   return process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3);
 };
-const FROM = arg('from');
-const TO = arg('to');
+const LAST_WEEK = process.argv.includes('--last-week');
+const ACCUMULATE = process.argv.includes('--accumulate');
+const todayJst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const addDays = (iso: string, d: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + d * 86400e3).toISOString().slice(0, 10);
+const days = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400e3) + 1;
+const dow = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDay(); // 0＝日曜
+/** 今日から 3 日以上前の日曜日のうち、いちばん新しい日で終わる月曜〜日曜の 7 日 */
+function lastWeek(today: string): { from: string; to: string } {
+  const d = addDays(today, -3);
+  const to = addDays(d, -dow(d));
+  return { from: addDays(to, -6), to };
+}
+if (LAST_WEEK && (arg('from') !== undefined || arg('to') !== undefined)) {
+  console.error('--last-week と --from／--to は一緒に使えません（どちらか一方）。');
+  process.exit(1);
+}
+const FROM = LAST_WEEK ? lastWeek(todayJst).from : arg('from');
+const TO = LAST_WEEK ? lastWeek(todayJst).to : arg('to');
 const COMPARE = process.argv.includes('--compare');
 const ONLY = new Set((arg('only') ?? 'gsc,ga4,bing').split(',').filter(Boolean));
 // --query-contains は何度でも指定できる（--query-contains=語 と --query-contains 語 の両方）
@@ -54,7 +81,7 @@ const QUERY_CONTAINS = [...new Set(process.argv.flatMap((x, i, a) => {
 }).map((s) => s.trim()).filter(Boolean))];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 if (!FROM || !TO || !ISO.test(FROM) || !ISO.test(TO) || FROM > TO) {
-  console.error('使い方: --from YYYY-MM-DD --to YYYY-MM-DD [--compare] [--only=gsc,ga4,bing]');
+  console.error('使い方: (--from YYYY-MM-DD --to YYYY-MM-DD | --last-week) [--compare] [--only=gsc,ga4,bing] [--query-contains=語] [--accumulate]');
   process.exit(1);
 }
 
@@ -72,9 +99,6 @@ const BING_SITE = process.env.BING_SITE_URL || 'https://bess-net.jp/';
 const SCOPES = ['https://www.googleapis.com/auth/webmasters.readonly', 'https://www.googleapis.com/auth/analytics.readonly'];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const todayJst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const addDays = (iso: string, d: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + d * 86400e3).toISOString().slice(0, 10);
-const days = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400e3) + 1;
 
 /** エラーの文から鍵・API キー・メールアドレスを消す（ログに出さない） */
 function redact(s: string): string {
@@ -268,6 +292,144 @@ async function fetchBing(p: Period, dir: string): Promise<Summary> {
   };
 }
 
+// ---------------------------------------------------------------- 累積（--accumulate）
+/** csv() で書いた CSV（BOM つき・"" の引用）を読み戻す */
+function parseCsv(text: string): string[][] {
+  const s = text.replace(/^﻿/, '');
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let f = '';
+  let q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && s[i + 1] === '\n') i++;
+      row.push(f); rows.push(row); row = []; f = '';
+    } else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function readTable(file: string): { cols: string[]; rows: Record<string, unknown>[] } {
+  if (!fs.existsSync(file)) return { cols: [], rows: [] };
+  const all = parseCsv(fs.readFileSync(file, 'utf8')).filter((r) => !(r.length === 1 && r[0] === ''));
+  if (!all.length) return { cols: [], rows: [] };
+  const [cols, ...body] = all;
+  return { cols, rows: body.map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i] ?? '']))) };
+}
+
+const WEEK_HEAD = {
+  gsc: ['GSC_クリック', 'GSC_表示回数', 'GSC_CTR', 'GSC_平均掲載順位'],
+  ga4: ['GA4_セッション', 'GA4_ユーザー', 'GA4_表示回数', 'GA4_/projects表示回数（?なし）'],
+  bing: ['Bing_ページ_クリック', 'Bing_ページ_表示回数', 'Bing_ページ_行数', 'Bing_検索語_クリック', 'Bing_検索語_表示回数', 'Bing_検索語_行数'],
+} as const;
+const termCols = (t: string) => [`GSC「${t}」_クリック`, `GSC「${t}」_表示回数`];
+const WEEK_TAIL = ['取れなかったもの', 'fetchedAt'];
+
+/** 週次の一覧.csv の 1 行（取れた取り先の列だけを埋める） */
+function weekValues(r: Summary): { values: Record<string, unknown>; okSources: Set<string> } {
+  const v: Record<string, unknown> = {};
+  const ok = new Set<string>();
+  const g = r.gsc as Summary | undefined;
+  if (g?.ok) {
+    ok.add('gsc');
+    [v['GSC_クリック'], v['GSC_表示回数'], v['GSC_CTR'], v['GSC_平均掲載順位']] = [g.clicks, g.impressions, g.ctr, g.position];
+    const qc = (g.query_contains ?? {}) as Record<string, Summary>;
+    for (const t of QUERY_CONTAINS) {
+      const [c1, c2] = termCols(t);
+      v[c1] = qc[t]?.clicks;
+      v[c2] = qc[t]?.impressions;
+    }
+  }
+  const a = r.ga4 as Summary | undefined;
+  if (a?.ok) {
+    ok.add('ga4');
+    const pl = (a.projects_list ?? {}) as Summary;
+    [v['GA4_セッション'], v['GA4_ユーザー'], v['GA4_表示回数'], v['GA4_/projects表示回数（?なし）']] = [a.sessions, a.totalUsers, a.screenPageViews, pl.views_no_query];
+  }
+  const b = r.bing as Summary | undefined;
+  if (b?.ok) {
+    ok.add('bing');
+    [v['Bing_ページ_クリック'], v['Bing_ページ_表示回数'], v['Bing_ページ_行数'], v['Bing_検索語_クリック'], v['Bing_検索語_表示回数'], v['Bing_検索語_行数']] =
+      [b.clicks_page, b.impressions_page, b.rows_page, b.clicks_query, b.impressions_query, b.rows_query];
+  }
+  return { values: v, okSources: ok };
+}
+
+function accumulateWeekly(dir: string, periods: Summary[], fetchedAt: string): Summary {
+  const file = path.join(dir, '週次の一覧.csv');
+  const { cols: oldCols, rows } = readTable(file);
+  // 列: 決まった頭 → 語の列（前からあるもの → 今回の新しいもの）→ 尻
+  const fixed = new Set<string>(['from', 'to', ...WEEK_HEAD.gsc, ...WEEK_HEAD.ga4, ...WEEK_HEAD.bing, ...WEEK_TAIL]);
+  const terms = [...oldCols.filter((c) => !fixed.has(c)), ...QUERY_CONTAINS.flatMap(termCols).filter((c) => !oldCols.includes(c))];
+  const cols = ['from', 'to', ...WEEK_HEAD.gsc, ...WEEK_HEAD.ga4, ...WEEK_HEAD.bing, ...terms, ...WEEK_TAIL];
+  const groupOf = (c: string): string | null => (c.startsWith('GSC') ? 'gsc' : c.startsWith('GA4') ? 'ga4' : c.startsWith('Bing') ? 'bing' : null);
+  let added = 0;
+  let replaced = 0;
+  const skipped: string[] = [];
+  const carried: Record<string, string[]> = {};
+  for (const r of periods) {
+    const p = r.period as Period;
+    if (days(p.from, p.to) !== 7 || dow(p.from) !== 1) { skipped.push(`${p.from}_${p.to}（月曜〜日曜の 7 日ではない）`); continue; }
+    const { values, okSources } = weekValues(r);
+    const i = rows.findIndex((x) => x.from === p.from);
+    const old = i >= 0 ? rows[i] : undefined;
+    const next: Record<string, unknown> = { from: p.from, to: p.to, 取れなかったもの: ((r.errors as string[]) ?? []).map((e) => e.split(':')[0]).join(' '), fetchedAt };
+    const keep: string[] = [];
+    for (const c of cols) {
+      const gname = groupOf(c);
+      if (!gname) continue;
+      if (okSources.has(gname) && (c in values)) next[c] = values[c];
+      else if (old && !okSources.has(gname)) { next[c] = old[c] ?? ''; if (!keep.includes(gname)) keep.push(gname); }
+      else if (old) next[c] = old[c] ?? ''; // 今回の指定に無い語の列は前の値を残す
+    }
+    if (keep.length) carried[p.from] = keep;
+    if (old) { rows[i] = next; replaced++; } else { rows.push(next); added++; }
+  }
+  rows.sort((x, y) => String(x.from).localeCompare(String(y.from)));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(file, csv(rows, cols));
+  return { file, added, replaced, total: rows.length, ...(skipped.length ? { skipped } : {}), ...(Object.keys(carried).length ? { kept_previous_values: carried } : {}) };
+}
+
+function accumulateBing(dir: string, fetchedAt: string): Summary {
+  if (!bingCache) return { skipped: 'Bing を取っていない（--only に無いか、取れなかった）' };
+  const out: Summary = {};
+  for (const [name, keyName, src] of [['bing-page', 'page', bingCache.page], ['bing-query', 'query', bingCache.query]] as const) {
+    const file = path.join(dir, `${name}.csv`);
+    const cols = [keyName, 'date', 'clicks', 'impressions', 'avgClickPosition', 'avgImpressionPosition', 'fetchedAt'];
+    const { rows } = readTable(file);
+    const k = (r: Record<string, unknown>) => JSON.stringify([String(r[keyName] ?? ''), String(r.date ?? '')]);
+    const idx = new Map(rows.map((r, i) => [k(r), i]));
+    const before = new Set(idx.keys());
+    const touched = new Set<string>();
+    let dupInResponse = 0;
+    let noDate = 0;
+    for (const x of src) {
+      const r: Record<string, unknown> = { [keyName]: x.Query, date: bingDate(x.Date) ?? '', clicks: x.Clicks, impressions: x.Impressions, avgClickPosition: x.AvgClickPosition, avgImpressionPosition: x.AvgImpressionPosition, fetchedAt };
+      if (!r.date) noDate++;
+      const key = k(r);
+      if (touched.has(key)) dupInResponse++; // 同じ応答の中で同じキー＝後の行で置き換える（数だけ残す）
+      touched.add(key);
+      const i = idx.get(key);
+      if (i !== undefined) rows[i] = r;
+      else { idx.set(key, rows.length); rows.push(r); }
+    }
+    const added = [...touched].filter((x) => !before.has(x)).length;
+    const replaced = touched.size - added;
+    const order = rows.map((r, i) => ({ r, i }));
+    order.sort((a, b) => String(a.r.date).localeCompare(String(b.r.date)) || a.i - b.i);
+    fs.writeFileSync(file, csv(order.map((o) => o.r), cols));
+    const dates = [...new Set(order.map((o) => String(o.r.date)).filter(Boolean))];
+    out[name] = { file, returned: src.length, added, replaced, total: rows.length, weeks: dates.length, first: dates[0] ?? null, last: dates[dates.length - 1] ?? null, ...(dupInResponse ? { dup_in_response: dupInResponse } : {}), ...(noDate ? { no_date: noDate } : {}) };
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- 実行
 async function runPeriod(p: Period, sub: string): Promise<Summary> {
   const dir = path.join(OUT_BASE, todayJst, sub);
@@ -293,11 +455,37 @@ async function runPeriod(p: Period, sub: string): Promise<Summary> {
 
 async function main(): Promise<void> {
   const cur: Period = { from: FROM!, to: TO! };
+  if (LAST_WEEK) console.log(`[last-week] 今日 ${todayJst}（JST）→ 期間 ${cur.from}〜${cur.to}`);
   const res: Summary = { current: await runPeriod(cur, `${cur.from}_${cur.to}`) };
   if (COMPARE) {
     const n = days(cur.from, cur.to);
     const prev: Period = { from: addDays(cur.from, -n), to: addDays(cur.from, -1) };
     res.previous = await runPeriod(prev, `prev_${prev.from}_${prev.to}`);
+  }
+  if (ACCUMULATE) {
+    // 書いた行数は、いまの期間の summary.json の accumulate に書く（書けなかったら errors に）
+    const curSum = res.current as Summary;
+    const sumFile = path.join(String(curSum.dir), 'summary.json');
+    const accDir = path.join(OUT_BASE, '_累積');
+    const fetchedAt = new Date().toISOString();
+    const acc: Summary = { dir: accDir };
+    for (const [name, fn] of [
+      ['weekly', () => accumulateWeekly(accDir, [res.previous as Summary, curSum].filter(Boolean), fetchedAt)],
+      ['bing', () => accumulateBing(accDir, fetchedAt)],
+    ] as const) {
+      try {
+        fs.mkdirSync(accDir, { recursive: true });
+        acc[name] = fn();
+      } catch (e) {
+        const msg = redact((e as Error).message);
+        acc[name] = { ok: false, error: msg };
+        (curSum.errors as string[]).push(`accumulate-${name}: ${msg}`);
+      }
+    }
+    curSum.accumulate = acc;
+    const saved = JSON.parse(fs.readFileSync(sumFile, 'utf8')) as Summary;
+    fs.writeFileSync(sumFile, JSON.stringify({ ...saved, errors: curSum.errors, accumulate: acc }, null, 1));
+    console.log(`[accumulate] ${JSON.stringify(acc)}`);
   }
   const anyErr = Object.values(res).some((r) => ((r as Summary).errors as string[]).length > 0);
   console.log(`[done] 出力: ${path.join(OUT_BASE, todayJst)}${anyErr ? '（★取れなかったものがある＝summary.json の errors）' : ''}`);
