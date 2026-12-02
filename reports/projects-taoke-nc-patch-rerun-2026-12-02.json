@@ -1,0 +1,29 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 4
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 2,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "projects/taoke-tahara-mutsure",
+   "id": "wn6fbuu-99z",
+   "result": "skip_final_state"
+  },
+  {
+   "kind": "patch",
+   "target": "projects/taoke-ota-nishinagaoka-bess",
+   "id": "nh88yge0kosg",
+   "result": "skip_final_state"
+  }
+ ]
+}

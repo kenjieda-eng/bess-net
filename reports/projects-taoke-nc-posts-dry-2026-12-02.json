@@ -1,0 +1,86 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 3
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 3,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nc-karatsu-ochi-2nd-bess",
+   "row_id": "P1",
+   "result": "dry",
+   "payload": {
+    "name": "NC相知町長部田蓄電所",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": 1.983,
+    "capacityMwh": 8.146,
+    "prefecture": "佐賀県",
+    "city": "唐津市",
+    "operator": "",
+    "epc": "株式会社クラフティア",
+    "cod": "2026-11-27",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000128.000161802.html",
+    "slug": "nc-karatsu-ochi-2nd-bess",
+    "body": "<p><strong>NC相知町長部田蓄電所</strong>は、日本蓄電池株式会社が佐賀県唐津市に建設した系統用蓄電所。2026年11月30日のリリースは、「佐賀県唐津市に建設した系統用蓄電施設「NC相知町長部田蓄電所」が、2026年11月27日に受電を開始したことをお知らせいたします」と述べ、施設概要を、所在地「佐賀県唐津市」、定格出力・容量「1,983kW・8,146kWh」、蓄電池システム「ダイヘン製（蓄電池：CATL）」、運転開始日「2026年11月27日」、設計・施工会社「株式会社クラフティア」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000128.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】佐賀県唐津市にて系統用蓄電施設「NC相知町長部田蓄電所」受電開始（日本蓄電池株式会社、2026年11月30日）</a>）。当サイトの運転開始の欄は、この「運転開始日」による。</p><p>一次は日本蓄電池が「建設した」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。同じ唐津市相知町の NC唐津市相知町蓄電所（当サイトの別のページ）とは、名前と出力が異なる別の設備。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/taoke-nishimurayama-bess",
+   "row_id": "P2",
+   "result": "dry",
+   "payload": {
+    "name": "山形県西村山郡2MW蓄電所（TAOKE ENERGY）",
+    "status": [
+     "建設中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8.14,
+    "prefecture": "山形県",
+    "city": "西村山郡",
+    "operator": "",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000049.000103834.html",
+    "slug": "taoke-nishimurayama-bess",
+    "body": "<p><strong>山形県西村山郡2MW蓄電所</strong>は、TAOKE ENERGY株式会社が山形県西村山郡で開発を進めてきた系統用蓄電所。2026年11月30日のリリースは、「山形県西村山郡と埼玉県比企郡で開発を進めてきた系統用蓄電所が、ともに連系完了したことをお知らせします」と述べ、「今回の2案件は、TAOKEが自社で開発を進めてきたプロジェクトであり、埼玉県比企郡の案件はPP3号、山形県西村山郡の案件はPP4号に属しています」「今後はファンドの投資対象として運用する予定です」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000049.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、系統用蓄電所2拠点の連系を完了（TAOKE ENERGY株式会社、2026年11月30日）</a>）。蓄電所概要は、定格出力を「2MW」、定格容量を「8.14MWh」、受電日を「2026年11月13日」、アグリゲーターを「POWER POOL」とする。</p><p>受電日は運転開始日ではなく、運転開始を述べた記載も無いため、運転開始の欄は空とし、状態は建設中とした。一次は TAOKE が「自社で開発を進めてきたプロジェクト」とし、ファンドの投資対象として運用する予定とするまでで、所有者の記載が無いため、事業者の欄は空にした。同じ発表の埼玉県比企郡の蓄電所とは別の設備。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/taoke-hiki-bess",
+   "row_id": "P3",
+   "result": "dry",
+   "payload": {
+    "name": "埼玉県比企郡2MW蓄電所（TAOKE ENERGY）",
+    "status": [
+     "建設中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8.14,
+    "prefecture": "埼玉県",
+    "city": "比企郡",
+    "operator": "",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000049.000103834.html",
+    "slug": "taoke-hiki-bess",
+    "body": "<p><strong>埼玉県比企郡2MW蓄電所</strong>は、TAOKE ENERGY株式会社が埼玉県比企郡で開発を進めてきた系統用蓄電所。2026年11月30日のリリースは、「山形県西村山郡と埼玉県比企郡で開発を進めてきた系統用蓄電所が、ともに連系完了したことをお知らせします」と述べ、「今回の2案件は、TAOKEが自社で開発を進めてきたプロジェクトであり、埼玉県比企郡の案件はPP3号、山形県西村山郡の案件はPP4号に属しています」「今後はファンドの投資対象として運用する予定です」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000049.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、系統用蓄電所2拠点の連系を完了（TAOKE ENERGY株式会社、2026年11月30日）</a>）。蓄電所概要は、定格出力を「2MW」、定格容量を「8.14MWh」、受電日を「2026年11月13日」、アグリゲーターを「POWER POOL」とする。</p><p>受電日は運転開始日ではなく、運転開始を述べた記載も無いため、運転開始の欄は空とし、状態は建設中とした。一次は TAOKE が「自社で開発を進めてきたプロジェクト」とし、ファンドの投資対象として運用する予定とするまでで、所有者の記載が無いため、事業者の欄は空にした。同じ発表の山形県西村山郡の蓄電所とは別の設備。一次の所在地は郡までで、町の記載は無い。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  }
+ ]
+}

@@ -13759,6 +13759,29 @@
     }
    ],
    "internalRef": "reports/subsidies-exclude-2026-12-01.md"
+  },
+  {
+   "id": "20261202-01",
+   "date": "2026-12-02",
+   "kind": "訂正",
+   "path": "/projects/taoke-ota-nishinagaoka-bess",
+   "record": "projects/taoke-ota-nishinagaoka-bess",
+   "targetTitle": "群馬県太田市西長岡町2MW蓄電所（TAOKE ENERGY）",
+   "before": "事業者（持ち主）を TAOKE ENERGY株式会社 と表示。容量を 8MWh と表示",
+   "after": "事業者の欄を空にしました（発表は「外部事業者様向けの販売案件として開発・システム構築を手掛けたもの」とし、持ち主の記載が無いため）\n容量を、新しい方の発表の 8.14MWh に直し、需給調整市場への参入（2026年11月1日）を足しました。本文と出典を新しい発表に替えました",
+   "basis": [
+    {
+     "name": "TAOKE ENERGY、群馬県太田市の2MW高圧蓄電所が需給調整市場で運用開始",
+     "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000048.000103834.html"
+    },
+    {
+     "name": "TAOKE ENERGY、系統用蓄電所2拠点の連系完了",
+     "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000041.000103834.html"
+    }
+   ],
+   "internalRef": "reports/projects-taoke-nc-2026-12-02.md"
   }
  ]
 }

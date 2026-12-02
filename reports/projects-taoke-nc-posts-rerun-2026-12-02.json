@@ -1,0 +1,38 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 3
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 3,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nc-karatsu-ochi-2nd-bess",
+   "row_id": "P1",
+   "result": "skip_exists",
+   "id": "ijh11-o0s"
+  },
+  {
+   "kind": "post",
+   "target": "projects/taoke-nishimurayama-bess",
+   "row_id": "P2",
+   "result": "skip_exists",
+   "id": "jb4izrvwiphz"
+  },
+  {
+   "kind": "post",
+   "target": "projects/taoke-hiki-bess",
+   "row_id": "P3",
+   "result": "skip_exists",
+   "id": "4mtcy8id_c"
+  }
+ ]
+}

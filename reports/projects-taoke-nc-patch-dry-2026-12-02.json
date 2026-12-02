@@ -1,0 +1,76 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 4
+ },
+ "counts": {
+  "patched": 2,
+  "posted": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "projects/taoke-tahara-mutsure",
+   "id": "wn6fbuu-99z",
+   "result": "dry",
+   "fields": [
+    "status",
+    "marketParticipation",
+    "sourceUrl",
+    "body"
+   ],
+   "before": {
+    "status": [
+     "建設中"
+    ],
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000037.000103834.html",
+    "body": "<p><strong>愛知県田原市六連町2MW高圧蓄電所</strong>（定格出力2MW／容量8.14MWh）は、TAOKE ENERGYがSPC「PP合同会社」を通じて推進する蓄電所ファンド案件で、系統連系を完了した6案件の一つ。2026年7月31日系統連系。2026年10月を目途に需給調整市場「一次調整力（オフライン）」への参入を予定（2026年8月3日発表）。※ミツウロコ「田原蓄電所」とは別案件。</p><p>2026年8月3日のTAOKE ENERGY株式会社のリリース（<a href=\"https://prtimes.jp/main/html/rd/p/000000037.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、愛知県田原市で高圧蓄電所の系統連系を完了</a>）は所在地を「愛知県田原市六連町」とし、「2MWの高圧蓄電所の系統連系を、2026年7月31日に完了いたしました」と述べている。系統連系日は運転開始日ではなく、運転開始を述べた記載もないため、運転開始日は空としている。</p>"
+   },
+   "after": {
+    "status": [
+     "稼働中"
+    ],
+    "marketParticipation": [
+     "需給調整市場"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000050.000103834.html",
+    "body": "<p><strong>愛知県田原市六連町2MW高圧蓄電所</strong>（定格出力2MW／容量8.14MWh）は、TAOKE ENERGY株式会社の蓄電所ファンド事業の案件。2026年11月30日のリリースは、「第一号ファンド（PP6）である合同会社ジャパンパワーストレージⅠを通じて開発を進めてきた愛知県田原市六連町の2MW高圧蓄電所が、2026年11月12日より需給調整市場での運用を開始したことをお知らせいたします」と述べ、「本案件は、外部資金を活用した事業スキーム（GK-TKスキーム）に基づき、蓄電所ファンド事業の一環として展開しているプロジェクトです」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000050.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、愛知県田原市の2MW高圧蓄電所が需給調整市場で運用開始（TAOKE ENERGY株式会社、2026年11月30日）</a>）。蓄電所概要は、所在地を「愛知県田原市六連町」、定格出力を「2MW」、事業形態を「自社投資」、電力市場参入日を「2026年11月12日」とする。</p><p>2026年8月3日のリリースは、「愛知県田原市六連町にて開発を進めていた2MWの高圧蓄電所の系統連系を、2026年7月31日に完了いたしました」と述べ、「本案件は、SPC「PP合同会社」を通じて推進する蓄電所ファンド案件のうち、系統連系を完了した6案件の一つです」とし、容量を「8.14MWh」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000037.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、愛知県田原市で高圧蓄電所の系統連系を完了（TAOKE ENERGY株式会社、2026年8月3日）</a>）。系統連系日と電力市場参入日は運転開始日ではなく、運転開始を述べた記載も無いため、運転開始の欄は空としている。事業者の欄は 8 月の発表の「PP合同会社」の記載によるもので、11 月の発表の「合同会社ジャパンパワーストレージⅠ」との関係は一次に無いため、変えていない。※ミツウロコの田原蓄電所とは別案件。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "patch",
+   "target": "projects/taoke-ota-nishinagaoka-bess",
+   "id": "nh88yge0kosg",
+   "result": "dry",
+   "fields": [
+    "capacityMwh",
+    "operator",
+    "marketParticipation",
+    "sourceUrl",
+    "body"
+   ],
+   "before": {
+    "capacityMwh": 8,
+    "operator": "TAOKE ENERGY株式会社",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000041.000103834.html",
+    "body": "<p><strong>群馬県太田市西長岡町2MW蓄電所</strong>は、TAOKE ENERGY の系統用蓄電所（定格出力2MW／定格容量8MWh）。2026年8月10日に運転を開始した。単独販売案件で、アグリゲーターは子会社の POWER POOL。需給調整市場への参入は2026年12月1日から予定する。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   },
+   "after": {
+    "capacityMwh": 8.14,
+    "operator": "",
+    "marketParticipation": [
+     "需給調整市場"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000048.000103834.html",
+    "body": "<p><strong>群馬県太田市西長岡町2MW蓄電所</strong>は、TAOKE ENERGY株式会社が開発・システム構築を手掛けた系統用蓄電所。2026年11月30日のリリースは、「群馬県太田市西長岡町において開発・構築を手掛けた2MWの高圧蓄電所が、2026年11月1日より需給調整市場の「一次調整力（オフライン）」で運用を開始したことをお知らせいたします」と述べ、「本蓄電所は、TAOKEが外部事業者様向けの販売案件として開発・システム構築を手掛けたものです」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000048.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、群馬県太田市の2MW高圧蓄電所が需給調整市場で運用開始（TAOKE ENERGY株式会社、2026年11月30日）</a>）。蓄電所概要は、定格出力を「2MW」、容量を「8.14MWh」、需給調整市場参入日を「2026年11月1日」とする。</p><p>運転の開始について、2026年8月28日のリリースは「群馬県および佐賀県で系統用蓄電所の運転を開始しましたので、お知らせいたします」と述べ、太田市の蓄電所の事業形態を「単独販売案件」、受電日を「2026年8月10日」、定格容量を「8MWh」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000041.000103834.html\" target=\"_blank\" rel=\"noopener noreferrer\">TAOKE ENERGY、系統用蓄電所2拠点の連系完了（TAOKE ENERGY株式会社、2026年8月28日）</a>）。当サイトの運転開始の欄はこの受電日による。容量は新しい方の発表の 8.14MWh とした。一次は TAOKE が外部事業者向けの販売案件として開発・システム構築を手掛けたとするまでで、持ち主の記載が無いため、事業者の欄は空にした。アグリゲーターは TAOKE の子会社の POWER POOL（8 月の発表）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  }
+ ]
+}

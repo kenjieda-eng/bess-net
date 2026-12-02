@@ -5268,6 +5268,51 @@
       "checked_on": "2026-11-28",
       "note": "富士市大渕の登録と池新田の役割の文の便（2026-11-28・_QUEUE.md 145 行）。素の curl で HTTP 200（246,705 bytes）。発表日 2026年11月24日。",
       "used_in": "projects の本文（P3）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】佐賀県唐津市にて系統用蓄電施設「NC相知町長部田蓄電所」受電開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000128.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】佐賀県唐津市にて系統用蓄電施設「NC相知町長部田蓄電所」受電開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-02",
+      "note": "TAOKE の 2 件の直しと新規 3 件の便（2026-12-02・_QUEUE.md 154 行）。素の curl で HTTP 200（250,531 bytes）。発表日 2026年11月30日。",
+      "used_in": "projects の本文（P1）"
+    },
+    {
+      "name": "TAOKE ENERGY、系統用蓄電所2拠点の連系完了",
+      "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000041.000103834.html",
+      "title_verbatim": "TAOKE ENERGY、系統用蓄電所2拠点の連系完了 | TAOKE ENERGY株式会社のプレスリリース",
+      "checked_on": "2026-12-02",
+      "note": "TAOKE の 2 件の直しと新規 3 件の便（2026-12-02・_QUEUE.md 154 行）。素の curl で HTTP 200（251,371 bytes）。発表日 2026年8月28日。",
+      "used_in": "projects の本文（Q2）・訂正履歴の basis"
+    },
+    {
+      "name": "TAOKE ENERGY、群馬県太田市の2MW高圧蓄電所が需給調整市場で運用開始",
+      "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000048.000103834.html",
+      "title_verbatim": "TAOKE ENERGY、群馬県太田市の2MW高圧蓄電所が需給調整市場で運用開始 | TAOKE ENERGY株式会社のプレスリリース",
+      "checked_on": "2026-12-02",
+      "note": "TAOKE の 2 件の直しと新規 3 件の便（2026-12-02・_QUEUE.md 154 行）。素の curl で HTTP 200（247,737 bytes）。発表日 2026年11月30日。",
+      "used_in": "projects の本文（Q2）・訂正履歴の basis"
+    },
+    {
+      "name": "TAOKE ENERGY、系統用蓄電所2拠点の連系を完了",
+      "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000049.000103834.html",
+      "title_verbatim": "TAOKE ENERGY、系統用蓄電所2拠点の連系を完了 | TAOKE ENERGY株式会社のプレスリリース",
+      "checked_on": "2026-12-02",
+      "note": "TAOKE の 2 件の直しと新規 3 件の便（2026-12-02・_QUEUE.md 154 行）。素の curl で HTTP 200（249,693 bytes）。発表日 2026年11月30日。",
+      "used_in": "projects の本文（P2・P3）"
+    },
+    {
+      "name": "TAOKE ENERGY、愛知県田原市の2MW高圧蓄電所が需給調整市場で運用開始",
+      "publisher": "TAOKE ENERGY株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000050.000103834.html",
+      "title_verbatim": "TAOKE ENERGY、愛知県田原市の2MW高圧蓄電所が需給調整市場で運用開始 | TAOKE ENERGY株式会社のプレスリリース",
+      "checked_on": "2026-12-02",
+      "note": "TAOKE の 2 件の直しと新規 3 件の便（2026-12-02・_QUEUE.md 154 行）。素の curl で HTTP 200（248,086 bytes）。発表日 2026年11月30日。",
+      "used_in": "projects の本文（Q1）"
     }
   ]
 }
