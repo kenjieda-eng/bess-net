@@ -59,7 +59,35 @@ microCMS `projects` の **POST 2**・`operators` の **PATCH 1（2 op）**・`sr
   - 株式会社上組（`kamigumi`）: 保有 − `kamigumi-bess`（2 → 1 件＝加西だけ）・関与 ＋ 東京都海の森蓄電所（**出資**）。上組日吉原蓄電所（仮称）は上組には出ない。
   - 株式会社パワーエックス（`agg-01159056`）: 関与 ＋ 上組日吉原蓄電所（仮称）（**機器供給**）。
 
-## (4) 本番の確認・(5) IndexNow・(6) 申告と気づき
+## (4) 本番の確認
 
-（本番の確認の後に追記する）
+Vercel: `8d74ada` success 2026-12-03 22:41:32 JST（push 22:28:41）。書込の webhook のビルドは `44cfa5f` に 3 本（22:15:26・22:15:30 ほかに開始）・success 22:24:17 と 22:34:05・2 本は取り消し（Canceled from the Vercel Dashboard＝失敗ではない）。`/build-info.json` の builtAt **22:37:16**（`8d74ada` のビルド）。デプロイを待つ間は本番を見に行かず、GitHub の commit の状態だけを 30 秒ごとに見た。本番は success の後に素の URL を curl で 1 本ずつ・約 4 秒あけて 1 回（22:41:53〜22:42:52・301 は転送を追わずに見た）。
+
+| ページ | HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/build-info.json` | 200・PRERENDER・0 | builtAt 2026-12-03T22:37:16+09:00 |
+| `/projects/kamigumi-bess` | **301** → `https://bess-net.jp/projects/kasai-megapower` | middleware の転送 |
+| `/projects/kasai-megapower` | 200・PRERENDER・0 | 「訂正履歴を見る」あり（157 行の 1 件） |
+| `/projects` | 200・PRERENDER・0 | **296 掲載件数・3,131.2 合計出力 MW（274 件分）・10,132.0 合計容量 MWh（259 件分）**・見出し **稼働中（161件）・建設中（52件）・計画中（76件）・その他（7件）**・`data-list-total` 296・`kamigumi-bess` の行 0＝見込みと同じ |
+| `/projects/kamigumi-uminomori-bess` | 200・PRERENDER・0 | title「東京都海の森蓄電所 \| 蓄電所ネット」・計画中・出力 1.999 MW・容量 8.226 MWh・東京都 江東区・事業者 東京都海の森バッテリー事業合同会社・運転開始の行なし・出典 上組 2025-03-11・本文 3 段落（script の外）・`index, follow` |
+| `/projects/kamigumi-hiyoshibaru-bess` | 200・PRERENDER・0 | title「上組日吉原蓄電所（仮称） \| 蓄電所ネット」・計画中・出力 20 MW・容量 80 MWh・大分県 大分市・事業者 上組日吉原蓄電事業合同会社・**運転開始予定 2029年3月**・出典 上組 2026-02-27・本文 4 段落・`index, follow` |
+| `/operators/kamigumi` | 200・PRERENDER・0 | title「株式会社上組の蓄電所事業 — **案件1件**｜蓄電所事業者ナビ」・description「…案件1件を掲載。…」・保有・開発案件は **加西だけ**・関与する案件（保有以外）に **東京都海の森蓄電所（出資）**・日吉原と `kamigumi-bess` は出ない・「2026/5竣工」と新しい本文の段落あり。「2026/2竣工」「自家消費型太陽光」「EV充電器」は訂正履歴の「直す前」の文にだけ残る |
+| `/operators/agg-01159056`（パワーエックス） | 200・PRERENDER・0 | 関与に **上組日吉原蓄電所（仮称）（機器供給）** |
+| `/corrections` | 200・PRERENDER・0 | **622 件**（訂正 496・表示の停止 125・表示の再開 1） |
+| `/grid/prefecture/兵庫県`・`東京都`・`大分県` | 200・PRERENDER・0 | 「この県の蓄電所案件」**9 件・3 件・6 件**。title・meta description・h1 は **22:16 の本番と同じ** |
+| `/grid/kyu-836` | 200・MISS・0 | title・meta description・h1 は **22:16 の本番と同じ** |
+| `/sitemap.xml` | 200・PRERENDER・0 | `kamigumi-bess` 0・新しい 2 ページ 各 1・`<loc>` 12,610 |
+| `/industry/top50` | 200・PRERENDER・0 | 「上組（株式会社上組）」31 位・54.8 MWh（1 件）・13 MW。**「上組日吉原蓄電事業合同会社」23 位・80 MWh（1 件）・20 MW が新しく出た**（(6)） |
+
+## (5) IndexNow
+
+`reports/projects-kamigumi-2026-12-03.indexnow-urls.txt` の 8 URL（301 元・統合先・新しい 2 ページ・`/projects`・`/operators/kamigumi`・`/operators/agg-01159056`・`/corrections`）。dry run（8 件・本番の鍵のファイル 200 一致）→ `--apply`（22:43:4x）→ **1〜8 件目 HTTP 200（受理）**。記録 `reports/projects-kamigumi-2026-12-03.indexnow.json`。
+
+## (6) 申告・気づき
+
+- 停止条件の操作 0。microCMS は POST 2・PATCH 1 と GET だけ。一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\kg1203\`: `pri\`・`prod_before\`・`prod\`・`check_T.py`・`get_check.ts`・`get_before.json`・`body_check.ts`・`kamigumi_after.json`・`projects_all.json`・`add_corrections.py`・`add_ledger.py`・`dump_before.json`／`dump_after.json`・`grid_meta_now.json`・`local-kyu-836.html`・`build.log`）にだけ作った。消していない。
+- **資料名の台帳**（便に書かれていない・受け入れ基準による）に 3 件を足した。
+- 便 §0 の `kyu-836` のローカルでの確かめのために、ローカルのビルドを `next start` で起動した（`/grid/kyu-836` を 1 本だけ取って止めた）。この詳細はビルド時の JSON から作るので、microCMS には行っていない。そのとき `.next` に `kyu-836` の HTML が 1 本作られた（ローカルだけ）。
+- **見込みに無かった変化**: `/industry/top50` に「上組日吉原蓄電事業合同会社」が 23 位（80 MWh・20 MW）の行として新しく出た。ランキングは案件の事業者の欄の文字で数えるので、新規の P2 の事業者の欄（合同会社）がそのまま 1 行になった（ほかの合同会社〔例: J&TC北芽室蓄電合同会社〕と同じ数え方）。上組の行（31 位）は便の見込みどおり 1 件・13 MW。合同会社の行を親会社にまとめるかはユウの判断（直していない）。
+- 書込の webhook のビルド（22:24:17 公開）から `8d74ada` の公開（22:41:32）までの約 17 分は、データは新しく、301・訂正履歴の 3 件・台帳は入る前の形だった（`kamigumi-bess` と加西が両方見え、`/projects` は 297 件の形だった）。
 
