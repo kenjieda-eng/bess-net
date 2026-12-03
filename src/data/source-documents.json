@@ -5403,6 +5403,33 @@
       "checked_on": "2026-12-03",
       "note": "事業者ページの重複をまとめる（オリックスREM）の便（2026-12-03・_QUEUE.md 158 行）。素の curl で HTTP 200（12,569 bytes）。社名・英語表記・設立 2018年6月・所在地 東京都江東区・事業内容を確かめた。",
       "used_in": "訂正履歴の basis（20261203-03）・operators/renewable-energy-management の出典"
+    },
+    {
+      "name": "系統用蓄電池事業に係る「東京都海の森蓄電所」建設について",
+      "publisher": "株式会社上組",
+      "url": "https://www.kamigumi.co.jp/news/news2025/press_20250311/",
+      "title_verbatim": "系統用蓄電池事業に係る「東京都海の森蓄電所」建設について｜2025年｜ニュース｜株式会社上組",
+      "checked_on": "2026-12-03",
+      "note": "上組の蓄電所の整理便（2026-12-03・_QUEUE.md 159 行）。素の curl で HTTP 200（30,743 bytes）。発表日 2025年3月11日。",
+      "used_in": "projects の本文（P1）・訂正履歴の basis"
+    },
+    {
+      "name": "系統用蓄電池事業に係る「上組日吉原蓄電所（仮称）」建設について",
+      "publisher": "株式会社上組",
+      "url": "https://www.kamigumi.co.jp/news/news2026/news_20260227/",
+      "title_verbatim": "系統用蓄電池事業に係る「上組日吉原蓄電所（仮称）」建設について | 株式会社上組",
+      "checked_on": "2026-12-03",
+      "note": "上組の蓄電所の整理便（2026-12-03・_QUEUE.md 159 行）。素の curl で HTTP 200（30,875 bytes）。発表日 2026年2月27日。",
+      "used_in": "projects の本文（P2）・訂正履歴の basis"
+    },
+    {
+      "name": "上組から特別高圧蓄電所向け蓄電システムを受注",
+      "publisher": "株式会社パワーエックス（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000243.000109041.html",
+      "title_verbatim": "上組から特別高圧蓄電所向け蓄電システムを受注 | 株式会社パワーエックスのプレスリリース",
+      "checked_on": "2026-12-03",
+      "note": "上組の蓄電所の整理便（2026-12-03・_QUEUE.md 159 行）。素の curl で HTTP 200（236,671 bytes）。発表日 2026年5月12日。",
+      "used_in": "projects の本文（P2）・訂正履歴の basis・301 の注記"
     }
   ]
 }

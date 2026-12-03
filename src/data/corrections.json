@@ -13846,6 +13846,89 @@
     }
    ],
    "internalRef": "reports/operators-orem-merge-2026-12-03.md"
+  },
+  {
+   "id": "20261203-04",
+   "date": "2026-12-03",
+   "kind": "表示の停止",
+   "path": "/projects/kamigumi-bess",
+   "record": "projects/kamigumi-bess",
+   "targetTitle": "上組系統用蓄電所",
+   "before": "「上組系統用蓄電所」（兵庫県・計画中・出力 13 MW・容量 54.84 MWh）を、加西メガパワー蓄電所とは別の行として掲載し、合計値に計上。上組の発表に、この名前の蓄電所は無く、値と出典は加西メガパワー蓄電所の竣工の発表のものだった",
+   "after": "/projects/kasai-megapower（加西メガパワー蓄電所）へ統合し、古いページからは転送にしました",
+   "basis": [
+    {
+     "name": "加西メガパワー蓄電所竣工のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/press_20260527/"
+    },
+    {
+     "name": "上組から特別高圧蓄電所向け蓄電システムを受注",
+     "publisher": "株式会社パワーエックス（PR TIMES）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000243.000109041.html"
+    }
+   ],
+   "internalRef": "reports/projects-kamigumi-2026-12-03.md"
+  },
+  {
+   "id": "20261203-05",
+   "date": "2026-12-03",
+   "kind": "訂正",
+   "path": "/projects",
+   "targetTitle": "全国の蓄電所一覧",
+   "before": "掲載 295 件・合計出力 3,122.2 MW（273 件分）・合計容量 10,098.6 MWh（258 件分）と表示（加西メガパワー蓄電所を、別の名前でもう 1 件掲載していた）",
+   "after": "重複の 1 件を統合しました。あわせて、上組の発表にある 2 か所の蓄電所（東京都海の森蓄電所・上組日吉原蓄電所（仮称））を新しく載せ、掲載 296 件・合計出力 3,131.2 MW（274 件分）・合計容量 10,132.0 MWh（259 件分）になりました。同じデータから作る事業者ランキング・事業者ナビの掲載案件数・変電所のページの県別の案件数も、これに合わせて変わりました",
+   "basis": [
+    {
+     "name": "加西メガパワー蓄電所竣工のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/press_20260527/"
+    },
+    {
+     "name": "系統用蓄電池事業に係る「東京都海の森蓄電所」建設について",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2025/press_20250311/"
+    },
+    {
+     "name": "系統用蓄電池事業に係る「上組日吉原蓄電所（仮称）」建設について",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/news_20260227/"
+    }
+   ],
+   "internalRef": "reports/projects-kamigumi-2026-12-03.md"
+  },
+  {
+   "id": "20261203-06",
+   "date": "2026-12-03",
+   "kind": "訂正",
+   "path": "/operators/kamigumi",
+   "record": "operators/kamigumi",
+   "targetTitle": "株式会社上組",
+   "before": "「蓄電所事業との関係」に、加西メガパワー蓄電所を「2026/2竣工」と記載。本文の「蓄電所事業」に、自家消費型太陽光・ピークカット・BCP対応の産業用BESSの導入と、太陽光＋BESS＋EV充電器のセットアップの提案を記載",
+   "after": "竣工を、上組の竣工の発表の 2026年5月27日 に直しました（2026年2月は、2024年6月27日の参入の発表にあった竣工の予定）\n本文の「蓄電所事業」の記述は一次で確かめられないため、上組の発表にある 3 か所の蓄電所（加西メガパワー蓄電所・東京都海の森蓄電所・上組日吉原蓄電所（仮称））の記述に替えました",
+   "basis": [
+    {
+     "name": "加西メガパワー蓄電所竣工のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/press_20260527/"
+    },
+    {
+     "name": "系統用蓄電池事業への参入のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2024/press_20240627/"
+    },
+    {
+     "name": "系統用蓄電池事業に係る「東京都海の森蓄電所」建設について",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2025/press_20250311/"
+    },
+    {
+     "name": "系統用蓄電池事業に係る「上組日吉原蓄電所（仮称）」建設について",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/news_20260227/"
+    }
+   ],
+   "internalRef": "reports/projects-kamigumi-2026-12-03.md"
   }
  ]
 }
