@@ -13782,6 +13782,52 @@
     }
    ],
    "internalRef": "reports/projects-taoke-nc-2026-12-02.md"
+  },
+  {
+   "id": "20261203-01",
+   "date": "2026-12-03",
+   "kind": "訂正",
+   "path": "/projects/orix-maibara",
+   "record": "projects/orix-maibara",
+   "targetTitle": "米原湖東蓄電所（オリックス・東芝プラント）",
+   "before": "状態を建設中、運転開始予定を 2026年11月、参加予定の市場を 容量市場／需給調整市場／長期脱炭素 と表示",
+   "after": "状態を稼働中、運転開始を 2026年12月1日（オリックスの 2026年11月24日の発表の商業運転開始日）に直しました\n市場の欄を、発表にある長期脱炭素電源オークション（2027年4月から）だけにしました（容量市場・需給調整市場は一次に記載が無いため外しました）\n本文と出典を新しい発表に替えました",
+   "basis": [
+    {
+     "name": "滋賀県米原市で国内最大級134MWの蓄電所を運転開始",
+     "publisher": "オリックス株式会社",
+     "url": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/261124_ORIXJ.html"
+    },
+    {
+     "name": "滋賀県米原市で国内最大級134MWの蓄電所を建設",
+     "publisher": "オリックス株式会社",
+     "url": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html"
+    }
+   ],
+   "internalRef": "reports/projects-overdue-2026-12-03.md"
+  },
+  {
+   "id": "20261203-02",
+   "date": "2026-12-03",
+   "kind": "訂正",
+   "path": "/projects/kasai-megapower",
+   "record": "projects/kasai-megapower",
+   "targetTitle": "加西メガパワー蓄電所",
+   "before": "状態を計画中、運転開始予定を 2026年2月、参加予定の市場を JEPX／需給調整市場 と表示。出典のリンクが上組のニュース一覧に転送されていた",
+   "after": "状態と運転開始の欄を空にしました（上組の発表は 2026年5月27日の竣工までで、運転開始の記載が無いため）\n市場の欄を空にしました（具体的な市場の記載が無いため）\n本文と出典を竣工の発表に替えました",
+   "basis": [
+    {
+     "name": "加西メガパワー蓄電所竣工のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2026/press_20260527/"
+    },
+    {
+     "name": "系統用蓄電池事業への参入のお知らせ",
+     "publisher": "株式会社上組",
+     "url": "https://www.kamigumi.co.jp/news/news2024/press_20240627/"
+    }
+   ],
+   "internalRef": "reports/projects-overdue-2026-12-03.md"
   }
  ]
 }

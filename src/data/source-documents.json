@@ -5358,6 +5358,42 @@
       "checked_on": "2026-12-02",
       "note": "新規 3 件（埼玉滑川・岡山市コクエイ・小豆島の併設蓄電池）の便（2026-12-02・_QUEUE.md 155 行）。素の curl で HTTP 200（234,266 bytes）。発表日 2026年12月1日。",
       "used_in": "projects の本文（P3）"
+    },
+    {
+      "name": "滋賀県米原市で国内最大級134MWの蓄電所を運転開始",
+      "publisher": "オリックス株式会社",
+      "url": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/261124_ORIXJ.html",
+      "title_verbatim": "滋賀県米原市で国内最大級134MWの蓄電所を運転開始│オリックス株式会社",
+      "checked_on": "2026-12-03",
+      "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（2026-12-03・_QUEUE.md 157 行）。素の curl で HTTP 200（11,547 bytes）。発表日 2026年11月24日。",
+      "used_in": "projects の本文（Q1）・訂正履歴の basis"
+    },
+    {
+      "name": "滋賀県米原市で国内最大級134MWの蓄電所を建設",
+      "publisher": "オリックス株式会社",
+      "url": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html",
+      "title_verbatim": "滋賀県米原市で国内最大級134MWの蓄電所を建設│オリックス株式会社",
+      "checked_on": "2026-12-03",
+      "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（2026-12-03・_QUEUE.md 157 行）。素の curl で HTTP 200（10,791 bytes）。発表日 2024年5月30日。",
+      "used_in": "projects の本文（Q1）・訂正履歴の basis"
+    },
+    {
+      "name": "加西メガパワー蓄電所竣工のお知らせ",
+      "publisher": "株式会社上組",
+      "url": "https://www.kamigumi.co.jp/news/news2026/press_20260527/",
+      "title_verbatim": "加西メガパワー蓄電所竣工のお知らせ｜2026年｜ニュース｜株式会社上組",
+      "checked_on": "2026-12-03",
+      "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（2026-12-03・_QUEUE.md 157 行）。素の curl で HTTP 200（29,570 bytes）。発表日 2026年5月27日。",
+      "used_in": "projects の本文（Q2）・訂正履歴の basis"
+    },
+    {
+      "name": "系統用蓄電池事業への参入のお知らせ",
+      "publisher": "株式会社上組",
+      "url": "https://www.kamigumi.co.jp/news/news2024/press_20240627/",
+      "title_verbatim": "系統用蓄電池事業への参入のお知らせ｜2024年｜ニュース｜株式会社上組",
+      "checked_on": "2026-12-03",
+      "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（2026-12-03・_QUEUE.md 157 行）。素の curl で HTTP 200（30,013 bytes）。発表日 2024年6月27日。",
+      "used_in": "projects の本文（Q2）・訂正履歴の basis"
     }
   ]
 }

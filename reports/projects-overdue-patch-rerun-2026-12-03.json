@@ -1,0 +1,29 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 4
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 2,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "projects/orix-maibara",
+   "id": "4femtpowh",
+   "result": "skip_final_state"
+  },
+  {
+   "kind": "patch",
+   "target": "projects/kasai-megapower",
+   "id": "2plc5-traw4",
+   "result": "skip_final_state"
+  }
+ ]
+}

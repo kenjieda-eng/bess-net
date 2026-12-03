@@ -1,0 +1,324 @@
+{
+ "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（_QUEUE.md 157 行）。ユウの計画（reports/projects-plan-2026-12-03-R_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts（runApplier）が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-03T10:42:54.343Z",
+ "part": "R",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "Q1",
+    "field": "status",
+    "plan_old": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "cod",
+    "plan_old": "2026年11月",
+    "get": "2026年11月",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "marketParticipation",
+    "plan_old": "（GET の値。本番の詳細の表示は「容量市場 / 需給調整市場 / 長期脱炭素」）",
+    "get": [
+     "容量市場",
+     "需給調整市場",
+     "長期脱炭素"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "sourceUrl",
+    "plan_old": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html",
+    "get": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 641,
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "status",
+    "plan_old": [
+     "計画中"
+    ],
+    "get": [
+     "計画中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "cod",
+    "plan_old": "2026年2月",
+    "get": "2026年2月",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "marketParticipation",
+    "plan_old": "（GET の値。本番の詳細の表示は「JEPX / 需給調整市場」）",
+    "get": [
+     "JEPX",
+     "需給調整市場"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "sourceUrl",
+    "plan_old": "https://www.kamigumi.co.jp/news/2024/000306.html",
+    "get": "https://www.kamigumi.co.jp/news/2024/000306.html",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 579,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "Q1",
+    "field": "name",
+    "keep": "米原湖東蓄電所（オリックス・東芝プラント）",
+    "get": "米原湖東蓄電所（オリックス・東芝プラント）",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "prefecture",
+    "keep": "滋賀県",
+    "get": "滋賀県",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "city",
+    "keep": "米原市",
+    "get": "米原市",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "outputMw",
+    "keep": 134,
+    "get": 134,
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "capacityMwh",
+    "keep": 548,
+    "get": 548,
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "operator",
+    "keep": "オリックス",
+    "get": "オリックス",
+    "ok": true
+   },
+   {
+    "key": "Q1",
+    "field": "epc",
+    "keep": "東芝プラントシステム",
+    "get": "東芝プラントシステム",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "name",
+    "keep": "加西メガパワー蓄電所",
+    "get": "加西メガパワー蓄電所",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "prefecture",
+    "keep": "兵庫県",
+    "get": "兵庫県",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "city",
+    "keep": "加西市",
+    "get": "加西市",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "outputMw",
+    "keep": 13,
+    "get": 13,
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "capacityMwh",
+    "keep": 54.84,
+    "get": 54.84,
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "operator",
+    "keep": "上組（株式会社上組）",
+    "get": "上組（株式会社上組）",
+    "ok": true
+   },
+   {
+    "key": "Q2",
+    "field": "epc",
+    "keep": "",
+    "get": null,
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "orix-maibara",
+    "row_id": "Q1",
+    "order": 1,
+    "id": "4femtpowh",
+    "updatedAt": "2026-05-11T02:23:12.049Z",
+    "ops": [
+     {
+      "field": "status",
+      "old": "[\"建設中\"]",
+      "new": "[\"稼働中\"]",
+      "row_ids": [
+       "Q1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "cod",
+      "old": "2026年11月",
+      "new": "2026-12-01",
+      "row_ids": [
+       "Q1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "marketParticipation",
+      "old": "[\"容量市場\",\"需給調整市場\",\"長期脱炭素\"]",
+      "new": "[\"長期脱炭素\"]",
+      "row_ids": [
+       "Q1"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html",
+      "new": "https://www.orix.co.jp/grp/company/newsroom/newsrelease/261124_ORIXJ.html",
+      "row_ids": [
+       "Q1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>米原湖東蓄電所</strong>は、オリックス株式会社が建設する国内最大級の系統用蓄電所で、滋賀県米原市の市有地約26,000m²に立地します。リチウムイオン蓄電池コンテナ140台で構成、定格出力134MW・容量548MWh。2024年5月30日にオリックスが建設発表、2024年11月25日に東芝プラントシステムがEPCC（設計・調達・建設・試運転）契約を締結し、2026年11月の引き渡しを計画しています。</p><p>本案件は2023年度の長期脱炭素電源オークション（LTDC）で落札された電源の中で最大規模で、20年契約による長期固定収入が確保されます。落札30件のうち最大規模の蓄電池プロジェクトとして、業界の象徴的案件です。市場参加戦略はLTDC長期収入を基盤とし、容量市場・需給調整市場・JEPXスポット市場との複合収益源スタッキングが想定されます。</p><p>関西電力送配電エリアの内陸戦略立地で、関西圏・中部圏との接続を考慮した位置選定が特徴。オリックスの紀の川蓄電所（48MW・113MWh、稼働中）に続く同社の大型展開の中核として位置付けられ、国内最大級の運用ノウハウは業界全体への波及効果が期待されます。</p><p><em>※本案件情報は、各事業者の公式プレスリリース・IR資料等に基づき編集部が整備したものです。最新の進捗・諸元については、上記出典URLおよび各事業者の公式IR・プレスリリースをご参照ください。</em></p>",
+      "new": "<p><strong>米原湖東蓄電所</strong>は、オリックス株式会社が事業主体の系統用蓄電所。オリックスの2026年11月24日のリリースは、2026年12月1日から商業運転を開始するとし、「オリックスが事業主体として事業全体の管理を行い、蓄電所の運営・維持管理業務（O&M）をオリックス・リニューアブルエナジー・マネジメント株式会社が担います」とする（出典: <a href=\"https://www.orix.co.jp/grp/company/newsroom/newsrelease/261124_ORIXJ.html\" target=\"_blank\" rel=\"noopener noreferrer\">滋賀県米原市で国内最大級134MWの蓄電所を運転開始（オリックス株式会社、2026年11月24日）</a>）。蓄電所の概要は、所在地を「滋賀県米原市」、定格出力を「134MW」、定格容量を「548MWh」、商業運転開始日を「2026年12月1日」とする。</p><p>同じリリースは、本件が長期脱炭素電源オークション制度の対象で、「2027年4月から同制度を活用した運営を開始します」とする。2024年5月30日の建設の発表は「2024年11月に建設工事を開始し、2027年に運転開始の予定です」としていた（出典: <a href=\"https://www.orix.co.jp/grp/company/newsroom/newsrelease/240530_ORIXJ.html\" target=\"_blank\" rel=\"noopener noreferrer\">滋賀県米原市で国内最大級134MWの蓄電所を建設（オリックス株式会社、2024年5月30日）</a>）。当サイトの運転開始の欄は、2026年11月24日のリリースの商業運転開始日による。市場の欄は、発表にある長期脱炭素電源オークション（2027年4月から）だけとした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "Q1"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "status": "e37693682efbcfc4",
+     "cod": "50282632e318d12a",
+     "marketParticipation": "27b3c0962bb11bd9",
+     "sourceUrl": "928f40cf80ad0d79",
+     "body": "aaf461beeffb29d5"
+    }
+   },
+   {
+    "ep": "projects",
+    "slug": "kasai-megapower",
+    "row_id": "Q2",
+    "order": 2,
+    "id": "2plc5-traw4",
+    "updatedAt": "2026-05-11T02:23:23.725Z",
+    "ops": [
+     {
+      "field": "status",
+      "old": "[\"計画中\"]",
+      "new": "[]",
+      "row_ids": [
+       "Q2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "cod",
+      "old": "2026年2月",
+      "new": "",
+      "row_ids": [
+       "Q2"
+      ],
+      "note": ""
+     },
+     {
+      "field": "marketParticipation",
+      "old": "[\"JEPX\",\"需給調整市場\"]",
+      "new": "[]",
+      "row_ids": [
+       "Q2"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://www.kamigumi.co.jp/news/2024/000306.html",
+      "new": "https://www.kamigumi.co.jp/news/news2026/press_20260527/",
+      "row_ids": [
+       "Q2"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>加西メガパワー蓄電所</strong>（仮称）は、株式会社上組が計画する系統用蓄電所で、兵庫県加西市に立地予定です。出力13MW・容量54.84MWh級の規模で、2025年1月着工・2026年2月竣工予定です。上組は港湾運送・物流業として知られる企業ですが、2024年6月に系統用蓄電池事業への参入を発表し、本案件はその第1号プロジェクトとなります。</p><p>兵庫県加西市は、関西電力送配電エリアの内陸産業集積地で、関西圏の電力需要・市場ダイナミクスを背景とする立地です。本案件は、物流業からエネルギー事業への異業種参入モデルとして、業界の多様化トレンドの代表事例として注目されています。</p><p>市場参加はJEPXスポット市場・需給調整市場の組合せが想定され、関西電力送配電の系統情報公開ページに基づく接続検討プロセスを経て計画が進行しています。上組の港湾・物流ノウハウを活かしたサプライチェーン管理・施工管理が、本案件の特徴の一つです。</p><p><em>※本案件情報は、公開発表（プレスリリース・ニュース等）に基づき編集部が整備したものです。最新の進捗・諸元については、上記出典URLおよび各事業者の公式IR・プレスリリースをご参照ください。掲載内容に修正・追加が必要な場合は編集部までお寄せください。</em></p>",
+      "new": "<p><strong>加西メガパワー蓄電所</strong>は、株式会社上組が兵庫県加西市に建設した系統用蓄電所。上組の2026年5月27日のリリースは、「兵庫県加西市に建設を進めておりました「加西メガパワー蓄電所」を５月27日に竣工いたしました」とし、概要を、所在地「兵庫県加西市栄町字北山壱360他」、竣工「2026年５月27日」、能力「出力13MW、容量54.84MWh」とする（出典: <a href=\"https://www.kamigumi.co.jp/news/news2026/press_20260527/\" target=\"_blank\" rel=\"noopener noreferrer\">加西メガパワー蓄電所竣工のお知らせ（株式会社上組、2026年5月27日）</a>）。</p><p>上組の2024年6月27日の参入の発表は、系統用蓄電池システムを用いて「各電力市場において取引を行い」とする（出典: <a href=\"https://www.kamigumi.co.jp/news/news2024/press_20240627/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電池事業への参入のお知らせ（株式会社上組、2024年6月27日）</a>）。竣工は運転開始ではなく、運転の開始を述べた記載も無いため、運転開始の欄は空とし、状態も空とした。市場の欄は、具体的な市場の記載が無いので空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "Q2"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "status": "4f53cda18c2baa0c",
+     "cod": "e3b0c44298fc1c14",
+     "marketParticipation": "4f53cda18c2baa0c",
+     "sourceUrl": "be51f7ec7a9c92e8",
+     "body": "ef00237589cf67ce"
+    }
+   }
+  ]
+ }
+}
