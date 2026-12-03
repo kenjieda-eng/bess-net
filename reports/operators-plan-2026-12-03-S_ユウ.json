@@ -1,0 +1,137 @@
+{
+ "_purpose": "事業者ページの重複をまとめる（オリックス・リニューアブルエナジー・マネジメント）",
+ "generated_at": "2026-12-03",
+ "primaries": {
+  "OREM": {
+   "file": "orem_outline_20261203.html",
+   "url": "https://www.orix.co.jp/orem/company/outline.html",
+   "title": "企業情報詳細",
+   "pub": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+   "date": "2026年10月1日時点",
+   "kind": "web",
+   "sha256_16": "38faee753f9dfa06",
+   "bytes": 12569
+  },
+  "ECO": {
+   "file": "orix_eco_20261203.html",
+   "url": "https://www.orix.co.jp/eco/",
+   "title": "オリックス環境株式会社",
+   "pub": "オリックス環境株式会社",
+   "date": "2026年12月3日に取得",
+   "kind": "web",
+   "sha256_16": "81eb3c6ea5b590c2",
+   "bytes": 35396
+  }
+ },
+ "patches": [
+  {
+   "key": "S1",
+   "ep": "operators",
+   "slug": "renewable-energy-management",
+   "ops": [
+    {
+     "field": "name",
+     "old": "リニューアブルエナジー・マネジメント株式会社",
+     "new": "オリックス・リニューアブルエナジー・マネジメント株式会社"
+    },
+    {
+     "field": "nameEn",
+     "old": "（GET の値。本番のページには英語表記の行が無い）",
+     "new": "ORIX Renewable Energy Management Corporation"
+    },
+    {
+     "field": "corporateType",
+     "old": "（GET の値。本番のページには法人形態の行が無い）",
+     "new": "株式会社"
+    },
+    {
+     "field": "city",
+     "old": "（GET の値。本番のページの所在地は「東京都」だけ）",
+     "new": "江東区"
+    },
+    {
+     "field": "foundedYear",
+     "old": "（GET の値。本番のページには設立の行が無い）",
+     "new": 2018
+    }
+   ],
+   "keep": {
+    "slug": "renewable-energy-management",
+    "category": [
+     "O&M"
+    ],
+    "prefecture": "東京都",
+    "websiteUrl": "https://www.orix.co.jp/orem/",
+    "sourceUrl": "https://www.orix.co.jp/orem/company/outline.html"
+   },
+   "ev": [
+    [
+     "OREM",
+     "社名 オリックス・リニューアブルエナジー・マネジメント株式会社"
+    ],
+    [
+     "OREM",
+     "（英語表記：ORIX Renewable Energy Management Corporation）"
+    ],
+    [
+     "OREM",
+     "設立 2018年6月"
+    ],
+    [
+     "OREM",
+     "所在地 〒135-0042 東京都江東区木場一丁目4番12号"
+    ],
+    [
+     "OREM",
+     "株主 オリックス株式会社 100%"
+    ],
+    [
+     "OREM",
+     "事業内容 太陽光発電所・蓄電所のアセットマネジメント業務および運営・維持管理業務"
+    ],
+    [
+     "ECO",
+     "オリックス環境株式会社"
+    ]
+   ],
+   "why": "社名の頭の「オリックス・」が抜けていた（一次の社名は「オリックス・リニューアブルエナジー・マネジメント株式会社」）。説明・出典は一次と合っているので、このページを残す。"
+  }
+ ],
+ "code": {
+  "file": "src/lib/operators-301.ts",
+  "add_to_OPERATORS_301": {
+   "/operators/orix-eco": "/operators/renewable-energy-management"
+  },
+  "comment": "2026-12-03: 同じ会社（オリックス・リニューアブルエナジー・マネジメント株式会社）のページが 2 つ。orix-eco は出典がオリックス環境株式会社のページ（https://www.orix.co.jp/eco/・蓄電の語 0 回）で、設立 2012 年・本社 港区・事業の説明が一次（会社概要: 設立 2018年6月・東京都江東区・太陽光発電所・蓄電所のアセットマネジメント業務および運営・維持管理業務）と合わない。正は renewable-energy-management（microCMS の orix-eco は消さない）。",
+  "why": "orix-eco の公式サイトの欄（https://www.orixre-management.co.jp/）は名前が引けない。カテゴリも「開発事業者」で、一次の事業内容（アセットマネジメント・運営・維持管理）と合わない。"
+ },
+ "corrections": [
+  {
+   "kind": "訂正",
+   "path": "/operators/renewable-energy-management",
+   "record": "operators/renewable-energy-management",
+   "targetTitle": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+   "before": "同じ会社のページが 2 つあった（「オリックス・リニューアブルエナジー・マネジメント株式会社」と「リニューアブルエナジー・マネジメント株式会社」）。前者は出典がオリックス環境株式会社のページで、設立・本社・事業の説明が一次と合っていなかった。後者は社名の頭の「オリックス・」が抜けていた",
+   "after": "1 つにまとめ（前者のページは後者へ転送）、社名を一次の正式名「オリックス・リニューアブルエナジー・マネジメント株式会社」に直しました\n英語表記・法人形態・本社の市区（江東区）・設立年（2018 年）を、一次の会社概要から足しました",
+   "basis": [
+    {
+     "key": "OREM",
+     "name": "企業情報詳細（会社概要）",
+     "publisher": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+     "url": "https://www.orix.co.jp/orem/company/outline.html"
+    }
+   ]
+  }
+ ],
+ "expected": {
+  "operators": "/operators の掲載 −1（orix-eco が除外の集合に入る）。/operators/orix-eco は /operators/renewable-energy-management へ 301。renewable-energy-management のページの title と h1 が「オリックス・リニューアブルエナジー・マネジメント株式会社…」に。関与（運用・最適化）の 2 件（米原湖東・紀の川）は残る（本文の正式名で結び付く）。sitemap −1。ランキング（/industry/top50）は変わらない（どちらも保有 0）。",
+  "projects": "変わらない（295 件）。米原湖東・紀の川のページの本文の社名の自動リンクは、残る 1 ページだけに結び付く。"
+ },
+ "checks": {
+  "by": "ユウ（2026-12-03 夜）",
+  "ev": 7,
+  "body_quotes": 0,
+  "correction_quotes": 4,
+  "problems": []
+ }
+}

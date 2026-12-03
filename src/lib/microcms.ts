@@ -2203,7 +2203,10 @@ export const getLinkableTargets = async (): Promise<LinkifyTarget[]> => {
         const name = (o.name || '').trim();
         if (!o.slug || !name || name.length < 3) continue;
         // Ck-1a ■1-3: 非表示の企業（詳細 404）へ本文から自動リンクしない
-        if (isHiddenOperator(o.slug)) continue;
+        // 2026-12-03（_QUEUE.md 158 行）: 301 元（OPERATORS_301）にも自動リンク・関連事業者のバッジを向けない（EXCLUDED_OPERATOR_SLUGS＝301 元＋非表示）。
+        //   orix-eco の統合で、正の renewable-energy-management と同じ社名になり、案件のページに同じ名前のバッジが 2 つ並んで片方が 301 元に向いていた。
+        //   8/23 の e-flow-unyo・noval-holdings へのリンク（4 ページ・1 ページ）も同じ穴だった（operators-excluded.ts の「突合でも除外」と同じ考え）。
+        if (EXCLUDED_OPERATOR_SLUGS.has(o.slug)) continue;
         const url = `/operators/${o.slug}`;
 
         // (a) 主名 — isPrimary: true

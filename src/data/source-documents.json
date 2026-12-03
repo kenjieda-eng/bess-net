@@ -5394,6 +5394,15 @@
       "checked_on": "2026-12-03",
       "note": "時期が過ぎた行の直し 2 件（米原湖東・加西）の便（2026-12-03・_QUEUE.md 157 行）。素の curl で HTTP 200（30,013 bytes）。発表日 2024年6月27日。",
       "used_in": "projects の本文（Q2）・訂正履歴の basis"
+    },
+    {
+      "name": "企業情報詳細（会社概要）",
+      "publisher": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+      "url": "https://www.orix.co.jp/orem/company/outline.html",
+      "title_verbatim": "企業情報詳細 | 企業情報 | オリックス・リニューアブルエナジー・マネジメント株式会社",
+      "checked_on": "2026-12-03",
+      "note": "事業者ページの重複をまとめる（オリックスREM）の便（2026-12-03・_QUEUE.md 158 行）。素の curl で HTTP 200（12,569 bytes）。社名・英語表記・設立 2018年6月・所在地 東京都江東区・事業内容を確かめた。",
+      "used_in": "訂正履歴の basis（20261203-03）・operators/renewable-energy-management の出典"
     }
   ]
 }

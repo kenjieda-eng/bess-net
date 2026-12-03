@@ -29,6 +29,7 @@ import { GLOSSARY_301_SOURCE_SLUGS, GLOSSARY_DISPLAY_EXCLUDED_SLUGS } from '../s
 import { isExcludedNews } from '../src/lib/news-excluded';
 import { isTopicExcludedNews } from '../src/lib/news-topic-gate';
 import { isListExcludedProject } from '../src/lib/projects-excluded';
+import { isExcludedOperator } from '../src/lib/operators-excluded';
 
 // ── 出力型（ページが必要とする最小フィールドのみ）──────────────────
 type TermLite = { term: string; slug: string };
@@ -224,7 +225,9 @@ async function main(): Promise<void> {
       .map((e) => ({ id: e.id, slug: e.slug, title: e.title, lead: e.lead }));
 
     // relatedOperators: body/description に keyword を含む（buildContainsFilter 相当）、order name、limit 5
+    //   2026-12-03（_QUEUE.md 158 行）: 301 元（OPERATORS_301）は出さない（orix-eco の統合で、正と同じ社名の 2 行が並んでいた。8/23 の 2 件も同じ）
     const relatedOperators: OperatorRef[] = keywords.length === 0 ? [] : operators
+      .filter((op) => !isExcludedOperator(op.slug))
       .filter((op) => keywords.some((kw) => (op.body ?? '').includes(kw) || (op.description ?? '').includes(kw)))
       .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
       .slice(0, 5)

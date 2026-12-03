@@ -18,10 +18,16 @@
  *      → 正: 「株式会社ノーバル・ホールディングス」/operators/pr-co69153
  * 同型の「合同会社クラダシ」は POST 前に検出して登録を見送っている。
  * 再発防止の抽出ガードは scripts/experimental/operators/fragment-guard.ts（§3）。
+ *
+ * ── 2026-12-03（_QUEUE.md 158 行・reports/operators-orem-merge-2026-12-03.md）────────────
+ * 同じ会社（オリックス・リニューアブルエナジー・マネジメント株式会社）のページが 2 つ。orix-eco は出典がオリックス環境株式会社のページ
+ * （https://www.orix.co.jp/eco/・蓄電の語 0 回）で、設立 2012 年・本社 港区・事業の説明が一次（会社概要: 設立 2018年6月・東京都江東区・
+ * 太陽光発電所・蓄電所のアセットマネジメント業務および運営・維持管理業務）と合わない。正は renewable-energy-management（microCMS の orix-eco は消さない）。
  */
 export const OPERATORS_301: Record<string, string> = {
   '/operators/e-flow-unyo': '/operators/agg-e-flow-3766',
   '/operators/noval-holdings': '/operators/pr-co69153',
+  '/operators/orix-eco': '/operators/renewable-energy-management',
 };
 
 /** 301 元の slug 集合（一覧・件数・sitemap・detail-index から除外する） */

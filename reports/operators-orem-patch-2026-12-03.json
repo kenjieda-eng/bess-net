@@ -1,0 +1,170 @@
+{
+ "note": "事業者ページの重複をまとめる（オリックスREM）の便（_QUEUE.md 158 行）。ユウの計画（reports/operators-plan-2026-12-03-S_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-operators-2026-12-03.ts（runApplier）が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-03T11:56:40.021Z",
+ "part": "S",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "S1",
+    "field": "name",
+    "plan_old": "リニューアブルエナジー・マネジメント株式会社",
+    "get": "リニューアブルエナジー・マネジメント株式会社",
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "nameEn",
+    "plan_old": "（GET の値。本番のページには英語表記の行が無い）",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "corporateType",
+    "plan_old": "（GET の値。本番のページには法人形態の行が無い）",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "city",
+    "plan_old": "（GET の値。本番のページの所在地は「東京都」だけ）",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "foundedYear",
+    "plan_old": "（GET の値。本番のページには設立の行が無い）",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "prefecture",
+    "plan_old": "（計画に無い op・空であること）",
+    "get": null,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "S1",
+    "field": "slug",
+    "keep": "renewable-energy-management",
+    "get": "renewable-energy-management",
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "category",
+    "keep": [
+     "O&M"
+    ],
+    "get": [
+     "O&M"
+    ],
+    "ok": true
+   },
+   {
+    "key": "S1",
+    "field": "prefecture",
+    "keep": "東京都",
+    "get": null,
+    "ok": false
+   },
+   {
+    "key": "S1",
+    "field": "websiteUrl",
+    "keep": "https://www.orix.co.jp/orem/",
+    "get": null,
+    "ok": false
+   },
+   {
+    "key": "S1",
+    "field": "sourceUrl",
+    "keep": "https://www.orix.co.jp/orem/company/outline.html",
+    "get": "https://www.orix.co.jp/orem/company/outline.html",
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "operators",
+    "slug": "renewable-energy-management",
+    "row_id": "S1",
+    "order": 1,
+    "id": "6sM0t8aeCnNJ",
+    "updatedAt": "2026-08-23T09:00:03.789Z",
+    "ops": [
+     {
+      "field": "name",
+      "old": "リニューアブルエナジー・マネジメント株式会社",
+      "new": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+      "row_ids": [
+       "S1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "nameEn",
+      "old": "null",
+      "new": "\"ORIX Renewable Energy Management Corporation\"",
+      "row_ids": [
+       "S1"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "corporateType",
+      "old": "null",
+      "new": "\"株式会社\"",
+      "row_ids": [
+       "S1"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "city",
+      "old": "null",
+      "new": "\"江東区\"",
+      "row_ids": [
+       "S1"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "foundedYear",
+      "old": "null",
+      "new": "2018",
+      "row_ids": [
+       "S1"
+      ],
+      "note": "配列・JSON 値モード（old は GET の値）。"
+     },
+     {
+      "field": "prefecture",
+      "old": "null",
+      "new": "\"東京都\"",
+      "row_ids": [
+       "S1"
+      ],
+      "note": "配列・JSON 値モード（計画に無い op: 本社所在地は prefecture と city をつないで出す・一次の所在地は東京都江東区）。"
+     }
+    ],
+    "expect_final": {
+     "name": "ec3e6c69eb920114",
+     "nameEn": "b13b3a4f995de671",
+     "corporateType": "e6843c6eb529c9bf",
+     "city": "90a73a37bffa29a8",
+     "foundedYear": "152e69cf3c8e76c8",
+     "prefecture": "ce76fe655d41af06"
+    }
+   }
+  ]
+ }
+}

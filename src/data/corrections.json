@@ -13828,6 +13828,24 @@
     }
    ],
    "internalRef": "reports/projects-overdue-2026-12-03.md"
+  },
+  {
+   "id": "20261203-03",
+   "date": "2026-12-03",
+   "kind": "訂正",
+   "path": "/operators/renewable-energy-management",
+   "record": "operators/renewable-energy-management",
+   "targetTitle": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+   "before": "同じ会社のページが 2 つあった（「オリックス・リニューアブルエナジー・マネジメント株式会社」と「リニューアブルエナジー・マネジメント株式会社」）。前者は出典がオリックス環境株式会社のページで、設立・本社・事業の説明が一次と合っていなかった。後者は社名の頭の「オリックス・」が抜けていた",
+   "after": "1 つにまとめ（前者のページは後者へ転送）、社名を一次の正式名「オリックス・リニューアブルエナジー・マネジメント株式会社」に直しました\n英語表記・法人形態・本社の市区（江東区）・設立年（2018 年）を、一次の会社概要から足しました",
+   "basis": [
+    {
+     "name": "企業情報詳細（会社概要）",
+     "publisher": "オリックス・リニューアブルエナジー・マネジメント株式会社",
+     "url": "https://www.orix.co.jp/orem/company/outline.html"
+    }
+   ],
+   "internalRef": "reports/operators-orem-merge-2026-12-03.md"
   }
  ]
 }
