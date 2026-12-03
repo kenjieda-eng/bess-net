@@ -51,7 +51,30 @@ microCMS `operators` の **PATCH 1 件（6 op＝計画の 5 op＋計画に無い
 - **変電所のページ**: ビルドした `/grid` の HTML 1,142 本を 157 行のビルドと比べて、title・meta description・h1・本文とも **変化 0**。
 - **事業者の判定の前後**: 判定の元（`operators-detail-index.json`）で、`renewable-energy-management` の関与は前後とも米原湖東・紀の川の 2 件。`orix-eco` は索引から外れた。ほかの事業者の保有・関与は変わらない（301 元を外す直しは、リンクの対象と用語集の関連だけに効く）。
 
-## (4) 本番の確認・(5) IndexNow・(6) 申告と気づき
+## (4) 本番の確認
 
-（本番の確認の後に追記する）
+Vercel: `39c799f` success 2026-12-03 22:08:54 JST（push 22:01:59）。書込の webhook のビルドは `9210130` に 1 本（20:57:09 に開始・success 21:10:14）。`/build-info.json` の builtAt **22:04:47**（`39c799f` のビルド）。デプロイを待つ間は本番を見に行かず、GitHub の commit の状態だけを 30 秒ごとに見た。本番は success の後に素の URL を curl で 1 本ずつ・約 4 秒あけて 1 回（22:09:23〜22:10:02・301 は転送を追わずに見た）。
+
+| ページ | HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/build-info.json` | 200・PRERENDER・0 | builtAt 2026-12-03T22:04:47+09:00 |
+| `/operators/orix-eco` | **301** → `https://bess-net.jp/operators/renewable-energy-management` | middleware の転送 |
+| `/operators/renewable-energy-management` | 200・PRERENDER・0 | title「**オリックス・リニューアブルエナジー・マネジメント株式会社**の蓄電所事業｜蓄電所事業者ナビ \| 蓄電所ネット」・h1 同じ・表「法人形態 株式会社」「本社所在地 **東京都 江東区**」「設立 2018年設立」・関与する案件（保有以外）に **米原湖東（運用・最適化）・紀の川（運用・最適化）の 2 件** |
+| `/operators` | 200・PRERENDER・0 | title「蓄電所事業者ナビ（全国**576**社）」・`/operators/orix-eco` へのリンク 0・残るページへのリンク 1 |
+| `/corrections` | 200・PRERENDER・0 | **619 件**（訂正 494・表示の停止 124・表示の再開 1）。今回の項目 1 |
+| `/projects/orix-maibara`・`/projects/kepco-orix-kinokawa` | 200・PRERENDER・0 | `/operators/orix-eco` へのリンク **0**（本文・関連事業者・script の中とも）・残るページへのリンク 2（本文の自動リンクと関連事業者のバッジ 1 つ） |
+| `/glossary/orix-energy` | 200・PRERENDER・0 | `/operators/orix-eco` へのリンク 0・残るページ 1 |
+| `/sitemap.xml` | 200・PRERENDER・0 | `/operators/orix-eco` 0・`/operators/renewable-energy-management` 1・`<loc>` 12,609 |
+| `/industry/top50` | 200・PRERENDER・0 | どちらの slug も出ない（どちらも保有 0＝変わらない） |
+
+## (5) IndexNow
+
+`reports/operators-orem-merge-2026-12-03.indexnow-urls.txt` の 4 URL（301 元・残す方・`/operators`・`/corrections`）。dry run（4 件・本番の鍵のファイル 200 一致）→ `--apply`（22:10:3x）→ **1〜4 件目 HTTP 200（受理）**。記録 `reports/operators-orem-merge-2026-12-03.indexnow.json`。
+
+## (6) 申告・気づき
+
+- 停止条件の操作 0。microCMS は PATCH 1 と GET だけ。一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\om1203\`: `pri\`・`prod\`・`get_ops.ts`・`rem_after.json`・`add_corrections.py`・`html_hash.py`・`hash_before_fix.json`・`hash_after_fix.json`・`hash_after_fix2.json`・`grid_meta_now.json`・`suffix_dups.py`・`build1.log`・`build2.log`・`build.log`）にだけ作った。消していない。
+- **計画に無いことを 2 つした**（どちらも上に書いた）: (a) `prefecture`「東京都」を足した（計画の keep の前提と GET が違った）。(b) 301 元を自動リンクと用語集の関連事業者から外すコードの直し 2 か所（社名を正式名にしたことで、同じ名前のバッジが 2 つ並んだため。8/23 の 2 社の分も一緒に直った）。
+- 書込の webhook のビルド（21:10:14 公開）から `39c799f` の公開（22:08:54）までの約 1 時間は、残すページの社名だけが正式名になり、301 はまだ無かった＝同じ名前の事業者ページが 2 つ見えていた（11/22 の記録と同じ「途中の形」。2 回の作り直しの確かめで push が遅れたため長くなった）。
+- 便 §3 の「ほかに社名の頭が抜けた型の重複が無いか」: 事業者 576 社（まとめた後）の名前で、片方がもう片方の末尾と同じ（頭に 2 文字以上付いた形・6 文字以上）組を機械的に探した（scratchpad の `suffix_dups.py`）: **0 組**。
 
