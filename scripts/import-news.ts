@@ -234,6 +234,14 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'taoke-nishimurayama-hiki-renkei-2026-11': '連系',                              // TAOKE 西村山郡・比企郡 連系完了（受電日 11/13・連系の日付は一次に無い）
   'taoke-tahara-ota-jukyu-2026-11': '連系',                                       // TAOKE 田原市・太田市 需給調整市場で運用開始（2 本を統合）
   'kuradashi-gero-namegawa-start-2026-11': '連系',                                // クラダシ 岐阜下呂・埼玉滑川 稼働開始（クラダシ・Sustech の 2 本を統合）
+  // 週次ニュース便 12/4（2026-12-04 起草・対象 12/1 00:00〜12/4 12:00 配信）— 各件の _category（ユウ原稿）を正とする
+  'hirasol-tj-grid-fund-2sites-2026-12': '投資',                                  // ヒラソル TJグリッド 稼働中の蓄電所 2 カ所の取得（green-energy-togo-baibai-2026-11 に合わせる）
+  'powerx-ces-shodoshima-heisetsu-order-2026-12': '技術',                         // パワーエックスら CES小豆島 併設型蓄電システムの受注（tess-kokuei-okayama-bess-order-2026-11 に合わせる）
+  'nc-chino-miyagawa-juden-2026-12': '連系',                                      // NC茅野市宮川 受電開始（nc-karatsu-ochi-juden-2026-11 に合わせる）
+  'nc-aira-kajiki-setti-2026-12': '開発計画',                                     // NC姶良市加治木町 蓄電池設置開始（nc-fuji-obuchi-setti-2026-11 に合わせる）
+  'tekoma-kyushu-2sites-cod-tokyogas-2026-12': '連系',                            // Tekoma 九州 2 件 商業運転開始（kuradashi-gero-namegawa-start-2026-11 に合わせる）
+  'nc-ikeda-ibigawa-juden-2026-12': '連系',                                       // NC池田町八幡・NC揖斐川町谷汲名札 受電開始（日本蓄電池 2 本＋リミックスポイントを統合・nc-izumo-aisho-juden-2026-11 に合わせる）
+  'hexa-bibai-kumamoto-pf-aurora-2026-12': '投資',                                // ヘキサ 美唄市・熊本市 プロジェクト・ファイナンスの初回融資（オーロラの経済性分析支援の発表）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
