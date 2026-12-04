@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "post",
+    "slug": "occto-ltdc2026-boshuyoukou-kaitei-pubcomm-2026-11",
+    "result": "skip_exists",
+    "id": "yyqxqxag2n8r"
+  },
+  {
+    "kind": "post",
+    "slug": "egov-ltdc-round4-guideline-kaitei-pubcomm-2026-11",
+    "result": "skip_exists",
+    "id": "3mz-fo_vy"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-tsuika-auction-2028-boshuyoukou-pubcomm-2026-12",
+    "result": "skip_exists",
+    "id": "7u7ois04s"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-ltdc2026-kitaiyouryou-touroku-2026-12",
+    "result": "skip_exists",
+    "id": "a_ou73bpa5ql"
+  },
+  {
+    "kind": "post",
+    "slug": "egov-baseload-market-guideline-pubcomm-2026-11",
+    "result": "skip_exists",
+    "id": "kiec2cfdy"
+  },
+  {
+    "kind": "patch",
+    "key": "A",
+    "id": "t_opuzk9x46",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "B",
+    "id": "ccz9i2r5md",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "C",
+    "id": "l721lxqff524",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "D",
+    "id": "k8y_8boos",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "E",
+    "id": "pkl98i1pjdh",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "F",
+    "id": "swi36e2d_vsk",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "G",
+    "id": "2p6_t84o6096",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "H",
+    "id": "k4b614rqha",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "I",
+    "id": "6i1u2sgun-k4",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "J",
+    "id": "22csj0vxc",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "K",
+    "id": "1hnt1c64077f",
+    "result": "skip_idempotent"
+  }
+]
