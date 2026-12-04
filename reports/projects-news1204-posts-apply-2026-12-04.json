@@ -1,0 +1,66 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 12,
+  "POST": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 6,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nc-chino-miyagawa-bess",
+   "row_id": "P1",
+   "id": "42x53tj9t",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nc-aira-kajiki-bess",
+   "row_id": "P2",
+   "id": "4ufmf7w9koh",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-nagasaki-bess",
+   "row_id": "P3",
+   "id": "p57he5fiho",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-fukuoka-bess",
+   "row_id": "P4",
+   "id": "xfu9198a2q0d",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-bibai-bess",
+   "row_id": "P5",
+   "id": "gmze7l8lr",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-kumamoto-bess",
+   "row_id": "P6",
+   "id": "abslblcfz",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}

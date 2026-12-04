@@ -5430,6 +5430,87 @@
       "checked_on": "2026-12-03",
       "note": "上組の蓄電所の整理便（2026-12-03・_QUEUE.md 159 行）。素の curl で HTTP 200（236,671 bytes）。発表日 2026年5月12日。",
       "used_in": "projects の本文（P2）・訂正履歴の basis・301 の注記"
+    },
+    {
+      "name": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」受電開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000132.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」受電開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（250,788 bytes）。発表日 2026年12月3日。",
+      "used_in": "projects の本文（U1）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC揖斐川町谷汲名札蓄電所」受電開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000133.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC揖斐川町谷汲名札蓄電所」受電開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（253,902 bytes）。発表日 2026年12月3日。",
+      "used_in": "projects の本文（U2）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」蓄電池設置開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000104.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」蓄電池設置開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（246,265 bytes）。発表日 2026年8月25日。",
+      "used_in": "projects の本文（U1）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】長野県茅野市にて系統用蓄電施設「NC茅野市宮川蓄電所」受電開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000129.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】長野県茅野市にて系統用蓄電施設「NC茅野市宮川蓄電所」受電開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（251,160 bytes）。発表日 2026年12月1日。",
+      "used_in": "projects の本文（P1）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」蓄電池設置開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000130.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」蓄電池設置開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（246,709 bytes）。発表日 2026年12月1日。",
+      "used_in": "projects の本文（P2）"
+    },
+    {
+      "name": "【日本蓄電池との共同プロジェクト】岐阜県揖斐郡で約2MW系統用蓄電所が受電開始",
+      "publisher": "株式会社リミックスポイント（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000235.000033609.html",
+      "title_verbatim": "【日本蓄電池との共同プロジェクト】岐阜県揖斐郡で約2MW系統用蓄電所が受電開始 | 株式会社リミックスポイントのプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（277,007 bytes）。発表日 2026年12月3日。",
+      "used_in": "projects の本文（U2）"
+    },
+    {
+      "name": "九州エリア高圧系統用蓄電池2件のアグリゲーション契約を東京ガス株式会社と締結",
+      "publisher": "Tekoma Energy株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000007.000153068.html",
+      "title_verbatim": "九州エリア高圧系統用蓄電池2件のアグリゲーション契約を東京ガス株式会社と締結 | Tekoma Energy株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（250,248 bytes）。発表日 2026年12月3日。",
+      "used_in": "projects の本文（P3・P4）"
+    },
+    {
+      "name": "オーロラ・エナジー・リサーチ、ヘキサ・エネルギーサービスによる国内系統用蓄電池2件（計90MW）の経済性分析を支援",
+      "publisher": "Aurora Energy Research株式会社（PR TIMES）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000011.000167879.html",
+      "title_verbatim": "オーロラ・エナジー・リサーチ、ヘキサ・エネルギーサービスによる国内系統用蓄電池2件（計90MW）の経済性分析を支援 | Aurora Energy Research株式会社のプレスリリース",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（247,319 bytes）。発表日 2026年12月3日。",
+      "used_in": "projects の本文（P5・P6）"
+    },
+    {
+      "name": "プロジェクト",
+      "publisher": "ヘキサ・エネルギーサービス合同会社",
+      "url": "https://www.hexa-es.com/ja/projects",
+      "title_verbatim": "プロジェクト - ヘキサ・エネルギーサービス合同会社",
+      "checked_on": "2026-12-04",
+      "note": "ニュース 12/4 の設備の反映の便（2026-12-04・_QUEUE.md 161 行）。素の curl で HTTP 200（264,756 bytes）。2026年12月4日に取得。",
+      "used_in": "projects の本文（P5・P6）"
     }
   ]
 }

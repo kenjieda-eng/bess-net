@@ -1,0 +1,29 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 4
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 2,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "projects/nc-ikeda-yawata-bess",
+   "id": "vetiady1z1ge",
+   "result": "skip_final_state"
+  },
+  {
+   "kind": "patch",
+   "target": "projects/nc-ibigawa",
+   "id": "06-_2m8ll",
+   "result": "skip_final_state"
+  }
+ ]
+}

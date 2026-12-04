@@ -1,0 +1,353 @@
+{
+ "note": "ニュース 12/4 の設備の反映（受電 2 件の直しと新規 6 件）の便（_QUEUE.md 161 行）。ユウの計画（reports/projects-plan-2026-12-04-U_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts（runApplier）が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-04T06:47:00.730Z",
+ "part": "U",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "U1",
+    "field": "status",
+    "plan_old": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "outputMw",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "capacityMwh",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "cod",
+    "plan_old": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "epc",
+    "plan_old": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "sourceUrl",
+    "plan_old": "https://prtimes.jp/main/html/rd/p/000000104.000161802.html",
+    "get": "https://prtimes.jp/main/html/rd/p/000000104.000161802.html",
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 203,
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "name",
+    "plan_old": "岐阜県揖斐川町の系統用蓄電所（NCパイオニア）",
+    "get": "岐阜県揖斐川町の系統用蓄電所（NCパイオニア）",
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "status",
+    "plan_old": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "outputMw",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "capacityMwh",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "cod",
+    "plan_old": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "epc",
+    "plan_old": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "sourceUrl",
+    "plan_old": "https://prtimes.jp/main/html/rd/p/000000201.000033609.html",
+    "get": "https://prtimes.jp/main/html/rd/p/000000201.000033609.html",
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 630,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "U1",
+    "field": "name",
+    "keep": "NC池田町八幡蓄電所",
+    "get": "NC池田町八幡蓄電所",
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "prefecture",
+    "keep": "岐阜県",
+    "get": "岐阜県",
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "city",
+    "keep": "揖斐郡池田町",
+    "get": "揖斐郡池田町",
+    "ok": true
+   },
+   {
+    "key": "U1",
+    "field": "operator",
+    "keep": "日本蓄電池株式会社",
+    "get": "日本蓄電池株式会社",
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "prefecture",
+    "keep": "岐阜県",
+    "get": "岐阜県",
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "city",
+    "keep": "揖斐郡揖斐川町",
+    "get": "揖斐郡揖斐川町",
+    "ok": true
+   },
+   {
+    "key": "U2",
+    "field": "operator",
+    "keep": "合同会社NCパイオニア（リミックスポイント×日本蓄電池）",
+    "get": "合同会社NCパイオニア（リミックスポイント×日本蓄電池）",
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "nc-ikeda-yawata-bess",
+    "row_id": "U1",
+    "order": 1,
+    "id": "vetiady1z1ge",
+    "updatedAt": "2026-08-30T11:18:52.738Z",
+    "ops": [
+     {
+      "field": "status",
+      "old": "[\"建設中\"]",
+      "new": "[\"稼働中\"]",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "outputMw",
+      "old": "null",
+      "new": "1.988",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "capacityMwh",
+      "old": "null",
+      "new": "8.146",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "cod",
+      "old": "null",
+      "new": "\"2026-12-01\"",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "epc",
+      "old": "null",
+      "new": "\"株式会社カンドー\"",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://prtimes.jp/main/html/rd/p/000000104.000161802.html",
+      "new": "https://prtimes.jp/main/html/rd/p/000000132.000161802.html",
+      "row_ids": [
+       "U1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>NC池田町八幡蓄電所</strong>は、日本蓄電池が岐阜県揖斐郡池田町で建設中の系統用蓄電所。2026年8月18日に蓄電池の設置を開始した。設計・施工はカンドー。需給調整市場・JEPX・容量市場への対応と再エネ出力の平準化を想定する。出力・容量はリリースに記載がなく非公表（調査中）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "new": "<p><strong>NC池田町八幡蓄電所</strong>は、日本蓄電池株式会社の系統用蓄電所。2026年12月3日のリリースは、「岐阜県揖斐郡に建設した系統用蓄電施設「NC池田町八幡蓄電所」が、2026年12月1日に受電を開始したことをお知らせいたします」と述べ、施設概要を、所在地「岐阜県揖斐郡」、定格出力・容量「1,988kW・8,146kWh」、蓄電池システム「TMEIC（蓄電池：CATL）」、運転開始日「2026年12月1日」、設計・施工会社「株式会社カンドー」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000132.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」受電開始（日本蓄電池株式会社、2026年12月3日）</a>）。当サイトの運転開始の欄は、この「運転開始日」による。蓄電池の設置は、2026年8月25日のリリースで「設置開始日 2026年8月18日」とされていた（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000104.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC池田町八幡蓄電所」蓄電池設置開始（日本蓄電池株式会社、2026年8月25日）</a>）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "U1"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "status": "e37693682efbcfc4",
+     "outputMw": "6d38d56b4a3afcc2",
+     "capacityMwh": "25463f278c417596",
+     "cod": "50282632e318d12a",
+     "epc": "acd34c0e9dc62ad5",
+     "sourceUrl": "e82230b6dde15ecc",
+     "body": "2db1442390e352f0"
+    }
+   },
+   {
+    "ep": "projects",
+    "slug": "nc-ibigawa",
+    "row_id": "U2",
+    "order": 2,
+    "id": "06-_2m8ll",
+    "updatedAt": "2026-11-08T03:37:12.101Z",
+    "ops": [
+     {
+      "field": "name",
+      "old": "岐阜県揖斐川町の系統用蓄電所（NCパイオニア）",
+      "new": "NC揖斐川町谷汲名札蓄電所",
+      "row_ids": [
+       "U2"
+      ],
+      "note": ""
+     },
+     {
+      "field": "status",
+      "old": "[\"建設中\"]",
+      "new": "[\"稼働中\"]",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "outputMw",
+      "old": "null",
+      "new": "1.988",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "capacityMwh",
+      "old": "null",
+      "new": "8.146",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "cod",
+      "old": "null",
+      "new": "\"2026-12-01\"",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "epc",
+      "old": "null",
+      "new": "\"株式会社ワイ・ジャスト\"",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://prtimes.jp/main/html/rd/p/000000201.000033609.html",
+      "new": "https://prtimes.jp/main/html/rd/p/000000133.000161802.html",
+      "row_ids": [
+       "U2"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>岐阜県揖斐川町の系統用蓄電所</strong>は、リミックスポイントと日本蓄電池の共同出資ファンド「合同会社NCパイオニア」が2026年末までに全国7か所で開発する系統用蓄電所の一つ。受電開始は2026年12月の見込み。2026年11月5日の株式会社リミックスポイントのリリースは、合同会社NCパイオニアを通じて開発する全国7か所のうち「残る3か所の受電開始は、和歌山県海南市の系統用蓄電所が2026年11月、岐阜県揖斐郡揖斐川町が同年12月、長野県長野市が2027年3月を見込んでいます」としている（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000232.000033609.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池との共同プロジェクト】鹿児島県枕崎市で約2MW系統用蓄電所が受電開始（株式会社リミックスポイント、2026年11月5日）</a>）。出力・容量・施設名は一次リリースに記載がなく調査中（2026年6月1日発表のNC口春蓄電所受電リリース内「今後の見通し」に記載）。</p><p>出力・容量は一次リリースに記載がありません（同リリース内の諸元表は別施設 NC口春蓄電所〈福岡県嘉麻市〉のものです）。7拠点の一覧表は画像として掲載されており、画像内の表からの目視転記は値として採っていません。</p>",
+      "new": "<p><strong>NC揖斐川町谷汲名札蓄電所</strong>は、日本蓄電池株式会社と株式会社リミックスポイントの共同事業の系統用蓄電所。日本蓄電池の2026年12月3日のリリースは、リミックスポイントと「共同で組成したファンドにて開発を進めているNC揖斐川町谷汲名札蓄電所（所在地：岐阜県揖斐郡）において受電を開始した」とし、施設概要を、所在地「岐阜県揖斐郡」、定格出力・容量「1,988kW・8,146kWh」、蓄電池システム「TMEIC（蓄電池：CATL）」、運転開始日「2026年12月1日」、設計・施工会社「株式会社ワイ・ジャスト」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000133.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】岐阜県揖斐郡にて系統用蓄電施設「NC揖斐川町谷汲名札蓄電所」受電開始（日本蓄電池株式会社、2026年12月3日）</a>）。当サイトの運転開始の欄は、この「運転開始日」による。リミックスポイントの同日のリリースは、同社が「当社の連結子会社である合同会社NCパイオニアを通じ、全国7か所で系統用蓄電所」の開発を進めているとし、「本プロジェクトの6か所目として岐阜県揖斐郡の系統用蓄電所「NC揖斐川町谷汲名札蓄電所」（定格出力約2MW、定格容量約8MWh）が、2026年12月1日に受電を開始しました」と述べ、「このうち需給調整市場への参入は2027年4月頃を予定しています」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000235.000033609.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池との共同プロジェクト】岐阜県揖斐郡で約2MW系統用蓄電所が受電開始（株式会社リミックスポイント、2026年12月3日）</a>）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "U2"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "name": "fa80390722f0fb7c",
+     "status": "e37693682efbcfc4",
+     "outputMw": "6d38d56b4a3afcc2",
+     "capacityMwh": "25463f278c417596",
+     "cod": "50282632e318d12a",
+     "epc": "0f77293d26a7fe9b",
+     "sourceUrl": "626e084f8ace3378",
+     "body": "f423ee7841bfea58"
+    }
+   }
+  ]
+ }
+}

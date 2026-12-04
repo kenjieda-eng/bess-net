@@ -1,0 +1,59 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 6,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nc-chino-miyagawa-bess",
+   "row_id": "P1",
+   "result": "skip_exists",
+   "id": "42x53tj9t"
+  },
+  {
+   "kind": "post",
+   "target": "projects/nc-aira-kajiki-bess",
+   "row_id": "P2",
+   "result": "skip_exists",
+   "id": "4ufmf7w9koh"
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-nagasaki-bess",
+   "row_id": "P3",
+   "result": "skip_exists",
+   "id": "p57he5fiho"
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-fukuoka-bess",
+   "row_id": "P4",
+   "result": "skip_exists",
+   "id": "xfu9198a2q0d"
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-bibai-bess",
+   "row_id": "P5",
+   "result": "skip_exists",
+   "id": "gmze7l8lr"
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-kumamoto-bess",
+   "row_id": "P6",
+   "result": "skip_exists",
+   "id": "abslblcfz"
+  }
+ ]
+}

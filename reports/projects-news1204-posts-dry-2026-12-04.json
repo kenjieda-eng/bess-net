@@ -1,0 +1,163 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 6,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nc-chino-miyagawa-bess",
+   "row_id": "P1",
+   "result": "dry",
+   "payload": {
+    "name": "NC茅野市宮川蓄電所",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": 1.983,
+    "capacityMwh": 8.146,
+    "prefecture": "長野県",
+    "city": "茅野市",
+    "operator": "",
+    "epc": "株式会社ワイ・ジャスト",
+    "cod": "2026-11-30",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000129.000161802.html",
+    "slug": "nc-chino-miyagawa-bess",
+    "body": "<p><strong>NC茅野市宮川蓄電所</strong>は、日本蓄電池株式会社が建設した系統用蓄電所。2026年12月1日のリリースは、「長野県茅野市に建設した系統用蓄電施設「NC茅野市宮川蓄電所」が、2026年11月30日に受電を開始したことをお知らせいたします」と述べ、施設概要を、所在地「長野県茅野市」、定格出力・容量「1,983kW・8,146kWh」、蓄電池システム「TMEIC（蓄電池：CATL）」、運転開始日「2026年11月30日」、設計・施工会社「株式会社ワイ・ジャスト」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000129.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】長野県茅野市にて系統用蓄電施設「NC茅野市宮川蓄電所」受電開始（日本蓄電池株式会社、2026年12月1日）</a>）。当サイトの運転開始の欄は、この「運転開始日」による。</p><p>一次は日本蓄電池が「建設した」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/nc-aira-kajiki-bess",
+   "row_id": "P2",
+   "result": "dry",
+   "payload": {
+    "name": "NC姶良市加治木町蓄電所",
+    "status": [
+     "建設中"
+    ],
+    "outputMw": null,
+    "capacityMwh": null,
+    "prefecture": "鹿児島県",
+    "city": "姶良市",
+    "operator": "",
+    "epc": "株式会社鹿栄電設",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000130.000161802.html",
+    "slug": "nc-aira-kajiki-bess",
+    "body": "<p><strong>NC姶良市加治木町蓄電所</strong>は、日本蓄電池株式会社が開発を進める系統用蓄電所。2026年12月1日のリリースは、「開発を進めているNC姶良市加治木町蓄電所（所在地：鹿児島県姶良市）において系統用蓄電池を設置したことをお知らせいたします」と述べ、施設概要を、所在地「鹿児島県姶良市」、施工会社「株式会社 鹿栄電設【クラフティアグループ】」、設置開始日「2026年11月25日」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000130.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」蓄電池設置開始（日本蓄電池株式会社、2026年12月1日）</a>）。出力・容量・運転開始の記載はない。</p><p>一次は日本蓄電池が「開発を進めている」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-nagasaki-bess",
+   "row_id": "P3",
+   "result": "dry",
+   "payload": {
+    "name": "長崎県の高圧系統用蓄電所（Tekoma Energy）",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": null,
+    "capacityMwh": null,
+    "prefecture": "長崎県",
+    "city": "",
+    "operator": "Tekoma Energy株式会社",
+    "epc": "",
+    "cod": "2026-12-03",
+    "marketParticipation": [
+     "JEPX"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000007.000153068.html",
+    "slug": "tekoma-nagasaki-bess",
+    "body": "<p><strong>長崎県の高圧系統用蓄電所（Tekoma Energy）</strong>は、Tekoma Energy株式会社が長崎県で開発・保有する高圧の系統用蓄電所。同社の2026年12月3日のリリースは、「当社が開発を進める九州エリアの高圧系統用蓄電池2案件（長崎県1件、福岡県1件）について、東京ガス株式会社（以下「東京ガス」）との間でアグリゲーション契約を締結し、商業運転を開始するとともに、JEPX等の電力市場での取引を開始しました」とし、概要を、対象蓄電所「長崎県1件、福岡県1件（高圧 2MW/8MWh、計2件）」、商業運転開始日「2026年12月3日」、アグリゲーター「東京ガス株式会社」、蓄電所開発・運営「Tekoma Energy株式会社」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000007.000153068.html\" target=\"_blank\" rel=\"noopener noreferrer\">九州エリア高圧系統用蓄電池2件のアグリゲーション契約を東京ガス株式会社と締結（Tekoma Energy株式会社、2026年12月3日）</a>）。同じリリースは「当社は両蓄電所の開発・保有および維持管理を担い、東京ガスはアグリゲーター（注1）として、長期にわたり両蓄電所の各電力市場における運用を行う予定です」とする。</p><p>所在の市町村は記載が無い。出力・容量は、表の「2MW/8MWh」が 1 件ごとか 2 件の合計かを一次の書き方からは決められないため、空とした。当サイトの運転開始の欄は商業運転開始日による。市場の欄は、発表にある JEPX だけとした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/tekoma-fukuoka-bess",
+   "row_id": "P4",
+   "result": "dry",
+   "payload": {
+    "name": "福岡県の高圧系統用蓄電所（Tekoma Energy）",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": null,
+    "capacityMwh": null,
+    "prefecture": "福岡県",
+    "city": "",
+    "operator": "Tekoma Energy株式会社",
+    "epc": "",
+    "cod": "2026-12-03",
+    "marketParticipation": [
+     "JEPX"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000007.000153068.html",
+    "slug": "tekoma-fukuoka-bess",
+    "body": "<p><strong>福岡県の高圧系統用蓄電所（Tekoma Energy）</strong>は、Tekoma Energy株式会社が福岡県で開発・保有する高圧の系統用蓄電所。同社の2026年12月3日のリリースは、「当社が開発を進める九州エリアの高圧系統用蓄電池2案件（長崎県1件、福岡県1件）について、東京ガス株式会社（以下「東京ガス」）との間でアグリゲーション契約を締結し、商業運転を開始するとともに、JEPX等の電力市場での取引を開始しました」とし、概要を、対象蓄電所「長崎県1件、福岡県1件（高圧 2MW/8MWh、計2件）」、商業運転開始日「2026年12月3日」、アグリゲーター「東京ガス株式会社」、蓄電所開発・運営「Tekoma Energy株式会社」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000007.000153068.html\" target=\"_blank\" rel=\"noopener noreferrer\">九州エリア高圧系統用蓄電池2件のアグリゲーション契約を東京ガス株式会社と締結（Tekoma Energy株式会社、2026年12月3日）</a>）。同じリリースは「当社は両蓄電所の開発・保有および維持管理を担い、東京ガスはアグリゲーター（注1）として、長期にわたり両蓄電所の各電力市場における運用を行う予定です」とする。</p><p>所在の市町村は記載が無い。出力・容量は、表の「2MW/8MWh」が 1 件ごとか 2 件の合計かを一次の書き方からは決められないため、空とした。当サイトの運転開始の欄は商業運転開始日による。市場の欄は、発表にある JEPX だけとした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-bibai-bess",
+   "row_id": "P5",
+   "result": "dry",
+   "payload": {
+    "name": "北海道美唄市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 50,
+    "capacityMwh": 200,
+    "prefecture": "北海道",
+    "city": "美唄市",
+    "operator": "ヘキサ・エネルギーサービス（SPC: ハニカム3合同会社）",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [
+     "長期脱炭素"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000011.000167879.html",
+    "slug": "hexa-bibai-bess",
+    "body": "<p><strong>北海道美唄市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が北海道美唄市で開発する系統用蓄電所の計画。Aurora Energy Research株式会社の2026年12月3日のリリースは、ヘキサ・エネルギーサービスの系統用蓄電池事業 2 案件について、「本事業は、ハニカム3合同会社（北海道美唄市）およびハニカム11合同会社（熊本県熊本市）による2案件から構成されており、株式会社三菱UFJ銀行との間で締結されたプロジェクト・ファイナンス契約に基づき初回融資が実行されました」とし、「本蓄電池事業は2023年度の「長期脱炭素電源オークション」で落札された案件です」とする。2 案件の合計送電端容量は「90MW」（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000011.000167879.html\" target=\"_blank\" rel=\"noopener noreferrer\">オーロラ・エナジー・リサーチ、ヘキサ・エネルギーサービスによる国内系統用蓄電池2件（計90MW）の経済性分析を支援（Aurora Energy Research株式会社、2026年12月3日）</a>）。ヘキサ・エネルギーサービスのプロジェクトの一覧は、北海道 美唄市の蓄電システムを「開発中」、蓄電容量を「50 MWac / 200 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月4日に取得）</a>）。当サイトの出力・容量はこの一覧による。</p><p>発表は融資の実行までで、運転開始の予定の記載は無いため、運転開始の欄は空、状態は計画中とした。事業者の欄は、ヘキサ・エネルギーサービスの既存の行（恵庭市西島松）と同じ書き方で、事業を担う合同会社（ハニカム3合同会社）を括弧に書いた。市場の欄は、発表にある長期脱炭素電源オークション（2023年度の落札）とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-kumamoto-bess",
+   "row_id": "P6",
+   "result": "dry",
+   "payload": {
+    "name": "熊本県熊本市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 40,
+    "capacityMwh": 160,
+    "prefecture": "熊本県",
+    "city": "熊本市",
+    "operator": "ヘキサ・エネルギーサービス（SPC: ハニカム11合同会社）",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [
+     "長期脱炭素"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000011.000167879.html",
+    "slug": "hexa-kumamoto-bess",
+    "body": "<p><strong>熊本県熊本市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が熊本県熊本市で開発する系統用蓄電所の計画。Aurora Energy Research株式会社の2026年12月3日のリリースは、ヘキサ・エネルギーサービスの系統用蓄電池事業 2 案件について、「本事業は、ハニカム3合同会社（北海道美唄市）およびハニカム11合同会社（熊本県熊本市）による2案件から構成されており、株式会社三菱UFJ銀行との間で締結されたプロジェクト・ファイナンス契約に基づき初回融資が実行されました」とし、「本蓄電池事業は2023年度の「長期脱炭素電源オークション」で落札された案件です」とする。2 案件の合計送電端容量は「90MW」（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000011.000167879.html\" target=\"_blank\" rel=\"noopener noreferrer\">オーロラ・エナジー・リサーチ、ヘキサ・エネルギーサービスによる国内系統用蓄電池2件（計90MW）の経済性分析を支援（Aurora Energy Research株式会社、2026年12月3日）</a>）。ヘキサ・エネルギーサービスのプロジェクトの一覧は、熊本県 熊本市の蓄電システムを「開発中」、蓄電容量を「40 MWac / 160 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月4日に取得）</a>）。当サイトの出力・容量はこの一覧による。</p><p>発表は融資の実行までで、運転開始の予定の記載は無いため、運転開始の欄は空、状態は計画中とした。事業者の欄は、ヘキサ・エネルギーサービスの既存の行（恵庭市西島松）と同じ書き方で、事業を担う合同会社（ハニカム11合同会社）を括弧に書いた。市場の欄は、発表にある長期脱炭素電源オークション（2023年度の落札）とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  }
+ ]
+}
