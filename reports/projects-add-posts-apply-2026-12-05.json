@@ -1,0 +1,58 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 10,
+  "POST": 5
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 5,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/kuradashi-gero-bess",
+   "row_id": "V1",
+   "id": "8u52f40_yd1b",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-yurihonjo-bess",
+   "row_id": "V2",
+   "id": "2xw0bvrrrp",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-iga-bess",
+   "row_id": "V3",
+   "id": "tb_pb0ifd-u",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-matsusaka-bess",
+   "row_id": "V4",
+   "id": "ij8n18jku",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-fukuchiyama-bess",
+   "row_id": "V5",
+   "id": "27ug6gofw4",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 5
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 5,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/kuradashi-gero-bess",
+   "row_id": "V1",
+   "result": "dry",
+   "payload": {
+    "name": "岐阜下呂蓄電所",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "岐阜県",
+    "city": "下呂市",
+    "operator": "合同会社クラダシ・インベストメント",
+    "epc": "",
+    "cod": "2026年10月",
+    "marketParticipation": [
+     "JEPX"
+    ],
+    "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000755.000014485.html",
+    "slug": "kuradashi-gero-bess",
+    "body": "<p><strong>岐阜下呂蓄電所</strong>は、合同会社クラダシ・インベストメント（株式会社クラダシと辻・本郷スマートアセット株式会社が共同出資して設立）が事業主体の系統用蓄電所。株式会社クラダシの2026年11月30日のリリースは、「「岐阜下呂蓄電所」は2026年10月に系統連系を完了して稼働を開始し、2026年11月20日(金)よりJEPX（※2）へ参入いたしました」とし、表で、所在地を「岐阜県下呂市」、定格出力を「2MW」、容量を「8MWh」、受電開始日を「2026年10月2日」、JEPX取引開始日を「2026年11月20日」、事業主体を「合同会社クラダシ・インベストメント」、アグリゲーターを「株式会社 東芝」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000755.000014485.html\" target=\"_blank\" rel=\"noopener noreferrer\">クラダシ、辻󠄀・本郷スマートアセットと共同で運営する「岐阜下呂蓄電所」と「埼玉滑川蓄電所」が稼働を開始（株式会社クラダシ、2026年11月30日）</a>）。</p><p>当サイトの運転開始の欄は、リリースが「稼働を開始」とする時期（2026年10月）による。同じ下呂市には、auリニューアブルエナジー株式会社と日本エネルギー総合システム株式会社が建設を始めた蓄電所（表の所在地「岐阜県下呂市」・運転開始時期（予定）「2026年上期」・発電出力「1.9MW」・蓄電池容量「8.2MWh」）があるが、事業主体が異なるので、別の行とした（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000033.000113700.html\" target=\"_blank\" rel=\"noopener noreferrer\">auリニューアブルエナジーと日本エネルギー総合システム　 系統用蓄電池設備の建設に着手（日本エネルギー総合システム株式会社、2025年11月19日）</a>）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-yurihonjo-bess",
+   "row_id": "V2",
+   "result": "dry",
+   "payload": {
+    "name": "秋田県由利本荘市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 50.8,
+    "capacityMwh": 203.2,
+    "prefecture": "秋田県",
+    "city": "由利本荘市",
+    "operator": "ヘキサ・エネルギーサービス合同会社",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.hexa-es.com/ja/projects",
+    "slug": "hexa-yurihonjo-bess",
+    "body": "<p><strong>秋田県由利本荘市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が秋田県由利本荘市で開発する系統用蓄電所の計画。同社のプロジェクトの一覧は、「秋田県 由利本荘市」の蓄電システムを「開発中」、蓄電容量を「50.8 MWac / 203.2 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月5日に取得）</a>）。当サイトの出力・容量は、この一覧の値による。</p><p>蓄電所の名前・事業を担う会社・運転開始の予定・参加する市場は、一覧に記載が無いため、名前は所在地で付け、事業者の欄は同社、運転開始と市場の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-iga-bess",
+   "row_id": "V3",
+   "result": "dry",
+   "payload": {
+    "name": "三重県伊賀市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 30,
+    "capacityMwh": 120,
+    "prefecture": "三重県",
+    "city": "伊賀市",
+    "operator": "ヘキサ・エネルギーサービス合同会社",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.hexa-es.com/ja/projects",
+    "slug": "hexa-iga-bess",
+    "body": "<p><strong>三重県伊賀市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が三重県伊賀市で開発する系統用蓄電所の計画。同社のプロジェクトの一覧は、「三重県 伊賀市」の蓄電システムを「開発中」、蓄電容量を「30 MWac / 120 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月5日に取得）</a>）。当サイトの出力・容量は、この一覧の値による。</p><p>蓄電所の名前・事業を担う会社・運転開始の予定・参加する市場は、一覧に記載が無いため、名前は所在地で付け、事業者の欄は同社、運転開始と市場の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-matsusaka-bess",
+   "row_id": "V4",
+   "result": "dry",
+   "payload": {
+    "name": "三重県松阪市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 38,
+    "capacityMwh": 152,
+    "prefecture": "三重県",
+    "city": "松阪市",
+    "operator": "ヘキサ・エネルギーサービス合同会社",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.hexa-es.com/ja/projects",
+    "slug": "hexa-matsusaka-bess",
+    "body": "<p><strong>三重県松阪市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が三重県松阪市で開発する系統用蓄電所の計画。同社のプロジェクトの一覧は、「三重県 松坂市」の蓄電システムを「開発中」、蓄電容量を「38 MWac / 152 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月5日に取得）</a>）。当サイトの出力・容量は、この一覧の値による。</p><p>蓄電所の名前・事業を担う会社・運転開始の予定・参加する市場は、一覧に記載が無いため、名前は所在地で付け、事業者の欄は同社、運転開始と市場の欄は空とした。一覧の市の表記は「松坂市」（三重県の市の名は松阪市）。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/hexa-fukuchiyama-bess",
+   "row_id": "V5",
+   "result": "dry",
+   "payload": {
+    "name": "京都府福知山市の系統用蓄電所（ヘキサ・エネルギーサービス）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 50,
+    "capacityMwh": 200,
+    "prefecture": "京都府",
+    "city": "福知山市",
+    "operator": "ヘキサ・エネルギーサービス合同会社",
+    "epc": "",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.hexa-es.com/ja/projects",
+    "slug": "hexa-fukuchiyama-bess",
+    "body": "<p><strong>京都府福知山市の系統用蓄電所（ヘキサ・エネルギーサービス）</strong>は、ヘキサ・エネルギーサービス合同会社が京都府福知山市で開発する系統用蓄電所の計画。同社のプロジェクトの一覧は、「京都府 福知山市」の蓄電システムを「開発中」、蓄電容量を「50 MWac / 200 MWh」とする（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月5日に取得）</a>）。当サイトの出力・容量は、この一覧の値による。</p><p>蓄電所の名前・事業を担う会社・運転開始の予定・参加する市場は、一覧に記載が無いため、名前は所在地で付け、事業者の欄は同社、運転開始と市場の欄は空とした。同じ福知山市の、合同会社マイクロGX京都の福知山市土師蓄電所（1.999MW・稼働中）とは別の設備。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  }
+ ]
+}

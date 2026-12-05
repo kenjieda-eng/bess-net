@@ -1,0 +1,122 @@
+{
+ "note": "一覧に無い蓄電所の追加の便（_QUEUE.md 163 行）。ユウの計画（reports/projects-plan-2026-12-05-V_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts --plan= が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-05T02:01:04.237Z",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "W1",
+    "field": "capacityMwh",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "body",
+    "check": "old_text の出現回数",
+    "n": 1,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "W1",
+    "field": "name",
+    "keep": "ヘキサ小矢部蓄電所",
+    "get": "ヘキサ小矢部蓄電所",
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "status",
+    "keep": [
+     "計画中"
+    ],
+    "get": [
+     "計画中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "outputMw",
+    "keep": 50,
+    "get": 50,
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "prefecture",
+    "keep": "富山県",
+    "get": "富山県",
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "city",
+    "keep": "小矢部市石名田",
+    "get": "小矢部市石名田",
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "operator",
+    "keep": "ヘキサ・エネルギーサービス合同会社",
+    "get": "ヘキサ・エネルギーサービス合同会社",
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "epc",
+    "keep": "しろくま電力株式会社",
+    "get": "しろくま電力株式会社",
+    "ok": true
+   },
+   {
+    "key": "W1",
+    "field": "cod",
+    "keep": "2028年5月（予定）",
+    "get": "2028年5月（予定）",
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "hexa-oyabe-bess",
+    "row_id": "W1",
+    "order": 1,
+    "id": "7scgyvosx0",
+    "updatedAt": "2026-11-08T03:36:05.394Z",
+    "ops": [
+     {
+      "field": "capacityMwh",
+      "old": "null",
+      "new": "200",
+      "row_ids": [
+       "W1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "body",
+      "old": "蓄電容量（MWh）は一次に記載がない。",
+      "new": "蓄電容量（MWh）は 2026年10月8日のリリースに記載がなく、当サイトの容量は、同社のプロジェクトの一覧の「富山県 小矢部市」の蓄電容量「50 MWac / 200 MWh」による（出典: <a href=\"https://www.hexa-es.com/ja/projects\" target=\"_blank\" rel=\"noopener noreferrer\">プロジェクト（ヘキサ・エネルギーサービス合同会社、2026年12月5日に取得）</a>）。",
+      "row_ids": [
+       "W1"
+      ],
+      "note": "本文の 1 文だけの置換（old は計画の old_text）"
+     }
+    ],
+    "expect_final": {
+     "capacityMwh": "27badc983df1780b",
+     "body": "ee3f06758cf542bc"
+    }
+   }
+  ]
+ }
+}
