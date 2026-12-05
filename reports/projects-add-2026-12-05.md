@@ -56,7 +56,28 @@ microCMS `projects` の **POST 5**・**PATCH 1（2 op）**。DELETE・PUT・301�
 - **変電所のページ**: ビルドした `/grid` の HTML 1,142 本を 161 行のビルドと比べて、title・meta description・h1 の変化 **0**。本文の変化は 4 県の県のページと、岐阜県・三重県の変電所の詳細 308 本（「この県の蓄電所案件」の件数）だけ。
 - **事業者の判定の前後**（判定の道具の写し・書込の前 11:01 と後 11:0x）: 576 社とも **変化 0**（見込みどおり＝合同会社クラダシ・インベストメント〔1 号〕とヘキサには事業者ページが無い）。
 
-## (4) 本番の確認・(5) IndexNow・(6) 申告と気づき
+## (4) 本番の確認
 
-（本番の確認の後に追記する）
+Vercel: `d8f738f` success 2026-12-05 11:22:47 JST（push 11:12:42）。書込の webhook のビルドは `b1e6c61` に 6 本・公開 1 本（11:15:12）・ほか 5 本は取り消し（Canceled from the Vercel Dashboard＝失敗ではない）。`/build-info.json` の builtAt **11:17:55**（`d8f738f` のビルド）。デプロイを待つ間は本番を見に行かず、GitHub の commit の状態だけを 30 秒ごとに見た。本番は success の後に素の URL を curl で 1 本ずつ・約 4 秒あけて 1 回（11:23:12〜11:23:59）。
+
+| ページ | HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/build-info.json` | 200・PRERENDER・0 | builtAt 2026-12-05T11:17:55+09:00 |
+| `/projects` | 200・PRERENDER・0 | **307 掲載件数・3,397.9 合計出力 MW（284 件分）・11,399.6 合計容量 MWh（270 件分）**・見出し **稼働中（167件）・建設中（51件）・計画中（82件）・その他（7件）**・`data-list-total` 307＝見込みと同じ |
+| `/projects/kuradashi-gero-bess` | 200・PRERENDER・0 | title「岐阜下呂蓄電所 \| 蓄電所ネット」・稼働中・2 MW・8 MWh・岐阜県 下呂市・事業者 合同会社クラダシ・インベストメント・運転開始 2026年10月・市場参加 JEPX・出典 755・本文 3 段落（script の外）・`index, follow` |
+| `/projects/hexa-yurihonjo-bess`・`hexa-iga-bess`・`hexa-matsusaka-bess`・`hexa-fukuchiyama-bess` | 4 本とも 200・PRERENDER・0 | 計画中・50.8／203.2（秋田県 由利本荘市）・30／120（三重県 伊賀市）・38／152（三重県 松阪市）・50／200（京都府 福知山市）・事業者 ヘキサ・エネルギーサービス合同会社・出典 ヘキサの一覧・本文 3 段落・`index, follow` |
+| `/projects/hexa-oyabe-bess` | 200・PRERENDER・0 | 「更新日 2026年12月5日」・**容量 200 MWh**・置き換えた文が本文に・旧の文「蓄電容量（MWh）は一次に記載がない。」は 0 回・ほかの表の値（出力 50 MW・EPC しろくま電力・運転開始予定 2028年5月（予定）・参加予定の市場 長期脱炭素・出典 000000009.000173123）は前のまま |
+| `/grid/prefecture/秋田県`・`岐阜県`・`三重県`・`京都府` | 4 本とも 200・PRERENDER・0 | 「この県の蓄電所案件」**秋田 1（前は節が無い）・岐阜 12・三重 10・京都 4**。title・meta description・h1 は **10:59 の本番と 4 本とも同じ** |
+
+## (5) IndexNow
+
+`reports/projects-add-2026-12-05.indexnow-urls.txt` の 7 URL（6 ページ＋`/projects`）。dry run（7 件・本番の鍵のファイル 200 一致）→ `--apply`（11:24:3x）→ **1〜7 件目 HTTP 200（受理）**。記録 `reports/projects-add-2026-12-05.indexnow.json`。
+
+## (6) 申告・気づき
+
+- 停止条件の操作 0。microCMS は POST 5・PATCH 1 と GET だけ。一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\pv1205\`: `pri\`・`prod_before\`・`prod\`・`projects_all.json`・`add_ledger.py`・`dump_before.json`／`dump_after.json`・`grid_meta_now.json`・`build.log`）にだけ作った。消していない。
+- **資料名の台帳**（便に書かれていない・受け入れ基準による）に 1 件を足した。
+- 便の「変えないもの」（ヘキサの一覧の白老町の 2 件・`au-jpn-gero-bess`・`tagawa-130mwh`）は触っていない。
+- 書込の webhook のビルド（11:15:12 公開）から `d8f738f` の公開（11:22:47）までの約 8 分は、データは新しく、資料名の台帳だけが入る前の形だった（台帳はページの表示に出ない）。
+- 12/5 は近藤さんの調査の日。変電所・県・エリアのページの title・meta description・h1 はビルドでも本番でも変わっていない（本文の件数だけ）。
 
