@@ -119,7 +119,10 @@ export default async function AreaPage({ meta }: { meta: AreaMeta }) {
     byPref.get(p)!.push(s);
     // 「設備区分別」表は、府県が確定していて設備区分が上表に出ない社（沖縄）専用。
     // 府県が null の社（関西・各社の基幹系統）は上表に出ているので二重掲載しない。
-    if (place.prefecture && place.facilityClass) {
+    // 2026-12-06: 公表データに府県の記載が無い社（関西・沖縄）だけにする。東北・中部・中国の基幹系統で、一次から県を付けた行
+    //   （アクセス議論 §11 案 C・src/data/kikan-location-map.json）は上表の県の行に入っている。ここに出すと、下の
+    //   「公表データは…都道府県の記載がありません」の文が、県の記載がある社（東北・中部・中国）に付いてしまう。
+    if (place.prefecture && place.facilityClass && (meta.slug === 'kansai' || meta.slug === 'okinawa')) {
       if (!byFacility.has(place.facilityClass)) byFacility.set(place.facilityClass, []);
       byFacility.get(place.facilityClass)!.push(s);
     }
