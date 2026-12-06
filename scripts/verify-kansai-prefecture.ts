@@ -15,6 +15,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { kansaiPrefectureEntries, kansaiPrefectureOf } from '../src/lib/kansai-prefecture';
+// アクセス議論 §11 案 C（2026-12-05）: 関西の対応表に無い基幹系統（西京都）は、基幹系統の県の表（kikan-location）で県が決まる
+import { kikanLocationOf } from '../src/lib/kikan-location';
 export {};
 
 const ALLOWED = new Set(['大阪府', '京都府', '兵庫県', '奈良県', '滋賀県', '和歌山県', '福井県', '三重県']);
@@ -64,7 +66,7 @@ if (kansai.length < 1500) problems.push(`一覧の関西が ${kansai.length} 件
 const seen = new Set<string>();
 let withPref = 0;
 for (const r of kansai) {
-  const want = kansaiPrefectureOf(r.external_id)?.prefecture ?? null;
+  const want = kansaiPrefectureOf(r.external_id)?.prefecture ?? kikanLocationOf(r.external_id)?.p ?? null;
   if (r.prefecture !== want) problems.push(`${r.slug}: 一覧の府県 ${r.prefecture}・対応表 ${want}`);
   if (r.prefecture) withPref++;
   const kind = (r.external_id ?? '').includes('_kikan_') ? '基幹系統' : '関西ローカル系';

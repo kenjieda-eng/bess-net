@@ -1,0 +1,91 @@
+{
+  "_purpose": "基幹系統の変電所の県（表示用）。アクセス議論 §11 案 C（2026-12-05・ユウ）。microCMS の prefecture は書き換えない（L-EIC-028）。表示の県は src/lib/grid-prefecture.ts の normalizeSubstationPlace の 1 か所で、この表から導出する（#119）。一次（送配電事業者・自治体などの公表資料）で場所が確かめられたものだけ。所在地の言葉がある一次は place に書き、県ごとの図・資料に名前が出るだけのもの（中国電力ネットワーク）は place を空にする（九州の『供給余力マップ（系統用変電所）』と同じ型）。",
+  "_rebuild": "手で書く表（作り直しのスクリプトは無い）。足すときは一次を素の curl で取り、src.quote がその一次にあることを確かめてから書く。scripts/verify-kikan-location.ts が、項目の名前と当サイトの一覧の行の名前が同じこと・県が 47 都道府県のどれかであることを見る。",
+  "generated_at": "2026-12-05",
+  "entries": {
+    "tohoku_kikan01_008": {
+      "name": "西仙台",
+      "p": "宮城県",
+      "place": "宮城県仙台市太白区秋保町",
+      "label": "東北電力の発表の所在地による",
+      "src": { "title": "西仙台変電所の大型蓄電池システムの営業運転開始について", "publisher": "東北電力株式会社", "date": "2015年2月20日", "url": "https://www.tohoku-epco.co.jp/pastnews/normal/1189166_1049.html", "quote": "西仙台変電所（所在地：宮城県仙台市太白区秋保町）" }
+    },
+    "tohoku_kikan01_004": {
+      "name": "岩手",
+      "p": "岩手県",
+      "place": "岩手県盛岡市",
+      "label": "東北電力ネットワークの発表の所在地による",
+      "src": { "title": "岩手変電所増設工事の本格工事開始について", "publisher": "東北電力ネットワーク株式会社", "date": "2025年5月21日", "url": "https://nw.tohoku-epco.co.jp/news/pdf/__icsFiles/afieldfile/2025/05/21/250521001.pdf", "quote": "岩手変電所（岩手県盛岡市）" }
+    },
+    "chuden_9": {
+      "name": "静岡変電所",
+      "p": "静岡県",
+      "place": "静岡県島田市大代字庄司",
+      "label": "中部電力パワーグリッドの工事の調達計画の工事場所による",
+      "src": { "title": "2026年度 主要請負工事調達計画", "publisher": "中部電力パワーグリッド株式会社", "date": "2026年度", "url": "https://powergrid.chuden.co.jp/resource/corporate/shizai/shinki/shinki_02.pdf", "quote": "静岡変電所 分路リアクトル（３－２ＳｈＲ）増設のうち土木工事 静岡県島田市大代字庄司" }
+    },
+    "kansai_kikan_BA": {
+      "name": "西京都",
+      "p": "京都府",
+      "place": "京都府京都市西京区大原野外畑９３番地",
+      "label": "関西電力送配電の特別管理産業廃棄物処理計画書の事業場の所在地による",
+      "src": { "title": "特別管理産業廃棄物処理計画書（事業場の名称 西京都変電所）", "publisher": "関西電力送配電株式会社", "date": "2025年6月30日", "url": "https://sanpai.city.kyoto.lg.jp/wp-content/uploads/2026/03/82f9c37256521715cbb638e6372fe6ae.pdf", "quote": "事業場の所在地 京都府京都市西京区大原野外畑９３番地" }
+    },
+    "kansai_kikan_F": {
+      "name": "西京都",
+      "p": "京都府",
+      "place": "京都府京都市西京区大原野外畑９３番地",
+      "label": "関西電力送配電の特別管理産業廃棄物処理計画書の事業場の所在地による",
+      "src": { "title": "特別管理産業廃棄物処理計画書（事業場の名称 西京都変電所）", "publisher": "関西電力送配電株式会社", "date": "2025年6月30日", "url": "https://sanpai.city.kyoto.lg.jp/wp-content/uploads/2026/03/82f9c37256521715cbb638e6372fe6ae.pdf", "quote": "事業場の所在地 京都府京都市西京区大原野外畑９３番地" }
+    },
+    "kansai_kikan_M": {
+      "name": "西京都（154）",
+      "p": "京都府",
+      "place": "京都府京都市西京区大原野外畑９３番地",
+      "label": "関西電力送配電の特別管理産業廃棄物処理計画書の事業場の所在地による",
+      "src": { "title": "特別管理産業廃棄物処理計画書（事業場の名称 西京都変電所）", "publisher": "関西電力送配電株式会社", "date": "2025年6月30日", "url": "https://sanpai.city.kyoto.lg.jp/wp-content/uploads/2026/03/82f9c37256521715cbb638e6372fe6ae.pdf", "quote": "事業場の所在地 京都府京都市西京区大原野外畑９３番地" }
+    },
+    "energia_kikan_基S21-1": {
+      "name": "東岡山変電所",
+      "p": "岡山県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（岡山県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_okayama.pdf", "quote": "東岡山" }
+    },
+    "energia_kikan_基S21-2": {
+      "name": "東岡山変電所",
+      "p": "岡山県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（岡山県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_okayama.pdf", "quote": "東岡山" }
+    },
+    "energia_kikan_基S10-1": {
+      "name": "新西広島変電所",
+      "p": "広島県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（広島県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_hiroshima.pdf", "quote": "新西広島" }
+    },
+    "energia_kikan_基S10-2": {
+      "name": "新西広島変電所",
+      "p": "広島県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（広島県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_hiroshima.pdf", "quote": "新西広島" }
+    },
+    "energia_kikan_基S1-1": {
+      "name": "新山口変電所",
+      "p": "山口県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（山口県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_yamaguchi.pdf", "quote": "新山口" }
+    },
+    "energia_kikan_基S1-2": {
+      "name": "新山口変電所",
+      "p": "山口県",
+      "place": "",
+      "label": "中国電力ネットワーク『供給余力マップ（110kV以下）』の県ごとの図による",
+      "src": { "title": "供給余力マップ（110kV以下）（山口県）", "publisher": "中国電力ネットワーク株式会社", "date": "2025年11月時点", "url": "https://www.energia.co.jp/nw/service/supply/zonemap/yoryoku/pdf/yoryoku_yamaguchi.pdf", "quote": "新山口" }
+    }
+  }
+}

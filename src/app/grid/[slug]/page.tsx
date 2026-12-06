@@ -453,7 +453,9 @@ export default async function GridSlugPage({
                     ? `${place.prefecture}（当サイトの推定）`
                     : place.prefecture && place.prefectureBasis
                       ? `${place.prefecture}（${kansaiPrefectureBasisLabel(place.prefectureBasis)}）`
-                      : fmtStr(place.prefecture)}
+                      : place.prefecture && place.prefectureNote
+                        ? `${place.prefecture}（${place.prefectureNote}）`
+                        : fmtStr(place.prefecture)}
               </dd>
               {place.facilityClass && (
                 <>
@@ -478,6 +480,16 @@ export default async function GridSlugPage({
             </dl>
             {place.kyushuPrefectureStatus === 'pending' && (
               <p className="grid-source-note" style={{ marginTop: 8 }}>{KYUSHU_PREFECTURE_PENDING_SENTENCE}</p>
+            )}
+            {/* アクセス議論 §11 案 C（2026-12-05）: 基幹系統の県の出典（所在地の言葉がある一次は、その言葉も出す） */}
+            {place.prefectureSource && (
+              <p className="grid-source-note" style={{ marginTop: 8 }}>
+                都道府県の出典:{' '}
+                <a href={place.prefectureSource.url} target="_blank" rel="noopener noreferrer">
+                  {place.prefectureSource.title}（{place.prefectureSource.publisher}、{place.prefectureSource.date}）
+                </a>
+                {place.prefectureSource.place ? `。所在地の記載は「${place.prefectureSource.place}」。` : '。'}
+              </p>
             )}
           </section>
 

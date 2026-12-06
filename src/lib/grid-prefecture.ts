@@ -26,6 +26,8 @@
  */
 import { kansaiPrefectureOf, type KansaiPrefectureBasis } from './kansai-prefecture';
 import { kyushuPrefectureOf } from './kyushu-prefecture';
+// アクセス議論 §11 案 C（2026-12-05）: 基幹系統で、一次で場所が確かめられたものの県
+import { kikanLocationOf, type KikanLocationSource } from './kikan-location';
 
 /** 実在する47都道府県 */
 export const REAL_PREFECTURES: ReadonlySet<string> = new Set([
@@ -69,6 +71,12 @@ export type NormalizedPlace = {
    * 'pending'＝県を出さない（確認中・prefecture は null）
    */
   kyushuPrefectureStatus?: 'verified' | 'estimated' | 'pending';
+  /**
+   * 基幹系統の県を一次（src/data/kikan-location-map.json）で決めたとき（2026-12-05・案 C）: 詳細の「都道府県」の欄に添える一言と、
+   * 出典（所在地の言葉がある一次は place に入る）。原値が府県・沖縄の定義・関西の対応表・九州の対応表なら付かない
+   */
+  prefectureNote?: string;
+  prefectureSource?: KikanLocationSource & { place: string };
 };
 
 /**
@@ -109,6 +117,11 @@ export function normalizeSubstationPlace(
 
   // 関西ローカル系など、府県は確定できないが原値のある設備区分（原値を優先・上書きしない）
   if (raw) return { prefecture: null, facilityClass: raw };
+
+  // 基幹系統のうち、一次（送配電事業者・自治体などの公表資料）で場所が確かめられたもの（アクセス議論 §11 案 C・2026-12-05）。
+  //   関西の対応表に無い関西の基幹系統（西京都）もここで引く。九州は上で返るので、ここには来ない
+  const kl = kikanLocationOf(externalId);
+  if (kl) return { prefecture: kl.p, facilityClass: KIKAN_FACILITY_CLASS, prefectureNote: kl.label, prefectureSource: { ...kl.src, place: kl.place } };
 
   // 府県も設備区分も記載が無いもの ＝ 各社の基幹系統ファイル由来（2026-08-17 実測 222件・7社）
   return { prefecture: null, facilityClass: KIKAN_FACILITY_CLASS };
