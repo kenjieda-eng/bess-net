@@ -1,0 +1,66 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 12,
+  "POST": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 6,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-mie-1-bess",
+   "row_id": "X1",
+   "id": "e0r8yufyqpk5",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-mie-2-bess",
+   "row_id": "X2",
+   "id": "hhzm4ro2vk",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-kyoto-bess",
+   "row_id": "X3",
+   "id": "u8iox-p-b0l",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-kagoshima-bess",
+   "row_id": "X4",
+   "id": "rwfu3qpv75e",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-miyazaki-bess",
+   "row_id": "X5",
+   "id": "w0ds84bbx",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-oita-bess",
+   "row_id": "X6",
+   "id": "e4t0kpb5g",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}

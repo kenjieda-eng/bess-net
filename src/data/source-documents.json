@@ -5520,6 +5520,24 @@
       "checked_on": "2026-12-05",
       "note": "一覧に無い蓄電所の追加の便（2026-12-05・_QUEUE.md 163 行）。素の curl で HTTP 200（258,045 bytes）。発表日 2025年11月19日。",
       "used_in": "projects の本文（V1）"
+    },
+    {
+      "name": "系統用蓄電所の建設を西日本エリア6地点で順次開始",
+      "publisher": "auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC",
+      "url": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+      "title_verbatim": "系統用蓄電所の建設を西日本エリア6地点で順次開始｜auリニューアブルエナジー",
+      "checked_on": "2026-12-06",
+      "note": "auリニューアブルエナジーの西日本 6 地点の追加と瀬戸の運転開始の予定の便（2026-12-06・_QUEUE.md 165 行）。素の curl で HTTP 200（65,709 bytes）。発表日 2025年11月19日。",
+      "used_in": "projects の本文（X1・X2・X3・X4・X5・X6）"
+    },
+    {
+      "name": "auリニューアブルエナジーとOREM　蓄電所の建設期間における保安管理業務およびO&Mで連携",
+      "publisher": "auリニューアブルエナジー株式会社・オリックス・リニューアブルエナジー・マネジメント株式会社",
+      "url": "https://www.kddi-re.com/news/orem-battery-station-safety-management-notice/",
+      "title_verbatim": "auリニューアブルエナジーとOREM　蓄電所の建設期間における保安管理業務およびO&M で連携｜auリニューアブルエナジー",
+      "checked_on": "2026-12-06",
+      "note": "auリニューアブルエナジーの西日本 6 地点の追加と瀬戸の運転開始の予定の便（2026-12-06・_QUEUE.md 165 行）。素の curl で HTTP 200（68,062 bytes）。発表日 2026年7月13日。title の「O&M」と「で連携」の間は HTML では改行と字下げ（表示は空白 1 つ）。本文の出典リンクの文字は「auリニューアブルエナジー株式会社のお知らせ（2026年7月13日）」（題名の O&M・OREM の語で事業者ページの関与の判定が掛からないように・計画のとおり）。",
+      "used_in": "projects の本文（Y1）"
     }
   ]
 }

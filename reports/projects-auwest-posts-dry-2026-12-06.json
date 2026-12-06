@@ -1,0 +1,155 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 6
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 6,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-mie-1-bess",
+   "row_id": "X1",
+   "result": "dry",
+   "payload": {
+    "name": "三重県の系統用蓄電所その1（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "三重県",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-mie-1-bess",
+    "body": "<p><strong>三重県の系統用蓄電所その1（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が三重県で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。三重県の 2 案件は 2 行に分けた（その1・その2）。同じ三重県の津蓄電所（auリニューアブルエナジー・エナリス、28MW）とは別の計画。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-mie-2-bess",
+   "row_id": "X2",
+   "result": "dry",
+   "payload": {
+    "name": "三重県の系統用蓄電所その2（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "三重県",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-mie-2-bess",
+    "body": "<p><strong>三重県の系統用蓄電所その2（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が三重県で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。三重県の 2 案件は 2 行に分けた（その1・その2）。同じ三重県の津蓄電所（auリニューアブルエナジー・エナリス、28MW）とは別の計画。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-kyoto-bess",
+   "row_id": "X3",
+   "result": "dry",
+   "payload": {
+    "name": "京都府の系統用蓄電所（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "京都府",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-kyoto-bess",
+    "body": "<p><strong>京都府の系統用蓄電所（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が京都府で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-kagoshima-bess",
+   "row_id": "X4",
+   "result": "dry",
+   "payload": {
+    "name": "鹿児島県の系統用蓄電所（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "鹿児島県",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-kagoshima-bess",
+    "body": "<p><strong>鹿児島県の系統用蓄電所（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が鹿児島県で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-miyazaki-bess",
+   "row_id": "X5",
+   "result": "dry",
+   "payload": {
+    "name": "宮崎県の系統用蓄電所（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "宮崎県",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-miyazaki-bess",
+    "body": "<p><strong>宮崎県の系統用蓄電所（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が宮崎県で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  },
+  {
+   "kind": "post",
+   "target": "projects/au-re-west-oita-bess",
+   "row_id": "X6",
+   "result": "dry",
+   "payload": {
+    "name": "大分県の系統用蓄電所（auリニューアブルエナジー）",
+    "status": [
+     "計画中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 8,
+    "prefecture": "大分県",
+    "city": "",
+    "operator": "auリニューアブルエナジー株式会社",
+    "epc": "JFEテクノス株式会社",
+    "cod": "",
+    "marketParticipation": [],
+    "sourceUrl": "https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/",
+    "slug": "au-re-west-oita-bess",
+    "body": "<p><strong>大分県の系統用蓄電所（auリニューアブルエナジー）</strong>は、auリニューアブルエナジー株式会社が大分県で計画する系統用蓄電所。auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEICの2025年11月19日の発表は、「西日本エリア（三重県2案件、京都府、鹿児島県、宮崎県、大分県）において、系統用蓄電所の建設を順次開始します」とし、「各案件は発電出力2MW・蓄電容量8MWhの設備を計画しており、2027年3月までに全案件の完工を目指します」とする。役割は、auリニューアブルエナジーが「企画・資金調達・運営を統括」、JFEテクノスが「EPC（設計・調達・建設）」、TMEICが「蓄電設備の製作・供給」とする（出典: <a href=\"https://www.kddi-re.com/news/grid-battery-stations-west-japan-expansion/\" target=\"_blank\" rel=\"noopener noreferrer\">系統用蓄電所の建設を西日本エリア6地点で順次開始（auリニューアブルエナジー株式会社・JFEテクノス株式会社・株式会社TMEIC、2025年11月19日）</a>）。</p><p>蓄電設備は株式会社TMEIC製。発表には地点ごとの市町村・名前・着工の時期が書かれていないため、名前は県で付け、所在地は県まで、状態は計画中、運転開始の欄は空とした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>"
+   }
+  }
+ ]
+}

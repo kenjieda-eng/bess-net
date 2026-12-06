@@ -1,0 +1,122 @@
+{
+ "note": "auリニューアブルエナジーの西日本 6 地点の追加と瀬戸の運転開始の予定の便（_QUEUE.md 165 行）。ユウの計画（reports/projects-plan-2026-12-05-W_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts --plan= が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-06T08:02:55.212Z",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "Y1",
+    "field": "cod",
+    "plan_old": "2026年下期",
+    "get": "2026年下期",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "body",
+    "check": "old_text の出現回数",
+    "n": 1,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "Y1",
+    "field": "name",
+    "keep": "愛知県瀬戸市の系統用蓄電所（au・JPN）",
+    "get": "愛知県瀬戸市の系統用蓄電所（au・JPN）",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "status",
+    "keep": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "outputMw",
+    "keep": 1.9,
+    "get": 1.9,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "capacityMwh",
+    "keep": 8.2,
+    "get": 8.2,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "prefecture",
+    "keep": "愛知県",
+    "get": "愛知県",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "city",
+    "keep": "瀬戸市",
+    "get": "瀬戸市",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "operator",
+    "keep": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "epc",
+    "keep": "",
+    "get": null,
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "au-jpn-seto-bess",
+    "row_id": "Y1",
+    "order": 1,
+    "id": "8ytaonzzuai",
+    "updatedAt": "2026-11-26T01:38:46.581Z",
+    "ops": [
+     {
+      "field": "cod",
+      "old": "2026年下期",
+      "new": "2026年10月",
+      "row_ids": [
+       "Y1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "発表は両社が建設に着手したとするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。",
+      "new": "発表は両社が建設に着手したとするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。その後、auリニューアブルエナジー株式会社の2026年7月13日のお知らせは、「auリニューアブルエナジーが愛知県瀬戸市に建設中の蓄電所」について、「本蓄電所の定格出力は 1.9MW、商業運転開始は 2026 年 10 月を予定しています」とする（出典: <a href=\"https://www.kddi-re.com/news/orem-battery-station-safety-management-notice/\" target=\"_blank\" rel=\"noopener noreferrer\">auリニューアブルエナジー株式会社のお知らせ（2026年7月13日）</a>）。当サイトの運転開始の予定は、このお知らせによる。",
+      "row_ids": [
+       "Y1"
+      ],
+      "note": "本文の 1 文だけの置換（old は計画の old_text）"
+     }
+    ],
+    "expect_final": {
+     "cod": "cdb0761e35a65e04",
+     "body": "f6616390448cd18f"
+    }
+   }
+  ]
+ }
+}
