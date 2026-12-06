@@ -37,6 +37,7 @@ import {
   mwBand,
   parseState,
   prefOf,
+  projectsPrefHref,
   reliableCount,
   serializeState,
   sortRows,
@@ -157,6 +158,10 @@ function axis1(): void {
   eq('URL 状態の並びはボタンの並び（カンマはそのまま）', serializeState(parseState('status=planned,operating', keysAll)), 'status=operating,planned');
   eq('URL 県の名前', serializeState({ ...EMPTY_STATE, pref: '福岡県', status: ['operating'], sort: 'mw' }), `pref=${encodeURIComponent('福岡県')}&status=operating&sort=mw`);
   eq('URL 知らない鍵と値は捨てる', serializeState(parseState('foo=1&pref=火星&region=x&status=zzz&mw=99&year=20x6&inv=all&sort=random', keysAll)), '');
+  eq('県の一覧の URL（案 B）', projectsPrefHref('宮城県'), `/projects?pref=${encodeURIComponent('宮城県')}`);
+  eq('県の一覧の URL を一覧が読むとその県', parseState(projectsPrefHref('宮城県').split('?')[1], keysAll).pref, '宮城県');
+  eq('県の一覧の URL は一覧が書き直さない形', `/projects?${serializeState(parseState(projectsPrefHref('京都府').split('?')[1], keysAll))}`, projectsPrefHref('京都府'));
+  eq('県の名前でなければ絞らない', projectsPrefHref('関西'), '/projects');
   eq('URL pref があれば region は使わない', serializeState(parseState('pref=福岡県&region=kanto', keysAll)), serializeState({ ...EMPTY_STATE, pref: '福岡県' }));
   eq('URL pref=none', parseState('pref=none', keysAll).pref, 'none');
   eq('URL year=none', parseState('year=none', keysAll).year, 'none');

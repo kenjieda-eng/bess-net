@@ -41,6 +41,8 @@ import projectsPrefCount from '@/lib/generated/projects-pref-count.json';
 import { n1StatusFromRow } from '@/lib/n1-status-label';
 import { substationShownName } from '@/lib/substation-undisclosed';
 import { isPrefPending, PREF_PENDING_ROW } from '@/lib/grid-pref-pending';
+// アクセス議論 §11 案 B（2026-12）: 蓄電所案件は県で絞った一覧へ
+import { projectsPrefHref } from '@/lib/projects-list';
 // 関西の算出値が負の空容量は 0 と表示（並べ替え・絞り込みも 0・grid-search-core）（小さな直し便・2026-11-07）
 import { shownAvailMw, negativeAvailCalc, NEGATIVE_AVAIL_MARK, NEGATIVE_AVAIL_LIST_NOTE } from '@/lib/grid-avail';
 
@@ -598,7 +600,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                       <strong>{x.pref}</strong>：
                       {x.projects > 0 && (
                         <>
-                          <Link href="/projects">蓄電所案件 {x.projects}件</Link>
+                          <Link href={projectsPrefHref(x.pref)}>蓄電所案件 {x.projects}件</Link>
                           {x.subsidies > 0 && ' ／ '}
                         </>
                       )}

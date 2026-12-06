@@ -31,6 +31,9 @@ import projectsPrefCount from '@/lib/generated/projects-pref-count.json';
 import { n1StatusFromRow } from '@/lib/n1-status-label';
 // 名称非公開の 23 件は「名称非公開の変電所（事業者・No.）」で出す（小さな直し便・2026-11-05）
 import { substationShownName } from '@/lib/substation-undisclosed';
+// アクセス議論 §11 案 A・B（2026-12）: 変電所名で探す（一覧の li を読むだけ）・この県の蓄電所案件は県で絞った一覧へ
+import SubstationNameSearch from '@/components/SubstationNameSearch';
+import { projectsPrefHref } from '@/lib/projects-list';
 import { KYUSHU_PREFECTURES, KYUSHU_PREFECTURE_NOTE } from '@/lib/kyushu-prefecture';
 // 関西の算出値が負の空容量は 0 と表示・合計（小さな直し便・2026-11-07・導出は grid-avail.ts の 1 か所）
 import { shownAvailMw, negativeAvailCalc, formatStatNumber, NEGATIVE_AVAIL_MARK, NEGATIVE_AVAIL_LIST_NOTE } from '@/lib/grid-avail';
@@ -144,6 +147,10 @@ export default async function PrefecturePage({ params }: PageParams) {
 
           <h1 className="page-title">{decoded}の変電所一覧（{subs.length}件）</h1>
 
+          {/* アクセス議論 §11 案 A（2026-12）: 変電所の名前で検索して着いた人が、下の一覧からすぐ詳細へ進めるように。
+              一覧そのものは変えない（入力欄の下に当たった行を出すだけ・JS が無ければ何もしない） */}
+          {subs.length > 0 && <SubstationNameSearch listId="subs-list" prefecture={decoded} />}
+
           {/* 検索の入口便（2026-10-30）: 答えが先の要約。数字は下の一覧と同じ precompute から（焼き込まない）。
               データ基準日（公表日・取込日）は Gr2 是正（2026-08-08）の行をこの箱の中へ移した（出どころは同じ area_dates） */}
           <section className="grid-answer-box" aria-labelledby="grid-answer-title">
@@ -161,7 +168,7 @@ export default async function PrefecturePage({ params }: PageParams) {
                 <div>
                   <dt>この県の蓄電所案件</dt>
                   <dd>
-                    <Link href="/projects">{PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
+                    <Link href={projectsPrefHref(decoded)}>{PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
                   </dd>
                 </div>
               ) : null}
@@ -206,7 +213,7 @@ export default async function PrefecturePage({ params }: PageParams) {
               <li><Link href="/glossary/grid-available-capacity">用語: 系統空き容量とは</Link></li>
               {PREF_PROJECT_COUNT[decoded] ? (
                 <li>
-                  <Link href="/projects">この県の蓄電所案件 {PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
+                  <Link href={projectsPrefHref(decoded)}>この県の蓄電所案件 {PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
                 </li>
               ) : null}
               {/* Gr8(2026-08-09): この県で使える補助金（applicable_prefs 由来・0件は非表示） */}
@@ -304,9 +311,10 @@ export default async function PrefecturePage({ params }: PageParams) {
 
           <section className="grid-section">
             <h2 className="grid-section-h2">変電所一覧（空容量大きい順）</h2>
-            <ul className="grid-search-list">
+            {/* 案 A: 行ごとのページ内の印（#s-<slug>）と、名前で探す部品が読む data-name */}
+            <ul className="grid-search-list" id="subs-list">
               {subs.map((s) => (
-                <li key={s.slug} className="grid-search-item">
+                <li key={s.slug} id={`s-${s.slug}`} data-name={substationShownName(s)} className="grid-search-item">
                   <Link href={`/grid/${s.slug}`} className="grid-search-link">
                     <strong>{substationShownName(s)}</strong>
                     <span className="grid-search-meta">

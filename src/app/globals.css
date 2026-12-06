@@ -3039,6 +3039,44 @@
   color: var(--color-muted);
 }
 
+/* 県のページの「変電所名で探す」（アクセス議論 §11 案 A・2026-12・src/components/SubstationNameSearch.tsx） */
+.grid-name-search {
+  margin: 0 0 16px;
+}
+.grid-name-search-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0F2D4F;
+}
+.grid-name-search-input {
+  width: 100%;
+  max-width: 28rem;
+  padding: 8px 10px;
+  font-size: 16px; /* iPhone で入力のときに画面が拡大されない大きさ */
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #fff;
+}
+.grid-name-search-result p {
+  margin: 6px 0 4px;
+  font-size: 0.85rem;
+  color: #374151;
+}
+.grid-name-search-hits {
+  margin: 0 0 4px;
+  padding-left: 1.2em;
+}
+.grid-name-search-hits li {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+/* 一覧の行のページ内の印（#s-<slug>）で飛んだとき、上に貼りつくヘッダーに隠れない */
+.grid-search-item {
+  scroll-margin-top: 7rem;
+}
+
 /* 一覧ページ */
 .grid-stats {
   display: grid;

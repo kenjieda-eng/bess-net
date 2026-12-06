@@ -283,6 +283,11 @@ export function serializeState(s: ListState): string {
   if (s.sort) parts.push(['sort', s.sort]);
   return parts.map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%2C/g, ',')}`).join('&');
 }
+/** 県で絞った一覧の URL（/grid の県のページ・変電所の詳細・変電所の検索の「この県の蓄電所案件」から・2026-12 アクセス議論 §11 案 B）。
+ *  書き方は serializeState と同じ（一覧が開いた後に URL を書き直さない）。47 都道府県の名前でなければ絞らない /projects */
+export function projectsPrefHref(pref: string): string {
+  return PREF_SET.has(pref) ? `/projects?${serializeState({ ...EMPTY_STATE, status: [], mw: [], pref })}` : '/projects';
+}
 
 // ───────────────────────── キーワード・絞り込み・並べ替え ─────────────────────────
 
