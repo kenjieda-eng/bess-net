@@ -97,6 +97,8 @@ export const siteConfig = {
     { label: 'JEPXハブ', href: '/market/jepx' },
     // 週次メモの便（2026-12-06）
     { label: 'JEPX 週次マーケットメモ', href: '/market/weekly' },
+    // 月報の便（2026-12-07）
+    { label: '蓄電所マーケット月報', href: '/market/monthly' },
     { label: 'マーケットデータ (29 系列)', href: '/dashboard/market' },
     { label: '海外5市場ハブ', href: '/global' },
     { label: '業界トラッカー', href: '/tracker' },

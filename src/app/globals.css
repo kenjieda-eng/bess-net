@@ -4444,6 +4444,13 @@
   color: #0F2D4F;
   margin-top: 12px;
 }
+/* 蓄電所マーケット月報（/market/monthly・月報の便 2026-12-07）: 月の読みものの段落。ほかは週次メモの .mw-* をそのまま使う */
+.mw-note-p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #1f2937;
+  margin: 0 0 10px;
+}
 .mw-issue-nav {
   display: flex;
   flex-wrap: wrap;

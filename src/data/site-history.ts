@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N7",
+    date: "2026-12-07",
+    category: "ページ",
+    title: "蓄電所マーケット月報を公開",
+    summary: "JEPX スポット市場の価格を、月ごとにまとめるページを作りました。9 エリアとシステムプライスの月平均、蓄電池の目線の値差、日平均の高さごとの日数、12 か月の推移を、毎月同じ形で並べます。数字は JEPX の公表値から当サイトが集計し、月ごとに 1 ページずつ残します。",
+    links: [
+      { label: "蓄電所マーケット月報", url: "/market/monthly" },
+    ],
+    ref: "月報の便（reports/market-monthly-2026-12-XX.md）",
+  },
+  {
     id: "N6",
     date: "2026-12-07",
     category: "ページ",

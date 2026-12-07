@@ -21,6 +21,8 @@ import { isLvInvestExplainer } from '@/lib/lv-invest';
 import { isExcludedLink } from '@/lib/links-excluded';
 // JEPX 週次マーケットメモ: 号は prebuild の生成物（src/lib/generated/market-weekly.json）にある週だけを載せる（無い号の URL を載せない）
 import { marketWeeklyLastmod, marketWeeklyWeeks } from '@/lib/market-weekly-data';
+// 蓄電所マーケット月報: 号は prebuild の生成物（src/lib/generated/market-monthly.json）にある月だけを載せる
+import { marketMonthlyLastmod, marketMonthlyMonths } from '@/lib/market-monthly-data';
 import {
   getAllExplainer,
   getAllGlossary,
@@ -479,9 +481,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
+  // 蓄電所マーケット月報（月報の便・2026-12-07）: 入口と号。lastmod は、号が出る日（月が終わった次の日。月の読みものを後から足した号は書いた日）。
+  //   週次メモと同じく、ビルドのたびに変わる日付にしない。号が 1 本も無いときは入口だけ（生成時刻）。
+  const monthlyMonths = marketMonthlyMonths();
+  const marketMonthlyUrls: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/market/monthly`,
+      lastModified: monthlyMonths.length > 0 ? jstMorning(marketMonthlyLastmod(monthlyMonths[0])) : now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    ...monthlyMonths.map((m) => ({
+      url: `${siteConfig.url}/market/monthly/${m}`,
+      lastModified: jstMorning(marketMonthlyLastmod(m)),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+
   return [
     ...staticUrls,
     ...marketWeeklyUrls,
+    ...marketMonthlyUrls,
     ...newsCategoryUrls,
     ...newsYearUrls,
     ...newsUrls,

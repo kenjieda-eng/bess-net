@@ -374,6 +374,10 @@ export function MarketWeeklyRelated() {
     <section className="mw-section">
       <h2 className="mw-h">関連するページ</h2>
       <ul className="mw-related">
+        {/* 月報の便（2026-12-07）: 月ごとのまとめへの入口 */}
+        <li>
+          <Link href="/market/monthly">蓄電所マーケット月報</Link>（月ごとのまとめ）
+        </li>
         <li>
           <Link href="/market/jepx">JEPX スポット価格ハブ</Link>（日ごとの値）
         </li>

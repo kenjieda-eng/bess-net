@@ -38,6 +38,7 @@ export const EXPECTED_GENERATED: ReadonlyArray<{ file: string; writer: string }>
   { file: 'projects-maintenance.json', writer: 'build:projects-maintenance' },
   { file: 'market-weekly.json', writer: 'build:market-weekly' }, // 週次メモの便（2026-12-06）: /market/weekly と号のページ・サイトマップ
   { file: 'jepx-dashboard.json', writer: 'build:jepx-dashboard' }, // 模擬データの置き換えの便（2026-12-07）: /market/jepx の下半分
+  { file: 'market-monthly.json', writer: 'build:market-monthly' }, // 月報の便（2026-12-07）: /market/monthly と号のページ・サイトマップ
 ];
 
 function mark(): void {
