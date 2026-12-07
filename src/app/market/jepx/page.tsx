@@ -4,7 +4,10 @@
  * 設計 (CLAUDE.md §0 鉄則完全準拠):
  *   - 鉄則 #2: SSR 外部 API 0
  *       実データは src/data/eic/*.json (build 時 precompute) を import
- *       既存ダッシュボードは src/data/jepx-history (静的) を使用
+ *       下半分（直近 30 日の動きと、値差の試算）は、prebuild の生成物 src/lib/generated/jepx-dashboard.json
+ *       （scripts/precompute-jepx-dashboard.ts が JEPX の日次 50 系列から作る）を読む。
+ *       ★2026-12-07（模擬データの置き換えの便）: それまでは src/data/jepx-history の作りものの数字で動いていた。
+ *         本物の日次の値に替えた。模擬データをページに戻さない（scripts/verify-jepx-dashboard.ts が確かめる）。
  *   - 鉄則 #3: 単一 URL
  *   - 鉄則 #4: ピーク負荷 0 req/分
  */
@@ -16,11 +19,11 @@ import SiteFooter from '@/components/SiteFooter';
 import JEPXDashboard from '@/components/JEPXDashboard';
 import JepxRealData from '@/components/JepxRealData';
 import { siteConfig } from '@/lib/site-config';
-import { DAILY_DATA, MONTHLY_DATA, AREAS } from '@/data/jepx-history';
+// 模擬データの置き換えの便（2026-12-07）: 下半分のデータは prebuild の生成物（build:jepx-dashboard）
+import dashGenerated from '@/lib/generated/jepx-dashboard.json';
+import type { JepxDashData } from '@/lib/jepx-dashboard';
 import { getIndicatorsByIdPrefix, getSeriesMany } from '@/lib/eic-data';
 import { EIC_DATA_DISCLAIMER } from '@/lib/cite-helpers';
-// Lc-2: JEPX の実在するページ名（資料名の僭称を避ける）
-import { JEPX_SPOT_PAGE_NAME } from '@/lib/eic-license';
 // Ck-1a ■2-12: 実行日（JST）をここで 1 回だけ決めて表示部品へ渡す
 import { todayJst } from '@/lib/eic-date';
 
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/market/jepx' },
   openGraph: {
     title: 'JEPX スポット価格ハブ（日次10系列 × ヒートマップ）｜蓄電池アービトラージ',
-    description: 'JEPX 10 系列 日次 + 既存 30分単位デモ + アービトラージ計算機',
+    description: 'JEPX 10 系列の日次の値・エリア × 日のヒートマップ・値差の試算',
     type: 'website',
     images: ['/og-image.png'],
   },
@@ -50,6 +53,8 @@ export default async function JEPXHubPage() {
   const series = await getSeriesMany(indicators.map((ind) => ind.id));
   const runDate = todayJst();
   const latestUpdate = series[0]?.meta.updated_at?.slice(0, 10) ?? runDate;
+  // 下半分のデータ（直近 30 日・そろった直近 12 か月）。ビルドのときに作った小さな生成物
+  const dash = dashGenerated as unknown as JepxDashData;
 
   // JSON-LD Dataset (EIC Data 経由の実データを明示)
   const datasetJsonLd = {
@@ -87,7 +92,7 @@ export default async function JEPXHubPage() {
     name: 'JEPX アービトラージ計算機',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
-    description: '過去 30日の JEPX スポット価格から蓄電池アービトラージ粗利益を試算',
+    description: '直近 30 日の JEPX スポット価格（日ごとの高い 8 コマ・安い 8 コマの平均）から、蓄電池の売りと買いの差額を試算（上限の目安）',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
     url: 'https://bess-net.jp/market/jepx',
   };
@@ -132,20 +137,15 @@ export default async function JEPXHubPage() {
           {/* 実データセクション (EIC Data) */}
           <JepxRealData series={series} runDate={runDate} />
 
-          {/* 既存ダッシュボード (30分単位デモ、アービトラージ計算機) — 既存維持 (改善対象外) */}
+          {/* 模擬データの置き換えの便（2026-12-07）: 作りものの数字（30 分単位の見本）をやめ、本物の日次の値に替えた */}
           <section style={{ marginTop: 40, marginBottom: 16 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>🔬 30 分単位デモ + アービトラージ計算機</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>直近 30 日の動きと、値差の試算</h2>
             <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 0, marginBottom: 16, lineHeight: 1.7 }}>
-              ※ 以下は <strong>30 分単位の構造に基づくデモデータ</strong>です (実データは上の表、現在 JEPX の 30 分単位データは EIC Data でも整備中)。
-              ヒートマップとアービトラージ計算機の UX 確認用にお使いください。実値は上の表または{' '}
-              <a href="https://www.jepx.jp/" target="_blank" rel="noopener noreferrer">JEPX 公式サイト</a>
-              {/* ★Lc-2: Lc-1 で書いた「スポット市場取引結果」は JEPX に存在しない名称だった
-                  （2026-09-20 実測: spot ページの <title> は「スポット市場 | 市場情報 | 電力取引 | JEPX」、
-                   サイト内に「取引結果」の語は 0 件）。実在するページ名に是正する。 */}
-              {`（出典: JEPX「${JEPX_SPOT_PAGE_NAME}」）を参照。`}
+              上の表と同じ JEPX の公表値から、直近 30 日ぶんの日ごとの値（日平均・高い 8 コマの平均・安い 8 コマの平均・値差）と、月ごとの平均を並べます。
+              「値差の試算」は、容量と往復効率を入れて、その日の高い時間と安い時間の売りと買いの差額を計算します（上限の目安で、実際の収益ではありません）。
             </p>
           </section>
-          <JEPXDashboard />
+          <JEPXDashboard data={dash} />
 
           <section style={{ marginTop: 32, padding: 16, background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 6 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連</h2>

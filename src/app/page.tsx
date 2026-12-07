@@ -58,7 +58,8 @@ const moreFeatures = [
   { href: '/tools/capacity-market-bid', title: '容量市場応札試算', desc: `9エリア × 対象実需給年度 ${CMN.firstFy}〜${CMN.lastFy}。出典: OCCTO 約定結果（実データ連携）。`, tag: 'ツール' },
   // Ck2h §3: 件数を焼き込まない（旧「50+社 … 35関係」・#121）。/map/industry-chaos の metadata と同じ PLAYERS.length / RELATIONS.length
   { href: '/map/industry-chaos', title: '業界カオスマップ', desc: `${PLAYERS.length}社 × 11カテゴリ + ${RELATIONS.length}関係。Matrix + Force graph。`, tag: 'ハブ' },
-  { href: '/market/jepx', title: 'JEPX ハブ', desc: '9エリア × 30日 × 30分。ヒートマップ + アービ計算機。', tag: 'ハブ' },
+  // 模擬データの置き換えの便（2026-12-07）: 旧「9エリア × 30日 × 30分」は作りものの数字の説明だった
+  { href: '/market/jepx', title: 'JEPX ハブ', desc: '9 エリアの日次の値。ヒートマップと値差の試算。', tag: 'ハブ' },
   { href: '/global', title: '海外5市場ハブ', desc: '米国/EU/中国/インド/豪州 比較マトリクス。', tag: 'ハブ' },
   { href: '/tracker', title: '業界トラッカー (4軸)', desc: '補助金/系統/事業者/案件 の更新タイムライン。', tag: 'ハブ' },
 ];

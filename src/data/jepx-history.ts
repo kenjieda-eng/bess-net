@@ -1,4 +1,10 @@
 /**
+ * ★2026-12-07（模擬データの置き換えの便）: このファイルは、画面からはもう読んでいない。
+ *   /market/jepx の下半分は、本物の日次の値（src/lib/jepx-dashboard.ts・src/lib/generated/jepx-dashboard.json）に替えた。
+ *   ファイルは消さずに残す。src/app と src/components から import しない（scripts/verify-jepx-dashboard.ts が確かめる）。
+ */
+
+/**
  * JEPX スポット価格 履歴データ (モック版)
  *
  * 注: 本データは JEPX 公表値をベースに編集部が作成したモックデータです。
