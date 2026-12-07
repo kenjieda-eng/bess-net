@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N6",
+    date: "2026-12-07",
+    category: "ページ",
+    title: "JEPX 週次マーケットメモを公開",
+    summary: "JEPX スポット市場の価格を、月曜から日曜の受渡分ごとにまとめるページを作りました。9 エリアとシステムプライスの平均と、蓄電池の目線の値差（1 日の中の高い時間と安い時間の価格の差）を、毎週同じ形で並べます。数字は JEPX の公表値から当サイトが集計し、週ごとに 1 ページずつ残します。",
+    links: [
+      { label: "JEPX 週次マーケットメモ", url: "/market/weekly" },
+    ],
+    ref: "週次メモの便（reports/market-weekly-2026-12-XX.md）",
+  },
+  {
     id: "N5",
     date: "2026-11-21",
     category: "データベース",

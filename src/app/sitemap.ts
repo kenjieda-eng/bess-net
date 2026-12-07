@@ -19,6 +19,8 @@ import { isExcludedOperator } from '@/lib/operators-excluded';
 import { POLICY_DETAIL_SLUGS } from '@/lib/policy-utils';
 import { isLvInvestExplainer } from '@/lib/lv-invest';
 import { isExcludedLink } from '@/lib/links-excluded';
+// JEPX 週次マーケットメモ: 号は prebuild の生成物（src/lib/generated/market-weekly.json）にある週だけを載せる（無い号の URL を載せない）
+import { marketWeeklyLastmod, marketWeeklyWeeks } from '@/lib/market-weekly-data';
 import {
   getAllExplainer,
   getAllGlossary,
@@ -457,8 +459,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // JEPX 週次マーケットメモ（週次メモの便・2026-12-06）: 入口と号。lastmod は、その週の日曜（見どころを後から足した号は書いた日）。
+  //   ビルドのたびに変わる日付にしない（中身が同じなのに毎日「更新」と言わない）。号が 1 本も無いときは入口だけ（生成時刻）。
+  //   時刻は JST の朝 9 時（＝UTC の 0 時。XML に出る日付が JST の日付と同じになる。号が出るのは日曜の朝の再ビルド）。
+  const weeklyWeeks = marketWeeklyWeeks();
+  const jstMorning = (ymd: string) => new Date(`${ymd}T09:00:00+09:00`);
+  const marketWeeklyUrls: MetadataRoute.Sitemap = [
+    {
+      url: `${siteConfig.url}/market/weekly`,
+      lastModified: weeklyWeeks.length > 0 ? jstMorning(marketWeeklyLastmod(weeklyWeeks[0])) : now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    ...weeklyWeeks.map((m) => ({
+      url: `${siteConfig.url}/market/weekly/${m}`,
+      lastModified: jstMorning(marketWeeklyLastmod(m)),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+
   return [
     ...staticUrls,
+    ...marketWeeklyUrls,
     ...newsCategoryUrls,
     ...newsYearUrls,
     ...newsUrls,

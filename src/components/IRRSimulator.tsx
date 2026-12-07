@@ -1407,7 +1407,7 @@ export default function IRRSimulator({
             : kW 価値の取引市場 (年契約、容量提供で対価)
           </li>
           <li>
-            <Link href="/glossary/jepx" style={{ color: 'var(--color-accent, #0066cc)' }}>
+            <Link href="/glossary/japan-electric-power-exchange" style={{ color: 'var(--color-accent, #0066cc)' }}>
               JEPX (卸電力市場)
             </Link>
             : スポット価格アービトラージの市場

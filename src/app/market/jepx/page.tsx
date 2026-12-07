@@ -122,6 +122,13 @@ export default async function JEPXHubPage() {
             当サイト独自のスポット価格ハブ、無料公開・登録不要。
           </p>
 
+          {/* 週次メモの便（2026-12-06）: 週ごとのまとめへの入口 */}
+          <p style={{ fontSize: 15, marginTop: 0, marginBottom: 16, lineHeight: 1.7 }}>
+            週ごとのまとめ（エリア別の平均と、蓄電池の目線の値差）は{' '}
+            <Link href="/market/weekly" style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}>JEPX 週次マーケットメモ</Link>
+            {' '}へ。
+          </p>
+
           {/* 実データセクション (EIC Data) */}
           <JepxRealData series={series} runDate={runDate} />
 
@@ -143,10 +150,14 @@ export default async function JEPXHubPage() {
           <section style={{ marginTop: 32, padding: 16, background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 6 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連</h2>
             <ul style={{ fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
+              {/* 週次メモの便（2026-12-06）: 週ごとのまとめへの入口 */}
+              <li><Link href="/market/weekly">JEPX 週次マーケットメモ（週ごとのエリア別の平均と値差）</Link></li>
               <li><Link href="/tools/irr-simulator">蓄電池 IRR シミュレーター</Link></li>
               <li><Link href="/tools/capacity-market-bid">容量市場応札試算 (OCCTO実データ連携)</Link></li>
-              <li><Link href="/explainer/spot-market">解説: スポット市場とは</Link></li>
-              <li><Link href="/glossary/jepx">用語集: JEPX</Link></li>
+              {/* 週次メモの便（2026-12-06）: 下の 2 本は 404 だった（/explainer/spot-market・/glossary/jepx。2026-12-06 22:36 に本番で確認）。実在するページへ */}
+              <li><Link href="/explainer/jepx-arbitrage">解説: JEPXと蓄電池：アービトラージで稼ぐ仕組み</Link></li>
+              <li><Link href="/glossary/spot-market">用語集: スポット市場</Link></li>
+              <li><Link href="/glossary/japan-electric-power-exchange">用語集: JEPX</Link></li>
               <li>
                 制度の仕組み（EIC Data 教材）:{' '}
                 <a href="https://data.eic-jp.org/insight/how-to-read-area-prices?utm_source=bess-net&utm_medium=referral&utm_campaign=edu_cluster" target="_blank" rel="noopener noreferrer">

@@ -36,6 +36,7 @@ export const EXPECTED_GENERATED: ReadonlyArray<{ file: string; writer: string }>
   { file: 'projects-pref-count.json', writer: 'build:projects-pref-count' },
   { file: 'projects-listed-count.json', writer: 'build:projects-pref-count' }, // 蓄電所一覧便（2026-11-21）: トップの「蓄電所一覧 N件」
   { file: 'projects-maintenance.json', writer: 'build:projects-maintenance' },
+  { file: 'market-weekly.json', writer: 'build:market-weekly' }, // 週次メモの便（2026-12-06）: /market/weekly と号のページ・サイトマップ
 ];
 
 function mark(): void {

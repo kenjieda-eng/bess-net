@@ -95,6 +95,8 @@ export const siteConfig = {
     { label: '業界分析ハブ', href: '/industry' },
     { label: '業界カオスマップ', href: '/map/industry-chaos' },
     { label: 'JEPXハブ', href: '/market/jepx' },
+    // 週次メモの便（2026-12-06）
+    { label: 'JEPX 週次マーケットメモ', href: '/market/weekly' },
     { label: 'マーケットデータ (29 系列)', href: '/dashboard/market' },
     { label: '海外5市場ハブ', href: '/global' },
     { label: '業界トラッカー', href: '/tracker' },

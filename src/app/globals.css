@@ -4241,3 +4241,254 @@
     color: var(--color-muted);
   }
 }
+
+/* ===== JEPX 週次マーケットメモ（/market/weekly・週次メモの便 2026-12-06） ===== */
+.mw-page-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #374151;
+  margin: 0 0 24px;
+}
+.mw-issue-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F2D4F;
+  margin: 0 0 14px;
+}
+.mw-issue-permalink {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.mw-issue-permalink a,
+.mw-table a,
+.mw-reading a,
+.mw-related a,
+.mw-back-list a,
+.mw-source a,
+.mw-small a {
+  color: #1E5BA8;
+  text-decoration: underline;
+}
+.mw-summary {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  background: #f0f7ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+.mw-summary-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F2D4F;
+}
+.mw-summary-list {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #1f2937;
+}
+.mw-summary-list li + li {
+  margin-top: 6px;
+}
+.mw-summary-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+.mw-section {
+  margin: 28px 0;
+}
+.mw-h {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0F2D4F;
+  border-left: 3px solid #1E5BA8;
+  padding-left: 12px;
+  margin: 0 0 12px;
+}
+.mw-lead {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 0 0 10px;
+}
+.mw-small {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 8px 0 0;
+}
+.mw-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+.mw-table th,
+.mw-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.mw-table thead th {
+  background: #f9fafb;
+  font-weight: 700;
+  color: #0F2D4F;
+}
+/* 長い見出しだけ折り返す（列を広げすぎない） */
+.mw-table thead th.mw-wrap {
+  white-space: normal;
+  min-width: 7em;
+}
+.mw-table tbody th {
+  font-weight: 600;
+  color: #1f2937;
+}
+/* 広い画面では「システムプライス」を 1 行で出す（<wbr> の折り返しは狭い画面だけ） */
+.mw-table tbody th wbr {
+  display: none;
+}
+.mw-table th.num,
+.mw-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mw-table .mw-strong {
+  font-weight: 700;
+  color: #0F2D4F;
+}
+.mw-table tr.mw-row-system th,
+.mw-table tr.mw-row-system td {
+  background: #f8fafc;
+}
+.mw-table thead th[aria-hidden='true'] {
+  min-width: 0;
+  padding: 0;
+}
+.mw-days {
+  font-size: 13px;
+  font-weight: 400;
+  color: #6b7280;
+}
+.mw-bar-cell {
+  width: 110px;
+  padding-left: 0 !important;
+}
+.mw-bar-track {
+  display: block;
+  width: 100px;
+  height: 8px;
+  background: #eef2f7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mw-bar {
+  display: block;
+  height: 100%;
+  background: #1E5BA8;
+  border-radius: 4px;
+}
+.mw-note-list,
+.mw-reading,
+.mw-related,
+.mw-back-list {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #1f2937;
+}
+.mw-reading li + li,
+.mw-note-list li + li {
+  margin-top: 4px;
+}
+.mw-back-meta {
+  margin-left: 12px;
+  font-size: 14px;
+  color: #6b7280;
+}
+.mw-source {
+  background: #f9fafb;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+.mw-source-line {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #374151;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.mw-source-line:last-child {
+  margin-bottom: 0;
+}
+.mw-issue-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 24px 0;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+.mw-issue-nav-link {
+  color: #1E5BA8;
+  text-decoration: underline;
+}
+.mw-empty {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 0 0 24px;
+}
+@media (max-width: 640px) {
+  .mw-table {
+    font-size: 14px;
+  }
+  .mw-table th,
+  .mw-table td {
+    padding: 8px 9px;
+  }
+  /* 狭い画面では、行の見出し（エリアの名前）は <wbr> の所でだけ折れる（「北海／道」のように字の間では折らない） */
+  .mw-table tbody th {
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .mw-table tbody th.mw-nowrap {
+    white-space: nowrap;
+  }
+  .mw-table tbody th wbr {
+    display: inline;
+  }
+  /* 狭い画面では棒の列を出さない（数字の列を先に見せる） */
+  .mw-table .mw-bar-cell,
+  .mw-table thead th[aria-hidden='true'] {
+    display: none;
+  }
+  .mw-table thead th.mw-wrap {
+    min-width: 8em;
+  }
+  .mw-back-meta {
+    display: block;
+    margin-left: 0;
+  }
+}
