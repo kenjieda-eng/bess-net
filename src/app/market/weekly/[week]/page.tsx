@@ -123,7 +123,7 @@ export default function MarketWeeklyIssuePage({ params }: { params: { week: stri
           </nav>
 
           <MarketWeeklyReading />
-          <MarketWeeklySource noticeLines={MARKET_WEEKLY.notice_lines} runDate={MARKET_WEEKLY.run_date} />
+          <MarketWeeklySource noticeLines={MARKET_WEEKLY.notice_lines} weatherNoticeLines={MARKET_WEEKLY.weather_notice_lines ?? []} runDate={MARKET_WEEKLY.run_date} />
           <MarketWeeklyRelated />
         </div>
       </main>

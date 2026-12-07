@@ -8,7 +8,9 @@
 import Link from 'next/link';
 import {
   WEEKLY_LOW_THRESHOLD,
+  fmt1,
   fmt2,
+  fmtSigned1,
   fmtSigned2,
   mdLabel,
   ymdLabel,
@@ -42,6 +44,7 @@ function Bar({ value, max }: { value: number | null; max: number }) {
 export function MarketWeeklyIssue({ issue, level, issueWeeks }: { issue: MarketWeeklyIssueData; level: 2 | 3; issueWeeks: readonly string[] }) {
   const H = level === 2 ? 'h2' : 'h3';
   const w = issue.report;
+  const weather = issue.weather ?? null;
   const maxTop8 = Math.max(0, ...w.rows.map((r) => r.top8 ?? 0));
   const maxTrend = Math.max(0, ...w.trend.map((t) => t.spotSystem));
   // 狭い画面では「システム／プライス」で折れてよい（<wbr>）
@@ -227,6 +230,66 @@ export function MarketWeeklyIssue({ issue, level, issueWeeks }: { issue: MarketW
           </table>
         </div>
       </section>
+
+      {/* 週次メモに気温と日照時間を足す便（2026-12-07）: 数字を横に並べるだけ。価格の理由としては書かない（チーム議論 12/6 論点 2） */}
+      <section className="mw-section">
+        <H className="mw-h">参考: この週の気温と日照時間</H>
+        {weather ? (
+          <>
+            <p className="mw-lead">
+              エリアごとの代表の観測点（気象庁の気象官署）の値です。気温は日平均気温の週の平均、日照時間は週の合計。電気の需要や太陽光の発電量と関わりのある数字として並べています。
+              <strong>価格が動いた理由を示すものではありません。</strong>
+            </p>
+            <div className="mw-table-wrap">
+              <table className="mw-table">
+                <thead>
+                  <tr>
+                    <th scope="col">エリア（観測点）</th>
+                    <th scope="col" className="num">
+                      平均気温（℃）
+                    </th>
+                    <th scope="col" className="num">
+                      前の週との差
+                    </th>
+                    <th scope="col" className="num mw-wrap">
+                      52 週前の同じ週
+                    </th>
+                    <th scope="col" className="num mw-wrap">
+                      日照時間の合計（時間）
+                    </th>
+                    <th scope="col" className="num">
+                      前の週との差
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {weather.rows.map((r) => (
+                    <tr key={r.area}>
+                      <th scope="row">
+                        {r.label}
+                        {/* 東京は、エリアの名前と観測点の名前が同じなので、かっこを付けない */}
+                        {r.station !== r.label ? (
+                          <>
+                            <wbr />
+                            （{r.station}）
+                          </>
+                        ) : null}
+                      </th>
+                      <td className="num mw-strong">{fmt1(r.temp)}</td>
+                      <td className="num">{fmtSigned1(r.tempDiff)}</td>
+                      <td className="num">{fmt1(r.tempYearAgo)}</td>
+                      <td className="num mw-strong">{fmt1(r.sun)}</td>
+                      <td className="num">{fmtSigned1(r.sunDiff)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <p className="mw-lead">気温と日照時間は、気象庁の値が 9 か所とも 7 日ぶんそろってから載せます（号が出た 2 日ほど後）。</p>
+        )}
+      </section>
     </div>
   );
 }
@@ -261,8 +324,11 @@ export function MarketWeeklyReading() {
   );
 }
 
-/** 出所とデータ（JEPX の利用条件: 出所の明示と、加工した旨。license_notice は逐語・リンクは JEPX のトップだけ） */
-export function MarketWeeklySource({ noticeLines, runDate }: { noticeLines: readonly string[]; runDate: string }) {
+/**
+ * 出所とデータ（JEPX の利用条件: 出所の明示と、加工した旨。license_notice は逐語・リンクは JEPX のトップだけ）。
+ * weatherNoticeLines は、気温と日照時間を載せた号があるときだけ入る（気象庁の license_notice の逐語の行）。
+ */
+export function MarketWeeklySource({ noticeLines, weatherNoticeLines, runDate }: { noticeLines: readonly string[]; weatherNoticeLines: readonly string[]; runDate: string }) {
   return (
     <section className="mw-section mw-source">
       <h2 className="mw-h">出所とデータ</h2>
@@ -282,6 +348,19 @@ export function MarketWeeklySource({ noticeLines, runDate }: { noticeLines: read
         </a>
         で公表されています。
       </p>
+      {weatherNoticeLines.length > 0 ? (
+        <>
+          <p className="mw-source-line mw-source-sub">気温と日照時間</p>
+          {weatherNoticeLines.map((line) => (
+            <p key={line} className="mw-source-line">
+              {line}
+            </p>
+          ))}
+          <p className="mw-source-line">
+            観測点は、エリアごとに 1 か所（札幌・仙台・東京・名古屋・金沢・大阪・広島・高松・福岡）。気温の週の平均と日照時間の週の合計は、当サイトが日ごとの値から計算したもので、気象庁が作成したものではありません。データは EIC Data から読み込んでいます。
+          </p>
+        </>
+      ) : null}
       <p className="mw-source-line">
         集計した日: {ymdLabel(runDate)}。数字はサイトを作り直すたびに計算し直します。もとの公表値が後から直された場合は、号の数字も変わります。
       </p>

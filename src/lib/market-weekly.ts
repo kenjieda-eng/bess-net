@@ -401,6 +401,176 @@ export function weekNumberSet(w: WeekReport): Set<string> {
   return set;
 }
 
+// ─── 参考: その週の気温と日照時間（気象庁・週次メモに気温と日照時間を足す便 2026-12-07） ───────────────────
+
+/**
+ * 9 エリアの代表の観測点（EIC Data のカタログの jma-* 系列が使っている気象官署）。
+ * ★名前は、生成のとき（scripts/precompute-market-weekly.ts）にカタログの系列の名前と照らす。違ったら天気は載せない。
+ */
+export const WEEKLY_WEATHER_AREAS = ['hokkaido', 'tohoku', 'tokyo', 'chubu', 'hokuriku', 'kansai', 'chugoku', 'shikoku', 'kyushu'] as const;
+export type WeeklyWeatherAreaKey = (typeof WEEKLY_WEATHER_AREAS)[number];
+export const WEEKLY_WEATHER_STATION: Record<WeeklyWeatherAreaKey, string> = {
+  hokkaido: '札幌',
+  tohoku: '仙台',
+  tokyo: '東京',
+  chubu: '名古屋',
+  hokuriku: '金沢',
+  kansai: '大阪',
+  chugoku: '広島',
+  shikoku: '高松',
+  kyushu: '福岡',
+};
+
+/** 使う系列の id の頭（後ろにエリアが付く）: 日平均気温（℃）と日照時間（時間） */
+export const WEEKLY_WEATHER_PREFIX = { temp: 'jma-temp-avg-', sun: 'jma-sunshine-' } as const;
+export type WeeklyWeatherMetric = keyof typeof WEEKLY_WEATHER_PREFIX;
+
+export function weeklyWeatherSeriesIds(): string[] {
+  const out: string[] = [];
+  for (const m of Object.keys(WEEKLY_WEATHER_PREFIX) as WeeklyWeatherMetric[]) {
+    for (const a of WEEKLY_WEATHER_AREAS) out.push(`${WEEKLY_WEATHER_PREFIX[m]}${a}`);
+  }
+  return out;
+}
+
+export type WeatherDaily = Record<WeeklyWeatherMetric, Record<WeeklyWeatherAreaKey, DailyMap>>;
+
+/** 系列の配列を、指標 → エリア → 日付 → 値 の形にする（null と数でない値は入れない） */
+export function toWeatherDaily(series: SeriesLike[]): WeatherDaily {
+  const empty = (): Record<WeeklyWeatherAreaKey, DailyMap> => {
+    const o = {} as Record<WeeklyWeatherAreaKey, DailyMap>;
+    for (const a of WEEKLY_WEATHER_AREAS) o[a] = {};
+    return o;
+  };
+  const out: WeatherDaily = { temp: empty(), sun: empty() };
+  for (const s of series) {
+    for (const m of Object.keys(WEEKLY_WEATHER_PREFIX) as WeeklyWeatherMetric[]) {
+      const prefix = WEEKLY_WEATHER_PREFIX[m];
+      if (!s.id.startsWith(prefix)) continue;
+      const area = s.id.slice(prefix.length) as WeeklyWeatherAreaKey;
+      if (!(WEEKLY_WEATHER_AREAS as readonly string[]).includes(area)) continue;
+      for (const p of s.points) {
+        if (typeof p.value === 'number' && Number.isFinite(p.value) && /^\d{4}-\d{2}-\d{2}$/.test(p.date)) out[m][area][p.date] = p.value;
+      }
+    }
+  }
+  return out;
+}
+
+export type WeatherSeriesLike = SeriesLike & { meta?: { name?: string; license_notice?: string } };
+
+/**
+ * 天気の 18 系列が使えるかを見る。使えない理由を返す（空の配列なら使える）。
+ * 生成（precompute-market-weekly）と検査（verify-market-weekly）が同じ判定を通す。
+ *   - 18 本そろっている・どれも点がある
+ *   - 気温の系列の名前が「<観測点> 日平均気温」の形で、観測点が WEEKLY_WEATHER_STATION と同じ（観測点が替わったのに古い名前で出さない）
+ *   - license_notice が 1 通りで、空でない（出所の行を逐語で出すため）
+ */
+export function weatherSeriesProblems(series: readonly WeatherSeriesLike[]): string[] {
+  const problems: string[] = [];
+  const byId = new Map(series.map((s) => [s.id, s]));
+  for (const id of weeklyWeatherSeriesIds()) {
+    const s = byId.get(id);
+    if (!s || !Array.isArray(s.points) || s.points.length === 0) problems.push(`${id}: 系列が無いか、空`);
+  }
+  for (const a of WEEKLY_WEATHER_AREAS) {
+    const name = byId.get(`${WEEKLY_WEATHER_PREFIX.temp}${a}`)?.meta?.name ?? '';
+    if (!name.startsWith(`${WEEKLY_WEATHER_STATION[a]} `)) problems.push(`${a}: 観測点の名前がカタログ（「${name}」）と違う（こちらは「${WEEKLY_WEATHER_STATION[a]}」）`);
+  }
+  const notices = new Set(series.filter((s) => weeklyWeatherSeriesIds().includes(s.id)).map((s) => (s.meta?.license_notice ?? '').trim()));
+  if (notices.size !== 1 || notices.has('')) problems.push(`license_notice が ${notices.size} 通り、または空`);
+  return problems;
+}
+
+/** 小数 1 桁に丸める（気温と日照時間は、もとの値が 0.1 きざみ） */
+export function round1(n: number): number {
+  return Math.round((n + Number.EPSILON) * 10) / 10;
+}
+
+export type WeekWeatherRow = {
+  area: WeeklyWeatherAreaKey;
+  /** エリアの名前（'北海道' など） */
+  label: string;
+  /** 観測点（'札幌' など） */
+  station: string;
+  /** 日平均気温の週平均（℃） */
+  temp: number;
+  tempPrev: number | null;
+  /** 前の週との差（1 桁の値どうしで引く） */
+  tempDiff: number | null;
+  /** 52 週前の同じ週 */
+  tempYearAgo: number | null;
+  /** 日照時間の週の合計（時間） */
+  sun: number;
+  sunPrev: number | null;
+  sunDiff: number | null;
+};
+export type WeekWeather = { rows: WeekWeatherRow[] };
+
+/** その週の 7 日がそろっていれば、[平均, 合計]。1 日でも欠けたら null */
+function weekStat(map: DailyMap, monday: string): { mean: number; sum: number } | null {
+  let sum = 0;
+  for (const d of weekDays(monday)) {
+    const v = map[d];
+    if (typeof v !== 'number') return null;
+    sum += v;
+  }
+  return { mean: sum / 7, sum };
+}
+
+/**
+ * その週の気温と日照時間。9 か所とも、気温も日照時間も 7 日そろった週だけ返す（1 つでも欠ければ null＝載せない）。
+ * 前の週・52 週前は、そろっていなければその欄だけ null。
+ */
+export function buildWeekWeather(w: WeatherDaily, monday: string): WeekWeather | null {
+  const rows: WeekWeatherRow[] = [];
+  for (const a of WEEKLY_WEATHER_AREAS) {
+    const t = weekStat(w.temp[a], monday);
+    const s = weekStat(w.sun[a], monday);
+    if (!t || !s) return null;
+    const tPrev = weekStat(w.temp[a], addDays(monday, -7));
+    const tYear = weekStat(w.temp[a], addDays(monday, -364));
+    const sPrev = weekStat(w.sun[a], addDays(monday, -7));
+    const temp = round1(t.mean);
+    const sun = round1(s.sum);
+    const tempPrev = tPrev ? round1(tPrev.mean) : null;
+    const sunPrev = sPrev ? round1(sPrev.sum) : null;
+    rows.push({
+      area: a,
+      label: WEEKLY_AREA_LABEL[a],
+      station: WEEKLY_WEATHER_STATION[a],
+      temp,
+      tempPrev,
+      tempDiff: tempPrev === null ? null : round1(temp - tempPrev),
+      tempYearAgo: tYear ? round1(tYear.mean) : null,
+      sun,
+      sunPrev,
+      sunDiff: sunPrev === null ? null : round1(sun - sunPrev),
+    });
+  }
+  return { rows };
+}
+
+export function fmt1(n: number | null): string {
+  if (n === null) return '—';
+  return `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(1)}`;
+}
+export function fmtSigned1(n: number | null): string {
+  if (n === null) return '—';
+  if (n === 0) return '±0.0';
+  return `${n > 0 ? '+' : '−'}${Math.abs(n).toFixed(1)}`;
+}
+
+/** 天気の表に出ている小数 1 桁の数の全部（見どころの数字の照合に使う） */
+export function weekWeatherNumberSet(w: WeekWeather | null): Set<string> {
+  const set = new Set<string>();
+  if (!w) return set;
+  for (const r of w.rows) {
+    for (const n of [r.temp, r.tempPrev, r.tempDiff, r.tempYearAgo, r.sun, r.sunPrev, r.sunDiff]) if (n !== null) set.add(Math.abs(n).toFixed(1));
+  }
+  return set;
+}
+
 // ─── 見どころ（人が書く短い文。src/data/market-weekly-notes.json） ─────────────────────────────
 
 export type WeeklyNote = {
@@ -423,6 +593,8 @@ export type MarketWeeklyIssueData = {
   sentences: string[];
   /** 見どころ（無い週は null） */
   note: WeeklyNote | null;
+  /** 参考: その週の気温と日照時間（気象庁の値が 9 か所とも 7 日そろうまでは null） */
+  weather: WeekWeather | null;
 };
 
 export type MarketWeeklyFile = {
@@ -430,6 +602,8 @@ export type MarketWeeklyFile = {
   run_date: string;
   /** JEPX の系列の license_notice（逐語の行。要約しない） */
   notice_lines: string[];
+  /** 気象庁の系列の license_notice（逐語の行）。天気を 1 号も載せていないときは空 */
+  weather_notice_lines: string[];
   /** 号の月曜（受渡日）。新しい順 */
   weeks: string[];
   issues: Record<string, MarketWeeklyIssueData>;

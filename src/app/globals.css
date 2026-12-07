@@ -4439,6 +4439,11 @@
 .mw-source-line:last-child {
   margin-bottom: 0;
 }
+.mw-source-sub {
+  font-weight: 700;
+  color: #0F2D4F;
+  margin-top: 12px;
+}
 .mw-issue-nav {
   display: flex;
   flex-wrap: wrap;
