@@ -242,6 +242,9 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'tekoma-kyushu-2sites-cod-tokyogas-2026-12': '連系',                            // Tekoma 九州 2 件 商業運転開始（kuradashi-gero-namegawa-start-2026-11 に合わせる）
   'nc-ikeda-ibigawa-juden-2026-12': '連系',                                       // NC池田町八幡・NC揖斐川町谷汲名札 受電開始（日本蓄電池 2 本＋リミックスポイントを統合・nc-izumo-aisho-juden-2026-11 に合わせる）
   'hexa-bibai-kumamoto-pf-aurora-2026-12': '投資',                                // ヘキサ 美唄市・熊本市 プロジェクト・ファイナンスの初回融資（オーロラの経済性分析支援の発表）
+  // パシフィコの 2 件の記事便（2026-12-08 起草・同社のサイトの 12/1 と 12/4 の発表）— 各件の _category（ユウ原稿）を正とする
+  'pacifico-oita-bess-50mw-chakko-2026-12': '投資',                               // パシフィコ・エナジー 大分市 50MW/200MWh 着工・プロジェクトファイナンス（hexa-bibai-kumamoto-pf-aurora-2026-12 に合わせる）
+  'pacifico-nasushiobara-bess-unten-2026-12': '連系',                             // パシフィコ・エナジー 那須塩原市 下厚崎 商業運転開始（tekoma-kyushu-2sites-cod-tokyogas-2026-12 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
