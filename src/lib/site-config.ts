@@ -128,6 +128,8 @@ export const siteConfig = {
     // サイト情報
     { label: '蓄電所ネットについて', href: '/about' },
     { label: '編集方針', href: '/editorial-policy' },
+    // データと計算方法の便（2026-12-08）
+    { label: 'データと計算方法', href: '/methodology' },
     { label: 'プライバシーポリシー', href: '/privacy' },
     { label: '利用規約', href: '/terms' },
   ],

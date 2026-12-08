@@ -13,6 +13,8 @@ import { MarketWeeklyIssue, MarketWeeklyReading, MarketWeeklyRelated, MarketWeek
 import { MARKET_WEEKLY, marketWeeklyIssue, marketWeeklyWeeks } from '@/lib/market-weekly-data';
 import { fmt2, systemHeadline, weekRangeLabel, type MarketWeeklyIssueData } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
+// データと計算方法の便（2026-12-08）: 引用の書き方の 1 行とコピーのボタン
+import CiteThisPage from '@/components/CiteThisPage';
 
 export const dynamicParams = false;
 
@@ -125,6 +127,7 @@ export default function MarketWeeklyIssuePage({ params }: { params: { week: stri
 
           <MarketWeeklyReading />
           <MarketWeeklySource noticeLines={MARKET_WEEKLY.notice_lines} weatherNoticeLines={MARKET_WEEKLY.weather_notice_lines ?? []} runDate={MARKET_WEEKLY.run_date} />
+          <CiteThisPage siteName={siteConfig.name} title={`JEPX 週次マーケットメモ ${range}`} orgName={siteConfig.organization.name} url={url} runDate={MARKET_WEEKLY.run_date} />
           <MarketWeeklyRelated />
         </div>
       </main>

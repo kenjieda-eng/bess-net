@@ -19,6 +19,8 @@ import SiteFooter from '@/components/SiteFooter';
 import JEPXDashboard from '@/components/JEPXDashboard';
 import JepxRealData from '@/components/JepxRealData';
 import { siteConfig } from '@/lib/site-config';
+// データと計算方法の便（2026-12-08）: 引用の書き方の 1 行とコピーのボタン
+import CiteThisPage from '@/components/CiteThisPage';
 // 模擬データの置き換えの便（2026-12-07）: 下半分のデータは prebuild の生成物（build:jepx-dashboard）
 import dashGenerated from '@/lib/generated/jepx-dashboard.json';
 import type { JepxDashData } from '@/lib/jepx-dashboard';
@@ -148,6 +150,8 @@ export default async function JEPXHubPage() {
             </p>
           </section>
           <JEPXDashboard data={dash} />
+
+          <CiteThisPage siteName={siteConfig.name} title="JEPX スポット価格ハブ" orgName={siteConfig.organization.name} url={`${siteConfig.url}/market/jepx`} runDate={runDate} />
 
           <section style={{ marginTop: 32, padding: 16, background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 6 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連</h2>

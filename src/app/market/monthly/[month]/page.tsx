@@ -14,6 +14,8 @@ import { MARKET_MONTHLY, MARKET_MONTHLY_SITE, marketMonthlyIssue, marketMonthlyM
 import { issueLabel, monthLabel, type MarketMonthlyIssueData } from '@/lib/market-monthly';
 import { fmt2, systemHeadline } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
+// データと計算方法の便（2026-12-08）: 引用の書き方の 1 行とコピーのボタン
+import CiteThisPage from '@/components/CiteThisPage';
 
 export const dynamicParams = false;
 
@@ -128,6 +130,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
 
           <MarketMonthlyReading />
           <MarketMonthlySource noticeLines={MARKET_MONTHLY.notice_lines} runDate={MARKET_MONTHLY.run_date} />
+          <CiteThisPage siteName={siteConfig.name} title={`蓄電所マーケット月報 ${label}`} orgName={siteConfig.organization.name} url={url} runDate={MARKET_MONTHLY.run_date} />
           <MarketMonthlyRelated />
         </div>
       </main>

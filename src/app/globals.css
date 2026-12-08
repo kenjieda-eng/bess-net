@@ -4634,3 +4634,73 @@
   margin-top: 14px;
   margin-bottom: 6px;
 }
+
+/* 引用の書き方（CiteThisPage・データと計算方法の便 2026-12-08）: 週次メモ・月報の号・JEPX スポット価格ハブ */
+.cite-box {
+  margin: 28px 0;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+.cite-h {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F2D4F;
+}
+.cite-line {
+  margin: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0 0;
+}
+.cite-btn {
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #1E5BA8;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.cite-btn:hover {
+  background: #174a8a;
+}
+.cite-msg {
+  font-size: 14px;
+  color: #166534;
+}
+.cite-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+.cite-note a {
+  color: #1E5BA8;
+  text-decoration: underline;
+}
+/* データと計算方法（/methodology）: 引用の例の 1 行 */
+.method-example {
+  padding: 10px 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
