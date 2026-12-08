@@ -4451,6 +4451,59 @@
   color: #1f2937;
   margin: 0 0 10px;
 }
+/* 月報便その2（2026-12-07）: 制度の出来事・補助金の並び（日付＋題名＋出した所）と、表の中の文の欄 */
+.mw-events {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  border-top: 1px solid #e5e7eb;
+}
+.mw-events li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.mw-events-date {
+  flex: 0 0 3.2em;
+  font-weight: 700;
+  color: #0F2D4F;
+  font-variant-numeric: tabular-nums;
+}
+.mw-events-date-wide {
+  flex-basis: 9em;
+}
+.mw-events-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mw-events-body a,
+.mw-cell-text a {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+.mw-events-issuer {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+}
+.mw-table td.mw-cell-text {
+  white-space: normal;
+  min-width: 9em;
+}
+@media (max-width: 640px) {
+  .mw-events li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mw-events-date,
+  .mw-events-date-wide {
+    flex-basis: auto;
+  }
+}
 .mw-issue-nav {
   display: flex;
   flex-wrap: wrap;

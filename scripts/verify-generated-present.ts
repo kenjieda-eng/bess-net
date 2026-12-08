@@ -39,6 +39,7 @@ export const EXPECTED_GENERATED: ReadonlyArray<{ file: string; writer: string }>
   { file: 'market-weekly.json', writer: 'build:market-weekly' }, // 週次メモの便（2026-12-06）: /market/weekly と号のページ・サイトマップ
   { file: 'jepx-dashboard.json', writer: 'build:jepx-dashboard' }, // 模擬データの置き換えの便（2026-12-07）: /market/jepx の下半分
   { file: 'market-monthly.json', writer: 'build:market-monthly' }, // 月報の便（2026-12-07）: /market/monthly と号のページ・サイトマップ
+  { file: 'market-monthly-site.json', writer: 'build:market-monthly-site' }, // 月報便その2（2026-12-07）: 号の「制度・蓄電所・補助金の 1 か月」の節
 ];
 
 function mark(): void {

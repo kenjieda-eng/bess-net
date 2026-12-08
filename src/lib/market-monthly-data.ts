@@ -6,13 +6,21 @@
  * ★ブラウザの部品（'use client'）から import しない。
  */
 import generated from '@/lib/generated/market-monthly.json';
+import siteGenerated from '@/lib/generated/market-monthly-site.json';
 import { monthIssueDay, type MarketMonthlyFile, type MarketMonthlyIssueData } from './market-monthly';
+import type { MarketMonthlySiteFile, MonthSite } from './market-monthly-site';
 
 export const MARKET_MONTHLY = generated as unknown as MarketMonthlyFile;
 
 /** 号がある月（YYYY-MM・新しい順） */
 export function marketMonthlyMonths(): readonly string[] {
   return MARKET_MONTHLY.months;
+}
+
+/** 号の「当サイトの一覧から」の節（月報便その2）。prebuild の build:market-monthly-site が毎ビルド書く */
+export const MARKET_MONTHLY_SITE = siteGenerated as unknown as MarketMonthlySiteFile;
+export function marketMonthlySite(month: string): MonthSite | null {
+  return MARKET_MONTHLY_SITE.months[month] ?? null;
 }
 
 export function marketMonthlyIssue(month: string): MarketMonthlyIssueData | null {

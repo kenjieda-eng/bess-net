@@ -9,8 +9,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySource } from '@/components/MarketMonthly';
-import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths } from '@/lib/market-monthly-data';
+import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySite, MarketMonthlySource } from '@/components/MarketMonthly';
+import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
 import { issueLabel, monthLabel, type MarketMonthlyIssueData } from '@/lib/market-monthly';
 import { fmt2 } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
@@ -54,6 +54,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
   const { month } = params;
   const issue = marketMonthlyIssue(month);
   if (!issue) notFound();
+  const site = marketMonthlySite(month);
 
   const months = marketMonthlyMonths(); // 新しい順
   const idx = months.indexOf(month);
@@ -102,6 +103,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
           </p>
 
           <MarketMonthlyIssue issue={issue} level={2} issueMonths={months} />
+          {site ? <MarketMonthlySite site={site} level={2} /> : null}
 
           <nav className="mw-issue-nav" aria-label="前後の号">
             {older ? (

@@ -9,8 +9,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySource } from '@/components/MarketMonthly';
-import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths } from '@/lib/market-monthly-data';
+import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySite, MarketMonthlySource } from '@/components/MarketMonthly';
+import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
 import { issueLabel, monthLabel } from '@/lib/market-monthly';
 import { fmt2 } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
 export default function MarketMonthlyHubPage() {
   const months = marketMonthlyMonths();
   const latest = latestMonth ? marketMonthlyIssue(latestMonth) : null;
+  const latestSite = latestMonth ? marketMonthlySite(latestMonth) : null;
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -77,6 +78,7 @@ export default function MarketMonthlyHubPage() {
                 </span>
               </h2>
               <MarketMonthlyIssue issue={latest} level={3} issueMonths={months} />
+              {latestSite ? <MarketMonthlySite site={latestSite} level={3} /> : null}
             </>
           ) : (
             <p className="mw-empty">号はまだありません。月の全部の日の値がそろうと、月が終わった次の日に号が出ます。</p>

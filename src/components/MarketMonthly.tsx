@@ -8,6 +8,8 @@
 import Link from 'next/link';
 import { WEEKLY_LOW_THRESHOLD, fmt2, fmtSigned2, ymdLabel } from '@/lib/market-weekly';
 import { mdList, monthLabel, type MarketMonthlyIssueData } from '@/lib/market-monthly';
+import type { MonthSite } from '@/lib/market-monthly-site';
+import { fmtMW, fmtMWh, fmtTotal } from '@/lib/projects-list';
 
 /** 棒の長さ（%）。値が無い・最大が 0 以下のときは 0 */
 function barPct(value: number | null, max: number): number {
@@ -260,6 +262,116 @@ export function MarketMonthlyIssue({ issue, level, issueMonths }: { issue: Marke
   );
 }
 
+/**
+ * 号の「当サイトの一覧から」の節（月報便その2・2026-12-07）: 制度・蓄電所・補助金の 1 か月。
+ * 中身は prebuild の生成物（src/lib/generated/market-monthly-site.json）。ここでは並べるだけ（文を作らない）。
+ */
+export function MarketMonthlySite({ site, level }: { site: MonthSite; level: 2 | 3 }) {
+  const H = level === 2 ? 'h2' : 'h3';
+  const month = monthLabel(site.month);
+  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+  return (
+    <>
+      <section className="mw-section">
+        <H className="mw-h">制度の 1 か月（政策・法制度カレンダーから）</H>
+        <p className="mw-lead">
+          当サイトの<Link href="/policy-calendar">政策・法制度カレンダー</Link>に、{month}の日付で載っている出来事は {site.events.length} 件です。題名から、それぞれの一次の資料を開けます。
+        </p>
+        {site.events.length > 0 ? (
+          <ul className="mw-events">
+            {site.events.map((e) => (
+              <li key={e.slug}>
+                <span className="mw-events-date">{md(e.date)}</span>
+                <span className="mw-events-body">
+                  {e.sourceUrl ? (
+                    <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      {e.title}
+                    </a>
+                  ) : (
+                    e.title
+                  )}
+                  {e.issuer ? <span className="mw-events-issuer">{e.issuer}</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className="mw-section">
+        <H className="mw-h">蓄電所の 1 か月（全国の蓄電所一覧から）</H>
+        <p className="mw-lead">
+          当サイトの<Link href="/projects">全国の蓄電所一覧</Link>で、運転開始が{month}の蓄電所（状態が稼働中のもの）は {site.started.length} 件です
+          {site.startedMwCount > 0 ? `（出力が分かる ${site.startedMwCount} 件の合計 ${fmtTotal(site.startedMw)} MW）` : ''}。
+        </p>
+        {site.started.length > 0 ? (
+          <div className="mw-table-wrap">
+            <table className="mw-table">
+              <thead>
+                <tr>
+                  <th scope="col">運転開始</th>
+                  <th scope="col">蓄電所</th>
+                  <th scope="col">場所</th>
+                  <th scope="col" className="num">
+                    出力
+                  </th>
+                  <th scope="col" className="num">
+                    容量
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {site.started.map((p) => (
+                  <tr key={p.slug}>
+                    <td className="mw-nowrap">{p.cod}</td>
+                    <td className="mw-cell-text">
+                      <Link href={`/projects/${p.slug}`}>{p.name}</Link>
+                      {p.operator ? <span className="mw-events-issuer">{p.operator}</span> : null}
+                    </td>
+                    <td className="mw-cell-text">
+                      {p.prefecture}
+                      {p.city}
+                    </td>
+                    <td className="num">{fmtMW(p.outputMw)}</td>
+                    <td className="num">{fmtMWh(p.capacityMwh)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+        <p className="mw-small">
+          この月に一覧に加えた蓄電所は {site.added.total} 件
+          {site.added.byStatus.length > 0 ? `（${site.added.byStatus.map((b) => `${b.status} ${b.count} 件`).join('・')}）` : ''}。加えた日と直した日は<Link href="/tracker/pf">追加・更新の履歴</Link>にあります。
+          一覧は、当サイトが一次の発表で確かめて載せたものだけで、国内の全部ではありません。運転開始が「年度」や「年」までしか分からない蓄電所は、この表に入りません。
+        </p>
+      </section>
+
+      <section className="mw-section">
+        <H className="mw-h">補助金: {monthLabel(site.subsidyMonth)}に締切があるもの（補助金カレンダーから）</H>
+        {site.subsidies.length > 0 ? (
+          <ul className="mw-events">
+            {site.subsidies.map((x) => (
+              <li key={x.slug}>
+                <span className="mw-events-date mw-events-date-wide">{x.deadline || '—'}</span>
+                <span className="mw-events-body">
+                  <Link href={`/subsidies/${x.slug}`}>{x.name}</Link>
+                  {x.organization ? <span className="mw-events-issuer">{x.organization}</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mw-lead">当サイトの補助金カレンダーに、この月に締切があるものは載っていません。</p>
+        )}
+        <p className="mw-small">
+          締切は、補助金カレンダーに載せている書き方のままです（随時受付のものは入れていません）。申請の前に、それぞれのページから一次の公募要領を確かめてください。一覧は<Link href="/subsidies">補助金カレンダー</Link>に。
+        </p>
+      </section>
+    </>
+  );
+}
+
 /** 数字の読み方（入口のページと号のページで同じ文） */
 export function MarketMonthlyReading() {
   return (
@@ -313,6 +425,9 @@ export function MarketMonthlySource({ noticeLines, runDate }: { noticeLines: rea
           JEPX のサイト
         </a>
         で公表されています。
+      </p>
+      <p className="mw-source-line">
+        制度・蓄電所・補助金の節は、当サイトの政策・法制度カレンダー・全国の蓄電所一覧・補助金カレンダーから、サイトを作り直すたびに抜き出します。一覧を直すと、号の中身も変わります。
       </p>
       <p className="mw-source-line">
         集計した日: {ymdLabel(runDate)}。数字はサイトを作り直すたびに計算し直します。もとの公表値が後から直された場合は、号の数字も変わります。
