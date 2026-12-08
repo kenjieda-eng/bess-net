@@ -322,6 +322,22 @@ export function ymdLabel(date: string): string {
   const [y, m, d] = date.split('-').map(Number);
   return `${y}年${m}月${d}日`;
 }
+/**
+ * 前との差の言い方（号の題名と、入口のカードで使う 1 か所・市場のページの直しの便 2026-12-08）。
+ * 「前の週より 1.23 円低い」の形。差が 0 なら「前の週と同じ」。前の値が無ければ null。
+ * 号の要点の 1 文目（weekSentences・market-monthly の monthSentences）と同じ数（spotDiff の絶対値を 2 桁）を使う。
+ */
+export function diffPhrase(s: { spotPrev: number | null; spotDiff: number | null }, prevWord: string): string | null {
+  if (s.spotPrev === null || s.spotDiff === null) return null;
+  return s.spotDiff === 0 ? `${prevWord}と同じ` : `${prevWord}より ${fmt2(Math.abs(s.spotDiff))} 円${s.spotDiff < 0 ? '低い' : '高い'}`;
+}
+
+/** 号の題名の後ろ半分: 「システムプライス 22.93 円、前の週より 1.23 円低い」（見出しだけで結論が分かるように） */
+export function systemHeadline(s: { spot: number; spotPrev: number | null; spotDiff: number | null }, prevWord: string): string {
+  const d = diffPhrase(s, prevWord);
+  return `システムプライス ${fmt2(s.spot)} 円${d ? `、${d}` : ''}`;
+}
+
 /** 週の言い方: '2026年11月30日〜12月6日'（年をまたぐ週は後ろにも年を付ける） */
 export function weekRangeLabel(monday: string): string {
   const sunday = addDays(monday, 6);

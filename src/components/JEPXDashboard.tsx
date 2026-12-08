@@ -13,6 +13,10 @@
  *   - 値差の試算（容量と往復効率を入れる。1 日 1 回・4 時間ぶん）
  *   - URL 共有
  * やめたもの: CSV 出力（模擬データを書き出していた。日ごとの値の CSV は、上の表の「引用を開く」から）・1 日 2 サイクルの計算。
+ *
+ * ★2026-12-08（市場のページの直しの便）: 初めに選ぶエリアを東京からシステムプライスに替え、「最後の日」の行と月の表に
+ *   エリアの名前を書く。ページの文字だけを読むと、選択肢の先頭の「システムプライス」の直後に東京の値が並び、
+ *   東京の値をシステムプライスと取り違えやすかった（12/8 の本番: 東京 29.18・システムプライス 25.29）。
  */
 
 'use client';
@@ -46,7 +50,7 @@ const VIEWS: Array<{ id: View; label: string }> = [
 
 export default function JEPXDashboard({ data }: { data: JepxDashData }) {
   const [view, setView] = useState<View>('price');
-  const [area, setArea] = useState<DashAreaKey>('tokyo');
+  const [area, setArea] = useState<DashAreaKey>('system');
   const [heatMetric, setHeatMetric] = useState<HeatMetric>('spot');
   const [capacityMWh, setCapacityMWh] = useState<number>(10);
   // Ck-1 A9: 往復効率の既定はサイト内 1 箇所（storage-assumptions.ts・NREL ATB 2025 年版の 85%）
@@ -281,7 +285,7 @@ function PriceChart({ records, label }: { records: DashDay[]; label: string }) {
         </svg>
       </div>
       <p style={{ fontSize: 14, color: 'var(--color-muted)', marginTop: 8, lineHeight: 1.7 }}>
-        最後の日（{dashMd(lastRec.date)}）: 日平均 {dashFmt2(lastRec.spot)}・高い 8 コマの平均 {dashFmt2(lastRec.high8)}・安い 8 コマの平均 {dashFmt2(lastRec.low8)}・4 時間ぶんの値差{' '}
+        {label}・最後の日（{dashMd(lastRec.date)}）: 日平均 {dashFmt2(lastRec.spot)}・高い 8 コマの平均 {dashFmt2(lastRec.high8)}・安い 8 コマの平均 {dashFmt2(lastRec.low8)}・4 時間ぶんの値差{' '}
         {dashFmt2(lastRec.spread8)}・2 時間ぶんの値差 {dashFmt2(lastRec.spread4)}（円/kWh）。
       </p>
     </div>
@@ -392,6 +396,7 @@ function MonthlyChart({ records, label }: { records: DashMonth[]; label: string 
       </div>
       <div style={{ overflowX: 'auto', marginTop: 8 }}>
         <table style={{ borderCollapse: 'collapse', fontSize: 14, fontVariantNumeric: 'tabular-nums' }}>
+          <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 14, color: 'var(--color-muted)', paddingBottom: 4 }}>{label}（円/kWh）</caption>
           <thead>
             <tr style={{ background: 'var(--color-bg)' }}>
               <th scope="col" style={{ padding: '6px 10px', textAlign: 'left', border: '1px solid var(--color-border)' }}>

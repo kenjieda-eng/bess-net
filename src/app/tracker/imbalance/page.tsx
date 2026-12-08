@@ -252,7 +252,7 @@ export default function BalancingTrackerPage() {
               </li>
               <li><Link href="/tools/balancing-revenue">需給調整 収益シナリオ（蓄電池 vs VPP vs 揚水 比較）</Link></li>
               <li><Link href="/buyer/balancing-market">需給調整市場 収益解説（Buyer 向け）</Link></li>
-              <li><Link href="/dashboard/market">マーケットデータ ダッシュボード（29 系列）</Link></li>
+              <li><Link href="/dashboard/market">マーケットデータ ダッシュボード</Link></li>
               <li><Link href="/tracker">業界トラッカー（補助金 / 系統 / AG / PF）</Link></li>
               <li>
                 <a href={siteConfig.organization.url} target="_blank" rel="noopener noreferrer">

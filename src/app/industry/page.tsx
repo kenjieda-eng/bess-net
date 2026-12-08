@@ -6,6 +6,9 @@
  *   - industry群分析2026-07-15 P1: 今週の業界ハイライト＋5機能カードの「今日の1数字」チップ
  *     - チップの大半はローカル precompute（industry-map / operator-ranking / jepx-spot）＝取得0
  *     - ハイライトとトラッカー7日更新件数のみ 最小 microCMS クエリ（8req/86,400秒＝約0.006req/分・#98域外）
+ *   - 2026-12-08（市場のページの直しの便）: JEPX のカードの数字を「9 エリアの単純平均」から「システムプライス」に替えた
+ *     （旧「最新スポット平均 21.1円/kWh」は 9 エリアの平均で、JEPX のページのシステムプライス 25.29 と違う値に見えた）。
+ *     カードの下に、週次メモと月報への入口（MarketReportLinks）を置いた。
  */
 
 import Link from 'next/link';
@@ -27,15 +30,8 @@ function isHiddenRecord(axis: string, slug: string | undefined): boolean {
   return false;
 }
 import operatorRanking from '@/data/operator-ranking.json';
-import jepxHokkaido from '@/data/eic/jepx-spot-hokkaido.json';
-import jepxTohoku from '@/data/eic/jepx-spot-tohoku.json';
-import jepxTokyo from '@/data/eic/jepx-spot-tokyo.json';
-import jepxChubu from '@/data/eic/jepx-spot-chubu.json';
-import jepxHokuriku from '@/data/eic/jepx-spot-hokuriku.json';
-import jepxKansai from '@/data/eic/jepx-spot-kansai.json';
-import jepxChugoku from '@/data/eic/jepx-spot-chugoku.json';
-import jepxShikoku from '@/data/eic/jepx-spot-shikoku.json';
-import jepxKyushu from '@/data/eic/jepx-spot-kyushu.json';
+import jepxSystem from '@/data/eic/jepx-spot-system.json';
+import MarketReportLinks from '@/components/MarketReportLinks';
 
 export const revalidate = 86400;
 
@@ -53,32 +49,23 @@ export const metadata: Metadata = {
 };
 
 // ── 「今日の1数字」導出（ローカル precompute・焼き込みゼロ） ──────────────
-type JepxJson = { points: { date: string; value: number | null }[] };
-const JEPX_AREAS: JepxJson[] = [
-  jepxHokkaido, jepxTohoku, jepxTokyo, jepxChubu, jepxHokuriku,
-  jepxKansai, jepxChugoku, jepxShikoku, jepxKyushu,
-] as JepxJson[];
+type JepxJson = { points: { date: string; value: number | null }[]; meta?: { license_notice?: string } };
+const JEPX_SYSTEM = jepxSystem as unknown as JepxJson;
 
 /**
  * Lc-2 ■1(c): 出所表記はカタログの license_notice を逐語で出すのが原則だが、
  * jepx-spot-* は上流（eic-data-pipeline）で license_notice が空（2026-09-20 実測・9系列とも）。
  * カタログが埋まるまでは JEPX の条文に基づく既定文を出す（jepxNoticeLines が自動で切り替える）。
  */
-const JEPX_SOURCE_LINE = jepxNoticeLines(
-  (JEPX_AREAS[0] as unknown as { meta?: { license_notice?: string } }).meta?.license_notice,
-).join(' ');
+const JEPX_SOURCE_LINE = jepxNoticeLines(JEPX_SYSTEM.meta?.license_notice).join(' ');
 
-/** 9エリアの最新スポット値平均（¥/kWh）と最新日付（実行日 JST 以前の点に限る・Ck-1a ■2-12） */
-function jepxLatestAvg(runDate: string): { avg: number; date: string } | null {
-  const lasts: { date: string; value: number }[] = [];
-  for (const s of JEPX_AREAS) {
-    const p = lastValidPointAsOf(s.points ?? [], runDate);
-    if (p) lasts.push(p);
-  }
-  if (!lasts.length) return null;
-  const avg = lasts.reduce((a, b) => a + b.value, 0) / lasts.length;
-  const date = lasts.map((l) => l.date).sort().pop()!;
-  return { avg, date };
+/**
+ * システムプライスの最新の日の値（¥/kWh・その日の 48 コマの平均）と、その日（実行日 JST 以前の点に限る・Ck-1a ■2-12）。
+ * JEPX のページ（/market/jepx）の下半分と同じ系列（jepx-spot-system）。
+ */
+function jepxLatestSystem(runDate: string): { value: number; date: string } | null {
+  const p = lastValidPointAsOf(JEPX_SYSTEM.points ?? [], runDate);
+  return p ? { value: p.value, date: p.date } : null;
 }
 
 const RANKING = operatorRanking as {
@@ -128,7 +115,7 @@ export default async function IndustryHubPage() {
     .slice(0, 3);
   const updates7d = counts7d.reduce((a, b) => a + b, 0);
 
-  const jepx = jepxLatestAvg(todayJst());
+  const jepx = jepxLatestSystem(todayJst());
   const top1 = RANKING.ranking[0];
 
   // 5機能カード（「今日の1数字」チップ付き・全てコード導出）
@@ -147,7 +134,7 @@ export default async function IndustryHubPage() {
       // 模擬データの置き換えの便（2026-12-07）: 旧「9エリア × 過去30日 × 30分単位 = 12,960データポイント」は作りものの数字の説明だった。本物の日次の値の説明に
       desc: '9 エリアとシステムプライスの日次の値。直近 30 日の価格推移、エリア × 日のヒートマップ、月ごとの平均、値差の試算。',
       tag: '市場',
-      chip: jepx ? `最新スポット平均 ${jepx.avg.toFixed(1)}円/kWh（${jepx.date.slice(5)}）` : undefined,
+      chip: jepx ? `最新システムプライス ${jepx.value.toFixed(2)}円/kWh（${jepx.date.slice(5)}）` : undefined,
     },
     {
       href: '/global',
@@ -276,6 +263,9 @@ export default async function IndustryHubPage() {
             ))}
           </div>
 
+          {/* 市場のページの直しの便（2026-12-08）: 週次メモと月報への入口（それまではフッターにしか無かった） */}
+          <MarketReportLinks level={2} />
+
           {/* ─── Lc-2 ■1: カードの数字の出所 ───────────────────────────────────
               JEPX 著作権条項は「利用する場合は、出所を明示した上でご利用下さい」と出所明示を利用の条件にしている。
               このページは 9 エリアのスポット価格から作った数値をチップに出しながら、出所表記が 1 件も無かった
@@ -285,12 +275,12 @@ export default async function IndustryHubPage() {
           <section style={{ padding: 16, background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 6, marginBottom: 16 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>上の数字の出所</h2>
             <p style={{ fontSize: 14, lineHeight: 1.8, margin: 0, color: 'var(--color-text)' }}>
-              ・「最新スポット平均」: {JEPX_SOURCE_LINE}{' '}
+              ・「最新システムプライス」: {JEPX_SOURCE_LINE}{' '}
               データ取得は{' '}
               <a href="https://data.eic-jp.org/catalog?domain=power" target="_blank" rel="noopener noreferrer">
                 EIC Data (data.eic-jp.org)
               </a>{' '}
-              経由で、エリア別の日次平均をさらに 9 エリアで単純平均した加工値です（各エリアの約定価格そのものではありません）。
+              経由で、システムプライスの 48 コマの値を、その日（受渡日）で平均した値です。
               一次情報は{' '}
               <a href={JEPX_TOP} target="_blank" rel="noopener noreferrer">
                 JEPX 公式サイト

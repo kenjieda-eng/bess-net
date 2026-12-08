@@ -11,7 +11,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { MarketWeeklyIssue, MarketWeeklyReading, MarketWeeklyRelated, MarketWeeklySource } from '@/components/MarketWeekly';
 import { MARKET_WEEKLY, marketWeeklyIssue, marketWeeklyWeeks } from '@/lib/market-weekly-data';
-import { fmt2, weekRangeLabel, type MarketWeeklyIssueData } from '@/lib/market-weekly';
+import { fmt2, systemHeadline, weekRangeLabel, type MarketWeeklyIssueData } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -20,8 +20,9 @@ export function generateStaticParams(): { week: string }[] {
   return marketWeeklyWeeks().map((week) => ({ week }));
 }
 
-function titleOf(week: string): string {
-  return `JEPX 週次マーケットメモ ${weekRangeLabel(week)}｜エリア別の平均と値差`;
+/** 題名。後ろ半分は代表値と前の週との差（市場のページの直しの便 2026-12-08・数字は号の表の値） */
+function titleOf(week: string, issue: MarketWeeklyIssueData): string {
+  return `JEPX 週次マーケットメモ ${weekRangeLabel(week)}｜${systemHeadline(issue.report.system, '前の週')}`;
 }
 
 /** 説明文。数字は号の表の値だけ（生成物から） */
@@ -39,7 +40,7 @@ function descriptionOf(week: string, issue: MarketWeeklyIssueData): string {
 export function generateMetadata({ params }: { params: { week: string } }): Metadata {
   const issue = marketWeeklyIssue(params.week);
   if (!issue) return {};
-  const title = titleOf(params.week);
+  const title = titleOf(params.week, issue);
   const description = descriptionOf(params.week, issue);
   return {
     title,

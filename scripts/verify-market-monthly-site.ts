@@ -4,6 +4,8 @@
  *
  * 1. 合成の値で: 運転開始の月の読み方（月まで書いていないものは数えない）・JST の日・「稼働中だけ」・一覧に加えた数と内訳・
  *    制度の日付と並び・補助金（次の月の締切だけ・随時と期日なしは入れない・原文の締切）が、手で数えた値と同じ。
+ *    補助金の状態（市場のページの直しの便・2026-12-08）: 呼ぶ側が入れた状態をそのまま持つ・「受付終了」「採択結果公表」を受付を終えたものとする。
+ *    状態の決め方は補助金カレンダーと同じ（displaySubsidyStatus）: 締切が過ぎたものは受付終了・期日なしは空。
  * 2. 生成物（src/lib/generated/market-monthly-site.json）: 月の鍵が月報の号（market-monthly.json）と同じ・
  *    中身が決まりどおり（monthSiteProblems が 0）・一覧から外した蓄電所（LIST_EXCLUDED_PROJECT_SLUGS）と制度（events-excluded）が入っていない。
  * 3. 状態の並びが projects-list.ts と同じ。ブラウザの部品（'use client'）が market-monthly-site を import していない。
@@ -12,7 +14,8 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { SITE_STATUS_ORDER, buildMonthSite, codMonth, jstDayOf, monthSiteProblems, type MarketMonthlySiteFile } from '../src/lib/market-monthly-site';
+import { SITE_STATUS_ORDER, buildMonthSite, codMonth, isClosedSubsidyStatus, jstDayOf, monthSiteProblems, type MarketMonthlySiteFile } from '../src/lib/market-monthly-site';
+import { displaySubsidyStatus } from '../src/lib/subsidies-meta';
 import { STATUS_ORDER } from '../src/lib/projects-list';
 import { LIST_EXCLUDED_PROJECT_SLUGS } from '../src/lib/projects-excluded';
 import { EVENTS_EXCLUDED_SLUGS } from '../src/lib/events-excluded';
@@ -52,8 +55,8 @@ eq('JST の日（UTC の 15 時は次の日）', [jstDayOf('2026-10-31T15:00:00.
         { slug: 'e4', title: 'え', eventDate: '2026-10-30T15:00:00.000Z' }, // JST 10/31 → 入らない
       ],
       subsidies: [
-        { slug: 's2', name: 'ろ', organization: '県', deadline_raw: '2026年12月25日', deadline_iso: '2026-12-25' },
-        { slug: 's1', name: 'い', organization: '市', deadline_raw: '2026年12月上旬', deadline_iso: '2026-12-10' },
+        { slug: 's2', name: 'ろ', organization: '県', deadline_raw: '2026年12月25日', deadline_iso: '2026-12-25', displayStatus: '受付終了' },
+        { slug: 's1', name: 'い', organization: '市', deadline_raw: '2026年12月上旬', deadline_iso: '2026-12-10', displayStatus: '公募中' },
         { slug: 's3', name: 'は', deadline_raw: '随時', deadline_iso: '2026-12-01', is_rolling: true },
         { slug: 's4', name: 'に', deadline_raw: '', deadline_iso: '2026-12-02', no_schedule: true },
         { slug: 's5', name: 'ほ', deadline_raw: '2026年11月30日', deadline_iso: '2026-11-30' },
@@ -68,6 +71,18 @@ eq('JST の日（UTC の 15 時は次の日）', [jstDayOf('2026-10-31T15:00:00.
   eq('合成: 出力の合計（0 と空は入れない）', [s.startedMw, s.startedMwCount], [1.5, 1]);
   eq('合成: 一覧に加えた数と内訳（JST の日・状態の並び）', s.added, { total: 6, byStatus: [{ status: '稼働中', count: 3 }, { status: '建設中', count: 1 }, { status: '計画中', count: 1 }, { status: 'その他', count: 1 }] });
   eq('合成: 補助金（次の月の締切だけ・随時と期日なしは入れない・原文の締切）', [s.subsidyMonth, s.subsidies.map((x) => [x.slug, x.deadline])], ['2026-12', [['s1', '2026年12月上旬'], ['s2', '2026年12月25日']]]);
+  eq('合成: 補助金の状態（呼ぶ側が入れた状態をそのまま持つ）', s.subsidies.map((x) => [x.slug, x.status]), [['s1', '公募中'], ['s2', '受付終了']]);
+  eq('合成: 受付を終えた状態', ['公募中', '受付終了', '採択結果公表', '公募予定', '', 'その他'].map(isClosedSubsidyStatus), [false, true, true, false, false, false]);
+  eq(
+    '合成: 状態の決め方は補助金カレンダーと同じ（締切が過ぎたら受付終了・生の受付終了はそのまま・期日なしは空）',
+    [
+      displaySubsidyStatus({ status: ['公募中'], deadline_iso: '2026-12-04' }, '2026-12-08'),
+      displaySubsidyStatus({ status: ['受付終了'], deadline_iso: '2026-12-25' }, '2026-12-08'),
+      displaySubsidyStatus({ status: ['公募中'], deadline_iso: '2026-12-25' }, '2026-12-08'),
+      displaySubsidyStatus({ status: ['公募中'], deadline_iso: '2026-12-25', no_schedule: true }, '2026-12-08'),
+    ],
+    ['受付終了', '受付終了', '公募中', ''],
+  );
   eq('合成: 決まりどおりなら 0', monthSiteProblems(s, '2026-11'), []);
   const broken = JSON.parse(JSON.stringify(s)) as typeof s;
   broken.added.total = 9;

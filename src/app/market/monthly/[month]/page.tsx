@@ -10,9 +10,9 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySite, MarketMonthlySource } from '@/components/MarketMonthly';
-import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
+import { MARKET_MONTHLY, MARKET_MONTHLY_SITE, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
 import { issueLabel, monthLabel, type MarketMonthlyIssueData } from '@/lib/market-monthly';
-import { fmt2 } from '@/lib/market-weekly';
+import { fmt2, systemHeadline } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -21,8 +21,9 @@ export function generateStaticParams(): { month: string }[] {
   return marketMonthlyMonths().map((month) => ({ month }));
 }
 
-function titleOf(month: string): string {
-  return `蓄電所マーケット月報 ${issueLabel(month)}｜JEPX の月平均とエリア別の値差`;
+/** 題名。後ろ半分は代表値と前の月との差（市場のページの直しの便 2026-12-08・数字は号の表の値） */
+function titleOf(month: string, issue: MarketMonthlyIssueData): string {
+  return `蓄電所マーケット月報 ${issueLabel(month)}｜JEPX ${systemHeadline(issue.report.system, '前の月')}`;
 }
 
 /** 説明文。数字は号の表の値だけ（生成物から） */
@@ -40,7 +41,7 @@ function descriptionOf(month: string, issue: MarketMonthlyIssueData): string {
 export function generateMetadata({ params }: { params: { month: string } }): Metadata {
   const issue = marketMonthlyIssue(params.month);
   if (!issue) return {};
-  const title = titleOf(params.month);
+  const title = titleOf(params.month, issue);
   const description = descriptionOf(params.month, issue);
   return {
     title,
@@ -103,7 +104,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
           </p>
 
           <MarketMonthlyIssue issue={issue} level={2} issueMonths={months} />
-          {site ? <MarketMonthlySite site={site} level={2} /> : null}
+          {site ? <MarketMonthlySite site={site} level={2} runDate={MARKET_MONTHLY_SITE.run_date} /> : null}
 
           <nav className="mw-issue-nav" aria-label="前後の号">
             {older ? (

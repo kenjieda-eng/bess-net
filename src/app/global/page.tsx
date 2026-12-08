@@ -8,7 +8,8 @@
  */
 
 import Link from 'next/link';
-import { getOperatorCountSafe } from '@/lib/microcms';
+// 市場のページの直しの便（2026-12-08）: 社数はビルドの時の 1 か所から（operator-count.ts）
+import { OPERATOR_COUNT_OR_NULL } from '@/lib/operator-count';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GlobalHubPage() {
-  const opCount = await getOperatorCountSafe(); // A-1: 社数動的化
+  const opCount = OPERATOR_COUNT_OR_NULL; // A-1: 社数動的化（2026-12-08 からビルドの時の数）
   const itemListJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

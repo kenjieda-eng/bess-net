@@ -8,12 +8,13 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import {
   getAllIndustryEvents,
-  getOperatorCountSafe,
   getLinkCountSafe,
   getExplainerCountSafe,
   type IndustryEvent,
 } from '@/lib/microcms';
 import EventsCalendarClient from './EventsCalendarClient';
+// 市場のページの直しの便（2026-12-08）: 社数はビルドの時の 1 か所から（operator-count.ts）
+import { OPERATOR_COUNT_OR_NULL } from '@/lib/operator-count';
 import { siteConfig } from '@/lib/site-config';
 import { deriveDisplayStatus } from '@/lib/policy-utils';
 
@@ -53,7 +54,7 @@ export default async function EventsCalendarPage() {
     }
   };
   const [operatorCount, explainerCount, linkCount] = await Promise.all([
-    getOperatorCountSafe(), // 事業者は一覧と同じ数（除外を差し引く）
+    Promise.resolve(OPERATOR_COUNT_OR_NULL), // 事業者は一覧と同じ数（除外を差し引く）。2026-12-08 からビルドの時の数
     getExplainerCountSafe(), // Ck-1b ■6: 解説記事も一覧と同じ数（非表示を差し引く）
     getLinkCountSafe(), // /links は一覧と同じ数（除外を差し引く）。以前は「210件」の焼き込みだった
   ]);

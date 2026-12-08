@@ -16,6 +16,9 @@
  * - 「一覧に加えた」は、公開した日（publishedAt）を JST の日にして、その月のもの。
  * - 制度の日付は、microCMS の日付（UTC で入っている）を JST の日にして見る。
  * - 補助金は、随時受付・期日なしを入れない。締切の書き方は原文のまま出す（日まで決まっていない締切に、日を足さない）。
+ * - 補助金の状態（市場のページの直しの便・2026-12-08）: 補助金カレンダーと同じ決め方（subsidies-meta.ts の displaySubsidyStatus）で、
+ *   集計した日（run_date）の状態を、呼ぶ側が displayStatus に入れて渡す。ページは「受付終了」「採択結果公表」を分けて出す
+ *   （172 行の申告: 期限より前に予算の上限で受付を終えた 2 件〔滋賀・岐阜〕が、受付中のものと同じ並びに出ていた）。
  * - 文は作らない（並べるだけ）。理由・見通しは書かない。
  *
  * ★このファイルはデータを import しない（引数で受ける）。除外の一覧（projects-excluded・events-excluded）は、呼ぶ側が先に当てる。
@@ -48,7 +51,15 @@ export type SiteSubsidyLike = {
   deadline_iso?: string | null;
   is_rolling?: boolean;
   no_schedule?: boolean;
+  /** 集計した日の状態（補助金カレンダーと同じ決め方・呼ぶ側が入れる）。無ければ空 */
+  displayStatus?: string | null;
 };
+
+/** 受付を終えた状態（月報の補助金の節で、受付中のものと分けて出す） */
+export const SITE_SUBSIDY_CLOSED_STATUSES = ['受付終了', '採択結果公表'] as const;
+export function isClosedSubsidyStatus(status: string): boolean {
+  return (SITE_SUBSIDY_CLOSED_STATUSES as readonly string[]).includes(status);
+}
 
 /** ISO の日時（または YYYY-MM-DD）→ JST の日（YYYY-MM-DD）。読めなければ null */
 export function jstDayOf(iso: string | null | undefined): string | null {
@@ -91,7 +102,15 @@ export type MonthSiteStarted = {
   /** 運転開始（原文のまま） */
   cod: string;
 };
-export type MonthSiteSubsidy = { slug: string; name: string; organization: string; deadline: string; deadlineIso: string };
+export type MonthSiteSubsidy = {
+  slug: string;
+  name: string;
+  organization: string;
+  deadline: string;
+  deadlineIso: string;
+  /** 集計した日の状態（補助金カレンダーと同じ決め方）。分からなければ空 */
+  status: string;
+};
 
 export type MonthSite = {
   month: string;
@@ -146,7 +165,14 @@ export function buildMonthSite(input: { projects: readonly SiteProjectLike[]; ev
   const subsidies: MonthSiteSubsidy[] = input.subsidies
     .filter((s) => !s.is_rolling && !s.no_schedule && typeof s.deadline_iso === 'string' && s.deadline_iso.startsWith(`${subsidyMonth}-`))
     .sort((a, b) => (a.deadline_iso as string).localeCompare(b.deadline_iso as string) || a.name.localeCompare(b.name, 'ja'))
-    .map((s) => ({ slug: s.slug, name: s.name, organization: s.organization ?? '', deadline: (s.deadline_raw ?? '').trim(), deadlineIso: s.deadline_iso as string }));
+    .map((s) => ({
+      slug: s.slug,
+      name: s.name,
+      organization: s.organization ?? '',
+      deadline: (s.deadline_raw ?? '').trim(),
+      deadlineIso: s.deadline_iso as string,
+      status: (s.displayStatus ?? '').trim(),
+    }));
 
   return {
     month: ym,
@@ -182,6 +208,7 @@ export function monthSiteProblems(s: MonthSite, ym: string): string[] {
   for (const x of s.subsidies) {
     if (!x.deadlineIso.startsWith(`${s.subsidyMonth}-`)) out.push(`補助金: 締切が次の月でない（${x.name}・${x.deadlineIso}）`);
     if (!x.slug || !x.name) out.push('補助金: slug か名前が無い');
+    if (typeof x.status !== 'string') out.push(`補助金: 状態の欄が無い（${x.name}）`);
   }
   return out;
 }

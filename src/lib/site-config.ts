@@ -65,7 +65,7 @@ export const siteConfig = {
     { label: 'FAQ', href: '/faq', enabled: true },
     // Sprint 3 追加 (依頼AM、業界唯一 IRR シミュレーター)
     { label: 'ツール', href: '/tools', enabled: true },
-    // EIC Data 統合 (29 系列マーケットダッシュボード、業界唯一)
+    // EIC Data 統合（マーケットデータのダッシュボード）。2026-12-08 から行き先の上に週次メモ・月報への入口がある
     { label: 'マーケット', href: '/dashboard/market', enabled: true },
     // Sprint 4 後半 (業界唯一 4ハブの集約 index)
     { label: '業界分析', href: '/industry', enabled: true },
@@ -99,7 +99,8 @@ export const siteConfig = {
     { label: 'JEPX 週次マーケットメモ', href: '/market/weekly' },
     // 月報の便（2026-12-07）
     { label: '蓄電所マーケット月報', href: '/market/monthly' },
-    { label: 'マーケットデータ (29 系列)', href: '/dashboard/market' },
+    // 市場のページの直しの便（2026-12-08）: 系列の数を書かない（旧「29 系列」は本文の 31 系列と食い違っていた。数はページの本文がカタログから数える）
+    { label: 'マーケットデータ', href: '/dashboard/market' },
     { label: '海外5市場ハブ', href: '/global' },
     { label: '業界トラッカー', href: '/tracker' },
     // Sprint 5 開始準備

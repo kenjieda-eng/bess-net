@@ -8,8 +8,9 @@
 import Link from 'next/link';
 import { WEEKLY_LOW_THRESHOLD, fmt2, fmtSigned2, ymdLabel } from '@/lib/market-weekly';
 import { mdList, monthLabel, type MarketMonthlyIssueData } from '@/lib/market-monthly';
-import type { MonthSite } from '@/lib/market-monthly-site';
+import { isClosedSubsidyStatus, type MonthSite, type MonthSiteSubsidy } from '@/lib/market-monthly-site';
 import { fmtMW, fmtMWh, fmtTotal } from '@/lib/projects-list';
+import { isDayPreciseDeadline } from '@/lib/subsidies-meta';
 
 /** 棒の長さ（%）。値が無い・最大が 0 以下のときは 0 */
 function barPct(value: number | null, max: number): number {
@@ -263,13 +264,37 @@ export function MarketMonthlyIssue({ issue, level, issueMonths }: { issue: Marke
 }
 
 /**
+ * 補助金の 1 行（左に締切の日・名前・状態の札・出した所・締切の原文）。
+ * 市場のページの直しの便（2026-12-08）: 締切の原文は長い注記を含むことがある（滋賀は 200 字を超える）ので、左の狭い欄には
+ * 日だけを出し（原文が日まで書いていないときは月だけ・日を足さない＝補助金カレンダーと同じ isDayPreciseDeadline）、原文は名前の下に全部出す。
+ */
+function SubsidyRow({ x }: { x: MonthSiteSubsidy }) {
+  const [, m, d] = x.deadlineIso.split('-').map(Number);
+  const day = isDayPreciseDeadline(x.deadline) ? `${m}/${d}` : `${m}月`;
+  return (
+    <li>
+      <span className="mw-events-date">{day}</span>
+      <span className="mw-events-body">
+        <Link href={`/subsidies/${x.slug}`}>{x.name}</Link>
+        {x.status ? <span className={`mw-status${isClosedSubsidyStatus(x.status) ? ' mw-status-closed' : ''}`}>{x.status}</span> : null}
+        {x.organization ? <span className="mw-events-issuer">{x.organization}</span> : null}
+        {x.deadline ? <span className="mw-events-issuer">締切: {x.deadline}</span> : null}
+      </span>
+    </li>
+  );
+}
+
+/**
  * 号の「当サイトの一覧から」の節（月報便その2・2026-12-07）: 制度・蓄電所・補助金の 1 か月。
  * 中身は prebuild の生成物（src/lib/generated/market-monthly-site.json）。ここでは並べるだけ（文を作らない）。
+ * 市場のページの直しの便（2026-12-08）: 補助金は、集計した日（runDate）の状態で「受付中など」と「受付を終えたもの」に分けて出す。
  */
-export function MarketMonthlySite({ site, level }: { site: MonthSite; level: 2 | 3 }) {
+export function MarketMonthlySite({ site, level, runDate }: { site: MonthSite; level: 2 | 3; runDate: string }) {
   const H = level === 2 ? 'h2' : 'h3';
   const month = monthLabel(site.month);
   const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+  const openSubsidies = site.subsidies.filter((x) => !isClosedSubsidyStatus(x.status));
+  const closedSubsidies = site.subsidies.filter((x) => isClosedSubsidyStatus(x.status));
   return (
     <>
       <section className="mw-section">
@@ -350,22 +375,32 @@ export function MarketMonthlySite({ site, level }: { site: MonthSite; level: 2 |
       <section className="mw-section">
         <H className="mw-h">補助金: {monthLabel(site.subsidyMonth)}に締切があるもの（補助金カレンダーから）</H>
         {site.subsidies.length > 0 ? (
-          <ul className="mw-events">
-            {site.subsidies.map((x) => (
-              <li key={x.slug}>
-                <span className="mw-events-date mw-events-date-wide">{x.deadline || '—'}</span>
-                <span className="mw-events-body">
-                  <Link href={`/subsidies/${x.slug}`}>{x.name}</Link>
-                  {x.organization ? <span className="mw-events-issuer">{x.organization}</span> : null}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <>
+            {openSubsidies.length > 0 ? (
+              <ul className="mw-events">
+                {openSubsidies.map((x) => (
+                  <SubsidyRow key={x.slug} x={x} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mw-lead">{ymdLabel(runDate)}の時点で、受付を終えていないものはありません。</p>
+            )}
+            {closedSubsidies.length > 0 ? (
+              <>
+                <p className="mw-small mw-sub-h">締切は{monthLabel(site.subsidyMonth)}でも、{ymdLabel(runDate)}の時点で受付を終えたもの（締切が過ぎたもの・予算の上限などで期限より前に受付を終えたもの）</p>
+                <ul className="mw-events">
+                  {closedSubsidies.map((x) => (
+                    <SubsidyRow key={x.slug} x={x} />
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </>
         ) : (
           <p className="mw-lead">当サイトの補助金カレンダーに、この月に締切があるものは載っていません。</p>
         )}
         <p className="mw-small">
-          締切は、補助金カレンダーに載せている書き方のままです（随時受付のものは入れていません）。申請の前に、それぞれのページから一次の公募要領を確かめてください。一覧は<Link href="/subsidies">補助金カレンダー</Link>に。
+          締切は、補助金カレンダーに載せている書き方のままです（随時受付のものは入れていません）。状態は、補助金カレンダーと同じ決め方で、当サイトが集計した日（{ymdLabel(runDate)}）のものです。申請の前に、それぞれのページから一次の公募要領を確かめてください。一覧は<Link href="/subsidies">補助金カレンダー</Link>に。
         </p>
       </section>
     </>

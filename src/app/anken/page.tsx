@@ -9,7 +9,8 @@
  */
 
 import Link from 'next/link';
-import { getOperatorCountSafe } from '@/lib/microcms';
+// 市場のページの直しの便（2026-12-08）: 社数はビルドの時の 1 か所から（operator-count.ts）
+import { OPERATOR_COUNT_OR_NULL } from '@/lib/operator-count';
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import SiteHeader from '@/components/SiteHeader';
@@ -139,7 +140,7 @@ const card: CSSProperties = { padding: 20, background: 'var(--color-bg-card,#fff
 
 export default async function AnkenPage() {
   // A-1(2026-08-07): 社数はtotalCount動的参照（#93・縮退フォールバック付）
-  const opCount = await getOperatorCountSafe();
+  const opCount = OPERATOR_COUNT_OR_NULL;
   const dStatus = countBy((r) => r.status.replace('土地契約済・', ''));
   const dRenkei = countBy((r) => r.renkei);
   const dChikumoku = countBy((r) => chikumokuGroup(r.chikumoku));

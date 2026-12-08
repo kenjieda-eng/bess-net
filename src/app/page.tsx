@@ -24,6 +24,8 @@ import projectsListed from '@/lib/generated/projects-listed-count.json';
 // Ck-1 A5: 容量市場の年度範囲はカタログから（「対象実需給年度」を明記・範囲を焼き込まない）
 import { CAPACITY_MARKET_NATIONAL as CMN } from '@/lib/capacity-market-defaults';
 import { contactUrl } from '@/lib/contact-link';
+// 市場のページの直しの便（2026-12-08）: 週次メモと月報への入口（それまではフッターにしか無かった）
+import MarketReportLinks from '@/components/MarketReportLinks';
 
 export const revalidate = 60;
 
@@ -285,6 +287,9 @@ export default async function Home() {
                 </ul>
               </>
             )}
+
+            {/* 市場のページの直しの便（2026-12-08）: 最新の週次メモと月報（JEPX のシステムプライスと前との差） */}
+            <MarketReportLinks level={3} />
 
             {latestNews.length > 0 && (
               <>

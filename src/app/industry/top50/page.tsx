@@ -4,7 +4,8 @@
 // 鉄則#4: ピーク負荷 = 0 req/分（静的ページ）
 
 import fs from 'node:fs';
-import { getOperatorCountSafe } from '@/lib/microcms';
+// 市場のページの直しの便（2026-12-08）: 社数はビルドの時の 1 か所から（operator-count.ts）
+import { OPERATOR_COUNT_OR_NULL } from '@/lib/operator-count';
 import path from 'node:path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export default async function IndustryTop50Page() {
-  const opCount = await getOperatorCountSafe(); // A-1: 社数動的化
+  const opCount = OPERATOR_COUNT_OR_NULL; // A-1: 社数動的化（2026-12-08 からビルドの時の数）
   const rankingData: RankingData = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), 'src/data/operator-ranking.json'), 'utf-8')
   );

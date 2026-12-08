@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { MarketMonthlyIssue, MarketMonthlyReading, MarketMonthlyRelated, MarketMonthlySite, MarketMonthlySource } from '@/components/MarketMonthly';
-import { MARKET_MONTHLY, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
+import { MARKET_MONTHLY, MARKET_MONTHLY_SITE, marketMonthlyIssue, marketMonthlyMonths, marketMonthlySite } from '@/lib/market-monthly-data';
 import { issueLabel, monthLabel } from '@/lib/market-monthly';
 import { fmt2 } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
@@ -78,7 +78,7 @@ export default function MarketMonthlyHubPage() {
                 </span>
               </h2>
               <MarketMonthlyIssue issue={latest} level={3} issueMonths={months} />
-              {latestSite ? <MarketMonthlySite site={latestSite} level={3} /> : null}
+              {latestSite ? <MarketMonthlySite site={latestSite} level={3} runDate={MARKET_MONTHLY_SITE.run_date} /> : null}
             </>
           ) : (
             <p className="mw-empty">号はまだありません。月の全部の日の値がそろうと、月が終わった次の日に号が出ます。</p>

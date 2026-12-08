@@ -7,10 +7,13 @@
  *   - 鉄則 #4 ピーク負荷: ランタイム 0 req/分
  *   - L-JEPX-UI-002 section-inner 上書き (maxWidth 1320)
  *
- * 構成 (3 セクション、計 29 系列):
- *   - 電源構成: METI 12 (発電 8 + 需要 3 + 再エネ比率 1)
- *   - 燃料価格: Fuel 7 (LNG/原油 3/石炭/ガス 2)
- *   - 金融指標: JGB 2 + US Treasury 4 + USD/JPY 4 = 10
+ * 構成 (3 セクション):
+ *   - 電源構成: METI（発電・需要・再エネ比率）
+ *   - 燃料価格: Fuel（LNG/原油/石炭/ガス）
+ *   - 金融指標: JGB + US Treasury + 為替
+ * ★2026-12-08（市場のページの直しの便）: 系列の数を文字で書かない（数はカタログから数える）。
+ *   旧「29 系列」「USD/JPY 4 系列」は、為替が 6 系列（EUR/JPY・EUR/USD が増えた）になった後も残り、本文の 31 系列と食い違っていた。
+ *   ページの上に、週次メモと月報への入口（MarketReportLinks）を置いた（ヘッダーの「マーケット」の行き先がこのページのため）。
  */
 
 import Link from 'next/link';
@@ -22,6 +25,7 @@ import { getIndicatorsByIdPrefix, getSeriesMany } from '@/lib/eic-data';
 import { EIC_DATA_DISCLAIMER } from '@/lib/cite-helpers';
 import { siteConfig } from '@/lib/site-config';
 import { todayJst } from '@/lib/eic-date';
+import MarketReportLinks from '@/components/MarketReportLinks';
 
 export const revalidate = 86400; // 24h ISR
 
@@ -29,11 +33,11 @@ export const metadata: Metadata = {
   // layout titleTemplate が「 | 蓄電所ネット」を自動付与（#88）
   title: '電源構成・燃料価格・金利 — 蓄電池事業のマクロ指標ダッシュボード',
   description:
-    '日本電源構成 (METI 12 系列) + 国際燃料価格 (Fuel 7 系列) + 金融指標 (JGB/US Treasury/USD-JPY 10 系列) を EIC Data 経由で一元可視化。引用可能 (APA/BibTeX/Chicago)。業界レポート2026 の引用基盤、無料公開・登録不要。',
+    '日本の電源構成（経済産業省 電力調査統計）・国際燃料価格（World Bank Pink Sheet）・金融指標（国債利回り・米国債利回り・為替）を EIC Data 経由で一元可視化。引用可能 (APA/BibTeX/Chicago)。業界レポート2026 の引用基盤、無料公開・登録不要。',
   alternates: { canonical: '/dashboard/market' },
   openGraph: {
     title: '電源構成・燃料価格・金利 — 蓄電池事業のマクロ指標ダッシュボード',
-    description: 'METI 12 + Fuel 7 + Finance 10 = 29 系列を EIC Data 経由で統合',
+    description: '電源構成・国際燃料価格・金融指標を EIC Data 経由で統合',
     type: 'website',
     images: ['/og-image.png'],
   },
@@ -134,14 +138,14 @@ export default async function MarketDashboardPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
-      name: '日本電源構成データ (月次、12 系列)',
-      description: '経済産業省 電力調査統計に基づく日本の電源構成の月次データセット。発電源別8系列・需要3系列・再エネ比率1系列を収録し、系統用蓄電池事業の市場環境分析に活用できる。',
+      name: `日本電源構成データ (月次、${metiSeries.length} 系列)`,
+      description: '経済産業省 電力調査統計に基づく日本の電源構成の月次データセット。発電源別・需要・再エネ比率の系列を収録し、系統用蓄電池事業の市場環境分析に活用できる。',
       url: 'https://bess-net.jp/dashboard/market#power',
       isBasedOn: {
         '@type': 'Dataset',
-        name: 'EIC Data METI 12 系列',
+        name: `EIC Data METI ${metiSeries.length} 系列`,
         url: 'https://data.eic-jp.org/catalog?domain=power',
-        description: '一般社団法人エネルギー情報センターのデータ基盤「EIC Data」が提供する経済産業省 電力調査統計由来の月次12系列（発電源別8・需要3・再エネ比率1）。日本の電源構成の推移を構造化。',
+        description: `一般社団法人エネルギー情報センターのデータ基盤「EIC Data」が提供する経済産業省 電力調査統計由来の月次 ${metiSeries.length} 系列（発電源別・需要・再エネ比率）。日本の電源構成の推移を構造化。`,
         creator: { '@type': 'Organization', name: 'EIC Data（一般社団法人エネルギー情報センター）', url: 'https://data.eic-jp.org/' },
         license: 'https://data.eic-jp.org/citation-policy',
       },
@@ -153,14 +157,14 @@ export default async function MarketDashboardPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
-      name: '国際燃料価格 (月次、7 系列)',
+      name: `国際燃料価格 (月次、${fuelSeries.length} 系列)`,
       description: 'World Bank Pink Sheet 月次公表値。LNG/原油 (Brent/Dubai/WTI)/石炭/天然ガス (Henry Hub/TTF)',
       url: 'https://bess-net.jp/dashboard/market#fuel',
       isBasedOn: {
         '@type': 'Dataset',
-        name: 'EIC Data Fuel 7 系列',
+        name: `EIC Data Fuel ${fuelSeries.length} 系列`,
         url: 'https://data.eic-jp.org/catalog?domain=fuel',
-        description: '「EIC Data」が提供する国際燃料価格の月次7系列。World Bank Pink Sheet由来のLNG・原油・石炭・天然ガス価格を収録し、蓄電池事業の市場環境分析に利用できる。',
+        description: `「EIC Data」が提供する国際燃料価格の月次 ${fuelSeries.length} 系列。World Bank Pink Sheet由来のLNG・原油・石炭・天然ガス価格を収録し、蓄電池事業の市場環境分析に利用できる。`,
         creator: { '@type': 'Organization', name: 'EIC Data（一般社団法人エネルギー情報センター）', url: 'https://data.eic-jp.org/' },
         license: 'https://data.eic-jp.org/citation-policy',
       },
@@ -172,14 +176,14 @@ export default async function MarketDashboardPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
-      name: '金融指標 (日次/月次、10 系列)',
-      description: 'JGB 利回り 2 系列 + US Treasury 4 系列 + USD/JPY 4 系列。蓄電池 IRR シミュレーターの割引率連動 + マクロ要因分析の基礎',
+      name: `金融指標 (日次/月次、${financeSeries.length} 系列)`,
+      description: `JGB 利回り ${jgbIndicators.length} 系列 + US Treasury ${usTreasuryIndicators.length} 系列 + 為替 ${fxIndicators.length} 系列。蓄電池 IRR シミュレーターの割引率連動 + マクロ要因分析の基礎`,
       url: 'https://bess-net.jp/dashboard/market#finance',
       isBasedOn: {
         '@type': 'Dataset',
-        name: 'EIC Data Finance 10 系列',
+        name: `EIC Data Finance ${financeSeries.length} 系列`,
         url: 'https://data.eic-jp.org/catalog?domain=finance',
-        description: '「EIC Data」が提供する金融・マクロの月次10系列。為替・金利・米国指標など、系統用蓄電池事業の経済性評価に関わる基礎データを収録。',
+        description: `「EIC Data」が提供する金融・マクロの日次・月次 ${financeSeries.length} 系列。為替・金利・米国指標など、系統用蓄電池事業の経済性評価に関わる基礎データを収録。`,
         creator: { '@type': 'Organization', name: 'EIC Data（一般社団法人エネルギー情報センター）', url: 'https://data.eic-jp.org/' },
         license: 'https://data.eic-jp.org/citation-policy',
       },
@@ -234,6 +238,9 @@ export default async function MarketDashboardPage() {
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 20 }}>
             データ取得: 毎朝 8:00 JST（系列により公表ラグ・更新停止があります。各セクションにデータ最新月を表示）
           </p>
+
+          {/* 市場のページの直しの便（2026-12-08）: JEPX の週次メモと月報への入口（ヘッダーの「マーケット」から来た人向け） */}
+          <MarketReportLinks level={2} />
 
           {/* P2a: 蓄電所事業者向けサマリー（既存ロードデータからコード導出・追加取得なし） */}
           {summaryItems.length > 0 && (
@@ -340,10 +347,10 @@ export default async function MarketDashboardPage() {
           }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連 (当サイト独自機能)</h2>
             <ul style={{ fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
-              <li><Link href="/market/jepx">JEPX スポット価格ハブ</Link> — 10 系列 × 5,158 日次レコード</li>
+              <li><Link href="/market/jepx">JEPX スポット価格ハブ</Link> — 9 エリアとシステムプライスの日次の値・値差の試算</li>
               <li><Link href="/tools/irr-simulator">蓄電池 IRR シミュレーター</Link> — 割引率の参考に金融指標を活用</li>
               <li><Link href="/reports/2026">業界レポート2026</Link> — 本編公開中（全10章）</li>
-              <li><Link href="/industry">業界分析ハブ</Link> — 4 機能集約</li>
+              <li><Link href="/industry">業界分析ハブ</Link> — カオスマップ・JEPX・海外 5 市場・トラッカー・Top50 の入口</li>
               <li><a href="https://data.eic-jp.org/" target="_blank" rel="noopener noreferrer">EIC Data (一次データソース)</a></li>
             </ul>
           </section>
