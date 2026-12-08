@@ -1,0 +1,42 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 6,
+  "POST": 3
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 3,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/pacifico-oita-bess",
+   "row_id": "Z1",
+   "id": "tmj3nb6aa",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/pacifico-nasushiobara-bess",
+   "row_id": "Z2",
+   "id": "dve646mqr_ef",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/oita-hiji-bess",
+   "row_id": "Z3",
+   "id": "xnbcqxcosa",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}
