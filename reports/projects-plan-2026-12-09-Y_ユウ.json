@@ -1,0 +1,77 @@
+{
+ "_purpose": "下厚崎の運転開始の書き方を、一覧のほかの行と同じ YYYY-MM-DD にそろえる（PATCH 1・1 欄）",
+ "generated_at": "2026-12-09",
+ "primaries": {
+  "PS": {
+   "file": "pacifico_20261201.html",
+   "url": "https://www.pacificoenergy.jp/news/detail/20261201/",
+   "title": "パシフィコ・エナジー、4号となるフルマーチャント型蓄電所が稼働",
+   "pub": "パシフィコ・エナジー株式会社",
+   "date": "2026年12月1日",
+   "kind": "web",
+   "sha256_16": "e4575d5a3b82489a",
+   "bytes": 45471
+  }
+ },
+ "posts": [],
+ "patches": [
+  {
+   "key": "Y1",
+   "slug": "pacifico-nasushiobara-bess",
+   "ops": [
+    {
+     "field": "cod",
+     "old": "2026年11月21日",
+     "new": "2026-11-21"
+    }
+   ],
+   "keep": {
+    "name": "パシフィコ・エナジー下厚崎蓄電池プロジェクト",
+    "status": [
+     "稼働中"
+    ],
+    "outputMw": 2,
+    "capacityMwh": 10,
+    "prefecture": "栃木県",
+    "city": "那須塩原市",
+    "operator": "パシフィコ・エナジー株式会社",
+    "epc": "",
+    "marketParticipation": [
+     "容量市場",
+     "需給調整市場",
+     "JEPX"
+    ],
+    "sourceUrl": "https://www.pacificoenergy.jp/news/detail/20261201/"
+   },
+   "ev": [
+    [
+     "PS",
+     "商業運転開始：2026年11月21日"
+    ]
+   ],
+   "own_primary": [
+    "PS"
+   ],
+   "why": "日まで分かる運転開始は、一覧のほか 75 行がすべて YYYY-MM-DD の形。12/8 の計画 X でユウがここだけ「2026年11月21日」と書いた（月報の表で形が混ざる）。日は同じで、本文の「」（一次の逐語）は変えない。"
+  }
+ ],
+ "merges": [],
+ "excludes": [],
+ "corrections": [],
+ "expected": {
+  "before": "316 件・3,512.9094 MW（293）・11,861.6374 MWh（279）・稼働中 168／建設中 52／計画中 89／その他 7（12/9 08:57 の本番）",
+  "after": "件数・合計・状態の内訳は変わらない。/projects/pacifico-nasushiobara-bess の「運転開始」が 2026-11-21。月報 2026年11月号の「蓄電所の 1 か月」の表の下厚崎の行が 2026-11-21（8 行・15.9 MW は変わらない）",
+  "screen": "316 件・3,512.9 MW（293 件分）・11,861.6 MWh（279 件分）のまま"
+ },
+ "not_changed": [
+  "本文: 「商業運転開始を「2026年11月21日」とする」は一次の逐語の引用なので変えない",
+  "ほかの欄（名前・状態・出力・容量・所在地・事業者・市場参加・出典）"
+ ],
+ "checks": {
+  "by": "ユウ（2026-12-09）",
+  "ev": 1,
+  "body_quotes": 0,
+  "correction_quotes": 0,
+  "problems": []
+ }
+}

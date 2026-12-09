@@ -1,0 +1,34 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 3,
+  "PATCH": 1
+ },
+ "counts": {
+  "patched": 1,
+  "posted": 0,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "patch",
+   "target": "projects/pacifico-nasushiobara-bess",
+   "id": "dve646mqr_ef",
+   "result": "patched",
+   "fields": [
+    "cod"
+   ],
+   "check": [],
+   "before": {
+    "cod": "2026年11月21日"
+   },
+   "after": {
+    "cod": "2026-11-21"
+   }
+  }
+ ]
+}

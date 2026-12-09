@@ -1,0 +1,11 @@
+{
+ "note": "下厚崎の運転開始の書き方をそろえる便（_QUEUE.md 177 行）。ユウの計画（reports/projects-plan-2026-12-09-Y_ユウ.json）の posts を、書込直前の GET で slug の空きを確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts --plan= が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-09T00:46:48.669Z",
+ "checks": {
+  "problems": []
+ },
+ "plan": {
+  "posts": [],
+  "patches": []
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "note": "下厚崎の運転開始の書き方をそろえる便（_QUEUE.md 177 行）。ユウの計画（reports/projects-plan-2026-12-09-Y_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts --plan= が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-09T00:46:49.282Z",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "Y1",
+    "field": "cod",
+    "plan_old": "2026年11月21日",
+    "get": "2026年11月21日",
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "Y1",
+    "field": "name",
+    "keep": "パシフィコ・エナジー下厚崎蓄電池プロジェクト",
+    "get": "パシフィコ・エナジー下厚崎蓄電池プロジェクト",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "status",
+    "keep": [
+     "稼働中"
+    ],
+    "get": [
+     "稼働中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "outputMw",
+    "keep": 2,
+    "get": 2,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "capacityMwh",
+    "keep": 10,
+    "get": 10,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "prefecture",
+    "keep": "栃木県",
+    "get": "栃木県",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "city",
+    "keep": "那須塩原市",
+    "get": "那須塩原市",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "operator",
+    "keep": "パシフィコ・エナジー株式会社",
+    "get": "パシフィコ・エナジー株式会社",
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "epc",
+    "keep": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "marketParticipation",
+    "keep": [
+     "容量市場",
+     "需給調整市場",
+     "JEPX"
+    ],
+    "get": [
+     "容量市場",
+     "需給調整市場",
+     "JEPX"
+    ],
+    "ok": true
+   },
+   {
+    "key": "Y1",
+    "field": "sourceUrl",
+    "keep": "https://www.pacificoenergy.jp/news/detail/20261201/",
+    "get": "https://www.pacificoenergy.jp/news/detail/20261201/",
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "pacifico-nasushiobara-bess",
+    "row_id": "Y1",
+    "order": 1,
+    "id": "dve646mqr_ef",
+    "updatedAt": "2026-12-08T14:24:16.174Z",
+    "ops": [
+     {
+      "field": "cod",
+      "old": "2026年11月21日",
+      "new": "2026-11-21",
+      "row_ids": [
+       "Y1"
+      ],
+      "note": ""
+     }
+    ],
+    "expect_final": {
+     "cod": "82f092903953279e"
+    }
+   }
+  ]
+ }
+}
