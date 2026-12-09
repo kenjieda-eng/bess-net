@@ -88,7 +88,7 @@ export default function AnkenFlowPage() {
           <section style={{ ...card, marginBottom: 16 }}>
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連</h2>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
-              <li><Link href="/anken">流通案件トップ（市場動向）</Link></li>
+              <li><Link href="/anken">流通案件トップ（全国の案件の例・稼働中の蓄電所の売買）</Link></li>
               <li><Link href="/anken/buy">購入・取得したい方へ</Link></li>
               <li><Link href="/anken/sell">売却・譲渡したい方へ</Link></li>
               <li><Link href="/anken/faq">よくある質問</Link></li>

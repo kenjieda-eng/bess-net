@@ -66,12 +66,14 @@ export default function AnkenBuyPage() {
             ))}
           </div>
 
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: NAVY, marginBottom: 12 }}>どんな案件があるか（匿名・傾向）</h2>
+          {/* 2026-12-09 午後: /anken の旧「市場動向」はもう無い（午前の便で「全国の案件の例」に）。行はすべてサンプル（EDAさん 12/9 11:56） */}
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: NAVY, marginBottom: 12 }}>どんな案件があるか</h2>
           <p className="anken-prose" style={{ fontSize: 15, lineHeight: 1.85, marginBottom: 12, marginLeft: 0 }}>
-            連系枠確保済の2MW/8MWh級を中心に、宅地系・農地系・山林系の地目、連系目安〜6ヶ月／6〜12ヶ月／12ヶ月超など、
-            規模・ステータス・エリアの傾向を匿名で公開しています（個別特定は避けています）。
-            具体的な傾向は <Link href="/anken">流通案件トップの市場動向</Link> をご覧ください。確認の流れは{' '}
-            <Link href="/anken/flow">お取り次ぎの流れ</Link> をご確認ください。
+            {'流通案件のページの'}
+            <Link href="/anken#list">「全国の案件の例」</Link>
+            {'に、連系枠確保済の2MW/8MWh級を中心とした案件の像（地目・区域区分・ステータス・連系目安）を、サンプルで並べています（実在の特定の案件ではありません）。実際の案件は、お問い合わせ時にご案内します。確認の流れは'}
+            <Link href="/anken/flow">お取り次ぎの流れ</Link>
+            {'をご確認ください。'}
           </p>
 
           <section style={{ background: NAVY, borderRadius: 12, padding: '28px 24px', color: '#fff', margin: '20px 0 32px' }}>
@@ -85,7 +87,7 @@ export default function AnkenBuyPage() {
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li><Link href="/buyer/investor">投資家・ファンドの方へ</Link></li>
               <li><Link href="/buyer/new-entry">これから参入する事業者の方へ</Link></li>
-              <li><Link href="/anken">流通案件トップ（市場動向）</Link></li>
+              <li><Link href="/anken">流通案件トップ（全国の案件の例・稼働中の蓄電所の売買）</Link></li>
               <li><Link href="/anken/flow">お取り次ぎの流れ</Link></li>
             </ul>
           </section>

@@ -14,12 +14,12 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: '蓄電所 流通案件のよくある質問',
   description:
-    '蓄電所の流通案件・お取り次ぎに関するよくある質問。なぜ詳細が載っていないのか、宅建業の媒介との違い、守秘、案件の傾向、対応エリアなどを解説。中立・非媒介。',
+    '蓄電所の流通案件・お取り次ぎに関するよくある質問。なぜ詳細が載っていないのか、宅建業の媒介との違い、守秘、どんな案件があるか、対応エリアなどを解説。中立・非媒介。',
   robots: { index: true, follow: true },
   alternates: { canonical: '/anken/faq' },
   openGraph: {
     title: '蓄電所 流通案件のよくある質問 | 蓄電所ネット',
-    description: '匿名の理由・媒介との違い・守秘・対応エリア等。中立的にお取り次ぎ。',
+    description: '詳細が載っていない理由・媒介との違い・守秘・対応エリア等。中立的にお取り次ぎ。',
     type: 'website',
   },
 };
@@ -30,7 +30,8 @@ const card: CSSProperties = { padding: 20, background: 'var(--color-bg-card,#fff
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'なぜ案件の詳細が載っていないのですか？',
-    a: '個別特定を避けるため、所在は地方ブロック止まり・座標なし・実日付なしで匿名・概括化して掲載しています。具体的な詳細はお問い合わせ時に案件元へお取り次ぎします。',
+    // 2026-12-09 午後: 流通案件のページの行はすべてサンプル（EDAさん 12/9 11:56「全てサンプルなので区分はいりません　中部もサンプルです」）
+    a: '流通案件のページに並べている案件の行は、案件の像を示すサンプルです（実在の特定の案件ではありません）。具体的な案件の詳細は、お問い合わせ時に案件元へお取り次ぎします。',
   },
   {
     q: '宅建業の媒介ですか？',
@@ -42,7 +43,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'どんな案件がありますか？',
-    a: '連系枠確保済の2MW/8MWh級を中心に、全国の開発案件を取り扱っています。規模・ステータス・エリアの傾向は匿名で公開し、個別の案件はお問い合わせ時にご案内します。',
+    a: '連系枠確保済の2MW/8MWh級を中心に、全国の開発案件を取り扱っています。流通案件のページでは案件の像をサンプルで示し、個別の案件はお問い合わせ時にご案内します。',
   },
   {
     q: '買い手・売り手どちらも相談できますか？対応エリアは？',
@@ -95,7 +96,7 @@ export default function AnkenFaqPage() {
           <section style={{ ...card, marginBottom: 16 }}>
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>関連</h2>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
-              <li><Link href="/anken">流通案件トップ（市場動向）</Link></li>
+              <li><Link href="/anken">流通案件トップ（全国の案件の例・稼働中の蓄電所の売買）</Link></li>
               <li><Link href="/anken/flow">お取り次ぎの流れ</Link></li>
               <li><Link href="/anken/buy">購入・取得したい方へ</Link></li>
               <li><Link href="/anken/sell">売却・譲渡したい方へ</Link></li>

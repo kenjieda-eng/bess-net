@@ -7,10 +7,11 @@
  *   - 法務: 中立・取り次ぎ／コンサル（媒介・代理しない・有償化方針）。CTA は外部 eic-jp.org/contact。
  *   - intent別CTA（買→/anken/buy・売→/anken/sell・相談→contact）＋下層4本へ導線。
  *   - 全国の一覧とセカンダリーの節（2026-12-09・EDAさん 12/9 09:04「ダミーでいいから全国にしてほしい」「セカンダリーも生まれつつあることも伝わるように」）:
- *     - 案件の例は北海道〜九州の 9 エリアを 1 つの表に並べる。中部は実例（実取扱案件の匿名抜粋）、ほかのエリアはサンプル
- *       （実在の特定案件ではない＝L-EIC-019）。行ごとに「実例」「サンプル」の札を付け、実在の案件と見分けがつかない形にはしない。
+ *     - 案件の例は北海道〜九州の 9 エリアを 1 つの表に並べる。
+ *     - 【2026-12-09 午後に直した】EDAさん 12/9 11:56「全てサンプルなので区分はいりません　中部もサンプルです」。
+ *       中部の 10 行も実取扱案件の抜粋ではなくサンプル。行ごとの「実例」「サンプル」の札と、中部の行から出していた傾向の棒（旧「市場動向（匿名集計）」）をやめた。
+ *       行がすべてサンプル（実在の特定案件ではない＝L-EIC-019）であることは、一覧の頭の 1 文・表の下の注・免責・FAQ に書く（札の代わり）。
  *     - 沖縄は載せない（JEPX のスポット市場のエリアに無く、系統用蓄電池の流通案件の例として現実的でない）。四国は /projects に実例があるので残す。
- *     - 傾向の棒は実例だけから数える（サンプルを集計に混ぜない）。
  *     - 稼働中の蓄電所の売買（セカンダリー）の節は、src/data/deals.json（/tracker/deals と同じデータ）の「発表の時点で稼働中」の行から出す。
  *       件数・行は焼き込まない。並び・見出しは /tracker/deals と同じ関数（sortDeals・dealHeading）。当サイトが関わった取引ではないこと、
  *       仲介・紹介するものではないことを同じ枠に書く（/tracker/deals の「このページの案件の売買を仲介・紹介するものではありません。」にそろえる）。
@@ -36,7 +37,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: '蓄電所の流通案件（全国）｜売買・連系枠確保済案件の取り次ぎ',
   description:
-    '北海道から九州まで、全国の蓄電所開発案件（連系枠確保済の2MW/8MWh級中心）の例を匿名で掲載。稼働中の蓄電所の売買（セカンダリー）の公表事例もまとめています。買いたい・売りたい・相談したい方へ、一般社団法人エネルギー情報センターが中立的に案件元へお取り次ぎします。',
+    '北海道から九州まで、全国の蓄電所開発案件（連系枠確保済の2MW/8MWh級中心）の例をサンプルで掲載。稼働中の蓄電所の売買（セカンダリー）の公表事例もまとめています。買いたい・売りたい・相談したい方へ、一般社団法人エネルギー情報センターが中立的に案件元へお取り次ぎします。',
   robots: { index: true, follow: true },
   alternates: { canonical: '/anken' },
   openGraph: {
@@ -49,33 +50,26 @@ export const metadata: Metadata = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// 実例 10 件（静的配列 / microCMS 不使用）— 中部エリアの実取扱案件の匿名抜粋
-// 特定回避: 所在=地方ブロック、規模/時期=概括化、実日付・座標なし
+// 案件の例（静的配列 / microCMS 不使用）— すべてサンプル（実在の特定案件ではない＝L-EIC-019）
+// 市場で想定される典型パターンを概括化して例示（座標・住所・実日付なし）。
+// 2026-12-09 午後: 中部の 10 行も（EDAさん「中部もサンプルです」）サンプルの配列にまとめた（旧 ANKEN_DATA の A〜J。中身は変えていない）。
+// ほかのエリアは 13 → 17 行（午前に関東・関西・中国・九州に 1 行ずつ足した）。沖縄は載せない。
 // ─────────────────────────────────────────────────────────────
-type AnkenRow = {
-  id: string; area: string; scale: string; chikumoku: string;
+type SampleRow = {
+  area: string; scale: string; chikumoku: string;
   kukaku: string; hazard: string; status: string; renkei: string;
 };
-
-const ANKEN_DATA: AnkenRow[] = [
-  { id: 'A', area: '中部', scale: '約2MW/8MWh', chikumoku: '宅地系',         kukaku: '都市計画区域外',    hazard: '特記なし',       status: '土地契約済・連系枠確保進行',   renkei: '〜6ヶ月' },
-  { id: 'B', area: '中部', scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域',    hazard: '要確認（土砂）', status: '土地契約済・農地転用申請中',   renkei: '6〜12ヶ月' },
-  { id: 'C', area: '中部', scale: '約2MW/8MWh', chikumoku: '山林・原野系',   kukaku: '市街化調整区域',    hazard: '要確認（砂防）', status: '土地契約済・負担金入金済',     renkei: '12ヶ月超' },
-  { id: 'D', area: '中部', scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域',    hazard: '特記なし',       status: '土地契約済・連系枠確保進行',   renkei: '6〜12ヶ月' },
-  { id: 'E', area: '中部', scale: '約2MW/8MWh', chikumoku: '宅地/雑種地系',  kukaku: '都市計画区域外',    hazard: '特記なし',       status: '土地契約済・連系枠確保進行',   renkei: '〜6ヶ月' },
-  { id: 'F', area: '中部', scale: '約2MW/8MWh', chikumoku: '山林系',         kukaku: '市街化調整区域',    hazard: '特記なし',       status: '土地契約済・負担金入金済',     renkei: '12ヶ月超' },
-  { id: 'G', area: '中部', scale: '約2MW/8MWh', chikumoku: '農地・山林混在', kukaku: '都市計画区域外',    hazard: '要確認（洪水）', status: '土地契約済・連系枠確保進行',   renkei: '12ヶ月超' },
-  { id: 'H', area: '中部', scale: '約2MW/8MWh', chikumoku: '雑種地系',       kukaku: '市街化調整区域',    hazard: '特記なし',       status: '土地契約済・連系枠確保進行',   renkei: '6〜12ヶ月' },
-  { id: 'I', area: '中部', scale: '約2MW/8MWh', chikumoku: '宅地系',         kukaku: '都市計画区域外',    hazard: '特記なし',       status: '土地契約済・負担金入金済',     renkei: '〜6ヶ月' },
-  { id: 'J', area: '中部', scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域',    hazard: '要確認（土砂）', status: '土地契約済・農地転用申請中',   renkei: '12ヶ月超' },
-];
-
-// 他エリアの案件イメージ（サンプル例・実在の特定案件ではない＝L-EIC-019）
-// 市場で想定される典型パターンを匿名・概括化して例示（座標・住所・実日付なし）。
-// 2026-12-09: 実例と同じ欄（ハザード・「土地契約済・」）にそろえ、行数を /projects のエリアごとの多さに寄せて 13 → 17 行に
-// （関東・関西・中国・九州に 1 行ずつ足した）。沖縄は載せない。
-type SampleRow = Omit<AnkenRow, 'id'>;
 const SAMPLE_DATA: SampleRow[] = [
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '宅地系',         kukaku: '都市計画区域外', hazard: '特記なし',       status: '土地契約済・連系枠確保進行', renkei: '〜6ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域', hazard: '要確認（土砂）', status: '土地契約済・農地転用申請中', renkei: '6〜12ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '山林・原野系',   kukaku: '市街化調整区域', hazard: '要確認（砂防）', status: '土地契約済・負担金入金済',   renkei: '12ヶ月超' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域', hazard: '特記なし',       status: '土地契約済・連系枠確保進行', renkei: '6〜12ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '宅地/雑種地系',  kukaku: '都市計画区域外', hazard: '特記なし',       status: '土地契約済・連系枠確保進行', renkei: '〜6ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '山林系',         kukaku: '市街化調整区域', hazard: '特記なし',       status: '土地契約済・負担金入金済',   renkei: '12ヶ月超' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '農地・山林混在', kukaku: '都市計画区域外', hazard: '要確認（洪水）', status: '土地契約済・連系枠確保進行', renkei: '12ヶ月超' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '雑種地系',       kukaku: '市街化調整区域', hazard: '特記なし',       status: '土地契約済・連系枠確保進行', renkei: '6〜12ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '宅地系',         kukaku: '都市計画区域外', hazard: '特記なし',       status: '土地契約済・負担金入金済',   renkei: '〜6ヶ月' },
+  { area: '中部',   scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域', hazard: '要確認（土砂）', status: '土地契約済・農地転用申請中', renkei: '12ヶ月超' },
   { area: '北海道', scale: '約2MW/8MWh', chikumoku: '山林系',         kukaku: '都市計画区域外', hazard: '特記なし',       status: '土地契約済・連系枠確保進行', renkei: '12ヶ月超' },
   { area: '北海道', scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域', hazard: '特記なし',       status: '土地契約済・負担金入金済',   renkei: '6〜12ヶ月' },
   { area: '東北',   scale: '約2MW/8MWh', chikumoku: '農地系',         kukaku: '市街化調整区域', hazard: '要確認（洪水）', status: '土地契約済・農地転用申請中', renkei: '6〜12ヶ月' },
@@ -109,23 +103,14 @@ const LIST_AREAS = [
   { key: 'kyushu', label: '九州', row: 4, col: 1 },
 ] as const;
 
-type ListRow = AnkenRow & { kind: 'real' | 'sample'; anchor?: string };
-const LIST_ROWS: ListRow[] = LIST_AREAS.flatMap((a) => {
-  const rows: ListRow[] = [
-    ...ANKEN_DATA.filter((r) => r.area === a.label).map((r) => ({ ...r, kind: 'real' as const })),
-    ...SAMPLE_DATA.filter((r) => r.area === a.label).map((r) => ({ ...r, id: '', kind: 'sample' as const })),
-  ];
-  return rows.map((r, i) => (i === 0 ? { ...r, anchor: `area-${a.key}` } : r));
-});
+type ListRow = SampleRow & { anchor?: string };
+const LIST_ROWS: ListRow[] = LIST_AREAS.flatMap((a) =>
+  SAMPLE_DATA.filter((r) => r.area === a.label).map((r, i) => (i === 0 ? { ...r, anchor: `area-${a.key}` } : r)),
+);
 // エリアの書き間違いで行が表から落ちないように（落ちたらビルドで止める）
-if (LIST_ROWS.length !== ANKEN_DATA.length + SAMPLE_DATA.length) {
+if (LIST_ROWS.length !== SAMPLE_DATA.length) {
   throw new Error('/anken: LIST_AREAS に無いエリアの行があります');
 }
-const AREA_COUNTS = LIST_AREAS.map((a) => ({
-  ...a,
-  real: ANKEN_DATA.filter((r) => r.area === a.label).length,
-  sample: SAMPLE_DATA.filter((r) => r.area === a.label).length,
-}));
 
 // セカンダリーの節: 発表の時点で稼働中だった行（段階は発表の時点の一次の語＝deals.ts の DealStage）。新しい順
 const SECONDARY_DEALS = sortDeals(DEALS_FILE.items.filter((d) => d.stages.includes('operating')));
@@ -161,47 +146,14 @@ function statusColor(status: string): string {
   return '#374151';
 }
 
-// 分布サマリー（中部の実例の匿名集計。個別特定なし・サンプルは混ぜない）
-function countBy(keyer: (r: AnkenRow) => string): { label: string; n: number }[] {
-  const m = new Map<string, number>();
-  for (const r of ANKEN_DATA) m.set(keyer(r), (m.get(keyer(r)) ?? 0) + 1);
-  return [...m.entries()].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n);
-}
-function chikumokuGroup(c: string): string {
-  if (c.includes('農地') || c.includes('山林') || c.includes('原野')) {
-    if (c.includes('宅地') || c.includes('雑種')) return '混在系';
-    return c.includes('農地') ? '農地系' : '山林系';
-  }
-  return '宅地・雑種地系';
-}
+// 旧「市場動向（匿名集計）」の分布の棒（countBy・chikumokuGroup・DistroBar）は 2026-12-09 午後にやめた（行がすべてサンプルで、集計しても市場の傾向にならない）
 
 const ACCENT = 'var(--color-accent,#00B5A5)';
 const NAVY = 'var(--color-navy,#0F2D4F)';
 const LINE = 'var(--color-line,#E5E7EB)';
-// 区分の札の色（実例＝緑系・サンプル＝黄系）
-const REAL_BG = '#ccfbf1';
-const REAL_FG = '#115e59';
-const SAMPLE_BG = '#fef3c7';
-const SAMPLE_FG = '#92400e';
-
-function DistroBar({ title, items }: { title: string; items: { label: string; n: number }[] }) {
-  const total = items.reduce((s, i) => s + i.n, 0) || 1;
-  return (
-    <div style={{ background: 'var(--color-bg-card,#fff)', border: '1px solid var(--color-border)', borderRadius: 8, padding: 14 }}>
-      <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 10px', color: NAVY }}>{title}</h3>
-      {items.map((i) => (
-        <div key={i.label} style={{ marginBottom: 7 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 2 }}>
-            <span>{i.label}</span><span style={{ color: 'var(--color-muted)' }}>{i.n}件</span>
-          </div>
-          <div style={{ height: 6, background: 'var(--color-bg,#f1f5f9)', borderRadius: 3, overflow: 'hidden' }}>
-            <div style={{ width: `${(i.n / total) * 100}%`, height: '100%', background: ACCENT }} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+// 2 つの段階のカードの札の色（開発段階＝緑系）
+const TEAL_BG = '#ccfbf1';
+const TEAL_FG = '#115e59';
 
 function IntentCard({ href, external, title, note }: { href: string; external?: boolean; title: string; note: string }) {
   const inner = (
@@ -220,8 +172,7 @@ function IntentCard({ href, external, title, note }: { href: string; external?: 
 
 const card: CSSProperties = { padding: 20, background: 'var(--color-bg-card,#fff)', border: '1px solid var(--color-border)', borderRadius: 8 };
 const pill: CSSProperties = { display: 'inline-block', padding: '1px 9px', borderRadius: 999, fontSize: 12.5, fontWeight: 700, lineHeight: 1.7, whiteSpace: 'nowrap' };
-const realPill: CSSProperties = { ...pill, background: REAL_BG, color: REAL_FG };
-const samplePill: CSSProperties = { ...pill, background: SAMPLE_BG, color: SAMPLE_FG };
+const tealPill: CSSProperties = { ...pill, background: TEAL_BG, color: TEAL_FG };
 const stageCard: CSSProperties = { display: 'block', padding: '16px 18px', background: '#fff', border: `1px solid ${LINE}`, borderRadius: 8, textDecoration: 'none', color: 'inherit' };
 const stageTitle: CSSProperties = { display: 'block', fontSize: 17, fontWeight: 700, color: NAVY, margin: '8px 0 4px' };
 const stageText: CSSProperties = { display: 'block', fontSize: 14.5, lineHeight: 1.75 };
@@ -234,9 +185,6 @@ const noteP: CSSProperties = { fontSize: 15, color: '#6b7280', lineHeight: 1.7, 
 export default async function AnkenPage() {
   // A-1(2026-08-07): 社数はtotalCount動的参照（#93・縮退フォールバック付）
   const opCount = OPERATOR_COUNT_OR_NULL;
-  const dStatus = countBy((r) => r.status.replace('土地契約済・', ''));
-  const dRenkei = countBy((r) => r.renkei);
-  const dChikumoku = countBy((r) => chikumokuGroup(r.chikumoku));
 
   return (
     <>
@@ -263,7 +211,7 @@ export default async function AnkenPage() {
           <p style={{ fontSize: 15, fontWeight: 700, color: NAVY, margin: '0 0 10px' }}>蓄電所の売買は、2 つの段階で行われています</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 14, marginBottom: 24 }}>
             <a href="#list" style={{ ...stageCard, borderLeft: `4px solid ${ACCENT}` }}>
-              <span style={realPill}>開発段階（プライマリー）</span>
+              <span style={tealPill}>開発段階（プライマリー）</span>
               <strong style={stageTitle}>運転を始める前の案件</strong>
               <span style={stageText}>{'用地と、系統への接続の枠を確保した案件です。2MW/8MWh級が中心で、北海道から九州まで流通しています。'}</span>
               <span style={stageMore}>全国の案件の例を見る ↓</span>
@@ -316,7 +264,7 @@ export default async function AnkenPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14, marginBottom: 44 }}>
             <div style={card}>
               <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 8px', color: NAVY }}>案件のご紹介</h3>
-              <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>北海道から九州まで、連系枠確保済中心の開発案件。特定回避のため匿名で傾向を公開し、詳細はお問い合わせ時に案件元へお取り次ぎします。</p>
+              <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>{'北海道から九州まで、連系枠確保済中心の開発案件。このページでは案件の像をサンプルで示し、実際の案件の詳細はお問い合わせ時に案件元へお取り次ぎします。'}</p>
             </div>
             <div style={card}>
               <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 8px', color: NAVY }}>売買のお取り次ぎ</h3>
@@ -328,51 +276,33 @@ export default async function AnkenPage() {
             </div>
           </div>
 
-          {/* 3. 全国の案件の例（2026-12-09）: 実例（中部）とサンプル（ほかのエリア）を 1 つの表に。
-              旧「市場動向（匿名集計）」「中部エリアの抜粋例」「各エリアの案件イメージ（サンプル例）」の 3 つをまとめた */}
+          {/* 3. 全国の案件の例（2026-12-09）: 9 エリアを 1 つの表に。旧「市場動向（匿名集計）」「中部エリアの抜粋例」「各エリアの案件イメージ（サンプル例）」の 3 つをまとめた。
+              午後: 行はすべてサンプル（EDAさん 11:56）。行ごとの札をやめ、サンプルであることは一覧の頭の 1 文と表の下の注に書く */}
           <section id="list" style={{ scrollMarginTop: '7rem', marginBottom: 44 }}>
             <h2 style={{ fontSize: 22, fontWeight: 700, color: NAVY, marginBottom: 6 }}>{`全国の案件の例（北海道〜九州の ${LIST_AREAS.length} エリア）`}</h2>
             <p className="anken-prose" style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 16px', marginLeft: 0 }}>
-              {'中部は、実際にお預かりしている案件の匿名の抜粋（実例）です。そのほかのエリアは、市場で想定される案件の像を示すサンプルです。行ごとに「実例」「サンプル」を付けています。'}
+              {'ここに並べた行はすべて、市場で想定される案件の像を示すサンプルです。実在の特定の案件ではありません。実際の案件は、お問い合わせ時にご確認ください。'}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center', marginBottom: 18 }}>
               <nav aria-label="エリア" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: 6, width: '100%', maxWidth: 420 }}>
-                {AREA_COUNTS.map((a) => (
+                {LIST_AREAS.map((a) => (
                   <a
                     key={a.key}
                     href={`#area-${a.key}`}
-                    style={{
-                      ...tile,
-                      gridRow: a.row,
-                      gridColumn: a.col,
-                      ...(a.real > 0
-                        ? { background: REAL_BG, color: REAL_FG, border: '2px solid #14b8a6' }
-                        : { background: SAMPLE_BG, color: SAMPLE_FG, border: '1px solid #fcd34d' }),
-                    }}
+                    style={{ ...tile, gridRow: a.row, gridColumn: a.col, background: '#f0fdfa', color: NAVY, border: '1px solid #5eead4' }}
                   >
-                    <span>{a.label}</span>
-                    <span style={{ fontSize: 11.5, fontWeight: 600 }}>{a.real > 0 ? `実例 ${a.real}` : 'サンプル'}</span>
+                    {a.label}
                   </a>
                 ))}
               </nav>
-              <div style={{ flex: '1 1 260px', fontSize: 14.5, lineHeight: 1.8 }}>
-                <p style={{ margin: '0 0 6px' }}>
-                  <span style={{ ...realPill, marginRight: 8 }}>実例</span>
-                  {`お預かりしている案件の匿名の抜粋（中部 ${ANKEN_DATA.length} 件）`}
-                </p>
-                <p style={{ margin: '0 0 6px' }}>
-                  <span style={{ ...samplePill, marginRight: 8 }}>サンプル</span>
-                  {`案件の像を示す例（${SAMPLE_DATA.length} 件・実在の特定の案件ではありません）`}
-                </p>
-                <p style={{ margin: 0, color: 'var(--color-muted)', fontSize: 13.5 }}>エリアを押すと、表のそのエリアの行へ移ります。</p>
-              </div>
+              <p style={{ flex: '1 1 260px', margin: 0, color: 'var(--color-muted)', fontSize: 14 }}>エリアを押すと、表のそのエリアの行へ移ります。</p>
             </div>
 
             <div className="subsidy-table-wrapper">
               <table className="subsidy-table">
                 <thead>
                   <tr>
-                    <th>区分</th><th>エリア</th>
+                    <th>エリア</th>
                     <th style={{ whiteSpace: 'nowrap' }}>規模</th><th>地目</th>
                     <th style={{ whiteSpace: 'nowrap' }}>区域区分</th><th>ハザード</th>
                     <th>ステータス</th><th style={{ whiteSpace: 'nowrap' }}>連系目安</th>
@@ -380,16 +310,7 @@ export default async function AnkenPage() {
                 </thead>
                 <tbody>
                   {LIST_ROWS.map((row, i) => (
-                    <tr
-                      key={`${row.area}-${row.kind}-${row.id || i}`}
-                      id={row.anchor}
-                      style={{ scrollMarginTop: '7rem', ...(row.kind === 'sample' ? { background: '#fffcf5' } : {}) }}
-                    >
-                      <td style={{ whiteSpace: 'nowrap' }}>
-                        {row.kind === 'real'
-                          ? <span style={realPill}>{`実例 ${row.id}`}</span>
-                          : <span style={samplePill}>サンプル</span>}
-                      </td>
+                    <tr key={`${row.area}-${i}`} id={row.anchor} style={{ scrollMarginTop: '7rem' }}>
                       <td style={{ fontWeight: 600, color: NAVY, whiteSpace: 'nowrap' }}>{row.area}</td>
                       <td style={{ whiteSpace: 'nowrap', fontSize: 15 }}>{row.scale}</td>
                       <td style={{ whiteSpace: 'nowrap', fontSize: 15 }}>{row.chikumoku}</td>
@@ -407,20 +328,8 @@ export default async function AnkenPage() {
               </table>
             </div>
             <p className="anken-prose" style={noteP}>
-              {'※ 実例は、全国の取扱案件のうち中部エリアの抜粋です。特定を避けるため概括化しており、各案件の募集状況・条件は変わります。'}
+              {'※ 表の行はすべてサンプルで、実在の特定の案件ではありません（座標・住所・実日付は含みません）。各エリアの実際の案件は、お問い合わせ時にご確認ください。'}
             </p>
-            <p className="anken-prose" style={noteP}>
-              {'※ サンプルは、市場で想定される案件の像を示す例で、実在の特定の案件ではありません（座標・住所・実日付は含みません）。各エリアの実際の案件は、お問い合わせ時にご確認ください。'}
-            </p>
-
-            <h3 style={{ fontSize: 16, fontWeight: 700, color: NAVY, margin: '28px 0 4px' }}>{`実例（中部の ${ANKEN_DATA.length} 件）の内訳`}</h3>
-            <p style={{ fontSize: 14, color: 'var(--color-muted)', margin: '0 0 12px' }}>サンプルは集計に含めていません。</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 12 }}>
-              <DistroBar title="規模" items={[{ label: '2MW/8MWh級中心', n: ANKEN_DATA.length }]} />
-              <DistroBar title="ステータス" items={dStatus} />
-              <DistroBar title="連系目安" items={dRenkei} />
-              <DistroBar title="地目" items={dChikumoku} />
-            </div>
           </section>
 
           {/* 3.5 稼働中の蓄電所の売買（セカンダリー）（2026-12-09）: 事例は src/data/deals.json の「発表の時点で稼働中」の行（焼き込まない）。
@@ -509,7 +418,7 @@ export default async function AnkenPage() {
           <h2 style={{ fontSize: 22, fontWeight: 700, color: NAVY, marginBottom: 16 }}>よくある質問</h2>
           <div className="anken-prose" style={{ marginBottom: 12, marginLeft: 0 }}>
             {[
-              ['なぜ詳細が載っていないの？', '個別特定を避けるため匿名・概括化しています。詳細はお問い合わせ時に案件元へお取り次ぎします。'],
+              ['なぜ詳細が載っていないの？', 'このページの案件の行は、案件の像を示すサンプルです。実際の案件の詳細は、お問い合わせ時に案件元へお取り次ぎします。'],
               ['買い手・売り手どちらも相談できる？', 'どちらも可能です。全国対応で中立にお取り次ぎします。'],
               ['稼働中の蓄電所の売買も相談できる？', 'できます。運転中の蓄電所の取得・売却のご相談は、運営元の一般社団法人エネルギー情報センターが「稼働中の蓄電所のご紹介」のページで承っています。'],
             ].map(([q, a]) => (
@@ -547,11 +456,11 @@ export default async function AnkenPage() {
             <AnkenContactCTA page="top" position="footer">具体的な案件の照会・売却/購入のご相談はこちら →</AnkenContactCTA>
           </section>
 
-          {/* 免責（2026-12-09: サンプルとセカンダリーの事例の 1 文を足し、文の間の半角空白が入らないよう文字列にした） */}
+          {/* 免責（2026-12-09: サンプルとセカンダリーの事例の 1 文を足し、文の間の半角空白が入らないよう文字列にした。午後: 行はすべてサンプル） */}
           <section style={{ ...card, marginBottom: 16 }}>
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>免責</h2>
             <small className="anken-prose" style={{ fontSize: 13.5, lineHeight: 1.85, color: 'var(--color-muted)', display: 'block', marginLeft: 0 }}>
-              {'本ページは蓄電所ネットが把握した市場動向の参考情報です。特定回避のため概括化しており、住所・座標・契約日等は掲載していません。中部以外のエリアの行はサンプルで、実在の特定の案件ではありません。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
+              {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
             </small>
           </section>
         </div>

@@ -83,7 +83,7 @@ export default function AnkenSellPage() {
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li><Link href="/seller/developer">プロジェクトデベロッパーの方へ</Link></li>
               <li><Link href="/buyer/landowner">土地保有者・地主の方へ</Link></li>
-              <li><Link href="/anken">流通案件トップ（市場動向）</Link></li>
+              <li><Link href="/anken">流通案件トップ（全国の案件の例・稼働中の蓄電所の売買）</Link></li>
               <li><Link href="/anken/flow">お取り次ぎの流れ</Link></li>
             </ul>
           </section>
