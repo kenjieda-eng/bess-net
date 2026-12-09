@@ -26,6 +26,8 @@ import type { CSSProperties } from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import AnkenContactCTA from '@/components/AnkenContactCTA';
+// 記事末の「訂正履歴」（2026-12-09・訂正履歴 20261209-01 を /anken にも出す。編集方針「何を、いつ訂正したかを記事末「訂正履歴」に残します」）
+import CorrectionHistory from '@/components/CorrectionHistory';
 // セカンダリーの節（2026-12-09）: 売買・出資の公表事例（/tracker/deals と同じデータ・同じ並びと見出しの関数）
 import { DEALS_FILE, dealDateLabel, dealHeading, kindsLabel, sortDeals } from '@/lib/deals';
 // 変電所の件数は /grid のカードと同じ値（precompute の summary.total・凍結除外）から出す。焼き込まない（#121・Ck2d ■7）
@@ -470,6 +472,9 @@ export default async function AnkenPage() {
               {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。流通案件や稼働中の蓄電所の売買のご相談で、相手探しや条件の整理のお手伝いが必要なものは、運営元の理事が代表取締役を務めるRAUL株式会社におつなぎします。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
             </small>
           </section>
+
+          {/* 記事末の「訂正履歴」（記録が無ければ何も出ない） */}
+          <CorrectionHistory path="/anken" />
         </div>
       </main>
       <SiteFooter />
