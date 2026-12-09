@@ -163,7 +163,7 @@ export default function EditorialPolicyPage() {
           </section>
 
           {/* 関係のある会社（2026-12-09・EDAさん 12:07「仲介はRAULにまわしますというか、そういうニーズにこたえていく」・13:14「はいGoしてください」）。文は EDAさんに見せた案のまま。肩書きは公開のプロフィール（RAUL株式会社 代表取締役社長／一般社団法人エネルギー情報センター 理事）に合わせた。RAUL のすることを「仲介」と書かない（宅建業の免許を持たない＝「宅地建物取引の媒介」と読まれないように。EDAさん 13:11） */}
-          <section className="page-section" id="related-company" style={{ scrollMarginTop: '7rem' }}>
+          <section className="page-section anchor-below-header" id="related-company">
             <h2>関係のある会社</h2>
             <p>
               {'蓄電所ネットの運営元（一般社団法人エネルギー情報センター）の理事は、RAUL株式会社の代表取締役を務めています。'}

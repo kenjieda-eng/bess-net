@@ -278,7 +278,7 @@ export default async function AnkenPage() {
 
           {/* 3. 全国の案件の例（2026-12-09）: 9 エリアを 1 つの表に。旧「市場動向（匿名集計）」「中部エリアの抜粋例」「各エリアの案件イメージ（サンプル例）」の 3 つをまとめた。
               午後: 行はすべてサンプル（EDAさん 11:56）。行ごとの札をやめ、サンプルであることは一覧の頭の 1 文と表の下の注に書く */}
-          <section id="list" style={{ scrollMarginTop: '7rem', marginBottom: 44 }}>
+          <section id="list" className="anchor-below-header" style={{ marginBottom: 44 }}>
             <h2 style={{ fontSize: 22, fontWeight: 700, color: NAVY, marginBottom: 6 }}>{`全国の案件の例（北海道〜九州の ${LIST_AREAS.length} エリア）`}</h2>
             <p className="anken-prose" style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 16px', marginLeft: 0 }}>
               {'ここに並べた行はすべて、市場で想定される案件の像を示すサンプルです。実在の特定の案件ではありません。実際の案件は、お問い合わせ時にご確認ください。'}
@@ -310,7 +310,7 @@ export default async function AnkenPage() {
                 </thead>
                 <tbody>
                   {LIST_ROWS.map((row, i) => (
-                    <tr key={`${row.area}-${i}`} id={row.anchor} style={{ scrollMarginTop: '7rem' }}>
+                    <tr key={`${row.area}-${i}`} id={row.anchor} className={row.anchor ? 'anchor-below-header' : undefined}>
                       <td style={{ fontWeight: 600, color: NAVY, whiteSpace: 'nowrap' }}>{row.area}</td>
                       <td style={{ whiteSpace: 'nowrap', fontSize: 15 }}>{row.scale}</td>
                       <td style={{ whiteSpace: 'nowrap', fontSize: 15 }}>{row.chikumoku}</td>
@@ -336,7 +336,8 @@ export default async function AnkenPage() {
               当サイトが関わった取引ではない・仲介/紹介しない旨は /tracker/deals の書き方にそろえた。相談の窓口は /info/operating-bess-introduction */}
           <section
             id="secondary"
-            style={{ scrollMarginTop: '7rem', background: '#f0fdfa', border: '1px solid #99f6e4', borderRadius: 12, padding: '24px 20px', marginBottom: 44 }}
+            className="anchor-below-header"
+            style={{ background: '#f0fdfa', border: '1px solid #99f6e4', borderRadius: 12, padding: '24px 20px', marginBottom: 44 }}
           >
             <p style={{ margin: '0 0 8px' }}>
               <span style={{ ...pill, background: NAVY, color: '#fff' }}>稼働中（セカンダリー）</span>
@@ -466,7 +467,7 @@ export default async function AnkenPage() {
           <section style={{ ...card, marginBottom: 16 }}>
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>免責</h2>
             <small className="anken-prose" style={{ fontSize: 13.5, lineHeight: 1.85, color: 'var(--color-muted)', display: 'block', marginLeft: 0 }}>
-              {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。流通案件や稼働中の蓄電所の売買のご相談で、相手探しや条件の整理のお手伝いが必要なものは、運営元の理事が代表取締役を務める RAUL株式会社におつなぎします。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
+              {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。流通案件や稼働中の蓄電所の売買のご相談で、相手探しや条件の整理のお手伝いが必要なものは、運営元の理事が代表取締役を務めるRAUL株式会社におつなぎします。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
             </small>
           </section>
         </div>

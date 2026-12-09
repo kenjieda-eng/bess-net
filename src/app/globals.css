@@ -3076,6 +3076,21 @@
 .grid-search-item {
   scroll-margin-top: 7rem;
 }
+/* ページ内の印（/anken の #list・#secondary・#area-…、編集方針の #related-company）に飛んだとき、上に貼りつくヘッダーに隠れない（2026-12-09）。
+   ヘッダーの高さは幅で変わる（測り: 767px 以下で約 75px・768〜849px で約 249px・850px 以上で約 197px）。7rem では 768px 以上で見出しが隠れていた */
+.anchor-below-header {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 768px) {
+  .anchor-below-header {
+    scroll-margin-top: 17rem;
+  }
+}
+@media (min-width: 1024px) {
+  .anchor-below-header {
+    scroll-margin-top: 14rem;
+  }
+}
 
 /* 一覧ページ */
 .grid-stats {
