@@ -18,6 +18,11 @@ export type MethodologyRevision = {
 /** 変更の履歴（新しい順） */
 export const METHODOLOGY_HISTORY: readonly MethodologyRevision[] = [
   {
+    version: '第 2 版',
+    date: '2026-12-09',
+    change: '全国の蓄電所一覧の「状態」に、状態の欄が空のものを一覧では「その他」にまとめていることを書き足しました。',
+  },
+  {
     version: '第 1 版',
     date: '2026-12-09',
     change:
