@@ -386,6 +386,12 @@ export default async function AnkenPage() {
               ))}
             </div>
 
+            {/* 関係のある会社（2026-12-09・EDAさん 12:07「仲介はRAULにまわしますというか、そういうニーズにこたえていく」・13:14「はいGoしてください」）。文は EDAさんに見せた案のまま。肩書きは公開のプロフィール（RAUL株式会社 代表取締役社長／一般社団法人エネルギー情報センター 理事）に合わせた。RAUL のすることを「仲介」と書かない（宅建業の免許を持たない＝「宅地建物取引の媒介」と読まれないように。EDAさん 13:11） */}
+            <p className="anken-prose" style={{ fontSize: 14.5, lineHeight: 1.8, margin: '0 0 14px', marginLeft: 0 }}>
+              {'稼働中の蓄電所の売買で、相手探しや条件の整理のお手伝いが必要なご相談は、RAUL株式会社におつなぎします。RAUL株式会社は、蓄電所ネットの運営元（一般社団法人エネルギー情報センター）の理事が代表取締役を務める会社です（'}
+              <Link href="/editorial-policy#related-company" style={{ color: ACCENT, fontWeight: 700 }}>編集方針の「関係のある会社」</Link>
+              {'）。'}
+            </p>
             <Link
               href="/info/operating-bess-introduction"
               style={{ display: 'inline-block', background: NAVY, color: '#fff', padding: '12px 20px', borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: 'none' }}
@@ -456,11 +462,11 @@ export default async function AnkenPage() {
             <AnkenContactCTA page="top" position="footer">具体的な案件の照会・売却/購入のご相談はこちら →</AnkenContactCTA>
           </section>
 
-          {/* 免責（2026-12-09: サンプルとセカンダリーの事例の 1 文を足し、文の間の半角空白が入らないよう文字列にした。午後: 行はすべてサンプル） */}
+          {/* 免責（2026-12-09: サンプルとセカンダリーの事例の 1 文を足し、文の間の半角空白が入らないよう文字列にした。午後: 行はすべてサンプル・RAUL株式会社につなぐ 1 文） */}
           <section style={{ ...card, marginBottom: 16 }}>
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>免責</h2>
             <small className="anken-prose" style={{ fontSize: 13.5, lineHeight: 1.85, color: 'var(--color-muted)', display: 'block', marginLeft: 0 }}>
-              {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
+              {'本ページの案件の行はすべて、案件の像を示すサンプルで、実在の特定の案件ではありません（住所・座標・契約日等は含みません）。稼働中の蓄電所の売買の事例は各社の公表資料に基づくもので、当サイトが関わった取引ではありません。流通案件や稼働中の蓄電所の売買のご相談で、相手探しや条件の整理のお手伝いが必要なものは、運営元の理事が代表取締役を務める RAUL株式会社におつなぎします。蓄電所ネット（一般社団法人エネルギー情報センター）は中立的な情報提供および案件元へのお取り次ぎ・コンサルティングを行うもので、宅地建物取引の媒介・代理は行いません。取引条件は案件元と直接ご確認ください。最新の募集状況は変動します。'}
             </small>
           </section>
         </div>
