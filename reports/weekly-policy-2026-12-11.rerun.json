@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "post",
+    "slug": "occto-teikan-kitei-henkou-pubcomm-2026-12",
+    "result": "skip_exists",
+    "id": "vsgx_hixo"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-capacity-manual-jikkousei-test-fy2029-pubcomm-2026-12",
+    "result": "skip_exists",
+    "id": "1epgz34jgnpw"
+  },
+  {
+    "kind": "patch",
+    "key": "A",
+    "id": "yyqxqxag2n8r",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "B",
+    "id": "1i6ifr77h75",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "C",
+    "id": "6i1u2sgun-k4",
+    "result": "skip_idempotent"
+  }
+]
