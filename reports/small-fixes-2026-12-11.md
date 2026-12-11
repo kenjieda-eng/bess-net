@@ -15,3 +15,54 @@
 | 停止条件 | rm 系 0・push --force 0・.env 表示 0（読み込みのみ）・microCMS の書き込み 0・差分に無い変更 0・ほかの GO 便と同時に走らせていない |
 
 （この節は build の前に書いた。prebuild の `verify:corrections` が internalRef の報告の実在を確かめるため。(1) 以降は終わりに書き足す）
+
+## (1) build と検査
+
+- 変えたファイル: 差分のとおり 6 ファイル（`src/app/globals.css`・`src/app/grid/prefecture/[prefecture]/page.tsx`・`src/components/CorrectionHistory.tsx`・`src/components/JEPXDashboard.tsx`・`src/data/deals.json`・`src/data/corrections.json`）。
+- `npm run build`（**`BUILD EXIT 0`**）: `/tracker/deals`・`/corrections`・`/market/jepx` は ○（静的）・`/grid/prefecture/[prefecture]` は ●（SSG）のまま。`npx tsc --noEmit` **exit 0・誤り 0 件**（build の後）。
+- `verify:corrections`: **ok**（`検査 18389 件・記録 624 件（訂正 498・表示の停止 125・表示の再開 1）`・報告の実在を含む）。
+- `verify:deals`: **ok**（`76 件（acquisition 12・transfer 12・investment 28・fund 14・site-rights 12）`・`ok 形・逐語・出典・エリア・語・裁定で外した行と保留の行`。note の行は前からのもの）。
+- ビルドのログの WARN は 5 行で、どれも `[microcms] WARN getAllNews: ページングで重複…／欠落 7 件（totalCount 1492・取得 1485）`。185 行で news を 1,499 件にした後なのに totalCount が 1,492＝手元の `.next/cache/fetch-cache` に 185 行の前の取得結果が残っていて、新旧が混ざったもの（10/5 に同じ現象）。本便の 4 ページは news を読まず、本番のビルドは手元のキャッシュを使わない。
+
+## (2) ローカルと本番の確かめ
+
+比べる元は、本番の旧版 4 ページ（21:02 に素の URL で取った・4 本とも PRERENDER）。
+
+| ページ | 確かめたこと | 前 → 後 |
+|---|---|---|
+| `/tracker/deals` | 大分県速見郡日出町の行の見出し | 「RSアセットアドバイザーズ株式会社 — 大分県速見郡日出町の蓄電所の出資・参画」→ **「RSBM株式会社 — 大分県速見郡日出町の蓄電所の出資・参画」**・発表者の欄も **RSBM株式会社** |
+| 〃 | `/projects/oita-hiji-bess` へのリンク | 0 → **1**（その行のカード〔`article#deal-D-20260529-01`〕の「当サイトの記事　**蓄電所のページ**」の行。ニュースの記事へのリンクと並ぶ） |
+| 〃 | note | 〔…（発表者のグループはアセットマネジメント業務を担う）〕→〔…（発表者は、この事業のアセットマネジメント業務を担う会社。発表は RSアセットアドバイザーズ株式会社の PR TIMES のページに掲載）〕 |
+| 〃 | 記事末の訂正履歴 | `correction-20261113-01`・`20261111-01` → **`20261211-01`** が先頭に増えた（2026年12月11日　訂正・直す前・直した後・一次 1 本） |
+| 〃 | 行の数（カードの開閉欄 `<details>`） | 77 → **77**。見える本文の差は上の 4 つだけ（行単位の比較で 14 行） |
+| `/corrections` | 件数の文・先頭 | 「いま 623 件（訂正 497 件・…）」→ **「いま 624 件（訂正 498 件・表示の停止 125 件・表示の再開 1 件）」**・先頭が **「2026年12月11日・訂正・ツール　蓄電所の売買・出資 公表事例トラッカー」** |
+| `/market/jepx` | 出所の段落 | 末尾に **「もとの値は JEPX のサイトで公表されています。」**（1 回）。jepx.jp へのリンク: `https://www.jepx.jp/disclaimer/`（前から）→ それに **`https://www.jepx.jp/`** が増えた（ほかの JEPX のページへのリンクは増えていない）。見える本文の差はこの段落だけ |
+| `/grid/prefecture/大分県` | 一覧の行（`li#s-…`） | 107 行 → 107 行のうち **107 行**が `class="grid-search-item anchor-below-header"`。見える本文の差 0 |
+
+- **印の位置**（内蔵ブラウザ・ローカルの `next start`・ページを開いた直後と、ページ内で印を替えたとき）:
+
+| 幅 | ヘッダーの下端 | 飛んだ先の頭 | 余白 | 測った印 |
+|---|---|---|---|---|
+| 1280 | 197px | 224px（14rem） | **+27px** | `/anken#correction-history`・`/anken#correction-20261209-01`・`/grid/prefecture/大分県#s-kyu-83`（安岐）・`#s-kyu-182`（寿町） |
+| 768 | 249px | 272px（17rem） | **+23〜+24px** | 同じ 4 つ |
+| 375 | 75px | 96px（6rem） | **+21px** | 同じ 4 つ（県のページ・`/tracker/deals` とも横のはみ出し 0） |
+
+  - 幅 1280 の `#s-kyu-182`: 画面でも寿町の行がヘッダーのすぐ下に出る。
+- commit `6a85547`（コード＋この報告の (0)）・push 21:10 → Vercel **success 21:18:05**（GitHub の commit の状態を 1 分ごとに見た・待つ間は本番を見に行っていない）。`/build-info.json` の builtAt **21:13:45**。
+- 本番（素の URL・約 5〜6 秒あけ・1 回だけ）:
+
+| ページ | 時刻・HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/build-info.json` | 21:19:09・200 | builtAt 2026-12-11T21:13:45+09:00 |
+| `/tracker/deals` | 21:19:15・200・PRERENDER・0・736,529 バイト | **見える本文がローカルと同じ**（バイト数も同じ）・上の表の数も同じ |
+| `/corrections` | 21:19:22・200・PRERENDER・0・2,081,882 バイト | **見える本文がローカルと同じ**（バイト数も同じ）・上の表の数も同じ |
+| `/market/jepx` | 21:19:28・200・PRERENDER・0・2,953,792 バイト | 上の表の数（文 1・リンク 2 本）は同じ。見える本文の差は **データの 2 か所だけ**（「約 5,368 pt × 系列」→「約 5,369 pt」・「合計 53,660 pt」→「53,670 pt」＝手元のビルド〔21:03 ごろ〕と本番のビルド〔21:13〕の間に EIC Data の系列が 1 点ずつ増えた。本便とは関係ない） |
+| `/grid/prefecture/大分県` | 21:19:35・200・PRERENDER・0・136,838 バイト | **見える本文がローカルと同じ**（バイト数も同じ）・107 行とも class あり |
+
+- **IndexNow**: `reports/small-fixes-2026-12-11.indexnow-urls.txt` の 3 URL（`/tracker/deals`・`/corrections`・`/market/jepx`）。dry run（3 件・本番の鍵のファイル 200 一致・鍵 `605d…`）→ `--apply`（21:19:52）→ **1〜3 件目 HTTP 200（受理）**。記録 `reports/small-fixes-2026-12-11.indexnow.json`（鍵は記録に無い）。
+
+## (3) 申告・気づき
+
+1. 申告: 一時物は scratchpad の `sf1211\`（比べる元・ローカルと本番の取得物・一次の PR TIMES 1 本・数える道具 `chk186.py`・ビルドのログ）にある。消していない。確かめのブラウザ操作は内蔵ブラウザでローカルの `next start` に対してだけ（幅は確かめの後に desktop へ戻し、サーバーは止めた）。
+2. 気づき（直していない）: 便は `/projects/oita-hiji-bess` へのリンクが「開閉欄から」結ばれると書いているが、ページの作りでは、蓄電所へのリンクはカードの開閉欄の外の「当サイトの記事　蓄電所のページ」の行に出る（ニュースの記事へのリンクと同じ行）。本便のデータの直しどおりの出方で、差分の外。
+3. 気づき（直していない）: `/corrections` で本件の種別の札は「ツール」と出る（`/tracker/deals` のパスの区分）。
