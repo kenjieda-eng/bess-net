@@ -23,7 +23,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/market/weekly' },
+  // 英語版の便（2026-12-11）: 英語版（/en/market/weekly）と hreflang で結ぶ
+  alternates: { canonical: '/market/weekly', languages: { ja: '/market/weekly', en: '/en/market/weekly' } },
   openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', images: ['/og-image.png'] },
 };
 
@@ -58,6 +59,11 @@ export default function MarketWeeklyHubPage() {
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> / JEPX 週次マーケットメモ
+            <span style={{ float: 'right' }}>
+              <Link href="/en/market/weekly" hrefLang="en" lang="en">
+                English
+              </Link>
+            </span>
           </p>
           <div className="section-label">スポット市場 · 週次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>

@@ -47,7 +47,8 @@ export function generateMetadata({ params }: { params: { week: string } }): Meta
   return {
     title,
     description,
-    alternates: { canonical: `/market/weekly/${params.week}` },
+    // 英語版の便（2026-12-11）: 英語版の号と hreflang で結ぶ
+    alternates: { canonical: `/market/weekly/${params.week}`, languages: { ja: `/market/weekly/${params.week}`, en: `/en/market/weekly/${params.week}` } },
     openGraph: { title, description, type: 'article', images: ['/og-image.png'] },
   };
 }
@@ -94,6 +95,11 @@ export default function MarketWeeklyIssuePage({ params }: { params: { week: stri
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> / <Link href="/market/weekly">JEPX 週次マーケットメモ</Link> / {range}
+            <span style={{ float: 'right' }}>
+              <Link href={`/en/market/weekly/${week}`} hrefLang="en" lang="en">
+                English
+              </Link>
+            </span>
           </p>
           <div className="section-label">スポット市場 · 週次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>

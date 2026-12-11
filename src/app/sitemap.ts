@@ -481,6 +481,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    // 英語版（英語版の便・2026-12-11）: 日本語版と同じ号・同じ lastmod
+    {
+      url: `${siteConfig.url}/en/market/weekly`,
+      lastModified: weeklyWeeks.length > 0 ? jstMorning(marketWeeklyLastmod(weeklyWeeks[0])) : now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    },
+    ...weeklyWeeks.map((m) => ({
+      url: `${siteConfig.url}/en/market/weekly/${m}`,
+      lastModified: jstMorning(marketWeeklyLastmod(m)),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
   ];
 
   // 蓄電所マーケット月報（月報の便・2026-12-07）: 入口と号。lastmod は、号が出る日（月が終わった次の日。月の読みものを後から足した号は書いた日）。

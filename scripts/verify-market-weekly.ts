@@ -16,6 +16,8 @@
  * 8. 参考の表（その週の気温と日照時間・気象庁・2026-12-07 の便）: 9 か所とも 7 日そろった週だけ載る（1 日でも欠ければ載せない）・
  *    生成物の天気が、この場で作り直したものと同じ・週の平均（気温）と合計（日照時間）を素朴な計算で数え直して同じ・
  *    天気を載せた号があるときは、気象庁の出所の行がある（無い号だけなら出所の行も無い）。
+ * 9. 英語版（英語版の便・2026-12-11）: 英語の定型の文（weekSentencesEn）も、小数 2 桁の数が全部その号の表の値にある・禁じた語（WEEKLY_EN_FORBIDDEN）が無い・
+ *    文の数が日本語版と同じ・日本語の文字（かな・漢字）が混じっていない（エリアの名前の引き直し漏れを拾う。推移の表のエリア名も）。
  *
  * microCMS・ネットには出ない。問題があれば exit 1＝ビルドで落ちる。
  */
@@ -55,6 +57,7 @@ import {
   type WeatherSeriesLike,
   type WeeklyNote,
 } from '../src/lib/market-weekly';
+import { WEEKLY_EN_FORBIDDEN, areasEn, weekSentencesEn } from '../src/lib/market-weekly-en';
 export {};
 
 const TAG = '[verify:market-weekly]';
@@ -223,6 +226,18 @@ for (const m of weeks) {
     for (const num of s.match(/\d+\.\d+/g) ?? []) if (!set.has(num) && num !== '0.1') problems.push(`号 ${m}: 文の数 ${num} が表に無い（${s.slice(0, 30)}…）`);
     for (const word of WEEKLY_NOTE_FORBIDDEN) if (s.includes(word)) problems.push(`号 ${m}: 定型の文に禁じた語「${word}」`);
   }
+  // 9. 英語版の定型の文（英語版の便・2026-12-11）
+  const sentencesEn = weekSentencesEn(w);
+  if (sentencesEn.length !== sentences.length) problems.push(`号 ${m}: 英語の文が ${sentencesEn.length} 本・日本語の文は ${sentences.length} 本`);
+  for (const s of sentencesEn) {
+    for (const num of s.match(/\d+\.\d+/g) ?? []) if (!set.has(num) && num !== '0.1') problems.push(`号 ${m}: 英語の文の数 ${num} が表に無い（${s.slice(0, 40)}…）`);
+    for (const word of WEEKLY_EN_FORBIDDEN) if (s.toLowerCase().includes(word)) problems.push(`号 ${m}: 英語の文に禁じた語「${word}」`);
+    if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) problems.push(`号 ${m}: 英語の文に日本語の文字（${s.slice(0, 40)}…）`);
+  }
+  // 英語版の推移の表の「値差が最も大きいエリア」も英語の名前に引き直せること
+  for (const t of w.trend) {
+    if (t.top8TopArea && /[\u3040-\u30ff\u4e00-\u9fff]/.test(areasEn(t.top8TopArea))) problems.push(`号 ${m}: 英語の推移の表に日本語のエリア名（${t.top8TopArea}）`);
+  }
 }
 
 // 6. 見どころ
@@ -266,4 +281,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 30)) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`${TAG} ok   日付の計算・号の一覧（月曜・そろった週だけ・新しい順・集計した日まで）・生成物は作り直しと同じ・表の値は素朴な数え直しと同じ・定型の文の数は表にある・見どころの決まり・気温と日照時間は 9 か所とも 7 日そろった週だけ・ブラウザの部品は読まない`);
+console.log(`${TAG} ok   日付の計算・号の一覧（月曜・そろった週だけ・新しい順・集計した日まで）・生成物は作り直しと同じ・表の値は素朴な数え直しと同じ・定型の文の数は表にある・見どころの決まり・気温と日照時間は 9 か所とも 7 日そろった週だけ・英語の文の数も表にある・ブラウザの部品は読まない`);

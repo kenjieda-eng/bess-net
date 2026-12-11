@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N8",
+    date: "2026-12-11",
+    category: "ページ",
+    title: "JEPX 週次マーケットメモの英語版を公開",
+    summary: "JEPX 週次マーケットメモを英語でも読めるようにしました。日本語版と同じ号の数字を、英語の見出しと定型の文で並べます。編集部の見どころは日本語版だけに載せます。日本語版の各ページから「English」のリンクで移れます。",
+    links: [
+      { label: "JEPX Weekly Market Memo（英語版）", url: "/en/market/weekly" },
+    ],
+    ref: "英語版の便（reports/market-weekly-en-2026-12-XX.md）",
+  },
+  {
     id: "N7",
     date: "2026-12-07",
     category: "ページ",
