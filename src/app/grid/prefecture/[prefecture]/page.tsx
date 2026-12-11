@@ -314,7 +314,7 @@ export default async function PrefecturePage({ params }: PageParams) {
             {/* 案 A: 行ごとのページ内の印（#s-<slug>）と、名前で探す部品が読む data-name */}
             <ul className="grid-search-list" id="subs-list">
               {subs.map((s) => (
-                <li key={s.slug} id={`s-${s.slug}`} data-name={substationShownName(s)} className="grid-search-item">
+                <li key={s.slug} id={`s-${s.slug}`} data-name={substationShownName(s)} className="grid-search-item anchor-below-header">
                   <Link href={`/grid/${s.slug}`} className="grid-search-link">
                     <strong>{substationShownName(s)}</strong>
                     <span className="grid-search-meta">

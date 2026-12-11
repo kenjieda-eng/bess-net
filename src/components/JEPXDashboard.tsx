@@ -212,7 +212,11 @@ export default function JEPXDashboard({ data }: { data: JepxDashData }) {
           </p>
         ))}
         <p style={{ margin: 0 }}>
-          データは EIC Data（data.eic-jp.org）から読み込み、直近 {data.days.length} 日ぶんの値と月ごとの平均は当サイトが取り出し・計算しました。集計した日: {data.run_date}。30 分ごとの値は出していません。
+          データは EIC Data（data.eic-jp.org）から読み込み、直近 {data.days.length} 日ぶんの値と月ごとの平均は当サイトが取り出し・計算しました。集計した日: {data.run_date}。30 分ごとの値は出していません。もとの値は{' '}
+          <a href="https://www.jepx.jp/" target="_blank" rel="noopener noreferrer">
+            JEPX のサイト
+          </a>
+          で公表されています。
         </p>
       </div>
     </div>

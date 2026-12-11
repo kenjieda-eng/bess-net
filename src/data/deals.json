@@ -4382,7 +4382,7 @@
     {
       "id": "D-20260529-01",
       "announcedOn": "2026-05-29",
-      "publisher": "RSアセットアドバイザーズ株式会社",
+      "publisher": "RSBM株式会社",
       "kinds": [
         "investment"
       ],
@@ -4407,7 +4407,9 @@
       "price": null,
       "marks": [],
       "newsSlug": "oita-hiji-bess-51mw-itochu-enex-pf-2026-05",
-      "projectSlugs": [],
+      "projectSlugs": [
+        "oita-hiji-bess"
+      ],
       "sources": [
         {
           "title": "大分県速見郡日出町における蓄電所事業への共同出資およびフルマーチャント事業に対するプロジェクトファイナンスの組成について | RSアセットアドバイザーズ株式会社のプレスリリース",
@@ -4446,7 +4448,7 @@
           ]
         }
       ],
-      "note": "国内 4 社による合同会社アルタイルへの匿名組合出資（発表者のグループはアセットマネジメント業務を担う）",
+      "note": "国内 4 社による合同会社アルタイルへの匿名組合出資（発表者は、この事業のアセットマネジメント業務を担う会社。発表は RSアセットアドバイザーズ株式会社の PR TIMES のページに掲載）",
       "areaBasis": "",
       "researchCids": [
         "C419-b",
