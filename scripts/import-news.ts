@@ -245,6 +245,14 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   // パシフィコの 2 件の記事便（2026-12-08 起草・同社のサイトの 12/1 と 12/4 の発表）— 各件の _category（ユウ原稿）を正とする
   'pacifico-oita-bess-50mw-chakko-2026-12': '投資',                               // パシフィコ・エナジー 大分市 50MW/200MWh 着工・プロジェクトファイナンス（hexa-bibai-kumamoto-pf-aurora-2026-12 に合わせる）
   'pacifico-nasushiobara-bess-unten-2026-12': '連系',                             // パシフィコ・エナジー 那須塩原市 下厚崎 商業運転開始（tekoma-kyushu-2sites-cod-tokyogas-2026-12 に合わせる）
+  // 週次ニュース便 12/11（2026-12-11 起草・対象 12/4 12:00〜12/11 19:00 配信）— 各件の _category（ユウ原稿）を正とする
+  'tensor-univers-novis-fukushima-lv100-2026-12': '連系',                         // Tensor・Univers・novis・ふくしまエナジー 福島の低圧 100 カ所 第 1 号の受電開始（nc-chino-miyagawa-juden-2026-12 に合わせる）
+  'bluebank-ownersfund-energy-tome-2026-12': '投資',                              // BlueBank OwnersFund Energy 第 1 号 登米市 運転開始（hirasol-tj-grid-fund-2sites-2026-12 に合わせる）
+  'rsaa-saft-tepco-area-2projects-2026-12': '技術',                               // RSアセットアドバイザーズ Saft 東京電力管内 2 件の供給契約（tess-kokuei-okayama-bess-order-2026-11 に合わせる）
+  'nuvve-tainai-hirakida-jepx-2026-12': '連系',                                   // NUVVE JAPAN 胎内市平木田蓄電所 JEPX での運用開始（kuradashi-gero-namegawa-start-2026-11 に合わせる）
+  'powerx-banpu-aizuwakamatsu-delivery-2026-12': '技術',                          // パワーエックス バンプージャパン 会津若松蓄電所への納入（powerx-daiwa-house-kurate-delivery-2026-10 に合わせる）
+  'bluefield-aggregation-200mw-2026-12': '市場統計',                              // Bluefield Energy 採用決定容量 200MW（bluefield-aggregation-150mw-2026-11 に合わせる）
+  'digitalgrid-bess-300mw-2026-12': '市場統計',                                   // デジタルグリッド 取扱量 300MW（digitalgrid-bess-250mw-2026-11 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
