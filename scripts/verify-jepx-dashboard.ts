@@ -10,6 +10,8 @@
  * 4. 模擬データを画面に戻さない: src/app と src/components のどのファイルも、src/data/jepx-history と src/lib/jepx-analyzer を
  *    import していない。/market/jepx のページと JEPXDashboard に「モック」「デモデータ」「模擬」の語が無い。
  * 5. src/lib/jepx-dashboard.ts が、ほかのファイルを import していない（ブラウザの部品から読むので、データを連れてこない）。
+ * 6. 英語版（/en/market/jepx・2026-12-12）: エリアの英語の名前が 10 か所そろい、かな・漢字が無い。ページの文字（コメントを除く）の
+ *    かな・漢字は、日本語のページへのリンクの名前など決まったものだけ（訳し漏れを拾う）。jepx.jp へのリンクはトップだけ。模擬データの語が無い。
  *
  * microCMS・ネットには出ない。問題があれば exit 1＝ビルドで落ちる。
  */
@@ -28,6 +30,7 @@ import {
   type DashSeriesLike,
   type JepxDashData,
 } from '../src/lib/jepx-dashboard';
+import { WEEKLY_AREA_LABEL_EN } from '../src/lib/market-weekly-en';
 export {};
 
 const TAG = '[verify:jepx-dashboard]';
@@ -162,6 +165,28 @@ for (const f of [path.join('src', 'app', 'market', 'jepx', 'page.tsx'), path.joi
   for (const word of ['モック', 'デモデータ', '模擬']) if (t.includes(word)) problems.push(`${f}: 画面の文字に「${word}」`);
 }
 
+// 6. 英語版（/en/market/jepx）
+const JP_CHARS = /[\u3040-\u30ff\u4e00-\u9fff]/;
+for (const a of DASH_AREAS) {
+  const label = (WEEKLY_AREA_LABEL_EN as Record<string, string | undefined>)[a];
+  if (!label) problems.push(`英語版: エリア ${a} の英語の名前が無い`);
+  else if (JP_CHARS.test(label)) problems.push(`英語版: エリア ${a} の英語の名前に日本語の文字（${label}）`);
+}
+{
+  const enPage = path.join('src', 'app', 'en', 'market', 'jepx', 'page.tsx');
+  const t = fs.readFileSync(enPage, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+  // 日本語のまま出してよいもの（日本語のページへのリンクの名前・運営元の名前・日本語版への切り替え）
+  const ALLOWED_JA = ['日本語', 'JEPX スポット価格ハブ', '蓄電所マーケット月報', '蓄電池 IRR シミュレーター', '一般社団法人エネルギー情報センター'];
+  let rest = t;
+  for (const w of ALLOWED_JA) rest = rest.split(w).join(' ');
+  for (const m of rest.matchAll(/[^<>{}"'`\n]*[\u3040-\u30ff\u4e00-\u9fff][^<>{}"'`\n]*/g)) {
+    problems.push(`英語版: 決まったもの以外の日本語の文字（${m[0].trim().slice(0, 40)}）`);
+  }
+  for (const m of t.matchAll(/https?:\/\/(?:www\.)?jepx\.jp[^\s"'`)]*/g)) if (m[0] !== 'https://www.jepx.jp/') problems.push(`英語版: JEPX のトップ以外へのリンク（${m[0]}）`);
+  for (const word of ['モック', 'デモデータ', '模擬', 'mock', 'demo data']) if (t.toLowerCase().includes(word.toLowerCase())) problems.push(`英語版: 画面の文字に「${word}」`);
+  if (!/<main[^>]*lang="en"/.test(t)) problems.push('英語版: main に lang="en" が無い');
+}
+
 // 5. jepx-dashboard.ts は何も import しない
 const libText = fs.readFileSync(path.join('src', 'lib', 'jepx-dashboard.ts'), 'utf8');
 if (/^\s*import\s/m.test(libText)) problems.push('src/lib/jepx-dashboard.ts が、ほかのファイルを import している（ブラウザの部品から読むので、何も連れてこない）');
@@ -172,4 +197,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 30)) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`${TAG} ok   値差の試算の式・日と月の取り出し方（集計した日まで・そろった月だけ）・生成物は作り直しと同じ・日ごとの値は元の系列と同じ・月の平均は数え直しと同じ・模擬データを import していない`);
+console.log(`${TAG} ok   値差の試算の式・日と月の取り出し方（集計した日まで・そろった月だけ）・生成物は作り直しと同じ・日ごとの値は元の系列と同じ・月の平均は数え直しと同じ・模擬データを import していない・英語版の名前と文字`);

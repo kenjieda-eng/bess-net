@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N9",
+    date: "2026-12-12",
+    category: "ページ",
+    title: "JEPX スポット価格ハブの英語版を公開",
+    summary: "JEPX スポット価格ハブを英語でも読めるようにしました。最新の受渡日のエリア別の値、月ごとの平均、システムプライスの直近 30 日を、日本語版と同じ数字で表にしています。グラフと値差の試算は日本語版にあります。日本語版のページから「English」のリンクで移れます。",
+    links: [
+      { label: "JEPX Spot Price Hub（英語版）", url: "/en/market/jepx" },
+    ],
+    ref: "英語版の 2 本目の便（reports/market-jepx-en-2026-12-XX.md）",
+  },
+  {
     id: "N8",
     date: "2026-12-11",
     category: "ページ",

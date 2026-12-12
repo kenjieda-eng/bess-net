@@ -81,6 +81,12 @@ export function ymdEn(date: string): string {
   return `${dayMonthEn(date)} ${y}`;
 }
 
+/** '2026-11' → 'Nov 2026'（JEPX のハブの英語版〔/en/market/jepx〕の月ごとの表でも使う・2026-12-12） */
+export function ymEn(ym: string): string {
+  const [y, m] = ym.split('-').map(Number);
+  return `${MONTHS_EN[m - 1]} ${y}`;
+}
+
 /** 週の言い方: '30 Nov – 6 Dec 2026'（年をまたぐ週は '29 Dec 2025 – 4 Jan 2026'） */
 export function weekRangeEn(monday: string): string {
   const sunday = addDays(monday, 6);

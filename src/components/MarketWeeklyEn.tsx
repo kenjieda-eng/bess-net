@@ -335,12 +335,15 @@ export function MarketWeeklySourceEn({ noticeLines, weatherNoticeLines, runDate 
   );
 }
 
-/** 関連するページ（英語版の入口と号から。つなぐ先は日本語のページ） */
+/** 関連するページ（英語版の入口と号から。JEPX のハブは英語版〔2026-12-12〕へ、ほかは日本語のページ） */
 export function MarketWeeklyRelatedEn({ jaHref }: { jaHref: string }) {
   return (
     <section className="mw-section">
-      <h2 className="mw-h">Related pages (in Japanese)</h2>
+      <h2 className="mw-h">Related pages</h2>
       <ul className="mw-related">
+        <li>
+          <Link href="/en/market/jepx">JEPX Spot Price Hub</Link> (daily and monthly prices, in English)
+        </li>
         <li>
           <Link href={jaHref} hrefLang="ja" lang="ja">
             JEPX 週次マーケットメモ
@@ -351,19 +354,13 @@ export function MarketWeeklyRelatedEn({ jaHref }: { jaHref: string }) {
           <Link href="/market/monthly" hrefLang="ja" lang="ja">
             蓄電所マーケット月報
           </Link>{' '}
-          (monthly report)
-        </li>
-        <li>
-          <Link href="/market/jepx" hrefLang="ja" lang="ja">
-            JEPX スポット価格ハブ
-          </Link>{' '}
-          (daily values)
+          (monthly report, in Japanese)
         </li>
         <li>
           <Link href="/tools/irr-simulator" hrefLang="ja" lang="ja">
             蓄電池 IRR シミュレーター
           </Link>{' '}
-          (battery IRR simulator)
+          (battery IRR simulator, in Japanese)
         </li>
       </ul>
     </section>

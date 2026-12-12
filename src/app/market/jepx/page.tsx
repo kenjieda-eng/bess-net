@@ -35,7 +35,8 @@ export const metadata: Metadata = {
   title: 'JEPX スポット価格ハブ（日次10系列 × ヒートマップ）｜蓄電池アービトラージ',
   description:
     'JEPX スポット価格の当サイト独自ハブ。9エリア + システムプライスの日次データを EIC Data (data.eic-jp.org) 経由で取得。ヒートマップ、アービトラージ計算機、引用機能つき。無料公開・登録不要。',
-  alternates: { canonical: '/market/jepx' },
+  // 英語版の 2 本目（2026-12-12）: 英語版（/en/market/jepx）と hreflang で結ぶ
+  alternates: { canonical: '/market/jepx', languages: { ja: '/market/jepx', en: '/en/market/jepx' } },
   openGraph: {
     title: 'JEPX スポット価格ハブ（日次10系列 × ヒートマップ）｜蓄電池アービトラージ',
     description: 'JEPX 10 系列の日次の値・エリア × 日のヒートマップ・値差の試算',
@@ -119,6 +120,12 @@ export default async function JEPXHubPage() {
         <div className="section-inner" style={{ maxWidth: 1320 }}>
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> / JEPX ハブ
+            {/* 英語版の 2 本目（2026-12-12）: 英語版へ */}
+            <span style={{ float: 'right' }}>
+              <Link href="/en/market/jepx" hrefLang="en" lang="en">
+                English
+              </Link>
+            </span>
           </p>
           <div className="section-label">当サイト独自 · スポット市場ハブ</div>
           <h1 className="section-title">JEPX スポット価格 ハブ</h1>
