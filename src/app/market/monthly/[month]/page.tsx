@@ -48,7 +48,11 @@ export function generateMetadata({ params }: { params: { month: string } }): Met
   return {
     title,
     description,
-    alternates: { canonical: `/market/monthly/${params.month}` },
+    // 英語版の 3 本目（2026-12-12）: 英語版の同じ号と hreflang で結ぶ
+    alternates: {
+      canonical: `/market/monthly/${params.month}`,
+      languages: { ja: `/market/monthly/${params.month}`, en: `/en/market/monthly/${params.month}` },
+    },
     openGraph: { title, description, type: 'article', images: ['/og-image.png'] },
   };
 }
@@ -96,6 +100,11 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> / <Link href="/market/monthly">蓄電所マーケット月報</Link> / {label}
+            <span style={{ float: 'right' }}>
+              <Link href={`/en/market/monthly/${month}`} hrefLang="en" lang="en">
+                English
+              </Link>
+            </span>
           </p>
           <div className="section-label">スポット市場 · 月次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>

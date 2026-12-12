@@ -514,6 +514,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    // 英語版の 3 本目（2026-12-12）: 入口と号。lastmod は日本語版の同じページと同じ
+    {
+      url: `${siteConfig.url}/en/market/monthly`,
+      lastModified: monthlyMonths.length > 0 ? jstMorning(marketMonthlyLastmod(monthlyMonths[0])) : now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    },
+    ...monthlyMonths.map((m) => ({
+      url: `${siteConfig.url}/en/market/monthly/${m}`,
+      lastModified: jstMorning(marketMonthlyLastmod(m)),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
   ];
 
   return [

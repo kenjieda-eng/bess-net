@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N10",
+    date: "2026-12-12",
+    category: "ページ",
+    title: "蓄電所マーケット月報の英語版を公開",
+    summary: "蓄電所マーケット月報を英語でも読めるようにしました。日本語版と同じ号の数字を、英語の見出しと定型の文で並べます。月の読みものは日本語版だけに載せます。日本語版の各ページから「English」のリンクで移れます。",
+    links: [
+      { label: "Battery Storage Market Monthly（英語版）", url: "/en/market/monthly" },
+    ],
+    ref: "英語版の 3 本目の便（reports/market-monthly-en-2026-12-XX.md）",
+  },
+  {
     id: "N9",
     date: "2026-12-12",
     category: "ページ",

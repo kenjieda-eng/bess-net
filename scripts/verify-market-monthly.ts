@@ -13,11 +13,15 @@
  * 6. 月の読みもの（src/data/market-monthly-notes.json）: 鍵が月（YYYY-MM）・monthlyNoteProblems が 0
  *    （節ごとに一次の資料・https・EPRX へのリンクなし・JEPX はトップだけ・禁じた語なし・小数 2 桁の数は号の表の値だけ）。
  * 7. ブラウザの部品（'use client'）が market-monthly・market-monthly-data を import していない。
+ * 8. 英語版（/en/market/monthly・2026-12-12）: 号ごとに、英語の定型の文（monthSentencesEn）の本数が日本語版と同じ・小数 2 桁の数がどれも号の表の値・
+ *    禁じた語（WEEKLY_EN_FORBIDDEN）が無い・かな漢字が無い（エリアの名前の引き直し漏れを拾う）。帯の英語の名前が日本語版と同じ数。
  *
  * microCMS・ネットには出ない。問題があれば exit 1＝ビルドで落ちる。
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { WEEKLY_EN_FORBIDDEN, areasEn } from '../src/lib/market-weekly-en';
+import { bandLabelsEn, monthSentencesEn } from '../src/lib/market-monthly-en';
 import { WEEKLY_AREAS, WEEKLY_NOTE_FORBIDDEN, addDays, toJepxDaily, weeklySeriesIds, type SeriesLike } from '../src/lib/market-weekly';
 import {
   MONTHLY_BAND_EDGES,
@@ -281,6 +285,19 @@ for (const m of months) {
     for (const num of s.match(/\d+\.\d+/g) ?? []) if (!set.has(num) && num !== '0.1') problems.push(`号 ${m}: 文の数 ${num} が表に無い（${s.slice(0, 30)}…）`);
     for (const word of WEEKLY_NOTE_FORBIDDEN) if (s.includes(word)) problems.push(`号 ${m}: 定型の文に禁じた語「${word}」`);
   }
+
+  // 8. 英語版の文（日本語版と同じ本数・同じ数だけ）
+  const en = monthSentencesEn(r);
+  if (en.length !== sentences.length) problems.push(`号 ${m}: 英語の文が ${en.length} 本（日本語は ${sentences.length} 本）`);
+  for (const s of en) {
+    for (const num of s.match(/\d+\.\d+/g) ?? []) if (!set.has(num) && num !== '0.1') problems.push(`号 ${m}: 英語の文の数 ${num} が表に無い（${s.slice(0, 30)}…）`);
+    for (const word of WEEKLY_EN_FORBIDDEN) if (s.toLowerCase().includes(word)) problems.push(`号 ${m}: 英語の文に禁じた語「${word}」`);
+    if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(s)) problems.push(`号 ${m}: 英語の文に日本語の文字（${s.slice(0, 40)}…）`);
+  }
+  for (const t of r.trend) {
+    if (t.top8TopArea && /[\u3040-\u30ff\u4e00-\u9fff]/.test(areasEn(t.top8TopArea))) problems.push(`号 ${m}: 英語の推移の表に日本語のエリア名（${t.top8TopArea}）`);
+  }
+  if (bandLabelsEn().length !== r.bands.length) problems.push(`号 ${m}: 帯の英語の名前の数が日本語版と違う`);
 }
 
 // 6. 月の読みもの
@@ -305,4 +322,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 30)) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`${TAG} ok   月の計算・号の一覧（そろった月だけ・新しい順・月が終わった次の日から）・生成物は作り直しと同じ・表の値は素朴な数え直しと同じ・定型の文の数は表にある・月の読みものの決まり・ブラウザの部品は読まない`);
+console.log(`${TAG} ok   月の計算・号の一覧（そろった月だけ・新しい順・月が終わった次の日から）・生成物は作り直しと同じ・表の値は素朴な数え直しと同じ・定型の文の数は表にある・月の読みものの決まり・ブラウザの部品は読まない・英語の文の数も表にある`);

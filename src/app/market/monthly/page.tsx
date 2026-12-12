@@ -24,7 +24,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/market/monthly' },
+  // 英語版の 3 本目（2026-12-12）: 英語版（/en/market/monthly）と hreflang で結ぶ
+  alternates: { canonical: '/market/monthly', languages: { ja: '/market/monthly', en: '/en/market/monthly' } },
   openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', images: ['/og-image.png'] },
 };
 
@@ -60,6 +61,11 @@ export default function MarketMonthlyHubPage() {
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> / 蓄電所マーケット月報
+            <span style={{ float: 'right' }}>
+              <Link href="/en/market/monthly" hrefLang="en" lang="en">
+                English
+              </Link>
+            </span>
           </p>
           <div className="section-label">スポット市場 · 月次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>
