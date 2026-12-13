@@ -7,8 +7,10 @@
  *      basis 1 本以上（name・publisher・http(s) の url）・internalRef が空でない。
  *      例外: 一次（開催告知・公表資料）が見つからないことを理由に表示を止めたもの（表示の停止）と、出典欄の資料を発行元で確認できず
  *      その行を外した訂正は basis 0 本を許す（不在は一次で示せない。理由・直した後の文で確かめる）。
- *   2. kind「表示の停止」の対象は今も表示されていない（除外の一覧に在る）。kind「訂正」「表示の再開」の対象は表示中。
- *      同じ対象に後の記録（再開・停止）があれば、最後の記録で判定する。
+ *   2. 表示の状態は、同じ対象の「表示の停止」「表示の再開」のうち最後の記録で判定する（2026-12-13 から。訂正は表示を変えないので判定に使わない）。
+ *      最後が「表示の停止」なら今も表示されていない（除外の一覧に在る）。「表示の再開」なら表示中。
+ *      訂正だけの対象は、表示中でも除外中でもよい（除外中なら /corrections では題名だけでリンクしない＝isTargetShown）。除外中の件数は notes に出す。
+ *      （前の決まり〔最後の記録が訂正なら表示中〕では、2026-09-25 から一覧の外にある pr-219mwh-bess の中身の訂正 20261212-02 が WARN になっていた）
  *   3. 画面に出る語（targetTitle・before・after・basis の名前）に社内の語が 0（便・CC・Ck・裁定・ユウ・リン・order・row・R 番号・Sprint・依頼 等）。
  *   4. internalRef の報告（reports/…）が実在する。
  *   5. --html <dir>（例 .next/server/app）: /corrections の件数＝データの件数・冒頭 1 行。記事末の「訂正履歴」が見本ページ（用語集・解説・政策カレンダー・補助金の詳細と fire-risk-check）に出る
@@ -77,14 +79,19 @@ for (const c of CORRECTIONS) {
   const key = c.record ?? c.path;
   byTarget.set(key, [...(byTarget.get(key) ?? []), c]);
 }
-// 2. 表示中かどうか（同じ対象の最後の記録で判定）
+// 2. 表示の状態（同じ対象の「表示の停止」「表示の再開」の最後の記録で判定。訂正は表示を変えない）
+const hiddenWithCorrectionsOnly: string[] = [];
 for (const [key, list] of byTarget) {
-  const last = [...list].sort((a, b) => (a.date === b.date ? compareCorrectionIds(a.id, b.id) : a.date.localeCompare(b.date)))[list.length - 1];
+  const sorted = [...list].sort((a, b) => (a.date === b.date ? compareCorrectionIds(a.id, b.id) : a.date.localeCompare(b.date)));
+  const last = sorted[sorted.length - 1];
   if (!last.record) continue; // コードのページ（除外の一覧で止めるものではない。/incidents の事例は record＝incidents/<id> で見る）
   const hidden = isRecordHidden(last.record);
-  if (last.kind === '表示の停止') ok(hidden, `${last.id}: 表示の停止なのに ${key} が表示中（除外の一覧に無い）`);
-  else ok(!hidden, `${last.id}: ${last.kind}なのに ${key} が除外の一覧に在る`);
+  const lastVisibility = [...sorted].reverse().find((c) => c.kind === '表示の停止' || c.kind === '表示の再開');
+  if (lastVisibility?.kind === '表示の停止') ok(hidden, `${lastVisibility.id}: 表示の停止なのに ${key} が表示中（除外の一覧に無い）`);
+  else if (lastVisibility?.kind === '表示の再開') ok(!hidden, `${lastVisibility.id}: 表示の再開なのに ${key} が除外の一覧に在る`);
+  else if (hidden) hiddenWithCorrectionsOnly.push(`${last.id} ${key}`);
 }
+if (hiddenWithCorrectionsOnly.length) notes.push(`訂正だけで対象が除外中 ${hiddenWithCorrectionsOnly.length} 件（一覧では題名だけ: ${hiddenWithCorrectionsOnly.join('・')}）`);
 
 // 4b. 記事末の部品の差し込み: 表示中の記録（訂正・表示の再開）のパスに、<CorrectionHistory path=…> を出すページがあるか（ソースで突き合わせる）。
 //     一覧のページ（/events・/policy-calendar・/subsidies・/projects〔2026-11-21 projects の合計を正す便で追加〕）は記事末を持たない＝/corrections にだけ載る。
