@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { siteConfig } from '@/lib/site-config';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import ContactClickTracker from '@/components/ContactClickTracker';
+import GaPageView from '@/components/GaPageView';
 import { toJstDate } from '@/lib/announcement-schedule';
 import './globals.css';
 
@@ -127,6 +128,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* 相談のリンク（eic-jp.org/contact）のクリックを GA4 の contact_click で数える（入口の掃除と計測便・2026-10-17） */}
         <ContactClickTracker />
+        {/* サイトの中でパスが変わったときだけ page_view を送る（「?」から後ろだけの変化は数えない。計測の数え方 B・2026-12-13） */}
+        {gaId && <GaPageView />}
       </body>
     </html>
   );
