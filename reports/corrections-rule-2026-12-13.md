@@ -28,3 +28,17 @@
   `--strict` でも exit 0。
 - `npm run build`（**`BUILD EXIT 0`**・17:52〜17:57 JST）: prebuild の `verify:corrections` は上と同じ 2 行（ok・WARN 0）。build のログ全体で「WARN」の行は 0（前の build まで出ていた 20261212-02 の 1 件が消えた）。
 - `npx tsc --noEmit`（build の後）: **exit 0・誤り 0 件**（便の「誤りの組 67」は生成物の無い手元の木の数。生成物のそろったこの木では 0）。
+
+## (2) 本番の /corrections
+
+- commit `2c3809e`（コード＋本報告の (0)(1)）を 17:57 JST に push → Vercel の commit status **success 18:04:42 JST**（2026-12-13T09:04:42Z）。`/build-info.json` は `{"dateJst":"2026-12-13","builtAt":"2026-12-13T18:00:41+09:00"}`。
+- 本番の `/corrections`（素の URL・18:04:57 JST）: HTTP 200・`x-vercel-cache: PRERENDER`・`age: 0`・2,088,200 バイト。「**626 件のうち 626 件を表示**」。
+- 当てる前の本番（17:51 に素の URL で取った・`x-vercel-cache: HIT`・`age: 7047`）と、`<main>` の見える文が**まったく同じ**（240,600 字）・バイト数も同じ＝画面の変化なし。`20261212-02`（バンプージャパンから合計219MWhの系統用蓄電システムを受注）は前と同じく載っている。
+- IndexNow は送っていない（便のとおり。ページは変わらない）。
+
+## (3) 申告・気づき
+
+1. build は、`.env.local` を読み込んだシェルから背景の `&` で起こし、ログの終わりを別の背景の待ちで見た（いつもの `run_in_background` の形と違うが、build はそのまま最後まで走り `BUILD EXIT 0`）。
+2. 型の検査の数: 便の「誤りの組 67」に対し、こちらは 0 件（生成物のそろった木で数えた）。
+3. 9/25 の除外の記録は、便のとおり足していない。`src/data/corrections.json` は触っていない。
+4. 一時物はリポジトリの外（scratchpad の `cr1213`）に作り、消していない。リポジトリの中の既存の未追跡のファイルと、`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json` の変更は、触っていない・commit していない。
