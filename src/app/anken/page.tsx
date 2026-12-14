@@ -26,6 +26,7 @@ import type { CSSProperties } from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import AnkenContactCTA from '@/components/AnkenContactCTA';
+import ConsultDemandNote from '@/components/ConsultDemandNote';
 // 記事末の「訂正履歴」（2026-12-09・訂正履歴 20261209-01 を /anken にも出す。編集方針「何を、いつ訂正したかを記事末「訂正履歴」に残します」）
 import CorrectionHistory from '@/components/CorrectionHistory';
 // セカンダリーの節（2026-12-09）: 売買・出資の公表事例（/tracker/deals と同じデータ・同じ並びと見出しの関数）
@@ -207,6 +208,8 @@ export default async function AnkenPage() {
             <strong>中立的に</strong>
             {'案件元へお取り次ぎします。'}
           </p>
+          {/* 問い合わせを増やす便その1（2026-12-14）: ご相談が多いことの 1 行（文は ConsultDemandNote の 1 か所） */}
+          <ConsultDemandNote style={{ margin: '0 0 20px' }} />
 
           {/* 1.2 2 つの段階（2026-12-09）: 開発段階（プライマリー）と稼働中（セカンダリー）。
               旧「※ 本ページは開発段階の案件のお取り次ぎです。稼働中の蓄電所をお探しの方は →」の 1 行を、この 2 枚に置き換えた */}

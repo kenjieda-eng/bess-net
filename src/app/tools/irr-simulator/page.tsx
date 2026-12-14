@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import CorrectionHistory from '@/components/CorrectionHistory';
+import NextStepBox from '@/components/NextStepBox';
 import IRRSimulator from '@/components/IRRSimulator';
 import { siteConfig } from '@/lib/site-config';
 // NREL ATB CAPEX + FX（build 時プリコンピュート済み JSON、鉄則 #2/#4 準拠）
@@ -353,6 +354,9 @@ export default function IrrSimulatorPage() {
               </li>
             </ol>
           </section>
+
+          {/* 問い合わせを増やす便その1（2026-12-14）: 取得を考えている方への「運営元からのご案内」（ツールのページなので tool） */}
+          <NextStepBox variant="introduce" tool />
 
           {/* 訂正履歴便（2026-10-16）: 記事末の「訂正履歴」。記録が無いときは何も出さない */}
           <CorrectionHistory path="/tools/irr-simulator" />

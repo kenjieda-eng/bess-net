@@ -26,6 +26,7 @@ import { CAPACITY_MARKET_NATIONAL as CMN } from '@/lib/capacity-market-defaults'
 import { contactUrl } from '@/lib/contact-link';
 // 市場のページの直しの便（2026-12-08）: 週次メモと月報への入口（それまではフッターにしか無かった）
 import MarketReportLinks from '@/components/MarketReportLinks';
+import ConsultDemandNote from '@/components/ConsultDemandNote';
 
 export const revalidate = 60;
 
@@ -203,6 +204,8 @@ export default async function Home() {
         <div className="section-inner">
           <div className="section-label" style={{ color: '#1e40af', fontWeight: 700 }}>Start Here</div>
           <h2 className="section-title">あなたに合った入口へ</h2>
+          {/* 問い合わせを増やす便その1（2026-12-14）: ご相談が多いことの 1 行（文は ConsultDemandNote の 1 か所） */}
+          <ConsultDemandNote style={{ margin: '0 0 12px' }} />
           <p className="section-desc text-base lg:text-lg" style={{ marginBottom: 32, lineHeight: 1.7 }}>
             {`立場に合わせて、${START_ENTRANCES.length}つの入口を用意しています。`}
           </p>

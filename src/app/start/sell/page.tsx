@@ -8,6 +8,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { siteConfig } from '@/lib/site-config';
 import StartTrustBlock from '@/components/StartTrustBlock';
+import ConsultDemandNote from '@/components/ConsultDemandNote';
 import { contactUrl } from '@/lib/contact-link';
 
 export const dynamic = 'force-static';
@@ -50,6 +51,8 @@ export default function StartSellPage() {
 
           <div className="article-body">
             <p>{LEAD}</p>
+            {/* 問い合わせを増やす便その1（2026-12-14）: ご相談が多いことの 1 行（文は ConsultDemandNote の 1 か所） */}
+            <ConsultDemandNote />
 
             <h2>こんな方へ</h2>
             <ul style={{ paddingLeft: 20, lineHeight: 1.9 }}>

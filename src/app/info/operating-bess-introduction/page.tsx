@@ -16,6 +16,7 @@ import { siteConfig } from '@/lib/site-config';
 import { GRID_COMPANY_COUNT, SUBSTATION_TOTAL_STR } from '@/lib/site-counts';
 import { OPERATOR_COUNT } from '@/lib/operator-count';
 import { contactUrl } from '@/lib/contact-link';
+import ConsultDemandNote from '@/components/ConsultDemandNote';
 
 export const dynamic = 'force-static';
 
@@ -65,6 +66,8 @@ export default function OperatingBessIntroductionPage() {
               {LEAD}
               電力・エネルギー分野の専門家チームがご相談に対応します。
             </p>
+            {/* 問い合わせを増やす便その1（2026-12-14）: ご相談が多いことの 1 行（文は ConsultDemandNote の 1 か所） */}
+            <ConsultDemandNote />
 
             {/* 信頼性強化（2026-07-12 ノブ案）。記載は EIC 公式サイト・自サイトで出典が取れた事実のみ（L-EIC-019） */}
             <h2>安心してご相談いただける理由</h2>

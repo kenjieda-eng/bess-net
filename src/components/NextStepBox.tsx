@@ -9,6 +9,7 @@
  */
 import Link from 'next/link';
 import type { NextStepVariant } from '@/lib/next-step';
+import ConsultDemandNote from '@/components/ConsultDemandNote';
 
 const VARIANTS: Record<NextStepVariant, { heading: string; body: string; links: { text: string; href: string }[] }> = {
   introduce: {
@@ -84,6 +85,8 @@ export default function NextStepBox({
     >
       <p style={{ fontSize: 13, color: 'var(--color-muted, #64748b)', margin: '0 0 6px', fontWeight: 600 }}>運営元からのご案内</p>
       <h2 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 8px', lineHeight: 1.5 }}>{v.heading}</h2>
+      {/* 問い合わせを増やす便その1（2026-12-14）: どの種類のご案内にも、ご相談が多いことの 1 行を先に置く */}
+      <ConsultDemandNote style={{ margin: '0 0 10px' }} />
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
         {tool ? `${v.body}${TOOL_NOTE}` : v.body}
       </p>

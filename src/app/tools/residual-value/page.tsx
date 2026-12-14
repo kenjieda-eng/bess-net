@@ -15,6 +15,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ResidualValueCalculator from '@/components/ResidualValueCalculator';
+import NextStepBox from '@/components/NextStepBox';
 import { siteConfig } from '@/lib/site-config';
 import { capNoteValues, capRevisionCitationText, capSegments, capSourceLines, CAP_SOURCE_NAME } from '@/lib/balancing-cap';
 import { PRODUCT_LABEL } from '@/lib/balancing-rules';
@@ -187,6 +188,9 @@ export default function ResidualValuePage() {
             {'このページには保存・送信の機能はなく、当サイトは入力を受け取りません。画面を閉じるか再読み込みすると入力は消えます。' +
               'この計算は、入力した前提で残りの期間のキャッシュフローを割り引いた値を並べるもので、資産の価格や、売買・融資ができるかどうかを示すものではありません。鑑定・査定の代わりにはなりません。'}
           </p>
+
+          {/* 問い合わせを増やす便その1（2026-12-14）: 売却・借入・取得を考えている方への「運営元からのご案内」（ツールのページなので tool） */}
+          <NextStepBox variant="asset" tool />
         </div>
       </main>
       <SiteFooter />
