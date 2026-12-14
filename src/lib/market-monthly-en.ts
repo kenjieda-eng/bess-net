@@ -9,7 +9,7 @@ import { WEEKLY_LOW_THRESHOLD, fmt2 } from './market-weekly';
 import { MONTHLY_BAND_EDGES, type MonthReport } from './market-monthly';
 import { WEEKLY_AREA_LABEL_EN, areasEn, dayMonthEn, daysEn, joinEn, ymEn } from './market-weekly-en';
 
-export const MONTHLY_TITLE_EN = 'Battery Storage Market Monthly';
+export const MONTHLY_TITLE_EN = 'BESS NET Monthly';
 
 /** 'Nov 2026 issue' */
 export function issueLabelEn(ym: string): string {

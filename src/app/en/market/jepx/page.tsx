@@ -314,7 +314,7 @@ export default function JepxHubPageEn() {
                 (the Japanese edition of this page, with charts and the calculator)
               </li>
               <li>
-                <Link href="/en/market/monthly">Battery Storage Market Monthly</Link> (monthly report, in English)
+                <Link href="/en/market/monthly">BESS NET Monthly</Link> (monthly report, in English)
               </li>
               <li>
                 <Link href="/tools/irr-simulator" hrefLang="ja" lang="ja">

@@ -176,7 +176,7 @@ for (const a of DASH_AREAS) {
   const enPage = path.join('src', 'app', 'en', 'market', 'jepx', 'page.tsx');
   const t = fs.readFileSync(enPage, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
   // 日本語のまま出してよいもの（日本語のページへのリンクの名前・運営元の名前・日本語版への切り替え）
-  const ALLOWED_JA = ['日本語', 'JEPX スポット価格ハブ', '蓄電所マーケット月報', '蓄電池 IRR シミュレーター', '一般社団法人エネルギー情報センター'];
+  const ALLOWED_JA = ['日本語', 'JEPX スポット価格ハブ', '蓄電所ネット月報', '蓄電池 IRR シミュレーター', '一般社団法人エネルギー情報センター'];
   let rest = t;
   for (const w of ALLOWED_JA) rest = rest.split(w).join(' ');
   for (const m of rest.matchAll(/[^<>{}"'`\n]*[\u3040-\u30ff\u4e00-\u9fff][^<>{}"'`\n]*/g)) {

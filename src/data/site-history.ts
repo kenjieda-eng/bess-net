@@ -25,6 +25,18 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N11",
+    date: "2026-12-14",
+    category: "レポート",
+    title: "月報の名前を「蓄電所ネット月報」に変更",
+    summary: "「蓄電所マーケット月報」の名前を「蓄電所ネット月報」に変えました。英語版は「BESS NET Monthly」です。号の URL と中身は変わりません。",
+    links: [
+      { label: "蓄電所ネット月報", url: "/market/monthly" },
+      { label: "BESS NET Monthly（英語版）", url: "/en/market/monthly" },
+    ],
+    ref: "月報の名前の便（reports/market-monthly-rename-2026-12-XX.md）",
+  },
+  {
     id: "N10",
     date: "2026-12-12",
     category: "ページ",

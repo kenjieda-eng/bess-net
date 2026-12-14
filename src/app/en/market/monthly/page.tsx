@@ -76,6 +76,8 @@ export default function MarketMonthlyHubPageEn() {
           <p className="mw-page-lead">
             A monthly summary of JEPX spot prices. Each issue shows, in the same format every month, the monthly averages for the system price and the 9 areas and the intraday spread from a battery storage point of view. Figures are calculated by this site from JEPX published values. The rest of this site is in Japanese.
           </p>
+          {/* 月報の名前の便（2026-12-14）: 前の名前で探す人のための 1 行 */}
+          <p className="mw-small" style={{ marginBottom: 24 }}>Formerly “Battery Storage Market Monthly”. The issue URLs are unchanged.</p>
 
           {latest && latestMonth ? (
             <>

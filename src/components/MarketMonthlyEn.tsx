@@ -389,7 +389,7 @@ export function MarketMonthlyRelatedEn({ jaHref }: { jaHref: string }) {
         </li>
         <li>
           <Link href={jaHref} hrefLang="ja" lang="ja">
-            蓄電所マーケット月報
+            蓄電所ネット月報
           </Link>{' '}
           (the Japanese edition of this page)
         </li>

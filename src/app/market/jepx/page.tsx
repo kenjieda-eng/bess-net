@@ -141,7 +141,7 @@ export default async function JEPXHubPage() {
             週ごとのまとめ（エリア別の平均と、蓄電池の目線の値差）は{' '}
             <Link href="/market/weekly" style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}>JEPX 週次マーケットメモ</Link>
             、月ごとのまとめは{' '}
-            <Link href="/market/monthly" style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}>蓄電所マーケット月報</Link>
+            <Link href="/market/monthly" style={{ color: 'var(--color-blue)', textDecoration: 'underline' }}>蓄電所ネット月報</Link>
             {' '}へ。
           </p>
 
@@ -166,7 +166,7 @@ export default async function JEPXHubPage() {
               {/* 週次メモの便（2026-12-06）: 週ごとのまとめへの入口 */}
               <li><Link href="/market/weekly">JEPX 週次マーケットメモ（週ごとのエリア別の平均と値差）</Link></li>
               {/* 月報の便（2026-12-07）: 月ごとのまとめへの入口 */}
-              <li><Link href="/market/monthly">蓄電所マーケット月報（月ごとのまとめ）</Link></li>
+              <li><Link href="/market/monthly">蓄電所ネット月報（月ごとのまとめ）</Link></li>
               <li><Link href="/tools/irr-simulator">蓄電池 IRR シミュレーター</Link></li>
               <li><Link href="/tools/capacity-market-bid">容量市場応札試算 (OCCTO実データ連携)</Link></li>
               {/* 週次メモの便（2026-12-06）: 下の 2 本は 404 だった（/explainer/spot-market・/glossary/jepx。2026-12-06 22:36 に本番で確認）。実在するページへ */}

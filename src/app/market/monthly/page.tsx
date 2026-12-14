@@ -15,7 +15,7 @@ import { issueLabel, monthLabel } from '@/lib/market-monthly';
 import { fmt2 } from '@/lib/market-weekly';
 import { siteConfig } from '@/lib/site-config';
 
-const TITLE = '蓄電所マーケット月報｜JEPX スポット価格の月ごとのまとめ';
+const TITLE = '蓄電所ネット月報｜JEPX スポット価格の月ごとのまとめ';
 const latestMonth = marketMonthlyMonths()[0] ?? null;
 const DESCRIPTION =
   'JEPX スポット市場の価格を、月ごとに、9 エリアとシステムプライスの平均と、蓄電池の目線の値差（1 日の中の高い時間と安い時間の価格の差）でまとめます。数字は JEPX の公表値から当サイトが集計。' +
@@ -39,13 +39,13 @@ export default function MarketMonthlyHubPage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'トップ', item: `${siteConfig.url}/` },
-      { '@type': 'ListItem', position: 2, name: '蓄電所マーケット月報', item: `${siteConfig.url}/market/monthly` },
+      { '@type': 'ListItem', position: 2, name: '蓄電所ネット月報', item: `${siteConfig.url}/market/monthly` },
     ],
   };
   const pageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '蓄電所マーケット月報',
+    name: '蓄電所ネット月報',
     description: DESCRIPTION,
     url: `${siteConfig.url}/market/monthly`,
     publisher: { '@type': 'Organization', name: siteConfig.organization.name, url: siteConfig.organization.url },
@@ -60,7 +60,7 @@ export default function MarketMonthlyHubPage() {
       <main className="section">
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
-            <Link href="/">トップ</Link> / 蓄電所マーケット月報
+            <Link href="/">トップ</Link> / 蓄電所ネット月報
             <span style={{ float: 'right' }}>
               <Link href="/en/market/monthly" hrefLang="en" lang="en">
                 English
@@ -69,11 +69,13 @@ export default function MarketMonthlyHubPage() {
           </p>
           <div className="section-label">スポット市場 · 月次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>
-            蓄電所マーケット月報
+            蓄電所ネット月報
           </h1>
           <p className="mw-page-lead">
             JEPX スポット市場の価格を、月ごとにまとめます。9 エリアとシステムプライスの月平均と、蓄電池の目線の値差（1 日の中の高い時間と安い時間の価格の差）を、毎月同じ形で並べます。数字は JEPX の公表値から当サイトが集計しています。
           </p>
+          {/* 月報の名前の便（2026-12-14）: 前の名前で探す人のための 1 行 */}
+          <p className="mw-small" style={{ marginBottom: 24 }}>「蓄電所マーケット月報」から名前を変えました（号の URL は前と同じです）。</p>
 
           {latest && latestMonth ? (
             <>

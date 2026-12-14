@@ -41,7 +41,7 @@ export default function MarketReportLinks({ level = 2 }: { level?: 2 | 3 }) {
         ) : null}
         {monthly && month ? (
           <li>
-            <Link href={`/market/monthly/${month}`}>蓄電所マーケット月報 {issueLabel(month)}</Link>
+            <Link href={`/market/monthly/${month}`}>蓄電所ネット月報 {issueLabel(month)}</Link>
             <span className="mrl-num">
               システムプライスの月平均 {fmt2(monthly.report.system.spot)} 円/kWh{monthDiff ? `（${monthDiff}）` : ''}
             </span>

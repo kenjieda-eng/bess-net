@@ -98,7 +98,7 @@ export const siteConfig = {
     // 週次メモの便（2026-12-06）
     { label: 'JEPX 週次マーケットメモ', href: '/market/weekly' },
     // 月報の便（2026-12-07）
-    { label: '蓄電所マーケット月報', href: '/market/monthly' },
+    { label: '蓄電所ネット月報', href: '/market/monthly' },
     // 市場のページの直しの便（2026-12-08）: 系列の数を書かない（旧「29 系列」は本文の 31 系列と食い違っていた。数はページの本文がカタログから数える）
     { label: 'マーケットデータ', href: '/dashboard/market' },
     { label: '海外5市場ハブ', href: '/global' },

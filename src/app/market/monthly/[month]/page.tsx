@@ -25,7 +25,7 @@ export function generateStaticParams(): { month: string }[] {
 
 /** 題名。後ろ半分は代表値と前の月との差（市場のページの直しの便 2026-12-08・数字は号の表の値） */
 function titleOf(month: string, issue: MarketMonthlyIssueData): string {
-  return `蓄電所マーケット月報 ${issueLabel(month)}｜JEPX ${systemHeadline(issue.report.system, '前の月')}`;
+  return `蓄電所ネット月報 ${issueLabel(month)}｜JEPX ${systemHeadline(issue.report.system, '前の月')}`;
 }
 
 /** 説明文。数字は号の表の値だけ（生成物から） */
@@ -75,18 +75,18 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'トップ', item: `${siteConfig.url}/` },
-      { '@type': 'ListItem', position: 2, name: '蓄電所マーケット月報', item: `${siteConfig.url}/market/monthly` },
+      { '@type': 'ListItem', position: 2, name: '蓄電所ネット月報', item: `${siteConfig.url}/market/monthly` },
       { '@type': 'ListItem', position: 3, name: label, item: url },
     ],
   };
   const pageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: `蓄電所マーケット月報 ${label}`,
+    name: `蓄電所ネット月報 ${label}`,
     description: descriptionOf(month, issue),
     url,
     temporalCoverage: `${issue.report.firstDay}/${issue.report.lastDay}`,
-    isPartOf: { '@type': 'CollectionPage', name: '蓄電所マーケット月報', url: `${siteConfig.url}/market/monthly` },
+    isPartOf: { '@type': 'CollectionPage', name: '蓄電所ネット月報', url: `${siteConfig.url}/market/monthly` },
     publisher: { '@type': 'Organization', name: siteConfig.organization.name, url: siteConfig.organization.url },
     isAccessibleForFree: true,
   };
@@ -99,7 +99,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
       <main className="section">
         <div className="section-inner" style={{ maxWidth: 960 }}>
           <p className="article-breadcrumb">
-            <Link href="/">トップ</Link> / <Link href="/market/monthly">蓄電所マーケット月報</Link> / {label}
+            <Link href="/">トップ</Link> / <Link href="/market/monthly">蓄電所ネット月報</Link> / {label}
             <span style={{ float: 'right' }}>
               <Link href={`/en/market/monthly/${month}`} hrefLang="en" lang="en">
                 English
@@ -108,7 +108,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
           </p>
           <div className="section-label">スポット市場 · 月次</div>
           <h1 className="section-title" style={{ marginBottom: 12 }}>
-            蓄電所マーケット月報 {label}
+            蓄電所ネット月報 {label}
           </h1>
           <p className="mw-page-lead">
             {monthLabel(month)}の受渡分の JEPX スポット価格を、月の平均と、蓄電池の目線の値差でまとめました。数字は JEPX の公表値から当サイトが集計しています。
@@ -139,7 +139,7 @@ export default function MarketMonthlyIssuePage({ params }: { params: { month: st
 
           <MarketMonthlyReading />
           <MarketMonthlySource noticeLines={MARKET_MONTHLY.notice_lines} runDate={MARKET_MONTHLY.run_date} />
-          <CiteThisPage siteName={siteConfig.name} title={`蓄電所マーケット月報 ${label}`} orgName={siteConfig.organization.name} url={url} runDate={MARKET_MONTHLY.run_date} />
+          <CiteThisPage siteName={siteConfig.name} title={`蓄電所ネット月報 ${label}`} orgName={siteConfig.organization.name} url={url} runDate={MARKET_MONTHLY.run_date} />
           <MarketMonthlyRelated />
         </div>
       </main>
