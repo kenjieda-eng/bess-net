@@ -49,3 +49,21 @@
 - 引用の書き方: 日本語の号「蓄電所ネット「蓄電所ネット月報 2026年11月号」（一般社団法人エネルギー情報センター、集計日 2026年12月14日）…」・英語の号 `BESS NET (bess-net.jp), "BESS NET Monthly, Nov 2026 issue", https://bess-net.jp/en/market/monthly/2026-11 (compiled on 14 Dec 2026).`
 - `/milestones` の先頭が N11「2026年12月14日　レポート　月報の名前を「蓄電所ネット月報」に変更」（リンク「蓄電所ネット月報」「BESS NET Monthly（英語版）」）、その下が N10・N9。
 - 本番の旧版との `<main>` の見える文の差は、名前の置き換えと、R1・R3 の 1 行と、/milestones の N11 だけ: 月報の 4 ページ（パンくず・h1・引用の書き方・英語版の日本語版へのリンク）・週次メモの入口（日本語「蓄電所ネット月報 （月ごとのまとめ）」・英語 "BESS NET Monthly (monthly report, in English)"）・JEPX のハブ（日本語の段落と関連リンク・英語の関連リンク）・トップ（週次メモと月報への入口の 2 か所）。
+
+### 本番（素の URL・16:49:47 JST から 6 秒おき）
+
+- commit `f3f1537`（コード＋本報告の (0)(1)(2) のローカル）を 16:42 JST に push → Vercel の commit status **success 16:49:29 JST**（2026-12-14T07:49:29Z）。`/build-info.json` は `{"dateJst":"2026-12-14","builtAt":"2026-12-14T16:45:31+09:00"}`。**本番に出た日は 2026-12-14＝N11 の日付の置き換えはなし**。
+- 5 URL とも HTTP 200・`x-vercel-cache: PRERENDER`・`age: 0`: `/market/monthly`（141,005 バイト）・`/market/monthly/2026-11`（142,519）・`/en/market/monthly`（105,980）・`/en/market/monthly/2026-11`（106,722）・`/milestones`（222,348）。
+- **本番とローカルが同じ**: 5 ページともバイト数がローカルと同じ（GA の ID はダミーと本物で同じ長さ）・`<main>` の見える文の差 0 行。4 ページの `<title>`・canonical・hreflang・h1・パンくず・JSON-LD の name がローカルと同じ（上の表のとおり）。`/milestones` の先頭は N11。
+
+### IndexNow
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/market-monthly-rename-2026-12-14.indexnow-urls.txt`（dry run）→ 同じファイルで `--apply` を 1 回（16:50:38 JST）。5 URL（`/market/monthly`・`/market/monthly/2026-11`・`/en/market/monthly`・`/en/market/monthly/2026-11`・`/milestones`）・**HTTP 200（受理）**・鍵は `605d…`（本番の鍵のファイル HTTP 200・中身一致）。記録 `reports/market-monthly-rename-2026-12-14.indexnow.json`。
+
+## (3) 申告・気づき
+
+1. **前の名前の数は「2 つだけ」ではなく、/milestones にも 6 個ある（止めずに進めた）**: 便の手順 3 は「R1 と R3 の 1 行の 2 つだけ（ほかに出たら止めて申告）」。ビルド後の HTML 全部（5,695 ファイル）で数えると、R1・R3 の 2 つのほかに `/milestones` に 6 個あった。どれも更新履歴の記録で、N7（「蓄電所マーケット月報を公開」の題名とリンク）と N10（「蓄電所マーケット月報の英語版を公開」の題名・説明文・リンク "Battery Storage Market Monthly（英語版）"）は便の「変えないもの」（その時の名前の記録）、N11 の説明文は差分が足した文。便の §3 でユウが数えた 8 ページに /milestones は入っていないので、手順 3 の「2 つだけ」はその 8 ページの数と読み、止めずに進めた。題名・JSON-LD・メニュー・フッター・号のページ・週次メモ・JEPX のハブ・トップには前の名前は 0。
+2. **GA の ID をダミーにして build した**（193 行と同じ。ローカルの確かめで本物の GA4 に localhost を入れないため）。本番は Vercel が自分で build するので関係ない。手元の `.next` は今ダミーの ID のまま。
+3. 型の検査の数: 便の「誤りの組 67」に対し、こちらは 0 件（生成物のそろった木で数えた）。
+4. 差分に無い変更は 0（報告のファイルと IndexNow の記録 2 本は除く）。URL と号の中身は変えていない。
+5. 一時物はリポジトリの外（scratchpad の `rn1214`・`rn1214_build.log`・`rn1214_tsc.log`）に作り、消していない。リポジトリの中の既存の未追跡のファイルと、`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json` の変更は、触っていない・commit していない。
