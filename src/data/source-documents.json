@@ -5610,6 +5610,33 @@
       "checked_on": "2026-12-12",
       "note": "会津若松の更新・小金井の所在地・219MWh の行の便（2026-12-12・_QUEUE.md 188 行）。素の curl で HTTP 200（50,553 bytes）。（2026年12月12日に閲覧）。",
       "used_in": "projects の計画の照合（P2・小金井の名前と所在地）"
+    },
+    {
+      "name": "【公募終了】「事業用自家消費型太陽光発電設備等導入支援事業費補助金」実施のお知らせ",
+      "publisher": "青森県",
+      "url": "https://www.pref.aomori.lg.jp/soshiki/sangyo/chikikigyo/r8_jigyou_taiyoukou_hojo.html",
+      "title_verbatim": "【公募終了】「事業用自家消費型太陽光発電設備等導入支援事業費補助金」実施のお知らせ - 青森県庁ホームページ",
+      "checked_on": "2026-12-14",
+      "note": "補助金便 12-14（月曜定例・12-07 便の第 2 版・2026-12-14 実行・_QUEUE.md 195 行）で登録。2026-12-14 18:15 JST に素の curl で取得（HTTP 200・16,069 バイト・sha256 a76f98e091578d64b53019b369035b63ca56f51e7b3305757b6d59aff0aebafc＝便の 12-14 取得と同一・Last-Modified 2026-12-11 09:00:03 GMT）。「更新日付：2026年12月11日」。h1「【公募終了】事業用自家消費型太陽光発電設備等導入支援事業費補助金」・「公募期間は、令和8年12月11日(金)をもって終了しました。」・「(1)設備導入に要する経費の1/3」・「上限530万円」を確認。「予算に達」の語は無い。",
+      "used_in": "subsidies/aomori-jigyou-taiyoukou-hojo-2026.body"
+    },
+    {
+      "name": "「青森県事業用自家消費型太陽光発電設備等導入支援事業費補助金」の 公募を開始します",
+      "publisher": "青森県",
+      "url": "https://www.pref.aomori.lg.jp/release/2026/80572.html",
+      "title_verbatim": "「青森県事業用自家消費型太陽光発電設備等導入支援事業費補助金」の 公募を開始します｜青森県庁ウェブサイト Aomori Prefectural Government",
+      "checked_on": "2026-12-14",
+      "note": "補助金便 12-14（_QUEUE.md 195 行）で登録。2026-12-14 18:15 JST に素の curl で取得（HTTP 200・12,176 バイト・sha256 7770918e333b8602da6b3318f590f28cae60c928fa16ccddca16538c5868f754＝便の 12-14 取得と同一）。「公開日:2026年5月11日」。「令和8年5月11日(月)～令和8年12月11日(金)」・「・530万円」を確認。名の「の 公募」の間の半角空白は <title>／<h1> のとおり。",
+      "used_in": "subsidies/aomori-jigyou-taiyoukou-hojo-2026.body"
+    },
+    {
+      "name": "仙台市事業所用太陽光発電システム導入支援補助金【令和8年度申請受付開始】",
+      "publisher": "仙台市",
+      "url": "https://www.city.sendai.jp/ondanka/jigyosha/actionprogram/hojokin/pv.html",
+      "title_verbatim": "仙台市事業所用太陽光発電システム導入支援補助金【令和8年度申請受付開始】｜仙台市",
+      "checked_on": "2026-12-14",
+      "note": "補助金便 12-14（_QUEUE.md 195 行）で登録。2026-12-14 18:15 JST に素の curl で取得（HTTP 200・30,553 バイト・sha256 b4c7a821a2d84858fd5200da2eee1b3ed6f9cc2980febb3fe5136a84c174bc25＝便の 12-14 取得と同一・Last-Modified 2026-10-14 10:10:15 GMT）。「更新日：2026年9月10日」。「令和8年4月1日（水曜日）から令和8年12月24日（木曜日）まで」・「補助率：補助対象経費の3分の1以内」・「補助上限：100万円」・「予算残額見込：1,100万円（9月10日時点）」を確認。ページ内の「受付を終了」1 回は左の案内の別の補助金（仙台市温室効果ガス削減設備導入支援補助金）のリンクの文で、この制度のものではない。",
+      "used_in": "subsidies/sendai-city-jigyousho-pv-hojo-2026.body"
     }
 ]
 }
