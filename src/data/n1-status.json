@@ -1,10 +1,10 @@
 {
  "_purpose": "N-1電制適用可否の「未算定（公表元が「－」等で明示）」「空欄」「公表なし（N-1 列が無い）」の設備。microCMS の n1_eligible は boolean のため false（不可）に潰れているので、表示はこの一覧で直す（三値化 段1）。TypeScript（src/lib/n1-status.ts）と Python（scripts/experimental/_common/n1_status.py）の唯一の真実源（#119）。",
  "_note": "as_of はその設備の microCMS last_updated（一覧を作った時点）。表示側は as_of が microCMS の現在値と一致するときだけこの一覧を当てる（再取込で値が更新された行に古い一覧を当てない）。microCMS が true（可）なら可が勝つ。再生成: scripts/experimental/_common/build_n1_status.py（前身 build_n1_undetermined.py は残置）。四国（10月版の「－」）の as_of は 10月版の版日付で、再取込までは表示に効かない。frozen: true の entry は凍結した変電所（src/data/substations-frozen.json）で、詳細ページの N-1 の欄だけに効く（最後に取り込んだ版の公表値どおりに出す）。一覧・集計・検索には凍結が入らないので、count・count_by_reason・count_by_area は凍結を除いた数。",
- "generated_at": "2026-11-18T03:22:44Z",
+ "generated_at": "2026-12-16T10:27:23Z",
  "generated_from": [
   "scripts/experimental/_common/n1_undetermined.json（前身・273 件）",
-  "scripts/experimental/hokuriku/csv_2608（2026-08-05 公表 CSV）",
+  "scripts/experimental/hokuriku/csv_2612（2026-11-13 公表 CSV）",
   "scripts/experimental/kansai/update_plan_2608.json・src_2611/154kv_{less,more}_trans.csv（2026-11-02 版）",
   "scripts/experimental/_common/n1_undetermined_kansai_2611.json（関西 11/02 版・parse_kansai_csv_2611.py）",
   "scripts/experimental/chugoku/zip_202611（2026-10-28 版）",
@@ -1273,8 +1273,8 @@
    "external_id": "rikuden_local03_FSS001",
    "name": "金津",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0002": {
@@ -1283,8 +1283,8 @@
    "external_id": "rikuden_local03_FSS002",
    "name": "芦原",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0003": {
@@ -1293,8 +1293,8 @@
    "external_id": "rikuden_local03_FSS003",
    "name": "三国",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0004": {
@@ -1303,8 +1303,8 @@
    "external_id": "rikuden_local03_FSS004",
    "name": "臨港",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0005": {
@@ -1313,8 +1313,8 @@
    "external_id": "rikuden_local03_FSS005",
    "name": "丸岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0006": {
@@ -1323,8 +1323,8 @@
    "external_id": "rikuden_local03_FSS006",
    "name": "春江",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0007": {
@@ -1333,8 +1333,8 @@
    "external_id": "rikuden_local03_FSS007",
    "name": "西長田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0008": {
@@ -1343,8 +1343,8 @@
    "external_id": "rikuden_local03_FSS008",
    "name": "北庄",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0009": {
@@ -1353,8 +1353,8 @@
    "external_id": "rikuden_local03_FSS009",
    "name": "松岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0010": {
@@ -1363,8 +1363,8 @@
    "external_id": "rikuden_local03_FSS010",
    "name": "山王",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0011": {
@@ -1373,8 +1373,8 @@
    "external_id": "rikuden_local03_FSS011",
    "name": "開発",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0012": {
@@ -1383,8 +1383,8 @@
    "external_id": "rikuden_local03_FSS012",
    "name": "東福井",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0013": {
@@ -1393,8 +1393,8 @@
    "external_id": "rikuden_local03_FSS013",
    "name": "中福井",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0014": {
@@ -1403,8 +1403,8 @@
    "external_id": "rikuden_local03_FSS014",
    "name": "北福井",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0015": {
@@ -1413,8 +1413,8 @@
    "external_id": "rikuden_local03_FSS015",
    "name": "春山",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0016": {
@@ -1423,8 +1423,8 @@
    "external_id": "rikuden_local03_FSS016",
    "name": "橋南",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0017": {
@@ -1433,8 +1433,8 @@
    "external_id": "rikuden_local03_FSS017",
    "name": "南福井",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0018": {
@@ -1443,8 +1443,8 @@
    "external_id": "rikuden_local03_FSS018",
    "name": "花堂",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0019": {
@@ -1453,8 +1453,8 @@
    "external_id": "rikuden_local03_FSS019",
    "name": "東郷",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0020": {
@@ -1463,8 +1463,8 @@
    "external_id": "rikuden_local03_FSS020",
    "name": "成和",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0021": {
@@ -1473,8 +1473,8 @@
    "external_id": "rikuden_local03_FSS021",
    "name": "小和清水",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0022": {
@@ -1483,8 +1483,8 @@
    "external_id": "rikuden_local03_FSS022",
    "name": "足羽77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0023": {
@@ -1493,8 +1493,8 @@
    "external_id": "rikuden_local03_FSS023",
    "name": "勝山77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0024": {
@@ -1503,8 +1503,8 @@
    "external_id": "rikuden_local03_FSS024",
    "name": "荒土",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0025": {
@@ -1513,8 +1513,8 @@
    "external_id": "rikuden_local03_FSS025",
    "name": "友江",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0026": {
@@ -1523,8 +1523,8 @@
    "external_id": "rikuden_local03_FSS026",
    "name": "大野",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0028": {
@@ -1533,8 +1533,8 @@
    "external_id": "rikuden_local03_FSS028",
    "name": "神明",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0029": {
@@ -1543,8 +1543,8 @@
    "external_id": "rikuden_local03_FSS029",
    "name": "新武生",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0030": {
@@ -1553,8 +1553,8 @@
    "external_id": "rikuden_local03_FSS030",
    "name": "鯖江",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0031": {
@@ -1563,8 +1563,8 @@
    "external_id": "rikuden_local03_FSS031",
    "name": "水落",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0032": {
@@ -1573,8 +1573,8 @@
    "external_id": "rikuden_local03_FSS032",
    "name": "西田中",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0033": {
@@ -1583,8 +1583,8 @@
    "external_id": "rikuden_local03_FSS033",
    "name": "織田77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0035": {
@@ -1593,8 +1593,8 @@
    "external_id": "rikuden_local03_FSS035",
    "name": "西武生",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0036": {
@@ -1603,8 +1603,8 @@
    "external_id": "rikuden_local03_FSS036",
    "name": "王子保",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0037": {
@@ -1613,8 +1613,8 @@
    "external_id": "rikuden_local03_FSS037",
    "name": "湯尾",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0038": {
@@ -1623,8 +1623,8 @@
    "external_id": "rikuden_local03_FSS038",
    "name": "粟田部77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0039": {
@@ -1633,8 +1633,8 @@
    "external_id": "rikuden_local03_FSS039",
    "name": "(名称非公開) rikuden_local03_FSS039",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-fukui-fss0040": {
@@ -1643,8 +1643,8 @@
    "external_id": "rikuden_local03_FSS040",
    "name": "敦賀",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0041": {
@@ -1653,8 +1653,8 @@
    "external_id": "rikuden_local03_FSS041",
    "name": "西敦賀",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0042": {
@@ -1663,8 +1663,8 @@
    "external_id": "rikuden_local03_FSS042",
    "name": "南敦賀77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0043": {
@@ -1673,8 +1673,8 @@
    "external_id": "rikuden_local03_FSS043",
    "name": "持越",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0044": {
@@ -1683,8 +1683,8 @@
    "external_id": "rikuden_local03_FSS044",
    "name": "蒲生",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0045": {
@@ -1693,8 +1693,8 @@
    "external_id": "rikuden_local03_FSS045",
    "name": "宮崎配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0046": {
@@ -1703,8 +1703,8 @@
    "external_id": "rikuden_local03_FSS046",
    "name": "白山配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0047": {
@@ -1713,8 +1713,8 @@
    "external_id": "rikuden_local03_FSS047",
    "name": "米ノ浦配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0048": {
@@ -1723,8 +1723,8 @@
    "external_id": "rikuden_local03_FSS048",
    "name": "四ツ杉配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0049": {
@@ -1733,8 +1733,8 @@
    "external_id": "rikuden_local03_FSS049",
    "name": "道口配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0051": {
@@ -1743,8 +1743,8 @@
    "external_id": "rikuden_local03_FSS051",
    "name": "(名称非公開) rikuden_local03_FSS051",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0052": {
@@ -1753,8 +1753,8 @@
    "external_id": "rikuden_local03_FSS052",
    "name": "(名称非公開) rikuden_local03_FSS052",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-fukui-fss0053": {
@@ -1763,8 +1763,8 @@
    "external_id": "rikuden_local03_FSS053",
    "name": "(名称非公開) rikuden_local03_FSS053",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0054": {
@@ -1773,8 +1773,8 @@
    "external_id": "rikuden_local03_FSS054",
    "name": "(名称非公開) rikuden_local03_FSS054",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0055": {
@@ -1783,8 +1783,8 @@
    "external_id": "rikuden_local03_FSS055",
    "name": "(名称非公開) rikuden_local03_FSS055",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0056": {
@@ -1793,8 +1793,8 @@
    "external_id": "rikuden_local03_FSS056",
    "name": "(名称非公開) rikuden_local03_FSS056",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0057": {
@@ -1803,8 +1803,8 @@
    "external_id": "rikuden_local03_FSS057",
    "name": "(名称非公開) rikuden_local03_FSS057",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0058": {
@@ -1813,8 +1813,8 @@
    "external_id": "rikuden_local03_FSS058",
    "name": "(名称非公開) rikuden_local03_FSS058",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-fukui-fss0059": {
@@ -1823,8 +1823,8 @@
    "external_id": "rikuden_local03_FSS059",
    "name": "(名称非公開) rikuden_local03_FSS059",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-fukui-fss0060": {
@@ -1833,8 +1833,8 @@
    "external_id": "rikuden_local03_FSS060",
    "name": "(名称非公開) rikuden_local03_FSS060",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-fukui-fss0061": {
@@ -1843,8 +1843,8 @@
    "external_id": "rikuden_local03_FSS061",
    "name": "(名称非公開) rikuden_local03_FSS061",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-fukui-fss0062": {
@@ -1853,8 +1853,8 @@
    "external_id": "rikuden_local03_FSS062",
    "name": "(名称非公開) rikuden_local03_FSS062",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-ishikawa-iss0001": {
@@ -1863,8 +1863,8 @@
    "external_id": "rikuden_local02_ISS001",
    "name": "北金沢　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0002": {
@@ -1873,8 +1873,8 @@
    "external_id": "rikuden_local02_ISS002",
    "name": "高松",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0003": {
@@ -1883,8 +1883,8 @@
    "external_id": "rikuden_local02_ISS003",
    "name": "宇ノ気",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0004": {
@@ -1893,8 +1893,8 @@
    "external_id": "rikuden_local02_ISS004",
    "name": "津幡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0005": {
@@ -1903,8 +1903,8 @@
    "external_id": "rikuden_local02_ISS005",
    "name": "大浦　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0007": {
@@ -1913,8 +1913,8 @@
    "external_id": "rikuden_local02_ISS007",
    "name": "浅野",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0008": {
@@ -1923,8 +1923,8 @@
    "external_id": "rikuden_local02_ISS008",
    "name": "北安江　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0010": {
@@ -1933,8 +1933,8 @@
    "external_id": "rikuden_local02_ISS010",
    "name": "金石　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0012": {
@@ -1943,8 +1943,8 @@
    "external_id": "rikuden_local02_ISS012",
    "name": "東金沢　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0014": {
@@ -1953,8 +1953,8 @@
    "external_id": "rikuden_local02_ISS014",
    "name": "金沢中央",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0015": {
@@ -1963,8 +1963,8 @@
    "external_id": "rikuden_local02_ISS015",
    "name": "長坂",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0016": {
@@ -1973,8 +1973,8 @@
    "external_id": "rikuden_local02_ISS016",
    "name": "田上",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0017": {
@@ -1983,8 +1983,8 @@
    "external_id": "rikuden_local02_ISS017",
    "name": "増泉",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0018": {
@@ -1993,8 +1993,8 @@
    "external_id": "rikuden_local02_ISS018",
    "name": "大工町",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0019": {
@@ -2003,8 +2003,8 @@
    "external_id": "rikuden_local02_ISS019",
    "name": "西金沢　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0020": {
@@ -2013,8 +2013,8 @@
    "external_id": "rikuden_local02_ISS020",
    "name": "(名称非公開) rikuden_local02_ISS020",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-ishikawa-iss0021": {
@@ -2023,8 +2023,8 @@
    "external_id": "rikuden_local02_ISS021",
    "name": "額",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0022": {
@@ -2033,8 +2033,8 @@
    "external_id": "rikuden_local02_ISS022",
    "name": "安原",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0023": {
@@ -2043,8 +2043,8 @@
    "external_id": "rikuden_local02_ISS023",
    "name": "松任",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0024": {
@@ -2053,8 +2053,8 @@
    "external_id": "rikuden_local02_ISS024",
    "name": "美川",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0025": {
@@ -2063,8 +2063,8 @@
    "external_id": "rikuden_local02_ISS025",
    "name": "鞍月　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0027": {
@@ -2073,8 +2073,8 @@
    "external_id": "rikuden_local02_ISS027",
    "name": "泉野",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0028": {
@@ -2083,8 +2083,8 @@
    "external_id": "rikuden_local02_ISS028",
    "name": "昭和町",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0029": {
@@ -2093,8 +2093,8 @@
    "external_id": "rikuden_local02_ISS029",
    "name": "竹松",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0030": {
@@ -2103,8 +2103,8 @@
    "external_id": "rikuden_local02_ISS030",
    "name": "下林",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0031": {
@@ -2113,8 +2113,8 @@
    "external_id": "rikuden_local02_ISS031",
    "name": "久常",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0032": {
@@ -2123,8 +2123,8 @@
    "external_id": "rikuden_local02_ISS032",
    "name": "根上",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0033": {
@@ -2133,8 +2133,8 @@
    "external_id": "rikuden_local02_ISS033",
    "name": "小松",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0034": {
@@ -2143,8 +2143,8 @@
    "external_id": "rikuden_local02_ISS034",
    "name": "安宅　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0036": {
@@ -2153,8 +2153,8 @@
    "external_id": "rikuden_local02_ISS036",
    "name": "粟津",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0037": {
@@ -2163,8 +2163,8 @@
    "external_id": "rikuden_local02_ISS037",
    "name": "大聖寺　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0038": {
@@ -2173,8 +2173,8 @@
    "external_id": "rikuden_local02_ISS038",
    "name": "(名称非公開) rikuden_local02_ISS038",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-ishikawa-iss0039": {
@@ -2183,8 +2183,8 @@
    "external_id": "rikuden_local02_ISS039",
    "name": "片山津",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0041": {
@@ -2193,8 +2193,8 @@
    "external_id": "rikuden_local02_ISS041",
    "name": "山中　77/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0042": {
@@ -2203,8 +2203,8 @@
    "external_id": "rikuden_local02_ISS042",
    "name": "山代",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0043": {
@@ -2213,8 +2213,8 @@
    "external_id": "rikuden_local02_ISS043",
    "name": "沢",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0044": {
@@ -2223,8 +2223,8 @@
    "external_id": "rikuden_local02_ISS044",
    "name": "箱宮",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0045": {
@@ -2233,8 +2233,8 @@
    "external_id": "rikuden_local02_ISS045",
    "name": "枯渕",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0046": {
@@ -2243,8 +2243,8 @@
    "external_id": "rikuden_local02_ISS046",
    "name": "九谷　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0047": {
@@ -2253,8 +2253,8 @@
    "external_id": "rikuden_local02_ISS047",
    "name": "荒木田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0048": {
@@ -2263,8 +2263,8 @@
    "external_id": "rikuden_local02_ISS048",
    "name": "川北",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0049": {
@@ -2273,8 +2273,8 @@
    "external_id": "rikuden_local02_ISS049",
    "name": "鶴来",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0050": {
@@ -2283,8 +2283,8 @@
    "external_id": "rikuden_local02_ISS050",
    "name": "福岡第一　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0051": {
@@ -2293,8 +2293,8 @@
    "external_id": "rikuden_local02_ISS051",
    "name": "吉野第一　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0052": {
@@ -2303,8 +2303,8 @@
    "external_id": "rikuden_local02_ISS052",
    "name": "吉野谷　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0053": {
@@ -2313,8 +2313,8 @@
    "external_id": "rikuden_local02_ISS053",
    "name": "尾口　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0055": {
@@ -2323,8 +2323,8 @@
    "external_id": "rikuden_local02_ISS055",
    "name": "三ツ又第一　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0056": {
@@ -2333,8 +2333,8 @@
    "external_id": "rikuden_local02_ISS056",
    "name": "桑島　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0057": {
@@ -2343,8 +2343,8 @@
    "external_id": "rikuden_local02_ISS057",
    "name": "白峰　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0058": {
@@ -2353,8 +2353,8 @@
    "external_id": "rikuden_local02_ISS058",
    "name": "市ノ瀬　直配",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0059": {
@@ -2363,8 +2363,8 @@
    "external_id": "rikuden_local02_ISS059",
    "name": "羽咋",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0061": {
@@ -2373,8 +2373,8 @@
    "external_id": "rikuden_local02_ISS061",
    "name": "押水　66/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0062": {
@@ -2383,8 +2383,8 @@
    "external_id": "rikuden_local02_ISS062",
    "name": "能登部",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0063": {
@@ -2393,8 +2393,8 @@
    "external_id": "rikuden_local02_ISS063",
    "name": "高浜",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0064": {
@@ -2403,8 +2403,8 @@
    "external_id": "rikuden_local02_ISS064",
    "name": "若葉台",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0065": {
@@ -2413,8 +2413,8 @@
    "external_id": "rikuden_local02_ISS065",
    "name": "富来",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0066": {
@@ -2423,8 +2423,8 @@
    "external_id": "rikuden_local02_ISS066",
    "name": "徳田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0067": {
@@ -2433,8 +2433,8 @@
    "external_id": "rikuden_local02_ISS067",
    "name": "七尾",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0068": {
@@ -2443,8 +2443,8 @@
    "external_id": "rikuden_local02_ISS068",
    "name": "和倉",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0069": {
@@ -2453,8 +2453,8 @@
    "external_id": "rikuden_local02_ISS069",
    "name": "中島　66/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0070": {
@@ -2463,8 +2463,8 @@
    "external_id": "rikuden_local02_ISS070",
    "name": "中島　66/22kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0071": {
@@ -2473,8 +2473,8 @@
    "external_id": "rikuden_local02_ISS071",
    "name": "穴水",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0072": {
@@ -2483,8 +2483,8 @@
    "external_id": "rikuden_local02_ISS072",
    "name": "瑞穂",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0073": {
@@ -2493,8 +2493,8 @@
    "external_id": "rikuden_local02_ISS073",
    "name": "宇出津　66/6kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0075": {
@@ -2503,8 +2503,8 @@
    "external_id": "rikuden_local02_ISS075",
    "name": "内浦",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0076": {
@@ -2513,8 +2513,8 @@
    "external_id": "rikuden_local02_ISS076",
    "name": "飯田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0077": {
@@ -2523,8 +2523,8 @@
    "external_id": "rikuden_local02_ISS077",
    "name": "門前",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0078": {
@@ -2533,8 +2533,8 @@
    "external_id": "rikuden_local02_ISS078",
    "name": "輪島",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0079": {
@@ -2543,8 +2543,8 @@
    "external_id": "rikuden_local02_ISS079",
    "name": "湖南",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0080": {
@@ -2553,8 +2553,8 @@
    "external_id": "rikuden_local02_ISS080",
    "name": "内灘",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0081": {
@@ -2563,8 +2563,8 @@
    "external_id": "rikuden_local02_ISS081",
    "name": "鶴ヶ丘",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0082": {
@@ -2573,8 +2573,8 @@
    "external_id": "rikuden_local02_ISS082",
    "name": "大浜",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0083": {
@@ -2583,8 +2583,8 @@
    "external_id": "rikuden_local02_ISS083",
    "name": "千鳥台",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0084": {
@@ -2593,8 +2593,8 @@
    "external_id": "rikuden_local02_ISS084",
    "name": "第2千鳥台",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0085": {
@@ -2603,8 +2603,8 @@
    "external_id": "rikuden_local02_ISS085",
    "name": "蚊爪",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0086": {
@@ -2613,8 +2613,8 @@
    "external_id": "rikuden_local02_ISS086",
    "name": "湊",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0087": {
@@ -2623,8 +2623,8 @@
    "external_id": "rikuden_local02_ISS087",
    "name": "北陽台",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0088": {
@@ -2633,8 +2633,8 @@
    "external_id": "rikuden_local02_ISS088",
    "name": "河原市",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0089": {
@@ -2643,8 +2643,8 @@
    "external_id": "rikuden_local02_ISS089",
    "name": "白帆台",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0090": {
@@ -2653,8 +2653,8 @@
    "external_id": "rikuden_local02_ISS090",
    "name": "鉄工中配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0091": {
@@ -2663,8 +2663,8 @@
    "external_id": "rikuden_local02_ISS091",
    "name": "鉄工北配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0092": {
@@ -2673,8 +2673,8 @@
    "external_id": "rikuden_local02_ISS092",
    "name": "鉄工西配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0093": {
@@ -2683,8 +2683,8 @@
    "external_id": "rikuden_local02_ISS093",
    "name": "鉄工東配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0094": {
@@ -2693,8 +2693,8 @@
    "external_id": "rikuden_local02_ISS094",
    "name": "鉄工南配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0095": {
@@ -2703,8 +2703,8 @@
    "external_id": "rikuden_local02_ISS095",
    "name": "能登島配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0096": {
@@ -2713,8 +2713,8 @@
    "external_id": "rikuden_local02_ISS096",
    "name": "粟蔵配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0097": {
@@ -2723,8 +2723,8 @@
    "external_id": "rikuden_local02_ISS097",
    "name": "町野配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0098": {
@@ -2733,8 +2733,8 @@
    "external_id": "rikuden_local02_ISS098",
    "name": "柳田配電塔",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-ishikawa-iss0099": {
@@ -2743,8 +2743,8 @@
    "external_id": "rikuden_local02_ISS099",
    "name": "森本",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-kikan-hss0014": {
@@ -2753,8 +2753,8 @@
    "external_id": "rikuden_kikan01_HSS014",
    "name": "(名称非公開) rikuden_kikan01_HSS014",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-kikan-hss0017": {
@@ -2763,8 +2763,8 @@
    "external_id": "rikuden_kikan01_HSS017",
    "name": "和田一",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-kikan-hss0018": {
@@ -2773,8 +2773,8 @@
    "external_id": "rikuden_kikan01_HSS018",
    "name": "折立",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-kikan-hss0022": {
@@ -2783,8 +2783,8 @@
    "external_id": "rikuden_kikan01_HSS022",
    "name": "東町",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-kikan-hss0023": {
@@ -2793,8 +2793,8 @@
    "external_id": "rikuden_kikan01_HSS023",
    "name": "牧",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-kikan-hss0038": {
@@ -2803,8 +2803,8 @@
    "external_id": "rikuden_kikan01_HSS038",
    "name": "和泉",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0001": {
@@ -2813,8 +2813,8 @@
    "external_id": "rikuden_local01_TSS001",
    "name": "境川第二",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0002": {
@@ -2823,8 +2823,8 @@
    "external_id": "rikuden_local01_TSS002",
    "name": "泊",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0003": {
@@ -2833,8 +2833,8 @@
    "external_id": "rikuden_local01_TSS003",
    "name": "黒東第二",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0004": {
@@ -2843,8 +2843,8 @@
    "external_id": "rikuden_local01_TSS004",
    "name": "入善",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0005": {
@@ -2853,8 +2853,8 @@
    "external_id": "rikuden_local01_TSS005",
    "name": "(名称非公開) rikuden_local01_TSS005",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0006": {
@@ -2863,8 +2863,8 @@
    "external_id": "rikuden_local01_TSS006",
    "name": "黒部",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0007": {
@@ -2873,8 +2873,8 @@
    "external_id": "rikuden_local01_TSS007",
    "name": "桜井",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0008": {
@@ -2883,8 +2883,8 @@
    "external_id": "rikuden_local01_TSS008",
    "name": "宇奈月",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0009": {
@@ -2893,8 +2893,8 @@
    "external_id": "rikuden_local01_TSS009",
    "name": "江口",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0010": {
@@ -2903,8 +2903,8 @@
    "external_id": "rikuden_local01_TSS010",
    "name": "魚津",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0011": {
@@ -2913,8 +2913,8 @@
    "external_id": "rikuden_local01_TSS011",
    "name": "東滑川",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0012": {
@@ -2923,8 +2923,8 @@
    "external_id": "rikuden_local01_TSS012",
    "name": "早月第一",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0013": {
@@ -2933,8 +2933,8 @@
    "external_id": "rikuden_local01_TSS013",
    "name": "高月",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0014": {
@@ -2943,8 +2943,8 @@
    "external_id": "rikuden_local01_TSS014",
    "name": "伊折",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0015": {
@@ -2953,8 +2953,8 @@
    "external_id": "rikuden_local01_TSS015",
    "name": "馬場島",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0016": {
@@ -2963,8 +2963,8 @@
    "external_id": "rikuden_local01_TSS016",
    "name": "舟橋",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0018": {
@@ -2973,8 +2973,8 @@
    "external_id": "rikuden_local01_TSS018",
    "name": "上市",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0019": {
@@ -2983,8 +2983,8 @@
    "external_id": "rikuden_local01_TSS019",
    "name": "五百石",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0020": {
@@ -2993,8 +2993,8 @@
    "external_id": "rikuden_local01_TSS020",
    "name": "水橋",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0021": {
@@ -3003,8 +3003,8 @@
    "external_id": "rikuden_local01_TSS021",
    "name": "真川",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0022": {
@@ -3013,8 +3013,8 @@
    "external_id": "rikuden_local01_TSS022",
    "name": "小見",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0023": {
@@ -3023,8 +3023,8 @@
    "external_id": "rikuden_local01_TSS023",
    "name": "常願寺第一",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0024": {
@@ -3033,8 +3033,8 @@
    "external_id": "rikuden_local01_TSS024",
    "name": "上滝",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0025": {
@@ -3043,8 +3043,8 @@
    "external_id": "rikuden_local01_TSS025",
    "name": "東富山",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0026": {
@@ -3053,8 +3053,8 @@
    "external_id": "rikuden_local01_TSS026",
    "name": "(名称非公開) rikuden_local01_TSS026",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-toyama-tss0027": {
@@ -3063,8 +3063,8 @@
    "external_id": "rikuden_local01_TSS027",
    "name": "奥田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0029": {
@@ -3073,8 +3073,8 @@
    "external_id": "rikuden_local01_TSS029",
    "name": "岩瀬",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0030": {
@@ -3083,8 +3083,8 @@
    "external_id": "rikuden_local01_TSS030",
    "name": "針原",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0031": {
@@ -3093,8 +3093,8 @@
    "external_id": "rikuden_local01_TSS031",
    "name": "広田",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0032": {
@@ -3103,8 +3103,8 @@
    "external_id": "rikuden_local01_TSS032",
    "name": "富山",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0033": {
@@ -3113,8 +3113,8 @@
    "external_id": "rikuden_local01_TSS033",
    "name": "牛島",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0034": {
@@ -3123,8 +3123,8 @@
    "external_id": "rikuden_local01_TSS034",
    "name": "中富山",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0035": {
@@ -3133,8 +3133,8 @@
    "external_id": "rikuden_local01_TSS035",
    "name": "富南",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0036": {
@@ -3143,8 +3143,8 @@
    "external_id": "rikuden_local01_TSS036",
    "name": "南富山",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0037": {
@@ -3153,8 +3153,8 @@
    "external_id": "rikuden_local01_TSS037",
    "name": "城南",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0038": {
@@ -3163,8 +3163,8 @@
    "external_id": "rikuden_local01_TSS038",
    "name": "掛尾",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0039": {
@@ -3173,8 +3173,8 @@
    "external_id": "rikuden_local01_TSS039",
    "name": "婦中",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0040": {
@@ -3183,8 +3183,8 @@
    "external_id": "rikuden_local01_TSS040",
    "name": "猪谷",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0041": {
@@ -3193,8 +3193,8 @@
    "external_id": "rikuden_local01_TSS041",
    "name": "大沢野",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0042": {
@@ -3203,8 +3203,8 @@
    "external_id": "rikuden_local01_TSS042",
    "name": "五平定",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0043": {
@@ -3213,8 +3213,8 @@
    "external_id": "rikuden_local01_TSS043",
    "name": "八尾",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0045": {
@@ -3223,8 +3223,8 @@
    "external_id": "rikuden_local01_TSS045",
    "name": "東射水",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0046": {
@@ -3233,8 +3233,8 @@
    "external_id": "rikuden_local01_TSS046",
    "name": "射水",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0047": {
@@ -3243,8 +3243,8 @@
    "external_id": "rikuden_local01_TSS047",
    "name": "小杉",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0048": {
@@ -3253,8 +3253,8 @@
    "external_id": "rikuden_local01_TSS048",
    "name": "大門",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0049": {
@@ -3263,8 +3263,8 @@
    "external_id": "rikuden_local01_TSS049",
    "name": "新湊",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0050": {
@@ -3273,8 +3273,8 @@
    "external_id": "rikuden_local01_TSS050",
    "name": "南高岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0051": {
@@ -3283,8 +3283,8 @@
    "external_id": "rikuden_local01_TSS051",
    "name": "高岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0053": {
@@ -3293,8 +3293,8 @@
    "external_id": "rikuden_local01_TSS053",
    "name": "米島",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0054": {
@@ -3303,8 +3303,8 @@
    "external_id": "rikuden_local01_TSS054",
    "name": "西高岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0055": {
@@ -3313,8 +3313,8 @@
    "external_id": "rikuden_local01_TSS055",
    "name": "沖布",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0056": {
@@ -3323,8 +3323,8 @@
    "external_id": "rikuden_local01_TSS056",
    "name": "(名称非公開) rikuden_local01_TSS056",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-toyama-tss0057": {
@@ -3333,8 +3333,8 @@
    "external_id": "rikuden_local01_TSS057",
    "name": "氷見",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0058": {
@@ -3343,8 +3343,8 @@
    "external_id": "rikuden_local01_TSS058",
    "name": "戸出",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0059": {
@@ -3353,8 +3353,8 @@
    "external_id": "rikuden_local01_TSS059",
    "name": "井波",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0060": {
@@ -3363,8 +3363,8 @@
    "external_id": "rikuden_local01_TSS060",
    "name": "早川",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0061": {
@@ -3373,8 +3373,8 @@
    "external_id": "rikuden_local01_TSS061",
    "name": "福岡",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0062": {
@@ -3383,8 +3383,8 @@
    "external_id": "rikuden_local01_TSS062",
    "name": "庄西",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0063": {
@@ -3393,8 +3393,8 @@
    "external_id": "rikuden_local01_TSS063",
    "name": "砺波",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0064": {
@@ -3403,8 +3403,8 @@
    "external_id": "rikuden_local01_TSS064",
    "name": "石動",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0065": {
@@ -3413,8 +3413,8 @@
    "external_id": "rikuden_local01_TSS065",
    "name": "浅地",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0066": {
@@ -3423,8 +3423,8 @@
    "external_id": "rikuden_local01_TSS066",
    "name": "福野",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0067": {
@@ -3433,8 +3433,8 @@
    "external_id": "rikuden_local01_TSS067",
    "name": "福野66/22kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0068": {
@@ -3443,8 +3443,8 @@
    "external_id": "rikuden_local01_TSS068",
    "name": "福光",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0069": {
@@ -3453,8 +3453,8 @@
    "external_id": "rikuden_local01_TSS069",
    "name": "(名称非公開) rikuden_local01_TSS069",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "rkd-toyama-tss0070": {
@@ -3463,8 +3463,8 @@
    "external_id": "rikuden_local01_TSS070",
    "name": "城端",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0071": {
@@ -3473,8 +3473,8 @@
    "external_id": "rikuden_local01_TSS071",
    "name": "中崎",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0073": {
@@ -3483,38 +3483,38 @@
    "external_id": "rikuden_local01_TSS073",
    "name": "第一押川",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0074": {
    "area": "北陸",
    "operator": "北陸電力送配電",
-   "external_id": "rkd-toyama-tss0074",
+   "external_id": "rikuden_local01_TSS074",
    "name": "早月第一66/22kV",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0075": {
    "area": "北陸",
    "operator": "北陸電力送配電",
-   "external_id": "rkd-toyama-tss0075",
+   "external_id": "rikuden_local01_TSS075",
    "name": "常願寺川第三",
    "reason": "undetermined",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": "-"
   },
   "rkd-toyama-tss0076": {
    "area": "北陸",
    "operator": "北陸電力送配電",
-   "external_id": "rkd-toyama-tss0076",
+   "external_id": "rikuden_local01_TSS076",
    "name": "(名称非公開) rikuden_local01_TSS076",
    "reason": "blank",
-   "source": "sys_capa_*_tr_202608_05.csv（2026-08-05公表）",
-   "as_of": "2026-08-05T00:00:00.000Z",
+   "source": "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込",
+   "as_of": "2026-11-13T00:00:00.000Z",
    "raw": ""
   },
   "thk-akita-3201": {

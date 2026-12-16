@@ -20,7 +20,7 @@ reason（裁定 §2・便ファイル §1）:
 
 入力（読取のみ）:
   - 前身の一覧 _common/n1_undetermined.json（273 件・社別ファイルの統合）
-  - 北陸の公表 CSV（hokuriku/csv_2608）… 全行を読んで未算定・空欄を機械的に判定（新設 3 件の漏れもここで拾う）
+  - 北陸の公表 CSV（hokuriku/csv_2612・2026-11-13 版。2026-12-16 の CA 本実行まで csv_2608）… 全行を読んで未算定・空欄を機械的に判定（新設 3 件の漏れもここで拾う）
   - 関西の更新計画 kansai/update_plan_2608.json の creates_n1_false_as_undetermined（新設時に false で入った 1 件）
   - 北海道の更新計画 hokkaido/update_plan_202607.json の基幹の新設＋基幹 CSV（N-1 欄が「―」の新設 1 件）
   - 関西・中国・北海道の公表 CSV（ローカル）… 空欄か「－」かの判定（raw を entry に残す）
@@ -147,20 +147,24 @@ for b in base:
     add(b["slug"], "undetermined", b.get("source"))
 print(f"前身の一覧: {len(base)} 件 → {len(entries)} 件を採用")
 
-# ── 2. 北陸: 公表 CSV（2026-08-05）を全行読み、未算定・空欄を機械的に（新設 3 件の漏れもここで拾う）──
+# ── 2. 北陸: 公表 CSV を全行読み、未算定・空欄を機械的に（新設 3 件の漏れもここで拾う）──
+# 2026-12-16（CA 北陸 本実行）: 11/13 版（csv_2612・_202611_05）に向けた。8/05 版は csv_2608 に残置。
+# as_of は add の既定＝再取込後の last_updated（2026-11-13）。
 sys.path.insert(0, str(ROOT / "hokuriku"))
+HK_DIR, HK_VER = "csv_2612", "202611_05"
+HK_SOURCE = "sys_capa_*_tr_202611_05.csv（2026-11-13公表）・2026-12-16 取込"
 HK_FILES = [
-    ("sys_capa_kikan01_tr_202608_05.csv", "kikan"),
-    ("sys_capa_local01_tr_202608_05.csv", "toyama"),
-    ("sys_capa_local02_tr_202608_05.csv", "ishikawa"),
-    ("sys_capa_local03_tr_202608_05.csv", "fukui"),
+    (f"sys_capa_kikan01_tr_{HK_VER}.csv", "kikan"),
+    (f"sys_capa_local01_tr_{HK_VER}.csv", "toyama"),
+    (f"sys_capa_local02_tr_{HK_VER}.csv", "ishikawa"),
+    (f"sys_capa_local03_tr_{HK_VER}.csv", "fukui"),
 ]
 import re  # noqa: E402
 
 HK_ID = re.compile(r"^([A-Z]{3})(\d{3})$")
 hk_seen = set()
 for fname, region in HK_FILES:
-    rows = read_csv_bytes((ROOT / "hokuriku" / "csv_2608" / fname).read_bytes())
+    rows = read_csv_bytes((ROOT / "hokuriku" / HK_DIR / fname).read_bytes())
     for r in rows:
         if not r:
             continue
@@ -174,7 +178,7 @@ for fname, region in HK_FILES:
         if reason is None:
             continue
         hk_seen.add(slug)
-        add(slug, reason, "sys_capa_*_tr_202608_05.csv（2026-08-05公表）", raw=raw, raw_checked=True)
+        add(slug, reason, HK_SOURCE, raw=raw, raw_checked=True)
 hk_base = {b["slug"] for b in base if b.get("area") == "北陸"}
 print(f"北陸: CSV の未算定・空欄 {len(hk_seen)} 行（前身の一覧 {len(hk_base)}・CSV にだけある {sorted(hk_seen - hk_base)}・一覧にだけある {sorted(hk_base - hk_seen)}）")
 
@@ -362,7 +366,7 @@ out = {
     "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "generated_from": [
         "scripts/experimental/_common/n1_undetermined.json（前身・273 件）",
-        "scripts/experimental/hokuriku/csv_2608（2026-08-05 公表 CSV）",
+        "scripts/experimental/hokuriku/csv_2612（2026-11-13 公表 CSV）",
         "scripts/experimental/kansai/update_plan_2608.json・src_2611/154kv_{less,more}_trans.csv（2026-11-02 版）",
         "scripts/experimental/_common/n1_undetermined_kansai_2611.json（関西 11/02 版・parse_kansai_csv_2611.py）",
         "scripts/experimental/chugoku/zip_202611（2026-10-28 版）",

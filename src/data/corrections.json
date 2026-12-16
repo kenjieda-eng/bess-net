@@ -14004,6 +14004,23 @@
     }
    ],
    "internalRef": "reports/projects-banpu-pacifico-2026-12-12.md"
+  },
+  {
+   "id": "20261216-01",
+   "date": "2026-12-16",
+   "kind": "訂正",
+   "path": "/grid/hokuriku",
+   "targetTitle": "北陸電力送配電の系統空き容量（エリアページ）と各変電所のページ（題名は「〇〇の系統空き容量・蓄電池連系条件」）",
+   "before": "各変電所のページの「対象設備（上位系）」を、公表の前の版の値で表示していた（47 件）。3 件は空欄（情報なし）で表示していた",
+   "after": "公表の文字のとおりに表示",
+   "basis": [
+    {
+     "name": "予想潮流等の情報公開 北陸電力送配電",
+     "publisher": "北陸電力送配電株式会社",
+     "url": "https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html"
+    }
+   ],
+   "internalRef": "reports/grid-hokuriku-2026-12-16.md (3)・(4)／reports/grid-hokuriku-dryrun-2026-12-16.md (12)／scripts/experimental/hokuriku/update_plan_202611.json"
   }
  ]
 }

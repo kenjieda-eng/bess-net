@@ -39,6 +39,33 @@ export type GridRefreshEntry = {
 };
 
 export const GRID_REFRESH_LOG: readonly GridRefreshEntry[] = [
+  // CA 北陸 本実行便（2026-12-16）: 数値は reports/grid-hokuriku-2026-12-16.md (2)（書いた計画の実数・GET 全件照合で不一致 0）。
+  // changed は数値 6 欄が変わった 66 件と上位系設備が変わった 50 件（重なり 9）の 107 件。
+  // topDecreases は空き容量の減り幅の大きい順に 5 件（同じ幅は slug の順・−2 MW が 19 件）。
+  {
+    importedOn: '2026-12-16',
+    areaJp: '北陸',
+    areaSlug: 'hokuriku',
+    operator: '北陸電力送配電',
+    publishedVersion: '2026年11月13日更新版（変圧器 4 ファイル同一版）',
+    total: 274,
+    decreased: 25,
+    zeroed: 0,
+    increased: 8,
+    changed: 107,
+    added: 0,
+    removed: 0,
+    topDecreases: [
+      { name: '荒土', prefecture: '福井県', from: 20, to: 16 },
+      { name: '丸岡', prefecture: '福井県', from: 15, to: 13 },
+      { name: '松岡', prefecture: '福井県', from: 18, to: 16 },
+      { name: '友江', prefecture: '福井県', from: 19, to: 17 },
+      { name: '大野', prefecture: '福井県', from: 16, to: 14 },
+    ],
+    note: '対象設備（上位系）を公表どおりにした（訂正履歴に記録）。'
+      + 'N-1電制の未算定212件・空欄13件は現値維持。',
+    report: 'reports/grid-hokuriku-2026-12-16.md',
+  },
   // BV 九州 本実行便（2026-11-18）: 数値は reports/grid-kyushu-2026-11-18.md (2)（書いた計画の実数・GET 全件照合で不一致 0）。
   // changed は数値 7 欄が変わった 87 件と電圧が変わった 3 件（重なり 0）の 90 件。
   // topDecreases は減り幅の大きい順に、県を一次で確かめたもの（src/data/kyushu-prefecture-map.json の verified）か、県をまたがない地区のものだけ
