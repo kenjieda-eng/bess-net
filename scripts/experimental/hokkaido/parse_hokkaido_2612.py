@@ -15,6 +15,12 @@
   - 文字の欄（当該設備・上位系設備・備考）が baseline と違う件数（数だけ）・公表側の変化（8/17 の ZIP → 今回）
   - 8/17 の裁定を当てたときの PATCH・POST の見込み件数（計画ファイルは書かない）
   - 重複除去の同名判定に電圧面を含める（関西 北大阪AB/BB の前例）
+
+2026-12-16（BZ 本実行便・_QUEUE 199 行）: --emit-plan を足した（下の emit_plan・12/16 の裁定 1〜7）。
+  python -I -B -X utf8 scripts/experimental/hokkaido/parse_hokkaido_2612.py --emit-plan --fetched-on 2026-12-16 \\
+      --src <取り直した ZIP> --baseline <書込直前の GET> --out-json <scratchpad> --out-md <scratchpad> --n1-out <scratchpad> \\
+      --plan-out scripts/experimental/hokkaido/update_plan_202612.json
+  12/16 の dry-run の記録（reports/grid-hokkaido-dryrun-2026-12-16.*・_common/n1_undetermined_hokkaido_2612.json）は上書きしない（出力先を変える）。
 """
 import argparse, csv, io, json, re, sys, unicodedata, zipfile
 from datetime import date
@@ -242,9 +248,29 @@ def match(rows, base, gkey_rows="group"):
 
 
 def main():
+    global SRC, BASELINE, OUT_JSON, OUT_MD, N1_OUT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true", required=True)
-    ap.parse_args()
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--emit-plan", action="store_true")
+    ap.add_argument("--src", default=str(SRC))
+    ap.add_argument("--baseline", default=str(BASELINE))
+    ap.add_argument("--out-json", default=str(OUT_JSON))
+    ap.add_argument("--out-md", default=str(OUT_MD))
+    ap.add_argument("--n1-out", default=str(N1_OUT))
+    ap.add_argument("--plan-out", default="")
+    ap.add_argument("--fetched-on", default="")
+    ap.add_argument("--no-expect", action="store_true",
+                    help="--emit-plan で想定の外を止めずに一覧にする（計画は scratchpad へ・本実行には使わない）")
+    args = ap.parse_args()
+    if args.emit_plan:
+        if not (args.fetched_on and args.plan_out):
+            raise SystemExit("--emit-plan には --fetched-on と --plan-out が必要")
+        dflt = {str(OUT_JSON), str(OUT_MD), str(N1_OUT)}
+        if {args.out_json, args.out_md, args.n1_out} & dflt:
+            raise SystemExit("--emit-plan では dry-run の記録（12/16）を上書きしない: --out-json・--out-md・--n1-out を別の場所に")
+    SRC, BASELINE = Path(args.src), Path(args.baseline)
+    OUT_JSON, OUT_MD, N1_OUT = Path(args.out_json), Path(args.out_md), Path(args.n1_out)
 
     R = {"generated": date.today().isoformat(), "files": [], "warnings": [], "requires_judgement": []}
 
@@ -635,6 +661,10 @@ def main():
     print(f"  要判断 {len(R['requires_judgement'])}・警告 {len(R['warnings'])}")
     print(f"\n→ {OUT_JSON} / {OUT_MD} / {N1_OUT} 出力")
     print("[dry-run] 完了（microCMS 書込なし）")
+    if args.emit_plan:
+        raw_base = json.loads(BASELINE.read_text(encoding="utf-8"))
+        emit_plan(args.plan_out, args.fetched_on, raw_base, matched, unmatched_new, removed, voltage_changed,
+                  renumber, name_change, prev_rows, strict=not args.no_expect)
 
 
 def _count(it):
@@ -835,6 +865,218 @@ def write_md(R):
     A(f"- N-1 未算定で現値維持 {pp['n1_undetermined_kept']}・出力制御「有り」を足す {pp['oc_add_yes']}・external_id の更新 {pp['external_id_updates']}")
     A(f"- 取込後の last_updated: {pp['last_updated_after']} → エリアの代表日（最新）は **{pp['area_latest_after']}**")
     OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+
+
+# =============================================================================
+# --emit-plan（BZ 本実行・2026-12-16）: 本実行の計画（microCMS には書かない）
+# 裁定（02_計画・運営/検証記録_BZ北海道_CA北陸dry-run_確かめと裁定_2026-12-16_ユウ.md・便 §0）:
+#   1. 西中川 hkd-kikan-0228 は公表どおり 187/100kV。同じ設備として PATCH（voltage_secondary_kv 66→100・external_id の v2 を 100.0 に）。
+#      slug・名称・voltage_class は変えない。この行で電圧のほかに違う欄があれば止める。ほかの行で電圧が違えば止める。
+#   2. 柏原 hkd-main-0351 は slug 維持・external_id を …_22_14_v2-6.6 → …_22_16_v2-6.6（8/17 の裁定 2）。
+#   3. 平常時出力制御の可能性は公表どおり（読み A）。「―」は空欄（[]）。local07 の 9 件が 有り→空。
+#   4. 対象設備（当該設備）・対象設備（上位系）は公表の文字のまま（strip だけ）。「―」と空は空欄（null）。
+#   5. 備考（notes）は書かない。予想潮流は 8/17 と同じく書く。N-1 が「―」の行は現値維持（送らない）。
+#   全件に last_updated（系統ごとの版の日）・fetched_at（実行日）・source_url（系統の ZIP）。
+# dry run の件数と 1 つでも違えば計画を作らない（strict）。
+# =============================================================================
+EXPECT_PLAN = {"pairs": 459, "matched": 458, "value_changed": 79, "cap_avail_mw": 53, "cap_avail_upper_mw": 2,
+               "cap_operational_mw": 3, "forecast_flow_mw": 22, "capacity_total_mw": 4, "n1_capacity_mw": 3, "units": 0,
+               "op_constraint": 0, "n1_eligible": 0, "n1_ok_after": 24, "n1_kept": 8, "oc_add": 0, "oc_clear": 9,
+               "oc_yes_after": 377, "avail_dec": 33, "avail_zeroed": 2, "avail_inc": 20, "avail_positive_after": 354,
+               "voltage": 1, "external_id": 2, "text_self_tnorm_diff": 19, "text_upper_tnorm_diff": 87}
+# oc_yes_after: 便の「385 → 376」は dry run の 458 件（西中川を除く）の数。西中川は前後とも「有り」なので、459 件では 386 → 377（12/16 本実行便で確かめた）
+VOLT_ADOPT = {"hkd-kikan-0228": {"group": "kikan", "no": "228", "kv1": 187.0, "kv2_old": 66.0, "kv2_new": 100.0}}
+RENUMBER_ADOPT = {"hkd-main-0351": ("hepco_map_forecast_tide_list_22_14_v2-6.6", "hepco_map_forecast_tide_list_22_16_v2-6.6")}
+OC_CLEAR_NAMES = {"西札幌", "屯田", "琴似", "二十四軒", "宮の沢", "山の手", "西野三条", "手稲", "前田"}
+PLAN_META = {"id", "createdAt", "updatedAt", "publishedAt", "revisedAt"}
+DASH_TEXT = {"", "-", "―", "ー", "‐", "−", "－", "—"}
+
+
+def _txt(v):
+    """公表の文字の欄: strip だけ（NFKC・空白の詰めはしない）。ダッシュだけと空は None"""
+    v = (v or "").strip()
+    return None if v in DASH_TEXT else v
+
+
+def _num(v):
+    return int(v) if isinstance(v, float) and v.is_integer() else v
+
+
+def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, voltage_changed, renumber,
+              name_change, prev_rows, strict=True):
+    from collections import Counter
+    errs = []
+    raw = {b["slug"]: b for b in raw_base}
+    if len(raw) != len(raw_base):
+        errs.append("baseline の slug 重複")
+    # ── 突合が dry run（＋裁定 1）と同じか ──
+    vc = {v["slug"]: v for v in voltage_changed}
+    if set(vc) != set(VOLT_ADOPT):
+        errs.append(f"電圧が違う行が裁定の外: {sorted(vc)}")
+    pairs = list(matched)
+    for slug, a in VOLT_ADOPT.items():
+        v = vc.get(slug)
+        if not v:
+            continue
+        if v["other_fields_changed"]:
+            errs.append(f"{slug}: 電圧のほかに違う欄（baseline と）: {v['other_fields_changed']}")
+        bs = [b for b in removed if b["slug"] == slug]
+        rs = [r for r in unmatched_new if r["group"] == a["group"] and r["no"] == a["no"]]
+        if len(bs) != 1 or len(rs) != 1:
+            errs.append(f"{slug}: 消滅側 {len(bs)}・新規側 {len(rs)}（1 対 1 でない）")
+            continue
+        r = rs[0]
+        if not (num_eq(r["voltage_primary_kv"], a["kv1"]) and num_eq(r["voltage_secondary_kv"], a["kv2_new"])
+                and num_eq(bs[0].get("voltage_secondary_kv"), a["kv2_old"]) and r["name"] == bs[0].get("name")):
+            errs.append(f"{slug}: 電圧・名称が裁定と違う")
+        # 8/17 の公表の行と、二次電圧のほかの全列が同じか（便 §0-1）
+        ps = [p for p in prev_rows if p["group"] == a["group"] and p["no"] == a["no"]]
+        if len(ps) != 1:
+            errs.append(f"{slug}: 8/17 の公表の行が {len(ps)} 行")
+        else:
+            p = ps[0]
+            for k in ("name", "voltage_primary_kv", "units", "capacity_total_mw", "cap_operational_mw", "op_constraint",
+                      "forecast_flow_mw", "cap_avail_mw", "cap_avail_upper_mw", "n1_raw", "n1_capacity_mw", "oc_raw",
+                      "text_self", "text_upper", "text_notes"):
+                x, y = p.get(k), r.get(k)
+                same = num_eq(x, y) if isinstance(x, (int, float)) or isinstance(y, (int, float)) else (x or "") == (y or "")
+                if not same:
+                    errs.append(f"{slug}: 8/17 の公表と {k} が違う {x!r}→{y!r}")
+        pairs.append((bs[0], r))
+    others_new = [r for r in unmatched_new if not any(r["group"] == a["group"] and r["no"] == a["no"] for a in VOLT_ADOPT.values())]
+    others_removed = [b for b in removed if b["slug"] not in VOLT_ADOPT]
+    if others_new or others_removed:
+        errs.append(f"新規 {len(others_new)}・消滅 {len(others_removed)}（裁定の外）")
+    rn = {x["slug"]: (x["old_external_id"], x["new_external_id"]) for x in renumber}
+    if rn != RENUMBER_ADOPT:
+        errs.append(f"No. の振り直しが裁定と違う: {rn}")
+    if len(matched) != EXPECT_PLAN["matched"] or len(pairs) != EXPECT_PLAN["pairs"]:
+        errs.append(f"マッチ {len(matched)}・対 {len(pairs)}")
+    if len({b["slug"] for b, r in pairs}) != len(pairs) or len({id(r) for b, r in pairs}) != len(pairs):
+        errs.append("対が 1 対 1 でない")
+
+    iso = lambda d: f"{d}T00:00:00.000Z"  # noqa: E731
+    updates, cnt, trans = [], Counter(), Counter()
+    dec, inc, zeroed, n1_kept, oc_clear_names, display_changed = [], [], [], [], [], []
+    tdiff = Counter()
+    for b, r in pairs:
+        rb = raw[b["slug"]]
+        patch, changed = {}, []
+        for k in NUMS:
+            ov, nv = rb.get(k), r.get(k)
+            if nv is None:
+                if ov is not None:
+                    errs.append(f"{b['slug']}: {k} が公表で「―」なのに現値 {ov}（dry run では 0）")
+                continue
+            if ov is None or not num_eq(ov, nv):
+                patch[k] = _num(nv)
+                changed.append(k)
+        if (rb.get("op_constraint") or None) != (r.get("op_constraint") or None):
+            if r.get("op_constraint") is None:
+                errs.append(f"{b['slug']}: 制約要因が公表で「―」なのに現値 {rb.get('op_constraint')!r}")
+            else:
+                patch["op_constraint"] = r["op_constraint"]
+                changed.append("op_constraint")
+        if r.get("n1_eligible") is None:
+            n1_kept.append(b["slug"])
+        elif bool(rb.get("n1_eligible")) != r["n1_eligible"]:
+            patch["n1_eligible"] = r["n1_eligible"]
+            changed.append("n1_eligible")
+        # 裁定 3: 出力制御の可能性
+        if r["oc_raw"] != "有り" and (r["oc_raw"] or "").strip() not in DASH_TEXT:
+            errs.append(f"{b['slug']}: 出力制御の可能性が想定外の値 {r['oc_raw']!r}")
+        oc_new = ["有り"] if r["oc_raw"] == "有り" else []
+        oc_cur = rb.get("oc_possibility") or []
+        if oc_cur != oc_new:
+            patch["oc_possibility"] = oc_new
+            changed.append("oc_possibility")
+            if oc_new:
+                cnt["oc_add"] += 1
+            else:
+                cnt["oc_clear"] += 1
+                oc_clear_names.append(b.get("name") or "")
+        # 裁定 4: 対象設備 2 欄（公表の文字のまま）
+        for rk, bk in (("text_self", "oc_target_self"), ("text_upper", "oc_target_upper")):
+            new, cur = _txt(r.get(rk)), _txt(rb.get(bk))
+            if rk == "text_self" and new not in (None, "対象"):
+                errs.append(f"{b['slug']}: 当該設備が想定外の値 {new!r}")
+            if tnorm(r.get(rk)) != tnorm(rb.get(bk)) and b["slug"] not in VOLT_ADOPT:
+                tdiff[rk] += 1
+            if new != cur:
+                patch[bk] = new
+                changed.append(bk)
+                trans[f"{bk}:" + ("空→値" if cur is None else ("値→空" if new is None else "値→別の値"))] += 1
+        # 裁定 1・2: 電圧・external_id
+        if b["slug"] in VOLT_ADOPT:
+            patch["voltage_secondary_kv"] = _num(VOLT_ADOPT[b["slug"]]["kv2_new"])
+            changed.append("voltage_secondary_kv")
+        elif not (num_eq(rb.get("voltage_primary_kv"), r["voltage_primary_kv"]) and num_eq(rb.get("voltage_secondary_kv"), r["voltage_secondary_kv"])):
+            errs.append(f"{b['slug']}: 電圧が裁定の外で違う")
+        if rb.get("external_id") != r["external_id"]:
+            if b["slug"] not in VOLT_ADOPT and b["slug"] not in RENUMBER_ADOPT:
+                errs.append(f"{b['slug']}: external_id が裁定の外で違う")
+            patch["external_id"] = r["external_id"]
+            changed.append("external_id")
+        if (rb.get("name") or "") != (r.get("name") or ""):
+            errs.append(f"{b['slug']}: 名称が違う {rb.get('name')!r}→{r.get('name')!r}")
+        patch["last_updated"] = iso(meta_to_iso(r["src_meta"]))
+        patch["fetched_at"] = iso(fetched_on)
+        patch["source_url"] = f"{BASE_URL}/zip/sys_capa_{r['group']}.zip"
+        for c in changed:
+            cnt[c] += 1
+        o, n = rb.get("cap_avail_mw"), r.get("cap_avail_mw")
+        if o is not None and n is not None and not num_eq(o, n):
+            rec = {"slug": b["slug"], "name": b.get("name"), "old": _num(o), "new": _num(n), "delta": round(n - o, 6)}
+            (dec if n < o else inc).append(rec)
+            if n == 0:
+                zeroed.append(rec)
+        val = set(changed) & set(NUMS + ["op_constraint", "n1_eligible"])
+        if set(changed) - {"external_id"} and (val or set(changed) & {"voltage_secondary_kv", "oc_possibility", "oc_target_self", "oc_target_upper"}):
+            display_changed.append(b["slug"])
+        updates.append({"slug": b["slug"], "id": rb["id"], "patch": patch, "changed": changed,
+                        "before": {k: v for k, v in rb.items() if k not in PLAN_META}})
+    dec.sort(key=lambda x: (x["delta"], x["slug"]))
+    inc.sort(key=lambda x: (-x["delta"], x["slug"]))
+    value_changed = sum(1 for u in updates if set(u["changed"]) & set(NUMS + ["op_constraint", "n1_eligible"]))
+    fin = lambda u, k: u["patch"][k] if k in u["patch"] else u["before"].get(k)  # noqa: E731
+    n1_ok = sum(1 for u in updates if fin(u, "n1_eligible") is True)
+    got = {"pairs": len(pairs), "matched": len(matched), "value_changed": value_changed, "n1_ok_after": n1_ok,
+           "n1_kept": len(n1_kept), "oc_add": cnt["oc_add"], "oc_clear": cnt["oc_clear"],
+           "oc_yes_after": sum(1 for u in updates if fin(u, "oc_possibility") == ["有り"]),
+           "avail_dec": len(dec), "avail_zeroed": len(zeroed), "avail_inc": len(inc),
+           "avail_positive_after": sum(1 for u in updates if (fin(u, "cap_avail_mw") or 0) > 0),
+           "voltage": cnt["voltage_secondary_kv"], "external_id": cnt["external_id"],
+           "text_self_tnorm_diff": tdiff["text_self"], "text_upper_tnorm_diff": tdiff["text_upper"],
+           **{k: cnt[k] for k in NUMS + ["op_constraint", "n1_eligible"]}}
+    for k, v in got.items():
+        if EXPECT_PLAN[k] != v:
+            errs.append(f"{k}: 計画 {v} ≠ dry run {EXPECT_PLAN[k]}")
+    if set(oc_clear_names) != {f"{x}変電所" for x in OC_CLEAR_NAMES} and set(oc_clear_names) != OC_CLEAR_NAMES:
+        errs.append(f"出力制御 有り→空 の名称が裁定と違う: {sorted(oc_clear_names)}")
+    if errs and strict:
+        raise SystemExit("想定の外のため計画を作らない:\n  " + "\n  ".join(errs[:40]))
+    if errs:
+        print("\n=== emit-plan（--no-expect）: 想定の外（止めずに一覧・この計画は本実行に使わない） ===\n  " + "\n  ".join(errs[:60]))
+    lu = Counter(u["patch"]["last_updated"][:10] for u in updates)
+    plan = {"generated": str(date.today()), "area": "北海道", "prefix": "hkd-", "endpoint": "substations",
+            "fetched_on": fetched_on,
+            "ruling": "02_計画・運営/検証記録_BZ北海道_CA北陸dry-run_確かめと裁定_2026-12-16_ユウ.md（便 §0 の 1〜7）",
+            "expected": {"updates": len(updates), "creates": 0, "n1_ok_after": n1_ok, **got,
+                         "display_changed": len(display_changed),
+                         "date_only_or_meta": sum(1 for u in updates if not u["changed"]),
+                         "by_field": dict(cnt), "text_transitions": dict(trans),
+                         "last_updated_after": dict(sorted(lu.items(), reverse=True))},
+            "n1_undetermined_kept": n1_kept, "oc_cleared_names": sorted(oc_clear_names),
+            "avail_decreased": dec, "avail_increased": inc, "avail_zeroed": zeroed,
+            "display_changed_slugs": display_changed, "not_expected": errs, "strict": strict,
+            "updates": updates, "creates": []}
+    Path(plan_out).write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print(f"\n=== emit-plan: PATCH {len(updates)}（値 {value_changed}・画面の値が変わる {len(display_changed)}）・N-1 可 {n1_ok}")
+    print(f"  列ごとの変化 {dict(cnt)}")
+    print(f"  文字の欄の変化 {dict(trans)}")
+    print(f"  空容量 減 {len(dec)}（ゼロ化 {[z['name'] for z in zeroed]}）・増 {len(inc)}・プラス {got['avail_positive_after']}・有り {got['oc_yes_after']}")
+    print(f"  last_updated {dict(lu)}")
+    print(f"  -> {plan_out}")
 
 
 if __name__ == "__main__":
