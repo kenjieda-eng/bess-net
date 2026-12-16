@@ -883,9 +883,15 @@ EXPECT_PLAN = {"pairs": 459, "matched": 458, "value_changed": 79, "cap_avail_mw"
                "cap_operational_mw": 3, "forecast_flow_mw": 22, "capacity_total_mw": 4, "n1_capacity_mw": 3, "units": 0,
                "op_constraint": 0, "n1_eligible": 0, "n1_ok_after": 24, "n1_kept": 8, "oc_add": 0, "oc_clear": 9,
                "oc_yes_after": 377, "avail_dec": 33, "avail_zeroed": 2, "avail_inc": 20, "avail_positive_after": 354,
-               "voltage": 1, "external_id": 2, "text_self_tnorm_diff": 19, "text_upper_tnorm_diff": 87}
+               "voltage": 1, "external_id": 2, "text_self_tnorm_diff": 19, "text_upper_tnorm_diff": 87,
+               # 12/16 本実行便その 2: 公表の文字のまま書く件数（西中川を含む 459 件）。上位系のうち半角の空白だけの違い 32 は
+               # 書くが、訂正履歴の件数には数えない（EDAさん 12/16）。数えるのは空白をのぞいても違う 88 件と当該設備 20 件。
+               "write_self": 20, "write_upper": 120, "write_upper_space_only": 32, "write_upper_counted": 88}
 # oc_yes_after: 便の「385 → 376」は dry run の 458 件（西中川を除く）の数。西中川は前後とも「有り」なので、459 件では 386 → 377（12/16 本実行便で確かめた）
 VOLT_ADOPT = {"hkd-kikan-0228": {"group": "kikan", "no": "228", "kv1": 187.0, "kv2_old": 66.0, "kv2_new": 100.0}}
+# 12/16 の裁定（EDAさん 12/16 21:5x・本実行便その 2）: 西中川の上位系設備の違い（8/17「送63,送64,送68,送69」→ 11/30「送63,送64,送68」）は許す。
+# 当方は空欄で、公表の文字が 8/17 から変わっただけ（同じ設備）。これと違う違いが出たら、今までどおり止める。
+VOLT_ROW_KNOWN_DIFF = {"hkd-kikan-0228": {"text_upper": ("送63,送64,送68,送69", "送63,送64,送68")}}
 RENUMBER_ADOPT = {"hkd-main-0351": ("hepco_map_forecast_tide_list_22_14_v2-6.6", "hepco_map_forecast_tide_list_22_16_v2-6.6")}
 OC_CLEAR_NAMES = {"西札幌", "屯田", "琴似", "二十四軒", "宮の沢", "山の手", "西野三条", "手稲", "前田"}
 PLAN_META = {"id", "createdAt", "updatedAt", "publishedAt", "revisedAt"}
@@ -941,6 +947,9 @@ def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, v
                 x, y = p.get(k), r.get(k)
                 same = num_eq(x, y) if isinstance(x, (int, float)) or isinstance(y, (int, float)) else (x or "") == (y or "")
                 if not same:
+                    if VOLT_ROW_KNOWN_DIFF.get(slug, {}).get(k) == (x, y):
+                        print(f"  {slug}: 8/17 の公表と {k} が違う {x!r}→{y!r}（12/16 の裁定で許す）")
+                        continue
                     errs.append(f"{slug}: 8/17 の公表と {k} が違う {x!r}→{y!r}")
         pairs.append((bs[0], r))
     others_new = [r for r in unmatched_new if not any(r["group"] == a["group"] and r["no"] == a["no"] for a in VOLT_ADOPT.values())]
@@ -959,6 +968,7 @@ def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, v
     updates, cnt, trans = [], Counter(), Counter()
     dec, inc, zeroed, n1_kept, oc_clear_names, display_changed = [], [], [], [], [], []
     tdiff = Counter()
+    space_only = []
     for b, r in pairs:
         rb = raw[b["slug"]]
         patch, changed = {}, []
@@ -1006,6 +1016,8 @@ def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, v
                 patch[bk] = new
                 changed.append(bk)
                 trans[f"{bk}:" + ("空→値" if cur is None else ("値→空" if new is None else "値→別の値"))] += 1
+                if new is not None and cur is not None and re.sub(r" ", "", cur) == new:
+                    space_only.append(b["slug"]) if bk == "oc_target_upper" else errs.append(f"{b['slug']}: 当該設備の空白だけの違い")
         # 裁定 1・2: 電圧・external_id
         if b["slug"] in VOLT_ADOPT:
             patch["voltage_secondary_kv"] = _num(VOLT_ADOPT[b["slug"]]["kv2_new"])
@@ -1047,6 +1059,8 @@ def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, v
            "avail_positive_after": sum(1 for u in updates if (fin(u, "cap_avail_mw") or 0) > 0),
            "voltage": cnt["voltage_secondary_kv"], "external_id": cnt["external_id"],
            "text_self_tnorm_diff": tdiff["text_self"], "text_upper_tnorm_diff": tdiff["text_upper"],
+           "write_self": cnt["oc_target_self"], "write_upper": cnt["oc_target_upper"],
+           "write_upper_space_only": len(space_only), "write_upper_counted": cnt["oc_target_upper"] - len(space_only),
            **{k: cnt[k] for k in NUMS + ["op_constraint", "n1_eligible"]}}
     for k, v in got.items():
         if EXPECT_PLAN[k] != v:
@@ -1068,7 +1082,8 @@ def emit_plan(plan_out, fetched_on, raw_base, matched, unmatched_new, removed, v
                          "last_updated_after": dict(sorted(lu.items(), reverse=True))},
             "n1_undetermined_kept": n1_kept, "oc_cleared_names": sorted(oc_clear_names),
             "avail_decreased": dec, "avail_increased": inc, "avail_zeroed": zeroed,
-            "display_changed_slugs": display_changed, "not_expected": errs, "strict": strict,
+            "display_changed_slugs": display_changed, "upper_space_only_slugs": space_only,
+            "not_expected": errs, "strict": strict,
             "updates": updates, "creates": []}
     Path(plan_out).write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"\n=== emit-plan: PATCH {len(updates)}（値 {value_changed}・画面の値が変わる {len(display_changed)}）・N-1 可 {n1_ok}")

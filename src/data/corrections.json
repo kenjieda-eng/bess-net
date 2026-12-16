@@ -14021,6 +14021,23 @@
     }
    ],
    "internalRef": "reports/grid-hokuriku-2026-12-16.md (3)・(4)／reports/grid-hokuriku-dryrun-2026-12-16.md (12)／scripts/experimental/hokuriku/update_plan_202611.json"
+  },
+  {
+   "id": "20261216-02",
+   "date": "2026-12-16",
+   "kind": "訂正",
+   "path": "/grid/hokkaido",
+   "targetTitle": "北海道電力ネットワークの系統空き容量（エリアページ）と各変電所のページ（題名は「〇〇の系統空き容量・蓄電池連系条件」）",
+   "before": "公表で「―」の 9 件の「平常時出力制御の可能性」を「有り」と表示していた。対象設備（当該設備・上位系）を、公表の前の値か空欄で表示していた（当該設備 20 件・上位系 88 件）",
+   "after": "公表のとおり 9 件を空欄に（エリアの「有り」386→377 件）。当該設備と上位系設備を、公表の文字のとおりに表示",
+   "basis": [
+    {
+     "name": "系統情報の公表について",
+     "publisher": "北海道電力ネットワーク株式会社",
+     "url": "https://www.hepco.co.jp/network/con_service/public_document/bid_info.html"
+    }
+   ],
+   "internalRef": "reports/grid-hokkaido-2026-12-16b.md (4)・(5)・(6)／reports/grid-hokkaido-2026-12-16.md (3)・(4)／reports/grid-hokkaido-dryrun-2026-12-16.md (12)／scripts/experimental/hokkaido/update_plan_202612.json"
   }
  ]
 }

@@ -5637,6 +5637,15 @@
       "checked_on": "2026-12-14",
       "note": "補助金便 12-14（_QUEUE.md 195 行）で登録。2026-12-14 18:15 JST に素の curl で取得（HTTP 200・30,553 バイト・sha256 b4c7a821a2d84858fd5200da2eee1b3ed6f9cc2980febb3fe5136a84c174bc25＝便の 12-14 取得と同一・Last-Modified 2026-10-14 10:10:15 GMT）。「更新日：2026年9月10日」。「令和8年4月1日（水曜日）から令和8年12月24日（木曜日）まで」・「補助率：補助対象経費の3分の1以内」・「補助上限：100万円」・「予算残額見込：1,100万円（9月10日時点）」を確認。ページ内の「受付を終了」1 回は左の案内の別の補助金（仙台市温室効果ガス削減設備導入支援補助金）のリンクの文で、この制度のものではない。",
       "used_in": "subsidies/sendai-city-jigyousho-pv-hojo-2026.body"
+    },
+    {
+      "name": "系統情報の公表について",
+      "publisher": "北海道電力ネットワーク株式会社",
+      "url": "https://www.hepco.co.jp/network/con_service/public_document/bid_info.html",
+      "title_verbatim": "系統情報の公表について - ほくでんネットワーク",
+      "checked_on": "2026-12-16",
+      "note": "BZ 北海道 本実行便（2026-12-16・_QUEUE.md 199 行）。素の curl で HTTP 200（70,074 bytes・19:08 と 21:52 に取得・同じ内容）。北海道の変電所データ（zip/sys_capa_*.zip 25 本）の取得元のページ。",
+      "used_in": "訂正履歴 20261216-02（basis）・/grid/hokkaido の出典（area-meta の landingUrl）"
     }
 ]
 }

@@ -280,8 +280,32 @@
    "external_id_new": "rikuden_local01_TSS076",
    "source_version": "2026-11-13",
    "evidence": "8/16 の本実行で新設したとき external_id に slug を入れていた（ほかの 271 件は rikuden_{系統}_{No.}）。11/13 版の local01（富山県）の CSV の No. TSS076 の行と名称・電圧面が同じことを確かめて、ほかと同じ形に直した。No. の振り直しではない。裁定 2026-12-16（CA 3）"
+  },
+  {
+   "changed_on": "2026-12-16",
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-kikan-0228",
+   "name": "西中川変電所",
+   "prefecture": null,
+   "external_id_prev": "hepco_sys_capa_kikan_228_v2-66.0",
+   "external_id_new": "hepco_sys_capa_kikan_228_v2-100.0",
+   "source_version": "2026-11-30",
+   "evidence": "基幹 No.228・名称・一次電圧 187・台数 2・設備容量 200・運用容量 100・予想潮流 -160・N-1・出力制御・当該設備が 8/17 の公表（2026-07-31 版）と同じで、公表の二次電圧が 66kV → 100kV に変わった（基幹の PDF〔更新日 2026年11月30日〕も 187/100）。上位系設備は「送69」が無くなった（許す・EDAさん 12/16）。同じ設備として slug を保ち、二次電圧と external_id を公表どおりに。裁定 2026-12-16（BZ 1）"
+  },
+  {
+   "changed_on": "2026-12-16",
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0351",
+   "name": "柏原変電所",
+   "prefecture": "北海道",
+   "external_id_prev": "hepco_map_forecast_tide_list_22_14_v2-6.6",
+   "external_id_new": "hepco_map_forecast_tide_list_22_16_v2-6.6",
+   "source_version": "2026-11-30",
+   "evidence": "local22 の名称・電圧面(66/6.6)・設備容量(30)が同じで、公表の No. が 14 → 16 に変わった（No. の振り直し）。slug を保ち external_id だけ更新（8/17 の裁定 2 と同じ）。裁定 2026-12-16（BZ 2）"
   }
  ],
  "note": "No.の振り直しで external_id が変わった設備の履歴。slug は公開URLのため維持し、external_id のみ更新する（次回の突合を壊さないため）。microCMS の notes は詳細ページに表示されるフィールドのため、履歴はリポジトリ側で保持する。",
- "count": 25
+ "count": 27
 }

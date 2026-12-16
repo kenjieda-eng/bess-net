@@ -343,6 +343,21 @@ for x in kq["entries"]:
 kq_missing = sorted({e for e, v in entries.items() if v["area"] == "九州" and not v.get("frozen")} ^ {x["slug"] for x in kq["entries"]})
 print(f"九州: 10/30 版の未算定 {len(kq['entries'])} 行（足した {kq_added}・一覧と食い違う {kq_missing}）")
 
+# ── 12. 北海道: 11/30 版ほか（版 7 種）の N-1 欄が「―」の行（BZ 北海道 本実行 2026-12-16・parse_hokkaido_2612.py の一覧 8 件）──
+# 8 件（富村・旭川・錦橋・留産・中札内・上岩松・然別第二・然別第一）は前身の一覧と §5 で入っている。source を今回の取込の版に直し、
+# 足りない行があれば足す。as_of は add の既定＝再取込後の last_updated（行ごとの版の日・錦橋は 2026-08-28・ほかは 2026-11-30）。
+hd = json.loads((ROOT / "_common" / "n1_undetermined_hokkaido_2612.json").read_text(encoding="utf-8"))
+hd_added = []
+for x in hd["entries"]:
+    src = f"{x['source']}・2026-12-16 取込"
+    if x["slug"] in entries:
+        entries[x["slug"]]["source"] = src
+    else:
+        add(x["slug"], "undetermined", src, raw=x.get("raw"), raw_checked=True)
+        hd_added.append(x["slug"])
+hd_missing = sorted({e for e, v in entries.items() if v["area"] == "北海道" and not v.get("frozen")} ^ {x["slug"] for x in hd["entries"]})
+print(f"北海道: 11/30 版ほかの未算定 {len(hd['entries'])} 行（足した {hd_added}・一覧と食い違う {hd_missing}）")
+
 # ── 出力 ──
 from collections import Counter  # noqa: E402
 
@@ -376,6 +391,7 @@ out = {
         "scripts/experimental/_common/n1_undetermined_shikoku.json（四国 10月版・parse_shikoku.py）",
         "scripts/experimental/_common/n1_undetermined_tokyo_2611.json（東京 10/28 版・parse_tepco_csv_2611.py）",
         "scripts/experimental/_common/n1_undetermined_kyushu_2611.json（九州 10/30 版・parse_kyushu_2611.py）",
+        "scripts/experimental/_common/n1_undetermined_hokkaido_2612.json（北海道 11/30 版ほか・parse_hokkaido_2612.py）",
         "microCMS substations（GET・as_of）",
     ],
     "count": len(active_entries),

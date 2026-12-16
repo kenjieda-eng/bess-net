@@ -39,6 +39,35 @@ export type GridRefreshEntry = {
 };
 
 export const GRID_REFRESH_LOG: readonly GridRefreshEntry[] = [
+  // BZ 北海道 本実行便（2026-12-16・その 2）: 数値は reports/grid-hokkaido-2026-12-16b.md (2)（書いた計画の実数・GET 全件照合で不一致 0）。
+  // changed は数値 7 欄・N-1 が変わった 79 件・西中川の電圧 1 件・出力制御 9 件・対象設備 2 欄が変わったもの（上位系の半角の空白だけの
+  // 違い 32 件は数えない＝EDAさん 12/16 の裁定。その 32 件のうち 26 件はほかに画面の値の変化が無い）の和で 146 件（空白だけを入れると 172）。
+  // topDecreases は空き容量の減り幅の大きい順に 5 件（同じ幅は slug の順・−2 MW が 10 件）。
+  {
+    importedOn: '2026-12-16',
+    areaJp: '北海道',
+    areaSlug: 'hokkaido',
+    operator: '北海道電力ネットワーク',
+    publishedVersion: '2026年11月30日更新版ほか（25系統・版7種）',
+    total: 459,
+    decreased: 33,
+    zeroed: 2,
+    increased: 20,
+    changed: 146,
+    added: 0,
+    removed: 0,
+    topDecreases: [
+      { name: '日の出変電所', prefecture: '北海道', from: 14, to: 6 },
+      { name: '小清水変電所', prefecture: '北海道', from: 7, to: 3 },
+      { name: '羽幌変電所', prefecture: '北海道', from: 5, to: 2 },
+      { name: '声問変電所', prefecture: '北海道', from: 15, to: 13 },
+      { name: '猿払変電所', prefecture: '北海道', from: 6, to: 4 },
+    ],
+    note: '西中川は公表の二次電圧が66kVから100kVに変わった（設備は同一・URLは維持）。'
+      + '柏原は公表のNo.が14から16に変わった（URLは維持）。'
+      + '出力制御の可能性と対象設備は公表どおりにした（訂正履歴に記録）。N-1電制の未算定8件は現値維持。',
+    report: 'reports/grid-hokkaido-2026-12-16b.md',
+  },
   // CA 北陸 本実行便（2026-12-16）: 数値は reports/grid-hokuriku-2026-12-16.md (2)（書いた計画の実数・GET 全件照合で不一致 0）。
   // changed は数値 6 欄が変わった 66 件と上位系設備が変わった 50 件（重なり 9）の 107 件。
   // topDecreases は空き容量の減り幅の大きい順に 5 件（同じ幅は slug の順・−2 MW が 19 件）。
