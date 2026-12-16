@@ -1,0 +1,3378 @@
+{
+ "generated": "2026-12-16",
+ "warnings": [],
+ "requires_judgement": [],
+ "files": [
+  {
+   "file": "sys_capa_kikan01_tr_202611_05.csv",
+   "bytes": 3147,
+   "encoding": "cp932",
+   "group": "kikan01",
+   "region": "kikan",
+   "meta_row": "2026年11月13日更新",
+   "data_rows": 39,
+   "skipped_rows": []
+  },
+  {
+   "file": "sys_capa_local01_tr_202611_05.csv",
+   "bytes": 6275,
+   "encoding": "cp932",
+   "group": "local01",
+   "region": "toyama",
+   "meta_row": "2026年11月13日更新",
+   "data_rows": 76,
+   "skipped_rows": []
+  },
+  {
+   "file": "sys_capa_local02_tr_202611_05.csv",
+   "bytes": 6258,
+   "encoding": "cp932",
+   "group": "local02",
+   "region": "ishikawa",
+   "meta_row": "2026年11月13日更新",
+   "data_rows": 98,
+   "skipped_rows": []
+  },
+  {
+   "file": "sys_capa_local03_tr_202611_05.csv",
+   "bytes": 3651,
+   "encoding": "cp932",
+   "group": "local03",
+   "region": "fukui",
+   "meta_row": "2026年11月13日更新",
+   "data_rows": 61,
+   "skipped_rows": []
+  }
+ ],
+ "header": {
+  "checked": 4,
+  "mismatch": {}
+ },
+ "versions": {
+  "2026-11-13（2026年11月13日更新）": 4
+ },
+ "skipped_rows": [],
+ "baseline_source": {
+  "count": 274,
+  "slug_unique": true,
+  "last_updated": {
+   "2026-08-05": 274
+  },
+  "external_id_slug_form": [
+   "rkd-toyama-tss0074",
+   "rkd-toyama-tss0075",
+   "rkd-toyama-tss0076"
+  ]
+ },
+ "dedupe": {
+  "before": 274,
+  "after": 274,
+  "removed": 0,
+  "breakdown": {},
+  "examples": []
+ },
+ "key_check": {
+  "csv_slug_unique": true,
+  "external_id_same": 271,
+  "external_id_diff": [
+   {
+    "slug": "rkd-toyama-tss0074",
+    "baseline": "rkd-toyama-tss0074",
+    "csv": "rikuden_local01_TSS074"
+   },
+   {
+    "slug": "rkd-toyama-tss0075",
+    "baseline": "rkd-toyama-tss0075",
+    "csv": "rikuden_local01_TSS075"
+   },
+   {
+    "slug": "rkd-toyama-tss0076",
+    "baseline": "rkd-toyama-tss0076",
+    "csv": "rikuden_local01_TSS076"
+   }
+  ],
+  "name_same": 274,
+  "voltage_same": 274
+ },
+ "renames": [],
+ "voltage_changed": [],
+ "added_0816": [
+  {
+   "slug": "rkd-toyama-tss0074",
+   "name": "早月第一66/22kV",
+   "external_id_stored": "rkd-toyama-tss0074",
+   "in_new_csv": true,
+   "csv_no": "TSS074",
+   "csv_name": "早月第一66/22kV",
+   "same_name": true
+  },
+  {
+   "slug": "rkd-toyama-tss0075",
+   "name": "常願寺川第三",
+   "external_id_stored": "rkd-toyama-tss0075",
+   "in_new_csv": true,
+   "csv_no": "TSS075",
+   "csv_name": "常願寺川第三",
+   "same_name": true
+  },
+  {
+   "slug": "rkd-toyama-tss0076",
+   "name": "(名称非公開) rikuden_local01_TSS076",
+   "external_id_stored": "rkd-toyama-tss0076",
+   "in_new_csv": true,
+   "csv_no": "TSS076",
+   "csv_name": "(名称非公開) rikuden_local01_TSS076",
+   "same_name": true
+  }
+ ],
+ "n1": {
+  "baseline_ok": 28,
+  "csv_ok": 28,
+  "csv_ok_zero_mw": 6,
+  "csv_tri": {
+   "未算定": 212,
+   "可": 28,
+   "不可": 21,
+   "空欄": 13
+  },
+  "transition_from_0816_csv": {
+   "未算定 → 未算定": 212,
+   "可 → 可": 28,
+   "不可 → 不可": 21,
+   "空欄 → 空欄": 13
+  },
+  "changed": [],
+  "ok_list": [
+   {
+    "slug": "rkd-kikan-hss0001",
+    "name": "中能登",
+    "kv": "500/275",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0002",
+    "name": "中能登",
+    "kv": "275/154",
+    "capacity_mw": 47.0
+   },
+   {
+    "slug": "rkd-kikan-hss0005",
+    "name": "加賀",
+    "kv": "275/154",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0006",
+    "name": "東金津",
+    "kv": "275/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0007",
+    "name": "新福井",
+    "kv": "275/154",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0009",
+    "name": "越前",
+    "kv": "275/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0010",
+    "name": "南条",
+    "kv": "275/154",
+    "capacity_mw": 250.0
+   },
+   {
+    "slug": "rkd-kikan-hss0011",
+    "name": "敦賀火力",
+    "kv": "275/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0012",
+    "name": "黒部",
+    "kv": "154/66",
+    "capacity_mw": 71.0
+   },
+   {
+    "slug": "rkd-kikan-hss0013",
+    "name": "江口",
+    "kv": "154/66",
+    "capacity_mw": 143.0
+   },
+   {
+    "slug": "rkd-kikan-hss0015",
+    "name": "舟橋",
+    "kv": "154/66",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0019",
+    "name": "富山",
+    "kv": "154/66",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0020",
+    "name": "富南",
+    "kv": "154/66",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0021",
+    "name": "北笹津",
+    "kv": "154/66",
+    "capacity_mw": 71.0
+   },
+   {
+    "slug": "rkd-kikan-hss0024",
+    "name": "塚原",
+    "kv": "154/66",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0025",
+    "name": "南福岡",
+    "kv": "154/66",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0026",
+    "name": "伏木",
+    "kv": "154/66",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0027",
+    "name": "新能登",
+    "kv": "154/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0028",
+    "name": "鳳至",
+    "kv": "154/66",
+    "capacity_mw": 71.0
+   },
+   {
+    "slug": "rkd-kikan-hss0029",
+    "name": "北金沢",
+    "kv": "154/77",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0030",
+    "name": "御所",
+    "kv": "154/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0031",
+    "name": "南金沢",
+    "kv": "154/77",
+    "capacity_mw": 0.0
+   },
+   {
+    "slug": "rkd-kikan-hss0032",
+    "name": "新小松",
+    "kv": "154/77",
+    "capacity_mw": 24.0
+   },
+   {
+    "slug": "rkd-kikan-hss0033",
+    "name": "北庄",
+    "kv": "154/77",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0034",
+    "name": "松岡",
+    "kv": "154/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0035",
+    "name": "丹生",
+    "kv": "154/77",
+    "capacity_mw": 95.0
+   },
+   {
+    "slug": "rkd-kikan-hss0036",
+    "name": "新武生",
+    "kv": "154/77",
+    "capacity_mw": 190.0
+   },
+   {
+    "slug": "rkd-kikan-hss0037",
+    "name": "新敦賀",
+    "kv": "154/77",
+    "capacity_mw": 143.0
+   }
+  ],
+  "n1_status_hokuriku": {
+   "count": 225,
+   "reasons": {
+    "undetermined": 212,
+    "blank": 13
+   },
+   "as_of": [
+    "2026-08-05T00:00:00.000Z"
+   ],
+   "only_in_status": [],
+   "only_in_csv": []
+  }
+ },
+ "n1_undetermined": {
+  "count": 225,
+  "by_reason": {
+   "undetermined": 212,
+   "blank": 13
+  },
+  "entries": [
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0014",
+    "external_id": "rikuden_kikan01_HSS014",
+    "name": "(名称非公開) rikuden_kikan01_HSS014",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0017",
+    "external_id": "rikuden_kikan01_HSS017",
+    "name": "和田一",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0018",
+    "external_id": "rikuden_kikan01_HSS018",
+    "name": "折立",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0022",
+    "external_id": "rikuden_kikan01_HSS022",
+    "name": "東町",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0023",
+    "external_id": "rikuden_kikan01_HSS023",
+    "name": "牧",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-kikan-hss0038",
+    "external_id": "rikuden_kikan01_HSS038",
+    "name": "和泉",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_kikan01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0001",
+    "external_id": "rikuden_local01_TSS001",
+    "name": "境川第二",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0002",
+    "external_id": "rikuden_local01_TSS002",
+    "name": "泊",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0003",
+    "external_id": "rikuden_local01_TSS003",
+    "name": "黒東第二",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0004",
+    "external_id": "rikuden_local01_TSS004",
+    "name": "入善",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0005",
+    "external_id": "rikuden_local01_TSS005",
+    "name": "(名称非公開) rikuden_local01_TSS005",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0006",
+    "external_id": "rikuden_local01_TSS006",
+    "name": "黒部",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0007",
+    "external_id": "rikuden_local01_TSS007",
+    "name": "桜井",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0008",
+    "external_id": "rikuden_local01_TSS008",
+    "name": "宇奈月",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0009",
+    "external_id": "rikuden_local01_TSS009",
+    "name": "江口",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0010",
+    "external_id": "rikuden_local01_TSS010",
+    "name": "魚津",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0011",
+    "external_id": "rikuden_local01_TSS011",
+    "name": "東滑川",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0012",
+    "external_id": "rikuden_local01_TSS012",
+    "name": "早月第一",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0013",
+    "external_id": "rikuden_local01_TSS013",
+    "name": "高月",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0014",
+    "external_id": "rikuden_local01_TSS014",
+    "name": "伊折",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0015",
+    "external_id": "rikuden_local01_TSS015",
+    "name": "馬場島",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0016",
+    "external_id": "rikuden_local01_TSS016",
+    "name": "舟橋",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0018",
+    "external_id": "rikuden_local01_TSS018",
+    "name": "上市",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0019",
+    "external_id": "rikuden_local01_TSS019",
+    "name": "五百石",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0020",
+    "external_id": "rikuden_local01_TSS020",
+    "name": "水橋",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0021",
+    "external_id": "rikuden_local01_TSS021",
+    "name": "真川",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0022",
+    "external_id": "rikuden_local01_TSS022",
+    "name": "小見",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0023",
+    "external_id": "rikuden_local01_TSS023",
+    "name": "常願寺第一",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0024",
+    "external_id": "rikuden_local01_TSS024",
+    "name": "上滝",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0025",
+    "external_id": "rikuden_local01_TSS025",
+    "name": "東富山",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0026",
+    "external_id": "rikuden_local01_TSS026",
+    "name": "(名称非公開) rikuden_local01_TSS026",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0027",
+    "external_id": "rikuden_local01_TSS027",
+    "name": "奥田",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0029",
+    "external_id": "rikuden_local01_TSS029",
+    "name": "岩瀬",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0030",
+    "external_id": "rikuden_local01_TSS030",
+    "name": "針原",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0031",
+    "external_id": "rikuden_local01_TSS031",
+    "name": "広田",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0032",
+    "external_id": "rikuden_local01_TSS032",
+    "name": "富山",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0033",
+    "external_id": "rikuden_local01_TSS033",
+    "name": "牛島",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0034",
+    "external_id": "rikuden_local01_TSS034",
+    "name": "中富山",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0035",
+    "external_id": "rikuden_local01_TSS035",
+    "name": "富南",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0036",
+    "external_id": "rikuden_local01_TSS036",
+    "name": "南富山",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0037",
+    "external_id": "rikuden_local01_TSS037",
+    "name": "城南",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0038",
+    "external_id": "rikuden_local01_TSS038",
+    "name": "掛尾",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0039",
+    "external_id": "rikuden_local01_TSS039",
+    "name": "婦中",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0040",
+    "external_id": "rikuden_local01_TSS040",
+    "name": "猪谷",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0041",
+    "external_id": "rikuden_local01_TSS041",
+    "name": "大沢野",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0042",
+    "external_id": "rikuden_local01_TSS042",
+    "name": "五平定",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0043",
+    "external_id": "rikuden_local01_TSS043",
+    "name": "八尾",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0045",
+    "external_id": "rikuden_local01_TSS045",
+    "name": "東射水",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0046",
+    "external_id": "rikuden_local01_TSS046",
+    "name": "射水",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0047",
+    "external_id": "rikuden_local01_TSS047",
+    "name": "小杉",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0048",
+    "external_id": "rikuden_local01_TSS048",
+    "name": "大門",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0049",
+    "external_id": "rikuden_local01_TSS049",
+    "name": "新湊",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0050",
+    "external_id": "rikuden_local01_TSS050",
+    "name": "南高岡",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0051",
+    "external_id": "rikuden_local01_TSS051",
+    "name": "高岡",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0053",
+    "external_id": "rikuden_local01_TSS053",
+    "name": "米島",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0054",
+    "external_id": "rikuden_local01_TSS054",
+    "name": "西高岡",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0055",
+    "external_id": "rikuden_local01_TSS055",
+    "name": "沖布",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0056",
+    "external_id": "rikuden_local01_TSS056",
+    "name": "(名称非公開) rikuden_local01_TSS056",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0057",
+    "external_id": "rikuden_local01_TSS057",
+    "name": "氷見",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0058",
+    "external_id": "rikuden_local01_TSS058",
+    "name": "戸出",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0059",
+    "external_id": "rikuden_local01_TSS059",
+    "name": "井波",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0060",
+    "external_id": "rikuden_local01_TSS060",
+    "name": "早川",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0061",
+    "external_id": "rikuden_local01_TSS061",
+    "name": "福岡",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0062",
+    "external_id": "rikuden_local01_TSS062",
+    "name": "庄西",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0063",
+    "external_id": "rikuden_local01_TSS063",
+    "name": "砺波",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0064",
+    "external_id": "rikuden_local01_TSS064",
+    "name": "石動",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0065",
+    "external_id": "rikuden_local01_TSS065",
+    "name": "浅地",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0066",
+    "external_id": "rikuden_local01_TSS066",
+    "name": "福野",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0067",
+    "external_id": "rikuden_local01_TSS067",
+    "name": "福野66/22kV",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0068",
+    "external_id": "rikuden_local01_TSS068",
+    "name": "福光",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0069",
+    "external_id": "rikuden_local01_TSS069",
+    "name": "(名称非公開) rikuden_local01_TSS069",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0070",
+    "external_id": "rikuden_local01_TSS070",
+    "name": "城端",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0071",
+    "external_id": "rikuden_local01_TSS071",
+    "name": "中崎",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0073",
+    "external_id": "rikuden_local01_TSS073",
+    "name": "第一押川",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0074",
+    "external_id": "rikuden_local01_TSS074",
+    "name": "早月第一66/22kV",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0075",
+    "external_id": "rikuden_local01_TSS075",
+    "name": "常願寺川第三",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-toyama-tss0076",
+    "external_id": "rikuden_local01_TSS076",
+    "name": "(名称非公開) rikuden_local01_TSS076",
+    "prefecture": "富山県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local01_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0001",
+    "external_id": "rikuden_local02_ISS001",
+    "name": "北金沢　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0002",
+    "external_id": "rikuden_local02_ISS002",
+    "name": "高松",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0003",
+    "external_id": "rikuden_local02_ISS003",
+    "name": "宇ノ気",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0004",
+    "external_id": "rikuden_local02_ISS004",
+    "name": "津幡",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0005",
+    "external_id": "rikuden_local02_ISS005",
+    "name": "大浦　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0007",
+    "external_id": "rikuden_local02_ISS007",
+    "name": "浅野",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0008",
+    "external_id": "rikuden_local02_ISS008",
+    "name": "北安江　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0010",
+    "external_id": "rikuden_local02_ISS010",
+    "name": "金石　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0012",
+    "external_id": "rikuden_local02_ISS012",
+    "name": "東金沢　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0014",
+    "external_id": "rikuden_local02_ISS014",
+    "name": "金沢中央",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0015",
+    "external_id": "rikuden_local02_ISS015",
+    "name": "長坂",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0016",
+    "external_id": "rikuden_local02_ISS016",
+    "name": "田上",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0017",
+    "external_id": "rikuden_local02_ISS017",
+    "name": "増泉",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0018",
+    "external_id": "rikuden_local02_ISS018",
+    "name": "大工町",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0019",
+    "external_id": "rikuden_local02_ISS019",
+    "name": "西金沢　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0020",
+    "external_id": "rikuden_local02_ISS020",
+    "name": "(名称非公開) rikuden_local02_ISS020",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0021",
+    "external_id": "rikuden_local02_ISS021",
+    "name": "額",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0022",
+    "external_id": "rikuden_local02_ISS022",
+    "name": "安原",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0023",
+    "external_id": "rikuden_local02_ISS023",
+    "name": "松任",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0024",
+    "external_id": "rikuden_local02_ISS024",
+    "name": "美川",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0025",
+    "external_id": "rikuden_local02_ISS025",
+    "name": "鞍月　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0027",
+    "external_id": "rikuden_local02_ISS027",
+    "name": "泉野",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0028",
+    "external_id": "rikuden_local02_ISS028",
+    "name": "昭和町",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0029",
+    "external_id": "rikuden_local02_ISS029",
+    "name": "竹松",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0030",
+    "external_id": "rikuden_local02_ISS030",
+    "name": "下林",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0031",
+    "external_id": "rikuden_local02_ISS031",
+    "name": "久常",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0032",
+    "external_id": "rikuden_local02_ISS032",
+    "name": "根上",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0033",
+    "external_id": "rikuden_local02_ISS033",
+    "name": "小松",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0034",
+    "external_id": "rikuden_local02_ISS034",
+    "name": "安宅　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0036",
+    "external_id": "rikuden_local02_ISS036",
+    "name": "粟津",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0037",
+    "external_id": "rikuden_local02_ISS037",
+    "name": "大聖寺　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0038",
+    "external_id": "rikuden_local02_ISS038",
+    "name": "(名称非公開) rikuden_local02_ISS038",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0039",
+    "external_id": "rikuden_local02_ISS039",
+    "name": "片山津",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0041",
+    "external_id": "rikuden_local02_ISS041",
+    "name": "山中　77/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0042",
+    "external_id": "rikuden_local02_ISS042",
+    "name": "山代",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0043",
+    "external_id": "rikuden_local02_ISS043",
+    "name": "沢",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0044",
+    "external_id": "rikuden_local02_ISS044",
+    "name": "箱宮",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0045",
+    "external_id": "rikuden_local02_ISS045",
+    "name": "枯渕",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0046",
+    "external_id": "rikuden_local02_ISS046",
+    "name": "九谷　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0047",
+    "external_id": "rikuden_local02_ISS047",
+    "name": "荒木田",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0048",
+    "external_id": "rikuden_local02_ISS048",
+    "name": "川北",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0049",
+    "external_id": "rikuden_local02_ISS049",
+    "name": "鶴来",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0050",
+    "external_id": "rikuden_local02_ISS050",
+    "name": "福岡第一　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0051",
+    "external_id": "rikuden_local02_ISS051",
+    "name": "吉野第一　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0052",
+    "external_id": "rikuden_local02_ISS052",
+    "name": "吉野谷　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0053",
+    "external_id": "rikuden_local02_ISS053",
+    "name": "尾口　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0055",
+    "external_id": "rikuden_local02_ISS055",
+    "name": "三ツ又第一　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0056",
+    "external_id": "rikuden_local02_ISS056",
+    "name": "桑島　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0057",
+    "external_id": "rikuden_local02_ISS057",
+    "name": "白峰　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0058",
+    "external_id": "rikuden_local02_ISS058",
+    "name": "市ノ瀬　直配",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0059",
+    "external_id": "rikuden_local02_ISS059",
+    "name": "羽咋",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0061",
+    "external_id": "rikuden_local02_ISS061",
+    "name": "押水　66/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0062",
+    "external_id": "rikuden_local02_ISS062",
+    "name": "能登部",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0063",
+    "external_id": "rikuden_local02_ISS063",
+    "name": "高浜",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0064",
+    "external_id": "rikuden_local02_ISS064",
+    "name": "若葉台",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0065",
+    "external_id": "rikuden_local02_ISS065",
+    "name": "富来",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0066",
+    "external_id": "rikuden_local02_ISS066",
+    "name": "徳田",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0067",
+    "external_id": "rikuden_local02_ISS067",
+    "name": "七尾",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0068",
+    "external_id": "rikuden_local02_ISS068",
+    "name": "和倉",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0069",
+    "external_id": "rikuden_local02_ISS069",
+    "name": "中島　66/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0070",
+    "external_id": "rikuden_local02_ISS070",
+    "name": "中島　66/22kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0071",
+    "external_id": "rikuden_local02_ISS071",
+    "name": "穴水",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0072",
+    "external_id": "rikuden_local02_ISS072",
+    "name": "瑞穂",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0073",
+    "external_id": "rikuden_local02_ISS073",
+    "name": "宇出津　66/6kV",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0075",
+    "external_id": "rikuden_local02_ISS075",
+    "name": "内浦",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0076",
+    "external_id": "rikuden_local02_ISS076",
+    "name": "飯田",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0077",
+    "external_id": "rikuden_local02_ISS077",
+    "name": "門前",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0078",
+    "external_id": "rikuden_local02_ISS078",
+    "name": "輪島",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0079",
+    "external_id": "rikuden_local02_ISS079",
+    "name": "湖南",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0080",
+    "external_id": "rikuden_local02_ISS080",
+    "name": "内灘",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0081",
+    "external_id": "rikuden_local02_ISS081",
+    "name": "鶴ヶ丘",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0082",
+    "external_id": "rikuden_local02_ISS082",
+    "name": "大浜",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0083",
+    "external_id": "rikuden_local02_ISS083",
+    "name": "千鳥台",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0084",
+    "external_id": "rikuden_local02_ISS084",
+    "name": "第2千鳥台",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0085",
+    "external_id": "rikuden_local02_ISS085",
+    "name": "蚊爪",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0086",
+    "external_id": "rikuden_local02_ISS086",
+    "name": "湊",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0087",
+    "external_id": "rikuden_local02_ISS087",
+    "name": "北陽台",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0088",
+    "external_id": "rikuden_local02_ISS088",
+    "name": "河原市",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0089",
+    "external_id": "rikuden_local02_ISS089",
+    "name": "白帆台",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0090",
+    "external_id": "rikuden_local02_ISS090",
+    "name": "鉄工中配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0091",
+    "external_id": "rikuden_local02_ISS091",
+    "name": "鉄工北配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0092",
+    "external_id": "rikuden_local02_ISS092",
+    "name": "鉄工西配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0093",
+    "external_id": "rikuden_local02_ISS093",
+    "name": "鉄工東配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0094",
+    "external_id": "rikuden_local02_ISS094",
+    "name": "鉄工南配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0095",
+    "external_id": "rikuden_local02_ISS095",
+    "name": "能登島配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0096",
+    "external_id": "rikuden_local02_ISS096",
+    "name": "粟蔵配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0097",
+    "external_id": "rikuden_local02_ISS097",
+    "name": "町野配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0098",
+    "external_id": "rikuden_local02_ISS098",
+    "name": "柳田配電塔",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-ishikawa-iss0099",
+    "external_id": "rikuden_local02_ISS099",
+    "name": "森本",
+    "prefecture": "石川県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local02_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0001",
+    "external_id": "rikuden_local03_FSS001",
+    "name": "金津",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0002",
+    "external_id": "rikuden_local03_FSS002",
+    "name": "芦原",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0003",
+    "external_id": "rikuden_local03_FSS003",
+    "name": "三国",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0004",
+    "external_id": "rikuden_local03_FSS004",
+    "name": "臨港",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0005",
+    "external_id": "rikuden_local03_FSS005",
+    "name": "丸岡",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0006",
+    "external_id": "rikuden_local03_FSS006",
+    "name": "春江",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0007",
+    "external_id": "rikuden_local03_FSS007",
+    "name": "西長田",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0008",
+    "external_id": "rikuden_local03_FSS008",
+    "name": "北庄",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0009",
+    "external_id": "rikuden_local03_FSS009",
+    "name": "松岡",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0010",
+    "external_id": "rikuden_local03_FSS010",
+    "name": "山王",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0011",
+    "external_id": "rikuden_local03_FSS011",
+    "name": "開発",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0012",
+    "external_id": "rikuden_local03_FSS012",
+    "name": "東福井",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0013",
+    "external_id": "rikuden_local03_FSS013",
+    "name": "中福井",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0014",
+    "external_id": "rikuden_local03_FSS014",
+    "name": "北福井",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0015",
+    "external_id": "rikuden_local03_FSS015",
+    "name": "春山",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0016",
+    "external_id": "rikuden_local03_FSS016",
+    "name": "橋南",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0017",
+    "external_id": "rikuden_local03_FSS017",
+    "name": "南福井",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0018",
+    "external_id": "rikuden_local03_FSS018",
+    "name": "花堂",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0019",
+    "external_id": "rikuden_local03_FSS019",
+    "name": "東郷",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0020",
+    "external_id": "rikuden_local03_FSS020",
+    "name": "成和",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0021",
+    "external_id": "rikuden_local03_FSS021",
+    "name": "小和清水",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0022",
+    "external_id": "rikuden_local03_FSS022",
+    "name": "足羽77/6kV",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0023",
+    "external_id": "rikuden_local03_FSS023",
+    "name": "勝山77/6kV",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0024",
+    "external_id": "rikuden_local03_FSS024",
+    "name": "荒土",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0025",
+    "external_id": "rikuden_local03_FSS025",
+    "name": "友江",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0026",
+    "external_id": "rikuden_local03_FSS026",
+    "name": "大野",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0028",
+    "external_id": "rikuden_local03_FSS028",
+    "name": "神明",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0029",
+    "external_id": "rikuden_local03_FSS029",
+    "name": "新武生",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0030",
+    "external_id": "rikuden_local03_FSS030",
+    "name": "鯖江",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0031",
+    "external_id": "rikuden_local03_FSS031",
+    "name": "水落",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0032",
+    "external_id": "rikuden_local03_FSS032",
+    "name": "西田中",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0033",
+    "external_id": "rikuden_local03_FSS033",
+    "name": "織田77/6kV",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0035",
+    "external_id": "rikuden_local03_FSS035",
+    "name": "西武生",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0036",
+    "external_id": "rikuden_local03_FSS036",
+    "name": "王子保",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0037",
+    "external_id": "rikuden_local03_FSS037",
+    "name": "湯尾",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0038",
+    "external_id": "rikuden_local03_FSS038",
+    "name": "粟田部77/6kV",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0039",
+    "external_id": "rikuden_local03_FSS039",
+    "name": "(名称非公開) rikuden_local03_FSS039",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0040",
+    "external_id": "rikuden_local03_FSS040",
+    "name": "敦賀",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0041",
+    "external_id": "rikuden_local03_FSS041",
+    "name": "西敦賀",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0042",
+    "external_id": "rikuden_local03_FSS042",
+    "name": "南敦賀77/6kV",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0043",
+    "external_id": "rikuden_local03_FSS043",
+    "name": "持越",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0044",
+    "external_id": "rikuden_local03_FSS044",
+    "name": "蒲生",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0045",
+    "external_id": "rikuden_local03_FSS045",
+    "name": "宮崎配電塔",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0046",
+    "external_id": "rikuden_local03_FSS046",
+    "name": "白山配電塔",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0047",
+    "external_id": "rikuden_local03_FSS047",
+    "name": "米ノ浦配電塔",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0048",
+    "external_id": "rikuden_local03_FSS048",
+    "name": "四ツ杉配電塔",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0049",
+    "external_id": "rikuden_local03_FSS049",
+    "name": "道口配電塔",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0051",
+    "external_id": "rikuden_local03_FSS051",
+    "name": "(名称非公開) rikuden_local03_FSS051",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0052",
+    "external_id": "rikuden_local03_FSS052",
+    "name": "(名称非公開) rikuden_local03_FSS052",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0053",
+    "external_id": "rikuden_local03_FSS053",
+    "name": "(名称非公開) rikuden_local03_FSS053",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0054",
+    "external_id": "rikuden_local03_FSS054",
+    "name": "(名称非公開) rikuden_local03_FSS054",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0055",
+    "external_id": "rikuden_local03_FSS055",
+    "name": "(名称非公開) rikuden_local03_FSS055",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0056",
+    "external_id": "rikuden_local03_FSS056",
+    "name": "(名称非公開) rikuden_local03_FSS056",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0057",
+    "external_id": "rikuden_local03_FSS057",
+    "name": "(名称非公開) rikuden_local03_FSS057",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0058",
+    "external_id": "rikuden_local03_FSS058",
+    "name": "(名称非公開) rikuden_local03_FSS058",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0059",
+    "external_id": "rikuden_local03_FSS059",
+    "name": "(名称非公開) rikuden_local03_FSS059",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "undetermined",
+    "raw": "-",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0060",
+    "external_id": "rikuden_local03_FSS060",
+    "name": "(名称非公開) rikuden_local03_FSS060",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0061",
+    "external_id": "rikuden_local03_FSS061",
+    "name": "(名称非公開) rikuden_local03_FSS061",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   },
+   {
+    "operator": "北陸電力送配電",
+    "area": "北陸",
+    "slug": "rkd-fukui-fss0062",
+    "external_id": "rikuden_local03_FSS062",
+    "name": "(名称非公開) rikuden_local03_FSS062",
+    "prefecture": "福井県",
+    "stored_n1_eligible": false,
+    "reason": "blank",
+    "raw": "",
+    "source": "sys_capa_local03_tr_202611_05.csv（2026-11-13公表）"
+   }
+  ]
+ },
+ "oc": {
+  "csv_raw": {
+   "－": 126,
+   "有り": 121,
+   "-": 27
+  },
+  "baseline": {
+   "空": 153,
+   "有り": 121
+  },
+  "cells": {
+   "CSV「-」× 当方「空」": 27,
+   "CSV「有り」× 当方「有り」": 121,
+   "CSV「－」× 当方「空」": 126
+  },
+  "reading_A_dash_is_blank": {
+   "add_yes": 0,
+   "clear_yes": 0,
+   "after_yes": 121
+  },
+  "reading_B_dash_keeps_current": {
+   "add_yes": 0,
+   "clear_yes": 0,
+   "after_yes": 121
+  },
+  "note_0816": "8/16 の本実行は既存 271 件の出力制御の可能性を送っていない（新設 3 件だけ「有り」を入れた）",
+  "add_yes_slugs": [],
+  "dash_but_yes": []
+ },
+ "text_fields": {
+  "vs_baseline": {
+   "出力制御の対象設備（当該設備）": {
+    "baseline_key": "oc_target_self",
+    "count": 0,
+    "only_csv_has_value": 0,
+    "only_baseline_has_value": 0,
+    "both_differ": 0,
+    "examples": []
+   },
+   "出力制御の対象設備（上位系設備）": {
+    "baseline_key": "oc_target_upper",
+    "count": 50,
+    "only_csv_has_value": 3,
+    "only_baseline_has_value": 0,
+    "both_differ": 47,
+    "examples": [
+     [
+      "rkd-kikan-hss0012",
+      "H012,H104,H105,HSS003",
+      "H012,H026,H104,H105,HSS003"
+     ],
+     [
+      "rkd-kikan-hss0013",
+      "H012,H104,H105,HSS003",
+      "H012,H026,H104,H105,HSS003"
+     ],
+     [
+      "rkd-kikan-hss0014",
+      "H012,H104,H105,HSS003",
+      "H012,H026,H104,H105,HSS003"
+     ]
+    ]
+   },
+   "備考": {
+    "baseline_key": "notes",
+    "count": 0,
+    "only_csv_has_value": 0,
+    "only_baseline_has_value": 0,
+    "both_differ": 0,
+    "examples": []
+   }
+  },
+  "normalize": "NFKC・空白全除去・ダッシュだけの値は空"
+ },
+ "published_changes_since_0816": {
+  "by_column": {
+   "変電所名": 0,
+   "電圧(一次)": 0,
+   "電圧(二次)": 0,
+   "台数": 1,
+   "設備容量": 4,
+   "運用容量": 4,
+   "運用容量制約要因": 0,
+   "予想潮流": 26,
+   "空き容量": 33,
+   "N-1電制適用可否（原文）": 0,
+   "N-1電制適用可能量": 1,
+   "平常時出力制御の可能性（原文）": 0,
+   "当該設備": 0,
+   "上位系設備": 0,
+   "備考": 0
+  },
+  "rows_prev": 274,
+  "rows_now": 274,
+  "only_now": [],
+  "only_prev": []
+ },
+ "prefecture": {
+  "current": {
+   "石川県": 98,
+   "富山県": 76,
+   "福井県": 61,
+   "基幹系統（prefecture なし）": 39
+  },
+  "after": {
+   "石川県": 98,
+   "富山県": 76,
+   "福井県": 61,
+   "基幹系統（prefecture なし）": 39
+  }
+ },
+ "plan_preview": {
+  "rulings": "8/16 の作り（e32caaa の microcms_update_2608.ts）を当てた形。計画ファイルは書いていない",
+  "patch": 274,
+  "patch_with_value_change": 66,
+  "post": 0,
+  "n1_kept": 225,
+  "fields": {
+   "forecast_flow_mw": 26,
+   "capacity_total_mw": 4,
+   "n1_capacity_mw": 1,
+   "cap_avail_mw": 33,
+   "cap_operational_mw": 4,
+   "units": 1
+  },
+  "last_updated_after": [
+   "2026-11-13"
+  ],
+  "source_url_after": [
+   "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_kikan01_tr_202611_05.csv",
+   "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_local01_tr_202611_05.csv",
+   "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_local02_tr_202611_05.csv",
+   "https://www.rikuden.co.jp/nw_notification/attach/sys_capa_local03_tr_202611_05.csv"
+  ]
+ },
+ "counts": {
+  "baseline": 274,
+  "new_total": 274,
+  "matched": 274,
+  "new_records": 0,
+  "disappeared": 0,
+  "renamed": 0,
+  "voltage_changed": 0,
+  "changed": 66,
+  "unchanged": 208,
+  "delta_pct": 0.0,
+  "name_hidden_rows": 21,
+  "by_group": {
+   "local02": 98,
+   "local01": 76,
+   "local03": 61,
+   "kikan01": 39
+  }
+ },
+ "field_stats": {
+  "空き容量": {
+   "changed": 33,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "運用容量": {
+   "changed": 4,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "予想潮流": {
+   "changed": 26,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "設備容量": {
+   "changed": 4,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "N-1電制適用可能量": {
+   "changed": 1,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "台数": {
+   "changed": 1,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "運用容量制約要因": {
+   "changed": 0,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  }
+ },
+ "avail_decreased": {
+  "count": 25,
+  "zeroed": 0,
+  "top10": [
+   {
+    "slug": "rkd-fukui-fss0024",
+    "name": "荒土",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 20,
+    "new": 16.0,
+    "delta": -4.0
+   },
+   {
+    "slug": "rkd-fukui-fss0005",
+    "name": "丸岡",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 15,
+    "new": 13.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0009",
+    "name": "松岡",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 18,
+    "new": 16.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0025",
+    "name": "友江",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 19,
+    "new": 17.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0026",
+    "name": "大野",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 16,
+    "new": 14.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0048",
+    "name": "四ツ杉配電塔",
+    "prefecture": "福井県",
+    "kv": "22/6.6",
+    "old": 6,
+    "new": 4.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-ishikawa-iss0003",
+    "name": "宇ノ気",
+    "prefecture": "石川県",
+    "kv": "77/6.6",
+    "old": 15,
+    "new": 13.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-ishikawa-iss0010",
+    "name": "金石　77/6kV",
+    "prefecture": "石川県",
+    "kv": "77/6.6",
+    "old": 20,
+    "new": 18.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-ishikawa-iss0044",
+    "name": "箱宮",
+    "prefecture": "石川県",
+    "kv": "77/6.6",
+    "old": 7,
+    "new": 5.0,
+    "delta": -2.0
+   },
+   {
+    "slug": "rkd-ishikawa-iss0059",
+    "name": "羽咋",
+    "prefecture": "石川県",
+    "kv": "66/6.6",
+    "old": 7,
+    "new": 5.0,
+    "delta": -2.0
+   }
+  ],
+  "zeroed_list": []
+ },
+ "avail_increased": {
+  "count": 8,
+  "top5": [
+   {
+    "slug": "rkd-toyama-tss0019",
+    "name": "五百石",
+    "prefecture": "富山県",
+    "kv": "66/6.6",
+    "old": 3,
+    "new": 6.0,
+    "delta": 3.0
+   },
+   {
+    "slug": "rkd-fukui-fss0002",
+    "name": "芦原",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 1,
+    "new": 3.0,
+    "delta": 2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0007",
+    "name": "西長田",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 14,
+    "new": 16.0,
+    "delta": 2.0
+   },
+   {
+    "slug": "rkd-fukui-fss0023",
+    "name": "勝山77/6kV",
+    "prefecture": "福井県",
+    "kv": "77/6.6",
+    "old": 18,
+    "new": 19.0,
+    "delta": 1.0
+   },
+   {
+    "slug": "rkd-ishikawa-iss0064",
+    "name": "若葉台",
+    "prefecture": "石川県",
+    "kv": "66/6.6",
+    "old": 2,
+    "new": 3.0,
+    "delta": 1.0
+   }
+  ]
+ },
+ "avail_to_undetermined": [],
+ "new_records_detail": [],
+ "disappeared_records": []
+}
