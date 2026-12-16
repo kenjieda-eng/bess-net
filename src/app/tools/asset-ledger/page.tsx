@@ -277,6 +277,11 @@ export default function AssetLedgerPage() {
 
           <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>関連</h2>
           <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 22, marginBottom: 12 }}>
+            {/* 売る前にそろえる書類の便（2026-12-16） */}
+            <li>
+              <Link href="/start/sell/documents" style={linkStyle}>蓄電所を売る前にそろえる書類</Link>
+              {`（売却の前にそろえる書類と記録の一覧。そろえた書類は「${SN.documents}」に記録できます）`}
+            </li>
             <li>
               <Link href="/tools/fire-risk-check" style={linkStyle}>蓄電池火災リスク自己診断</Link>
               {`（「${SN.equipment}」「${SN.incident}」の記録と合わせて）`}

@@ -134,6 +134,11 @@ export default function AssetCheckPage() {
 
           <h2 style={{ fontSize: 20, fontWeight: 700, margin: '28px 0 8px' }}>関連</h2>
           <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 22, marginBottom: 20 }}>
+            {/* 売る前にそろえる書類の便（2026-12-16） */}
+            <li>
+              <Link href="/start/sell/documents" style={linkStyle}>蓄電所を売る前にそろえる書類</Link>
+              {`（同じ ${N_Q} 問を、そろえる書類と記録の一覧にまとめ直したもの。そろえ方つき）`}
+            </li>
             <li>
               <Link href="/tools/asset-ledger" style={linkStyle}>系統用蓄電所 資産台帳テンプレート</Link>
               {`（整備した書類や記録の置き場。主たる裏づけが当サイトの定義の問い＝${SITE_DEFINITION_IDS.join('・')}は、この台帳の項目にもとづきます）`}

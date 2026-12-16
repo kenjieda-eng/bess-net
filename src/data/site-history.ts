@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N12",
+    date: "2026-12-16",
+    category: "ページ",
+    title: "「蓄電所を売る前にそろえる書類」を公開",
+    summary: "評価軸セルフチェックの項目を、蓄電所の売却の前にそろえる書類と記録の一覧にまとめ直しました。それぞれに、そろえ方（受け取り先・調べ方）を付けています。",
+    links: [
+      { label: "蓄電所を売る前にそろえる書類", url: "/start/sell/documents" },
+    ],
+    ref: "売る前にそろえる書類の便（reports/sell-documents-2026-12-XX.md）",
+  },
+  {
     id: "N11",
     date: "2026-12-14",
     category: "レポート",

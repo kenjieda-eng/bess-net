@@ -71,7 +71,7 @@ export default function StartSellPage() {
               <strong>ご相談・お問い合わせは無料です。</strong>
             </p>
 
-            {/* ── 3LP増補 A案（2026-07-19）: 固有節→流れ→安心材料→相談前FAQ。CTA/リンク4本/titleは不変（2026-10-17 に「さらに詳しく」へ /start/operate を 1 本追加） ── */}
+            {/* ── 3LP増補 A案（2026-07-19）: 固有節→流れ→安心材料→相談前FAQ。CTA/リンク4本/titleは不変（2026-10-17 に「さらに詳しく」へ /start/operate を 1 本追加。2026-12-16 に /start/sell/documents を本文と「さらに詳しく」に 1 本ずつ追加） ── */}
             <h2>ご相談時に「あると話が早い」情報（5点）</h2>
             <ol style={{ paddingLeft: 20, lineHeight: 1.9 }}>
               <li>所在地（都道府県・市区町村）</li>
@@ -83,6 +83,12 @@ export default function StartSellPage() {
             <p>
               <strong>そろっていなくても大丈夫です。</strong>
               分かる範囲でお知らせいただければ、確認しながら進めます。
+            </p>
+            {/* 売る前にそろえる書類の便（2026-12-16）: 書類の一覧への 1 行 */}
+            <p>
+              {'売却の相談で確かめられる書類と記録は、'}
+              <Link href="/start/sell/documents">蓄電所を売る前にそろえる書類</Link>
+              {'に一覧にしています（そろえ方つき）。'}
             </p>
 
             <h2>ご相談の流れ（3ステップ）</h2>
@@ -150,7 +156,7 @@ export default function StartSellPage() {
             本サービスは、蓄電所ネットの運営元である{siteConfig.organization.name}（EIC）が承ります。
           </p>
 
-          {/* さらに詳しく（厳選4本＋運営している方の入口・2026-10-17） */}
+          {/* さらに詳しく（厳選4本＋運営している方の入口・2026-10-17／売る前にそろえる書類・2026-12-16） */}
           <section
             style={{
               padding: 16,
@@ -162,6 +168,7 @@ export default function StartSellPage() {
           >
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>さらに詳しく</h2>
             <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
+              <li><Link href="/start/sell/documents">蓄電所を売る前にそろえる書類</Link></li>
               <li><Link href="/info/operating-bess-introduction">稼働中蓄電所のご紹介</Link></li>
               <li><Link href="/anken">蓄電所の流通案件（全国）</Link></li>
               <li><Link href="/seller/developer">プロジェクトデベロッパー向けページ</Link></li>

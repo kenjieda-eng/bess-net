@@ -88,6 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 入口再設計 3分岐LP（2026-07-15）
     { url: `${siteConfig.url}/start/buy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteConfig.url}/start/sell`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    // 売る前にそろえる書類の便（2026-12-16）
+    { url: `${siteConfig.url}/start/sell/documents`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteConfig.url}/start/operate`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteConfig.url}/start/partner`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     // 低圧クラスタ Stage1（2026-07-18）
