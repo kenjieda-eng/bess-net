@@ -43,3 +43,32 @@ _QUEUE.md の 198 行（GO: ユウ 12/16 18:3x・EDAさん 18:33「はいGOし�
 - 幅 375（内蔵ブラウザの mobile）: `scrollWidth` 375＝`clientWidth` 375・はみ出す要素 0。目で 1 回見た（上の部分・ヘッダー〜「使い方」）。
 - 分野の目次の「系統（5）」を押した: `#axis-D` に移り、見出しの上端 224px・固定ヘッダーの下端 197px＝**隠れない**（幅 1024 で目で 1 回）。
 - コンソールのエラー 0。
+
+### 本番（commit `f57dda5`・push 18:58 → Vercel **success 19:06:54 JST**・`/build-info.json` の builtAt 2026-12-16T19:02:20+09:00）
+
+素の URL（クエリ無し・キャッシュ回避のヘッダ無し）で 1 回ずつ・19:07:2x〜19:07:39 JST・数え方はローカルと同じ。
+
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/start/sell/documents` | 200・PRERENDER・0 | h1・title・canonical・`doc-` 40・`axis-` 8・`data-consult-demand` 1・相談のリンク 1（`utm_campaign=sell_documents&utm_content=cta`）・`/tools/asset-check#q-` 40。**ローカルと同じ**（183,735 バイトも同じ） |
+| `/start/sell` | 200・PRERENDER・0 | `href="/start/sell/documents"` **2** |
+| `/tools/asset-check`・`/tools/asset-ledger` | 200・PRERENDER・0 | 同じリンク **1・1** |
+| `/milestones` | 200・PRERENDER・0 | 最初の項目 **N12**「「蓄電所を売る前にそろえる書類」を公開」・次が N11 |
+| `/sitemap.xml` | 200・PRERENDER・0 | `/start/sell/documents` **1** |
+
+- N12 の日付 2026-12-16 は本番に出た日（JST）と同じ＝直していない（便 §3）。
+- デプロイを待つ間は本番を見に行っていない（GitHub の commit status を見て待った）。
+
+### IndexNow
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/sell-documents-2026-12-16.indexnow-urls.txt`（dry run）→ 同じファイルで `--apply` を 1 回（19:07:4x JST）。5 URL（`/start/sell/documents`・`/start/sell`・`/tools/asset-check`・`/tools/asset-ledger`・`/milestones`）・**HTTP 200（受理）**・鍵は `605d…`（本番の鍵のファイル HTTP 200・中身一致）。記録 `reports/sell-documents-2026-12-16.indexnow.json`。
+
+## (3) 申告・気づき
+
+1. 停止条件: rm 系・`git push --force`・`.env` の表示・microCMS の書込（DELETE／PUT を含む）は、どれも 0。`.env.local` は値を表示しないシェル読込だけ。
+2. 差分に無い変更は 0（この報告と IndexNow の記録 2 本は除く）。文は足していない・言い換えていない。
+3. 便 §2 の「型の検査 誤りの組 67」は起草時の木の数。この木では build の後の `tsc --noEmit` が 0（12/13・12/14 の便の記録と同じ）。
+4. 一時物（消していない）: `C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\sd1216\`（`sell.patch`〔便の差分の写し〕・`_QUEUE.before.md`・`build.log`・`tsc.log`・`local\`・`prod\`〔取った HTML と応答ヘッダ〕・`tools\count.py`）。もう 1 つ、`verify:contact-links --html` の出力を `/tmp/vcl.txt`（Git Bash の /tmp・リポの外）に書いた。scratchpad に書くべきところで、消していない。
+5. 手元の `.next` は今ダミーの GA の ID（`G-TEST000000`）の build のまま（本番は Vercel の build で、本物の ID）。
+6. 作業前からある未コミットの差分（`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json`）は commit に入れていない。
+7. 次の GO（199 行・BZ 北海道の本実行）の準備として、この便のデプロイを待つ間に `scripts/experimental/hokkaido/parse_hokkaido_2612.py` に計画を作る部分を書き足した（版の取り直し・microCMS の GET と書込は、この行の DONE の後）。この便の commit には入れていない。
