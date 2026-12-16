@@ -83,3 +83,36 @@
 
 - `npm run build`（22:14:26〜22:19:03）: **BUILD EXIT 0**・ログ全体で WARN 0・prebuild の verify は全部 ok（`verify:corrections` 628 件・`verify:source-names` 台帳 627 件・台帳に無い資料名 0・`verify:grid-pages` ok・`verify:grid-detail-static` ok）。
 - `verify:grid-fields`: **PASS**（軸 1 北海道 459 件・台数あり 459／軸 3 北海道の `area_dates` 2026-12-07〔7 種〕＝実データの最新版〔7 種〕／軸 5 as_of 不一致 0／軸 6 北海道|undetermined 8/8・北陸 225/225）。`tsc --noEmit` 0・`verify:linkify` clean（15 ページ）。
+- commit **`0acc329`**（22:19 push）→ Vercel **success 22:28:06 JST**（`/build-info.json` の builtAt 2026-12-16T22:23:42+09:00）。生成物（`src/data/substations/*.json`）は commit していない。
+
+## (7) 本番の確認（素の URL・クエリ無し・script を除き `<!-- -->` を剥がした初期 DOM・22:28:2x〜22:28:50）
+
+| ページ | cache・age | 結果 |
+|---|---|---|
+| `/grid/hokkaido` | PRERENDER・0 | データ基準日「**公表 2026/12/07 時点（当サイト取込 2026/12/16）／エリア内に複数時点のデータを含む（最新を表示・7種）**」・サマリ **459 変電所／空容量プラス 354／N-1 電制適用可 24／平均空容量 8.7**・県別 **北海道 424（プラス 354）・基幹系統 35（0）** |
+| `hkd-main-0255` 浦幌（ゼロ化） | MISS・0 | 空容量（当該設備）**0 MW**・上位系「A,送13」 |
+| `hkd-main-0269` 東根室（ゼロ化） | MISS・0 | 空容量（当該設備）**0 MW**・上位系「A,送2,送5,送7,送8,送10」 |
+| `hkd-kikan-0228` 西中川 | MISS・0 | 電圧（一次）**187 kV**・電圧（二次）**100 kV**・電圧階級 187kV系・公表日 2026/11/30・出力制御 有り・当該設備「**対象**」・上位系「**送63,送64,送68**」。題名「西中川変電所の系統空き容量・蓄電池連系条件」（エリアで同名が無いので電圧は題名に出ない・前と同じ）・URL はそのまま |
+| `hkd-main-0351` 柏原 | MISS・0 | 空容量（当該設備）**1 MW**（前 0）・URL はそのまま・公表日 2026/11/30 |
+| `hkd-main-0119` 琴似（出力制御が空欄になった例） | MISS・0 | 平常時出力制御の可能性「**情報なし**」（前は「有り」） |
+| `hkd-main-0164` 日の出（減り幅最大） | MISS・0 | 空容量（当該設備）**6 MW**（前 14） |
+| `/tracker/grid` | PRERENDER・0 | 「直近の再取込サマリ」の先頭が「北海道エリア（北海道電力ネットワーク）2026年11月30日更新版ほか（25系統・版7種）／取込 2026-12-16／459件・減った 33 件（うちゼロ化 2 件）／増えた 20 件／値が変わった 146 件・減少の例: 日の出変電所（北海道）14 → 6 MW ／小清水 7 → 3 ／羽幌 5 → 2 ／声問 15 → 13 ／猿払 6 → 4・※ 西中川は公表の二次電圧が66kVから100kVに…」 |
+| `/corrections` | PRERENDER・0 | `20261216-02`（直す前「…（当該設備 20 件・上位系 88 件）」／直した後「…（エリアの「有り」386→377 件）…」・一次「系統情報の公表について」） |
+
+- 変電所の詳細は 11/4 からビルド時の JSON で描くので、Data Cache の旧値の窓（#116・#127）は無い。1 回目から全部新しい値だった。書込の前に対象の詳細ページは開いていない（#127）。
+- 30 分後の確かめはユウがする（便 §1）。CC は待たずに終えた。30 分の監視（microCMS の警告メール・Vercel のエラー率）は EDAさん・ユウの側で。
+
+## (8) IndexNow の応答
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/grid-hokkaido-2026-12-16b.indexnow-urls.txt`: dry run → `--apply` を 1 回（22:29:0x JST・鍵 605d…・本番の鍵のファイル HTTP 200・中身一致）。
+- 送った **175 件**: 値・電圧・出力制御・対象設備のどれかが変わった slug 172（上位系の空白だけの違いの 26 件も、ページの文字が変わったので入れた）・`/grid/hokkaido`・`/tracker/grid`・`/corrections`。日付だけ変わったものは入れていない。noindex で外れたもの 0。
+- 応答: **1〜175 件目 HTTP 200（受理）**（`reports/grid-hokkaido-2026-12-16b.indexnow.json`）。
+
+## (9) 申告・一時物
+
+- 停止条件: rm 系・push --force・.env の表示・microCMS の DELETE／PUT は、どれも 0。microCMS の書込は「変電所空き容量DB」の北海道 PATCH 459 だけ。
+- 書込の記録は最初 `reports/grid-hokkaido-2026-12-16.apply.json`／`.jsonl` に書き、報告を `b` に分けたときに `mv` で `…-16b.apply.json`／`.jsonl` に名前を変えた（commit の前・消していない）。
+- `n1-status.json` は北海道の 8 件の as_of・source だけが変わった。そのまま commit に入れた。
+- `/tracker/grid` の changed を 146 にした判断は (6) のとおり（空白だけの違いを数えない）。172 にするなら、この 1 行だけを直す。
+- 一時物（リポの外・消していない）: `C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\bz1216s\`（`page\`・`zip\`〔21:52 に取り直した 25 本と応答ヘッダ〕・`zip.sha`・`work\`〔`dry_2612.*`・`n1_2612.json`・`check_plan.log`・`applier_dry.log`・`applier_apply.log`・`apply_start.txt`・`after.json`〔書込の後の GET〕・`verify_after.log`・`n1-status.before.json`・`n1_build.log`・`build.log`・`build_start.txt`〕・`prod\`〔取ったページと応答ヘッダ〕・`tools\`〔`check_plan.py`・`verify_after.py`〔19:1x の `bz1216r\tools\` の写し〕・`prod.py`〕）。
+- 作業前からある未コミットの差分（`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json`）は commit に入れていない。
