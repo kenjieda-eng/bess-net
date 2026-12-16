@@ -1,0 +1,1822 @@
+{
+ "generated": "2026-12-16",
+ "files": [
+  {
+   "zip": "sys_capa_kikan.zip",
+   "zip_bytes": 3802,
+   "member": "sys_capa_kikan01_Tr_202611_01.csv",
+   "bytes": 3690,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "kikan",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 35,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_kikan.zip",
+   "zip_bytes": 3802,
+   "member": "sys_capa_kikan01_line_202611_01.csv",
+   "bytes": 10528,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "kikan",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local01.zip",
+   "zip_bytes": 2974,
+   "member": "sys_capa_local01_Tr_202611_01.csv",
+   "bytes": 3997,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local01",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 40,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local01.zip",
+   "zip_bytes": 2974,
+   "member": "sys_capa_local01_line_202611_01.csv",
+   "bytes": 6933,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local01",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local02.zip",
+   "zip_bytes": 1332,
+   "member": "sys_capa_local02_Tr_202611_01.csv",
+   "bytes": 747,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local02",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 5,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local02.zip",
+   "zip_bytes": 1332,
+   "member": "sys_capa_local02_line_202611_01.csv",
+   "bytes": 1170,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local02",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local03.zip",
+   "zip_bytes": 2000,
+   "member": "sys_capa_local03_Tr_202611_01.csv",
+   "bytes": 2064,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local03",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 22,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local03.zip",
+   "zip_bytes": 2000,
+   "member": "sys_capa_local03_line_202611_01.csv",
+   "bytes": 2603,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local03",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local04.zip",
+   "zip_bytes": 2329,
+   "member": "sys_capa_local04_Tr_202611_01.csv",
+   "bytes": 2445,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local04",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 26,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local04.zip",
+   "zip_bytes": 2329,
+   "member": "sys_capa_local04_line_202611_01.csv",
+   "bytes": 4247,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local04",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local05.zip",
+   "zip_bytes": 1729,
+   "member": "sys_capa_local05_Tr_202610_01.csv",
+   "bytes": 1267,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local05",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 12,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local05.zip",
+   "zip_bytes": 1729,
+   "member": "sys_capa_local05_line_202610_01.csv",
+   "bytes": 2461,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local05",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local06.zip",
+   "zip_bytes": 1235,
+   "member": "sys_capa_local06_Tr_202505_01.csv",
+   "bytes": 942,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local06",
+   "meta_row": "2025年5月29日更新",
+   "file_version": "202505",
+   "data_rows": 8,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local06.zip",
+   "zip_bytes": 1235,
+   "member": "sys_capa_local06_line_202505_01.csv",
+   "bytes": 1618,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local06",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local07.zip",
+   "zip_bytes": 1855,
+   "member": "sys_capa_local07_Tr_202610_01.csv",
+   "bytes": 1224,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local07",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 12,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local07.zip",
+   "zip_bytes": 1855,
+   "member": "sys_capa_local07_line_202610_01.csv",
+   "bytes": 3618,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local07",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local08.zip",
+   "zip_bytes": 1451,
+   "member": "sys_capa_local08_Tr_202605_01.csv",
+   "bytes": 940,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local08",
+   "meta_row": "2026年5月29日更新",
+   "file_version": "202605",
+   "data_rows": 8,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local08.zip",
+   "zip_bytes": 1451,
+   "member": "sys_capa_local08_line_202605_01.csv",
+   "bytes": 2053,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local08",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local09.zip",
+   "zip_bytes": 1365,
+   "member": "sys_capa_local09_Tr_202610_01.csv",
+   "bytes": 726,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local09",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 5,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local09.zip",
+   "zip_bytes": 1365,
+   "member": "sys_capa_local09_line_202610_01.csv",
+   "bytes": 1989,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local09",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local10.zip",
+   "zip_bytes": 2106,
+   "member": "sys_capa_local10_Tr_202608_01.csv",
+   "bytes": 1740,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local10",
+   "meta_row": "2026年8月28日更新",
+   "file_version": "202608",
+   "data_rows": 18,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local10.zip",
+   "zip_bytes": 2106,
+   "member": "sys_capa_local10_line_202608_01.csv",
+   "bytes": 3857,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local10",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local11.zip",
+   "zip_bytes": 1718,
+   "member": "sys_capa_local11_Tr_202610_01.csv",
+   "bytes": 1125,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local11",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 10,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local11.zip",
+   "zip_bytes": 1718,
+   "member": "sys_capa_local11_line_202610_01.csv",
+   "bytes": 2945,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local11",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local12.zip",
+   "zip_bytes": 2116,
+   "member": "sys_capa_local12_Tr_202611_01.csv",
+   "bytes": 1961,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local12",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 23,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local12.zip",
+   "zip_bytes": 2116,
+   "member": "sys_capa_local12_line_202611_01.csv",
+   "bytes": 3713,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local12",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local13.zip",
+   "zip_bytes": 2573,
+   "member": "sys_capa_local13_Tr_202611_01.csv",
+   "bytes": 2515,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local13",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 26,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local13.zip",
+   "zip_bytes": 2573,
+   "member": "sys_capa_local13_line_202611_01.csv",
+   "bytes": 5691,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local13",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local14.zip",
+   "zip_bytes": 2932,
+   "member": "sys_capa_local14_Tr_202612_01.csv",
+   "bytes": 3661,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local14",
+   "meta_row": "2026年12月7日更新",
+   "file_version": "202612",
+   "data_rows": 33,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local14.zip",
+   "zip_bytes": 2932,
+   "member": "sys_capa_local14_line_202612_01.csv",
+   "bytes": 7026,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local14",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local15.zip",
+   "zip_bytes": 1700,
+   "member": "sys_capa_local15_Tr_202611_01.csv",
+   "bytes": 1009,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local15",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 8,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local15.zip",
+   "zip_bytes": 1700,
+   "member": "sys_capa_local15_line_202611_01.csv",
+   "bytes": 2579,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local15",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local16.zip",
+   "zip_bytes": 1701,
+   "member": "sys_capa_local16_Tr_202610_01.csv",
+   "bytes": 1069,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local16",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 9,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local16.zip",
+   "zip_bytes": 1701,
+   "member": "sys_capa_local16_line_202610_01.csv",
+   "bytes": 2411,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local16",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local17.zip",
+   "zip_bytes": 2176,
+   "member": "sys_capa_local17_Tr_202611_01.csv",
+   "bytes": 1936,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local17",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 17,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local17.zip",
+   "zip_bytes": 2176,
+   "member": "sys_capa_local17_line_202611_01.csv",
+   "bytes": 4478,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local17",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local18.zip",
+   "zip_bytes": 2918,
+   "member": "sys_capa_local18_Tr_202611_01.csv",
+   "bytes": 3558,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local18",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 38,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local18.zip",
+   "zip_bytes": 2918,
+   "member": "sys_capa_local18_line_202611_01.csv",
+   "bytes": 6415,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local18",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local19.zip",
+   "zip_bytes": 1696,
+   "member": "sys_capa_local19_Tr_202609_01.csv",
+   "bytes": 1347,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local19",
+   "meta_row": "2026年9月30日更新",
+   "file_version": "202609",
+   "data_rows": 11,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local19.zip",
+   "zip_bytes": 1696,
+   "member": "sys_capa_local19_line_202609_01.csv",
+   "bytes": 2324,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local19",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local20.zip",
+   "zip_bytes": 1674,
+   "member": "sys_capa_local20_Tr_202609_01.csv",
+   "bytes": 1109,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local20",
+   "meta_row": "2026年9月30日更新",
+   "file_version": "202609",
+   "data_rows": 10,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local20.zip",
+   "zip_bytes": 1674,
+   "member": "sys_capa_local20_line_202609_01.csv",
+   "bytes": 2328,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local20",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local21.zip",
+   "zip_bytes": 1730,
+   "member": "sys_capa_local21_Tr_202610_01.csv",
+   "bytes": 1050,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local21",
+   "meta_row": "2026年10月29日更新",
+   "file_version": "202610",
+   "data_rows": 9,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local21.zip",
+   "zip_bytes": 1730,
+   "member": "sys_capa_local21_line_202610_01.csv",
+   "bytes": 2959,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local21",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local22.zip",
+   "zip_bytes": 2372,
+   "member": "sys_capa_local22_Tr_202611_01.csv",
+   "bytes": 1970,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local22",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 18,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local22.zip",
+   "zip_bytes": 2372,
+   "member": "sys_capa_local22_line_202611_01.csv",
+   "bytes": 6579,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local22",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local23.zip",
+   "zip_bytes": 1753,
+   "member": "sys_capa_local23_Tr_202611_01.csv",
+   "bytes": 1520,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local23",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 13,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local23.zip",
+   "zip_bytes": 1753,
+   "member": "sys_capa_local23_line_202611_01.csv",
+   "bytes": 2464,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local23",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  },
+  {
+   "zip": "sys_capa_local24.zip",
+   "zip_bytes": 3430,
+   "member": "sys_capa_local24_Tr_202611_01.csv",
+   "bytes": 4231,
+   "encoding": "cp932",
+   "kind": "変圧器",
+   "group": "local24",
+   "meta_row": "2026年11月30日更新",
+   "file_version": "202611",
+   "data_rows": 43,
+   "skipped_rows": []
+  },
+  {
+   "zip": "sys_capa_local24.zip",
+   "zip_bytes": 3430,
+   "member": "sys_capa_local24_line_202611_01.csv",
+   "bytes": 9332,
+   "encoding": "cp932",
+   "kind": "送電線(対象外)",
+   "group": "local24",
+   "meta_row": null,
+   "file_version": null,
+   "data_rows": 0
+  }
+ ],
+ "warnings": [],
+ "requires_judgement": [
+  "hkd-kikan-0228「西中川変電所」（kikan No.228）の電圧が 187/66 → 187/100 kV。同じ設備として電圧と external_id を直すか（slug 維持）／今の値のままにするか"
+ ],
+ "header": {
+  "expected": [
+   "変電所No",
+   "変電所名",
+   "電圧(一次)(kV)",
+   "電圧(二次)(kV)",
+   "台数",
+   "設備容量(100%×台数)(MW)",
+   "運用容量値(MW)",
+   "運用容量制約要因",
+   "予想潮流(MW)",
+   "空容量(当該設備)(MW)",
+   "空容量(上位系等考慮)(MW)",
+   "N-1電制適用可否",
+   "N-1電制適用可能量(MW)",
+   "平常時出力制御の可能性",
+   "平常時出力制御の可能性がある設備(当該設備)",
+   "平常時出力制御の可能性がある設備(上位系設備)",
+   "備考"
+  ],
+  "members_checked": 25,
+  "mismatch": {}
+ },
+ "versions": [
+  {
+   "file_version": "202612",
+   "meta_row": "2026年12月7日更新",
+   "iso": "2026-12-07",
+   "groups": [
+    "local14"
+   ]
+  },
+  {
+   "file_version": "202611",
+   "meta_row": "2026年11月30日更新",
+   "iso": "2026-11-30",
+   "groups": [
+    "kikan",
+    "local01",
+    "local02",
+    "local03",
+    "local04",
+    "local12",
+    "local13",
+    "local15",
+    "local17",
+    "local18",
+    "local22",
+    "local23",
+    "local24"
+   ]
+  },
+  {
+   "file_version": "202610",
+   "meta_row": "2026年10月29日更新",
+   "iso": "2026-10-29",
+   "groups": [
+    "local05",
+    "local07",
+    "local09",
+    "local11",
+    "local16",
+    "local21"
+   ]
+  },
+  {
+   "file_version": "202609",
+   "meta_row": "2026年9月30日更新",
+   "iso": "2026-09-30",
+   "groups": [
+    "local19",
+    "local20"
+   ]
+  },
+  {
+   "file_version": "202608",
+   "meta_row": "2026年8月28日更新",
+   "iso": "2026-08-28",
+   "groups": [
+    "local10"
+   ]
+  },
+  {
+   "file_version": "202605",
+   "meta_row": "2026年5月29日更新",
+   "iso": "2026-05-29",
+   "groups": [
+    "local08"
+   ]
+  },
+  {
+   "file_version": "202505",
+   "meta_row": "2025年5月29日更新",
+   "iso": "2025-05-29",
+   "groups": [
+    "local06"
+   ]
+  }
+ ],
+ "skipped_rows": [],
+ "baseline_source": {
+  "count": 459,
+  "last_updated": {
+   "2026-07-31": 421,
+   "2026-08-07": 17,
+   "2026-05-29": 13,
+   "2025-05-29": 8
+  },
+  "kikan_records": 35,
+  "prefecture": {
+   "None": 35,
+   "北海道": 424
+  },
+  "groups_unknown": 0
+ },
+ "dedupe": {
+  "before": 459,
+  "after": 459,
+  "removed": 0,
+  "breakdown": {},
+  "examples": []
+ },
+ "eid_check": {
+  "baseline_key_unique": true,
+  "csv_key_unique": true,
+  "baseline_external_id_shared": [
+   [
+    "hkd-main-0059",
+    "hkd-main-0058"
+   ],
+   [
+    "hkd-main-0054",
+    "hkd-main-0053"
+   ]
+  ],
+  "same_pair_as_name_key": 457,
+  "different_pair": [
+   {
+    "group": "kikan",
+    "no": "228",
+    "csv_name": "西中川変電所",
+    "kv": "187/100",
+    "no_face_points_to": null,
+    "name_key_points_to": null
+   },
+   {
+    "group": "local22",
+    "no": "16",
+    "csv_name": "柏原変電所",
+    "kv": "66/6.6",
+    "no_face_points_to": null,
+    "name_key_points_to": "hkd-main-0351 柏原変電所"
+   }
+  ]
+ },
+ "name_change": [
+  {
+   "slug": "hkd-kikan-0228",
+   "name": "西中川変電所",
+   "external_id": "hepco_sys_capa_kikan_228_v2-66.0",
+   "group": "kikan",
+   "old_name_in_new_csv": true,
+   "same_eid_rows": [],
+   "same_name_other_voltage": [
+    [
+     "228",
+     "西中川変電所",
+     187.0,
+     100.0
+    ]
+   ],
+   "same_face_and_capacity": [],
+   "category": "電圧面の変化（同じ系統・同じ No.・同じ名称）"
+  }
+ ],
+ "hidden_names_in_csv": [],
+ "voltage_changed": [
+  {
+   "slug": "hkd-kikan-0228",
+   "name": "西中川変電所",
+   "group": "kikan",
+   "no": "228",
+   "from": "187/66",
+   "to": "187/100",
+   "old_external_id": "hepco_sys_capa_kikan_228_v2-66.0",
+   "new_external_id": "hepco_sys_capa_kikan_228_v2-100.0",
+   "other_fields_changed": {}
+  }
+ ],
+ "kikan_matched": 34,
+ "n1": {
+  "baseline_ok": 24,
+  "csv_ok": 24,
+  "csv_ok_zero_mw": 5,
+  "csv_ng": 427,
+  "csv_undetermined": 8,
+  "raw_breakdown": {
+   "不可 ♯３": 300,
+   "不可 ♯２": 76,
+   "不可 ♯１": 34,
+   "可": 24,
+   "不可 ♯2": 12,
+   "―": 8,
+   "不可 ♯３、♯５": 2,
+   "不可 ♯１、♯５": 1,
+   "不可 ♯５": 1,
+   "不可 ♯４": 1
+  },
+  "changed": [],
+  "ok_list": [
+   {
+    "group": "kikan",
+    "no": "202",
+    "name": "西旭川変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "203",
+    "name": "旭川変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "204",
+    "name": "留辺蘂変電所",
+    "kv": "187/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "group": "kikan",
+    "no": "205",
+    "name": "女満別変電所",
+    "kv": "187/66",
+    "capacity_mw": 21.0
+   },
+   {
+    "group": "kikan",
+    "no": "206",
+    "name": "南九条変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "207",
+    "name": "西札幌変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "208",
+    "name": "苗穂変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "209",
+    "name": "篠路変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "210",
+    "name": "南札幌変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "211",
+    "name": "恵庭変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "212",
+    "name": "西小樽変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "213",
+    "name": "北江別変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "214",
+    "name": "西滝川変電所",
+    "kv": "187/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "group": "kikan",
+    "no": "215",
+    "name": "宇円別変電所",
+    "kv": "187/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "group": "kikan",
+    "no": "216",
+    "name": "東釧路変電所",
+    "kv": "187/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "group": "kikan",
+    "no": "217",
+    "name": "西春別変電所",
+    "kv": "187/66",
+    "capacity_mw": 0.0
+   },
+   {
+    "group": "kikan",
+    "no": "218",
+    "name": "北芽室変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "219",
+    "name": "西音更変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "kikan",
+    "no": "221",
+    "name": "室蘭変電所",
+    "kv": "187/66",
+    "capacity_mw": 32.0
+   },
+   {
+    "group": "kikan",
+    "no": "222",
+    "name": "苫小牧変電所",
+    "kv": "187/66",
+    "capacity_mw": 45.0
+   },
+   {
+    "group": "kikan",
+    "no": "229",
+    "name": "他社変電所",
+    "kv": "187/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "local03",
+    "no": "1",
+    "name": "旭川変電所",
+    "kv": "110/66",
+    "capacity_mw": 100.0
+   },
+   {
+    "group": "local05",
+    "no": "18",
+    "name": "斜里変電所",
+    "kv": "66/33",
+    "capacity_mw": 10.0
+   },
+   {
+    "group": "local24",
+    "no": "42",
+    "name": "銭亀沢変電所",
+    "kv": "66/33",
+    "capacity_mw": 10.0
+   }
+  ],
+  "n1_status_hokkaido": {
+   "count": 8,
+   "slugs": [
+    "hkd-kikan-0230",
+    "hkd-main-0047",
+    "hkd-main-0142",
+    "hkd-main-0187",
+    "hkd-main-0287",
+    "hkd-main-0308",
+    "hkd-main-0310",
+    "hkd-main-0312"
+   ],
+   "as_of": [
+    "2026-07-31T00:00:00.000Z"
+   ],
+   "only_in_status": [],
+   "only_in_csv_undetermined": []
+  }
+ },
+ "n1_undetermined": {
+  "count": 8,
+  "entries": [
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-kikan-0230",
+    "external_id": "hepco_sys_capa_kikan_230_v2-11.0",
+    "name": "富村変電所",
+    "prefecture": null,
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_kikan01_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0047",
+    "external_id": "hepco_map_forecast_tide_list_03_1_v2-33.0",
+    "name": "旭川変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local03_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0142",
+    "external_id": "hepco_map_forecast_tide_list_10_23_v2-22.0",
+    "name": "錦橋変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local10_Tr_202608_01.csv（2026-08-28公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0187",
+    "external_id": "hepco_map_forecast_tide_list_12_87_v2-33.0",
+    "name": "留産変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local12_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0287",
+    "external_id": "hepco_map_forecast_tide_list_18_13_v2-33.0",
+    "name": "中札内変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0308",
+    "external_id": "hepco_map_forecast_tide_list_18_83_v2-11.0",
+    "name": "上岩松変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0310",
+    "external_id": "hepco_map_forecast_tide_list_18_85_v2-11.0",
+    "name": "然別第二変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+   },
+   {
+    "operator": "北海道電力ネットワーク",
+    "area": "北海道",
+    "slug": "hkd-main-0312",
+    "external_id": "hepco_map_forecast_tide_list_18_87_v2-11.0",
+    "name": "然別第一変電所",
+    "prefecture": "北海道",
+    "stored_n1_eligible": false,
+    "raw": "―",
+    "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+   }
+  ]
+ },
+ "oc": {
+  "csv_raw": {
+   "有り": 377,
+   "―": 82
+  },
+  "baseline": {
+   "有り": 386,
+   "空": 73
+  },
+  "cells": {
+   "CSV「―」× 当方「空」": 73,
+   "CSV「有り」× 当方「有り」": 376,
+   "CSV「―」× 当方「有り」": 9
+  },
+  "reading_A_dash_is_blank": {
+   "add_yes": 0,
+   "clear_yes": 9,
+   "after_yes": 376
+  },
+  "reading_B_dash_keeps_current": {
+   "add_yes": 0,
+   "clear_yes": 0,
+   "after_yes": 385
+  },
+  "add_yes_slugs": [],
+  "dash_but_yes": [
+   {
+    "slug": "hkd-main-0114",
+    "name": "西札幌変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0117",
+    "name": "屯田変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0119",
+    "name": "琴似変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0120",
+    "name": "二十四軒変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0121",
+    "name": "宮の沢変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0122",
+    "name": "山の手変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0123",
+    "name": "西野三条変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0124",
+    "name": "手稲変電所",
+    "raw": "―"
+   },
+   {
+    "slug": "hkd-main-0125",
+    "name": "前田変電所",
+    "raw": "―"
+   }
+  ]
+ },
+ "text_fields": {
+  "vs_baseline": {
+   "出力制御の対象設備（当該設備）": {
+    "baseline_key": "oc_target_self",
+    "count": 19,
+    "only_csv_has_value": 19,
+    "only_baseline_has_value": 0,
+    "both_differ": 0,
+    "kikan": 18,
+    "examples": [
+     [
+      "hkd-kikan-0072",
+      null,
+      "対象"
+     ],
+     [
+      "hkd-kikan-0116",
+      null,
+      "対象"
+     ],
+     [
+      "hkd-kikan-0117",
+      null,
+      "対象"
+     ]
+    ]
+   },
+   "出力制御の対象設備（上位系設備）": {
+    "baseline_key": "oc_target_upper",
+    "count": 87,
+    "only_csv_has_value": 24,
+    "only_baseline_has_value": 9,
+    "both_differ": 54,
+    "kikan": 24,
+    "examples": [
+     [
+      "hkd-kikan-0072",
+      null,
+      "送25,送26,送27,送33,送89"
+     ],
+     [
+      "hkd-kikan-0116",
+      null,
+      "送25,送26,送27,送33"
+     ],
+     [
+      "hkd-kikan-0117",
+      null,
+      "送25,送26,送27,送33,送45,送52,送53,送54,送55"
+     ]
+    ]
+   },
+   "備考": {
+    "baseline_key": "notes",
+    "count": 22,
+    "only_csv_has_value": 21,
+    "only_baseline_has_value": 1,
+    "both_differ": 0,
+    "kikan": 20,
+    "examples": [
+     [
+      "hkd-kikan-0001",
+      null,
+      "※２"
+     ],
+     [
+      "hkd-kikan-0003",
+      null,
+      "※２"
+     ],
+     [
+      "hkd-kikan-0202",
+      null,
+      "※２"
+     ]
+    ]
+   }
+  },
+  "normalize": "NFKC・空白全除去・ダッシュだけの値は空"
+ },
+ "published_changes_since_0817": {
+  "by_column": {
+   "電圧(一次)": 0,
+   "台数": 0,
+   "設備容量": 4,
+   "運用容量": 3,
+   "運用容量制約要因": 0,
+   "予想潮流": 22,
+   "空容量(当該設備)": 53,
+   "空容量(上位系等考慮)": 2,
+   "N-1電制適用可否（原文）": 0,
+   "N-1電制適用可能量": 3,
+   "平常時出力制御の可能性（原文）": 0,
+   "当該設備": 2,
+   "上位系設備": 55,
+   "備考": 0
+  },
+  "rows_prev": 459,
+  "rows_now": 459,
+  "unpaired": 1
+ },
+ "groups": {
+  "kikan": {
+   "old": 35,
+   "new": 35,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 13
+  },
+  "local01": {
+   "old": 40,
+   "new": 40,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 10
+  },
+  "local02": {
+   "old": 5,
+   "new": 5,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 0
+  },
+  "local03": {
+   "old": 22,
+   "new": 22,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 3
+  },
+  "local04": {
+   "old": 26,
+   "new": 26,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 4
+  },
+  "local05": {
+   "old": 12,
+   "new": 12,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 5
+  },
+  "local06": {
+   "old": 8,
+   "new": 8,
+   "old_last_updated": [
+    "2025-05-29"
+   ],
+   "new_version": "2025-05-29",
+   "changed_records": 0
+  },
+  "local07": {
+   "old": 12,
+   "new": 12,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 3
+  },
+  "local08": {
+   "old": 8,
+   "new": 8,
+   "old_last_updated": [
+    "2026-05-29"
+   ],
+   "new_version": "2026-05-29",
+   "changed_records": 0
+  },
+  "local09": {
+   "old": 5,
+   "new": 5,
+   "old_last_updated": [
+    "2026-05-29"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 1
+  },
+  "local10": {
+   "old": 18,
+   "new": 18,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-08-28",
+   "changed_records": 0
+  },
+  "local11": {
+   "old": 10,
+   "new": 10,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 2
+  },
+  "local12": {
+   "old": 23,
+   "new": 23,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 1
+  },
+  "local13": {
+   "old": 26,
+   "new": 26,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 4
+  },
+  "local14": {
+   "old": 33,
+   "new": 33,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-12-07",
+   "changed_records": 3
+  },
+  "local15": {
+   "old": 8,
+   "new": 8,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 2
+  },
+  "local16": {
+   "old": 9,
+   "new": 9,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 2
+  },
+  "local17": {
+   "old": 17,
+   "new": 17,
+   "old_last_updated": [
+    "2026-08-07"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 3
+  },
+  "local18": {
+   "old": 38,
+   "new": 38,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 2
+  },
+  "local19": {
+   "old": 11,
+   "new": 11,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-09-30",
+   "changed_records": 3
+  },
+  "local20": {
+   "old": 10,
+   "new": 10,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-09-30",
+   "changed_records": 0
+  },
+  "local21": {
+   "old": 9,
+   "new": 9,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-10-29",
+   "changed_records": 2
+  },
+  "local22": {
+   "old": 18,
+   "new": 18,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 2
+  },
+  "local23": {
+   "old": 13,
+   "new": 13,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 5
+  },
+  "local24": {
+   "old": 43,
+   "new": 43,
+   "old_last_updated": [
+    "2026-07-31"
+   ],
+   "new_version": "2026-11-30",
+   "changed_records": 9
+  }
+ },
+ "prefecture": {
+  "current": {
+   "北海道": 424,
+   "基幹系統（prefecture なし）": 35
+  },
+  "after": {
+   "北海道": 424,
+   "基幹系統（prefecture なし）": 34
+  },
+  "new_records_unassigned": 1
+ },
+ "plan_preview": {
+  "rulings": "8/17 の裁定 1〜4（f17c51b）を当てた形。計画ファイルは書いていない",
+  "patch": 458,
+  "patch_with_value_change": 79,
+  "patch_last_updated_changes": 442,
+  "post": 1,
+  "n1_undetermined_kept": 8,
+  "oc_add_yes": 0,
+  "external_id_updates": 1,
+  "last_updated_after": {
+   "2026-12-07": 33,
+   "2026-11-30": 313,
+   "2026-10-29": 57,
+   "2026-09-30": 21,
+   "2026-08-28": 18,
+   "2026-05-29": 8,
+   "2025-05-29": 8
+  },
+  "area_latest_after": "2026-12-07",
+  "total_after": 459
+ },
+ "counts": {
+  "baseline": 459,
+  "new_total": 459,
+  "new_kikan": 35,
+  "matched": 458,
+  "new_records": 1,
+  "disappeared": 1,
+  "renumbered": 1,
+  "changed": 79,
+  "unchanged": 379,
+  "delta_pct": 0.0
+ },
+ "field_stats": {
+  "空容量(当該設備)": {
+   "changed": 53,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "空容量(上位系等考慮)": {
+   "changed": 2,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "運用容量": {
+   "changed": 3,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "予想潮流": {
+   "changed": 22,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "設備容量": {
+   "changed": 4,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "N-1電制適用可能量": {
+   "changed": 3,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "台数": {
+   "changed": 0,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  },
+  "運用容量制約要因": {
+   "changed": 0,
+   "filled": 0,
+   "lost_to_undetermined": 0
+  }
+ },
+ "avail_decreased": {
+  "count": 33,
+  "zeroed": 2,
+  "top10": [
+   {
+    "slug": "hkd-main-0164",
+    "name": "日の出変電所",
+    "group": "local11",
+    "kv": "66/6.6",
+    "old": 14,
+    "new": 6.0,
+    "delta": -8.0,
+    "new_version": "2026-10-29"
+   },
+   {
+    "slug": "hkd-main-0096",
+    "name": "小清水変電所",
+    "group": "local05",
+    "kv": "66/6.6",
+    "old": 7,
+    "new": 3.0,
+    "delta": -4.0,
+    "new_version": "2026-10-29"
+   },
+   {
+    "slug": "hkd-main-0035",
+    "name": "羽幌変電所",
+    "group": "local01",
+    "kv": "66/6.6",
+    "old": 5,
+    "new": 2.0,
+    "delta": -3.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0003",
+    "name": "声問変電所",
+    "group": "local01",
+    "kv": "100/6.6",
+    "old": 15,
+    "new": 13.0,
+    "delta": -2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0019",
+    "name": "猿払変電所",
+    "group": "local01",
+    "kv": "33/6.6",
+    "old": 6,
+    "new": 4.0,
+    "delta": -2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0064",
+    "name": "東川変電所",
+    "group": "local03",
+    "kv": "66/6.6",
+    "old": 10,
+    "new": 8.0,
+    "delta": -2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0072",
+    "name": "陸別変電所",
+    "group": "local04",
+    "kv": "22/6.6",
+    "old": 4,
+    "new": 2.0,
+    "delta": -2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0103",
+    "name": "網走変電所",
+    "group": "local05",
+    "kv": "66/6.6",
+    "old": 10,
+    "new": 8.0,
+    "delta": -2.0,
+    "new_version": "2026-10-29"
+   },
+   {
+    "slug": "hkd-main-0105",
+    "name": "常呂変電所",
+    "group": "local05",
+    "kv": "66/6.6",
+    "old": 6,
+    "new": 4.0,
+    "delta": -2.0,
+    "new_version": "2026-10-29"
+   },
+   {
+    "slug": "hkd-main-0166",
+    "name": "北広島変電所",
+    "group": "local11",
+    "kv": "66/6.6",
+    "old": 6,
+    "new": 4.0,
+    "delta": -2.0,
+    "new_version": "2026-10-29"
+   }
+  ],
+  "zeroed_list": [
+   {
+    "slug": "hkd-main-0255",
+    "name": "浦幌変電所",
+    "group": "local15",
+    "kv": "66/6.6",
+    "old": 2,
+    "new": 0.0,
+    "delta": -2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0269",
+    "name": "東根室変電所",
+    "group": "local17",
+    "kv": "66/6.6",
+    "old": 1,
+    "new": 0.0,
+    "delta": -1.0,
+    "new_version": "2026-11-30"
+   }
+  ]
+ },
+ "avail_increased": {
+  "count": 20,
+  "top5": [
+   {
+    "slug": "hkd-main-0030",
+    "name": "剣淵変電所",
+    "group": "local01",
+    "kv": "66/6.6",
+    "old": 4,
+    "new": 6.0,
+    "delta": 2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0081",
+    "name": "紋別変電所",
+    "group": "local04",
+    "kv": "66/6.6",
+    "old": 1,
+    "new": 3.0,
+    "delta": 2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0242",
+    "name": "山部変電所",
+    "group": "local14",
+    "kv": "66/6.6",
+    "old": 4,
+    "new": 6.0,
+    "delta": 2.0,
+    "new_version": "2026-12-07"
+   },
+   {
+    "slug": "hkd-main-0250",
+    "name": "鳥取変電所",
+    "group": "local15",
+    "kv": "66/6.6",
+    "old": 4,
+    "new": 6.0,
+    "delta": 2.0,
+    "new_version": "2026-11-30"
+   },
+   {
+    "slug": "hkd-main-0314",
+    "name": "士幌変電所",
+    "group": "local18",
+    "kv": "66/6.6",
+    "old": 5,
+    "new": 7.0,
+    "delta": 2.0,
+    "new_version": "2026-11-30"
+   }
+  ]
+ },
+ "avail_to_undetermined": [],
+ "renumber": [
+  {
+   "slug": "hkd-main-0351",
+   "name": "柏原変電所",
+   "group": "local22",
+   "old_external_id": "hepco_map_forecast_tide_list_22_14_v2-6.6",
+   "new_external_id": "hepco_map_forecast_tide_list_22_16_v2-6.6",
+   "kv": "66/6.6",
+   "capacity_total_mw": 30.0
+  }
+ ],
+ "new_records_detail": [
+  {
+   "external_id": "hepco_sys_capa_kikan_228_v2-100.0",
+   "name": "西中川変電所",
+   "group": "kikan",
+   "kv": "187.0/100.0"
+  }
+ ],
+ "disappeared_records": [
+  {
+   "slug": "hkd-kikan-0228",
+   "external_id": "hepco_sys_capa_kikan_228_v2-66.0",
+   "name": "西中川変電所"
+  }
+ ]
+}

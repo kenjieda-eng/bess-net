@@ -1,0 +1,95 @@
+{
+ "purpose": "公表CSVで N-1電制適用可否が未算定（―）の設備（北海道電力NW分・2026-12-16 dry-run 時点の公表）",
+ "note": "再取込では上書きせず現値維持する。_common/n1_undetermined.json への統合用。8/17 の n1_undetermined_hokkaido.json は上書きしない。",
+ "count": 8,
+ "entries": [
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-kikan-0230",
+   "external_id": "hepco_sys_capa_kikan_230_v2-11.0",
+   "name": "富村変電所",
+   "prefecture": null,
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_kikan01_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0047",
+   "external_id": "hepco_map_forecast_tide_list_03_1_v2-33.0",
+   "name": "旭川変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local03_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0142",
+   "external_id": "hepco_map_forecast_tide_list_10_23_v2-22.0",
+   "name": "錦橋変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local10_Tr_202608_01.csv（2026-08-28公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0187",
+   "external_id": "hepco_map_forecast_tide_list_12_87_v2-33.0",
+   "name": "留産変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local12_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0287",
+   "external_id": "hepco_map_forecast_tide_list_18_13_v2-33.0",
+   "name": "中札内変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0308",
+   "external_id": "hepco_map_forecast_tide_list_18_83_v2-11.0",
+   "name": "上岩松変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0310",
+   "external_id": "hepco_map_forecast_tide_list_18_85_v2-11.0",
+   "name": "然別第二変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+  },
+  {
+   "operator": "北海道電力ネットワーク",
+   "area": "北海道",
+   "slug": "hkd-main-0312",
+   "external_id": "hepco_map_forecast_tide_list_18_87_v2-11.0",
+   "name": "然別第一変電所",
+   "prefecture": "北海道",
+   "stored_n1_eligible": false,
+   "raw": "―",
+   "source": "sys_capa_local18_Tr_202611_01.csv（2026-11-30公表）"
+  }
+ ]
+}
