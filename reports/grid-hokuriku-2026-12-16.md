@@ -76,3 +76,38 @@
   - importedOn 2026-12-16・北陸・北陸電力送配電・publishedVersion「2026年11月13日更新版（変圧器 4 ファイル同一版）」・total 274・**decreased 25・zeroed 0・increased 8・changed 107**・added 0・removed 0（計画の実数。changed は数値の 66 件と上位系設備の 50 件の重なり 9 を引いた 107）。
   - topDecreases（減り幅の大きい順・同じ幅は slug の順）: 荒土 20→16・丸岡 15→13・松岡 18→16・友江 19→17・大野 16→14（福井県）。便 §2-6 の並びと同じ。
   - note「対象設備（上位系）を公表どおりにした（訂正履歴に記録）。N-1電制の未算定212件・空欄13件は現値維持。」・report はこの報告。
+
+## build・push
+
+- `npm run build`（19:27:51〜19:32:20）: **BUILD EXIT 0**・prebuild の verify は全部 ok（`verify:grid-pages` ok・`verify:grid-detail-static` ok〔詳細 8,358 件〕）。ログの WARN は 1 行で、`verify:corrections` の「20261216-01: internalRef の報告が無い reports/grid-hokuriku-2026-12-16.md」（この報告をまだ書いていなかったため）。報告を書いた後に `npm run verify:corrections` を回し直して **ok**（記録 627 件）。
+- `verify:grid-fields`: **PASS**（軸 1 北陸 274 件・台数あり 274／軸 3 北陸の `area_dates` 2026-11-13〔1 種〕＝実データの最新版／軸 5 as_of 不一致 0／軸 6 北陸|undetermined 225/225）。`tsc --noEmit` 0・`verify:linkify` clean（15 ページ）。
+- commit **`6cf5191`**（19:33 push）→ Vercel **success 19:42:17 JST**（`/build-info.json` の builtAt 2026-12-16T19:38:07+09:00）。生成物（`src/data/substations/*.json`）は commit していない。
+
+## (6) 本番の確認（素の URL・クエリ無し・script を除き `<!-- -->` を剥がした初期 DOM・19:43:0x〜19:43:18）
+
+| ページ | cache・age | 結果 |
+|---|---|---|
+| `/grid/hokuriku` | PRERENDER・0 | データ基準日「**公表 2026/11/13 時点（当サイト取込 2026/12/16）**」・サマリ **274 変電所／空容量プラス 197／N-1 電制適用可 28／平均空容量 13.5**・県別 **石川県 98（プラス 83）・富山県 76（63）・福井県 61（46）・基幹系統 39（5）** |
+| `rkd-fukui-fss0024` 荒土（減） | MISS・0 | 空容量（当該設備）**16 MW**（前 20） |
+| `rkd-toyama-tss0019` 五百石（増） | MISS・0 | 空容量（当該設備）**6 MW**（前 3） |
+| `rkd-kikan-hss0012` 黒部（154/66kV）（上位系が変わった例） | MISS・0 | 対象設備（上位系）「**H012,H026,H104,H105,HSS003**」（公表の文字と同じ・前「H012,H104,H105,HSS003」） |
+| `rkd-toyama-tss0074`〜`0076`（8/16 に足した 3 件） | MISS・0 | 3 件とも 200（URL は変えていない）・対象設備（上位系）が公表の文字と同じ（前は「情報なし」）・`tss0074` の公表日 2026/11/13・取込日 2026/12/16 |
+| `/tracker/grid` | PRERENDER・0 | 「直近の再取込サマリ」の先頭が「北陸エリア（北陸電力送配電）2026年11月13日更新版（変圧器 4 ファイル同一版）／取込 2026-12-16／274件・減った 25 件（うちゼロ化 0 件）／増えた 8 件／値が変わった 107 件・減少の例: 荒土（福井県）20 → 16 MW ／丸岡 15 → 13 ／松岡 18 → 16 ／友江 19 → 17 …」 |
+| `/corrections` | PRERENDER・0 | `20261216-01`（直す前／直した後の文・一次「予想潮流等の情報公開 北陸電力送配電」） |
+
+- 変電所の詳細は 11/4 からビルド時の JSON で描くので、Data Cache の旧値の窓（#116・#127）は無い。1 回目から全部新しい値だった。書込の前に対象の詳細ページは開いていない（#127）。
+- 30 分後の確かめはユウがする（便 §1）。CC は待たずに終えた。30 分の監視（microCMS の警告メール・Vercel のエラー率）は EDAさん・ユウの側で。
+
+## (7) IndexNow の応答
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/grid-hokuriku-2026-12-16.indexnow-urls.txt`: dry run → `--apply` を 1 回（19:43:3x JST・鍵 605d…・本番の鍵のファイル HTTP 200・中身一致）。
+- ファイルの 110 行: 値か上位系設備が変わった slug 107・`/grid/hokuriku`・`/tracker/grid`・`/corrections`。道具が noindex（名称非公開）の 4 件を外し、送ったのは **106 件**。日付だけ・external_id だけ変わったものは入れていない（external_id を直した 3 件は上位系設備も変わったので入っている）。
+- 応答: **1〜106 件目 HTTP 200（受理）**（`reports/grid-hokuriku-2026-12-16.indexnow.json`）。
+
+## (8) 申告・一時物
+
+- 停止条件: rm 系・push --force・.env の表示・microCMS の DELETE／PUT は、どれも 0。microCMS の書込は「変電所空き容量DB」の北陸 PATCH 274 だけ。
+- `n1-status.json` は北陸の 225 件の as_of・source だけが変わった。そのまま commit に入れた。
+- 資料名の台帳（`src/data/source-documents.json`）には足していない（訂正の一次の名前は北陸の既存の訂正と同じで、`verify:source-names` も ok）。
+- 一時物（リポの外・消していない）: `C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\ca1216r\`（`page\`・`csv\`〔取り直した 4 本と応答ヘッダ〕・`csv.sha`・`work\`〔`dry_2612.*`・`n1_2612.json`＝`--emit-plan` が同時に出す dry run の記録・`check_plan.log`・`applier_dry.log`・`applier_apply.log`・`apply_start.txt`・`after.json`〔書込の後の GET〕・`verify_after.log`・`n1-status.before.json`・`n1_build.log`・`build.log`・`build_start.txt`〕・`prod\`〔取ったページと応答ヘッダ〕・`tools\`〔`check_plan.py`・`prod.py`〕・`_QUEUE.before.md`）。書込の後の照合には 199 行の scratchpad の `bz1216r\tools\verify_after.py` を使った。
+- 作業前からある未コミットの差分（`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json`）は commit に入れていない。
