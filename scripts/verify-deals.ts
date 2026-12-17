@@ -19,6 +19,10 @@
  *   12〜13（直し便・2026-11-11）: 当事者が空の行を作らない（発表者が当事者なら必ず入れる）。出典の画面用の題名（displayTitle）は、
  *      元の題名から「【…】」の 1 か所を除いたものと同じ（データの title は逐語のまま）。
  *   14（小さな直し便・2026-11-11）: 補足（note）の中の「」の断片は、その行の出典の逐語に含まれる（「…」は略）。
+ *   15（公表事例の金額の列の便・2026-12-17）: 1kW・1kWh あたりの換算の元の値（src/data/deal-unit-prices.ts）は、行が取得で、
+ *      価格が「以上」でなく、金額・出力・容量の文字が price.text・scale に含まれ、数への直し方が同じ。換算の文は評価の語・社内の語が 0。
+ *      --html のとき、換算した行の欄と、一覧の前の表に同じ値があり、表から「運営元からのご案内」（#next-step・1 つ）へ行ける。
+ *      換算できそうなのに元の値が無い行は note に出す。
  *
  * microCMS へのアクセスなし。prebuild では警告だけ（exit 0）。--strict で問題があれば exit 1。
  * 実行: npm run verify:deals   …   npm run verify:deals -- --strict   …   npm run verify:deals -- --strict --html .next/server/app/tracker/deals.html
@@ -37,6 +41,8 @@ import {
 import { areaOfPref, PREF_TO_AREA, SPLIT_PREFS } from '../src/lib/pref-area';
 import { isVisibleNewsSlug, isVisibleProjectSlug } from '../src/lib/deals-related';
 import { hasEprxNumbers } from '../src/lib/next-step';
+import { DEAL_UNIT_PRICE_INPUTS } from '../src/data/deal-unit-prices';
+import { computeDealUnitPrice, dealUnitPriceText, parseEnergyKwh, parsePowerKw, parseYenText } from '../src/lib/deal-unit-price';
 import { INTERNAL } from './lib/internal-words';
 export {};
 
@@ -234,6 +240,44 @@ for (const d of items) for (const c of d.researchCids) {
 for (const c of EXCLUDED_CIDS) if (cidsIn.has(c)) problems.push(`${cidsIn.get(c)}: 裁定で外した行 ${c} が入っている`);
 for (const c of HOLD_CIDS) if (cidsIn.has(c)) problems.push(`${cidsIn.get(c)}: 保留の行 ${c} が入っている（裁定の後に HOLD_CIDS から外して足す）`);
 
+// ── 15. 1kW・1kWh あたりの換算（公表事例の金額の列の便・2026-12-17） ──
+{
+  const byId = new Map(items.map((d) => [d.id, d]));
+  const seen = new Set<string>();
+  for (const i of DEAL_UNIT_PRICE_INPUTS) {
+    if (seen.has(i.id)) problems.push(`換算: ${i.id} が 2 回ある`);
+    seen.add(i.id);
+    const d = byId.get(i.id);
+    if (!d) { problems.push(`換算: ${i.id} が deals.json に無い`); continue; }
+    if (!d.kinds.includes('acquisition')) problems.push(`換算: ${i.id} は取得の行でない`);
+    if (!d.price) { problems.push(`換算: ${i.id} に価格が無い`); continue; }
+    if (d.price.text.includes('以上')) problems.push(`換算: ${i.id} の価格は下限だけ（「以上」）＝換算しない`);
+    if (!d.price.text.includes(i.priceText)) problems.push(`換算: ${i.id} の金額「${i.priceText}」が price.text に無い`);
+    if (!d.scale.includes(i.outputText)) problems.push(`換算: ${i.id} の出力「${i.outputText}」が scale に無い`);
+    if (i.capacityText !== null && !d.scale.includes(i.capacityText)) problems.push(`換算: ${i.id} の容量「${i.capacityText}」が scale に無い`);
+    if (parseYenText(i.priceText) !== i.priceYen) problems.push(`換算: ${i.id} の金額の数 ${i.priceYen} が「${i.priceText}」（${parseYenText(i.priceText)}）と違う`);
+    if (parsePowerKw(i.outputText) !== i.outputKw) problems.push(`換算: ${i.id} の出力の数 ${i.outputKw} が「${i.outputText}」（${parsePowerKw(i.outputText)}）と違う`);
+    if (i.capacityText === null) {
+      if (i.capacityKwh !== null) problems.push(`換算: ${i.id} は容量の文字が無いのに数がある`);
+      if (!i.noKwhReason) problems.push(`換算: ${i.id} は 1kWh あたりを出さない理由（noKwhReason）が無い`);
+    } else if (parseEnergyKwh(i.capacityText) !== i.capacityKwh) {
+      problems.push(`換算: ${i.id} の容量の数 ${i.capacityKwh} が「${i.capacityText}」（${parseEnergyKwh(i.capacityText)}）と違う`);
+    }
+    const text = dealUnitPriceText(computeDealUnitPrice(i));
+    const ev = text.match(EVAL_WORDS);
+    if (ev) problems.push(`換算: ${i.id} の文に評価の語「${ev[0]}」`);
+    for (const [re, label] of INTERNAL) {
+      const m = text.match(re);
+      if (m) problems.push(`換算: ${i.id} の文に社内の語（${label}）「${m[0]}」`);
+    }
+  }
+  // 換算できそうなのに元の値が無い行（取得・価格が「以上」でない・規模に MW か kW がある）＝月次で足すかを見る
+  for (const d of items) {
+    if (seen.has(d.id) || !d.kinds.includes('acquisition') || !d.price || d.price.text.includes('以上')) continue;
+    if (/[0-9０-９]\s*[MmＭｍkKｋＫ][WＷ]/.test(d.scale)) notes.push(`換算: ${d.id} は換算できそうだが元の値が無い（src/data/deal-unit-prices.ts に足すか、足さない理由を残す）`);
+  }
+}
+
 // ── 5・8. ビルド出力（--html） ──
 if (HTML) {
   if (!fs.existsSync(HTML)) problems.push(`--html ${HTML} が無い`);
@@ -264,6 +308,18 @@ if (HTML) {
     if (intro !== 1 || sell !== 1) problems.push(`--html: 次の一歩の枠 introduce ${intro}・sell ${sell}（各 1 か所）`);
     if ((visible.match(/data-next-step-box=/g) ?? []).length !== 2) problems.push('--html: 次の一歩の枠が 2 つでない');
     if (visible.includes('成約の支援')) problems.push('--html: 「成約の支援」がある');
+    // 15. 換算した行の欄と、一覧の前の表
+    const table = visible.match(/data-unit-price-table=""[\s\S]*?<\/section>/)?.[0] ?? '';
+    if (DEAL_UNIT_PRICE_INPUTS.length > 0 && !table) problems.push('--html: 1kW・1kWh あたりの表が無い');
+    for (const i of DEAL_UNIT_PRICE_INPUTS) {
+      const u = computeDealUnitPrice(i);
+      const card = visible.match(new RegExp(`id="deal-${i.id}"[\\s\\S]*?</article>`))?.[0] ?? '';
+      if (!card.includes(dealUnitPriceText(u))) problems.push(`--html: ${i.id} の換算の欄が無い`);
+      if (!table.includes(`href="#deal-${i.id}"`) || !table.includes(`1kW あたり ${u.perKw}`)) problems.push(`--html: ${i.id} が 1kW・1kWh あたりの表に無い`);
+    }
+    if ((visible.match(/data-unit-price=""/g) ?? []).length !== DEAL_UNIT_PRICE_INPUTS.length) problems.push('--html: 換算の欄の数が元の値の数と違う');
+    if (table && !table.includes('href="#next-step"')) problems.push('--html: 1kW・1kWh あたりの表に「運営元からのご案内」への 1 行が無い');
+    if ((visible.match(/id="next-step"/g) ?? []).length !== 1) problems.push('--html: id="next-step" が 1 つでない');
     if (hasEprxNumbers(visible.replace(/<[^>]+>/g, ' '))) problems.push('--html: EPRX の数値がある（次の一歩を置けないページ）');
     const bytes = fs.statSync(HTML).size;
     notes.push(`--html: ${HTML} ${bytes.toLocaleString('en-US')} バイト（${(bytes / 1024 / 1024).toFixed(2)}MB・1.5MB を超えたら年ごとのページに分ける）`);
@@ -281,5 +337,5 @@ if (problems.length) {
   problems.slice(0, 60).forEach((p) => (STRICT ? console.error : console.warn)(`  - ${p}`));
   if (STRICT) process.exit(1);
 } else {
-  console.log(`[verify:deals] ok   形・逐語・出典・エリア・語・裁定で外した行と保留の行${HTML ? '・ビルド出力' : ''}`);
+  console.log(`[verify:deals] ok   形・逐語・出典・エリア・語・裁定で外した行と保留の行・換算 ${DEAL_UNIT_PRICE_INPUTS.length} 行${HTML ? '・ビルド出力' : ''}`);
 }

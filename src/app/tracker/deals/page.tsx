@@ -9,6 +9,10 @@
  *   - 冒頭の 1 行は案 A（2 文目は NextStepBox の他社の案件の 1 行と一字一句同じ・裁定 §3-1）。
  *   - 次の一歩は一覧の後に introduce と sell の 2 枠（他社の案件の切り替え・行ごとには置かない・裁定 §3-2）。
  *   - 日本語の文の途中に JSX の改行由来の半角空白を入れないよう、段落は文字列で書く。
+ *   - 公表事例の金額の列の便（2026-12-17）: 1 か所の蓄電所の取得で、金額と蓄電池の出力が両方一次に書いてある行だけ、
+ *     1kW・1kWh あたりの換算を〔〕で添える（元の値は src/data/deal-unit-prices.ts・換算は src/lib/deal-unit-price.ts の 1 か所）。
+ *     一覧の前に換算できた取得の小さな表。相場とは呼ばない。表の最後に、一覧の後の「運営元からのご案内」（#next-step）への 1 行
+ *     （チーム議論 12/14「②〜④にも、ご相談の入口を置く」。ご案内の文と断りは NextStepBox のまま）。
  */
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -27,10 +31,12 @@ import {
   MARK_ORDER,
   dealDateLabel,
   dealHeading,
+  placeShort,
   sortDeals,
   type Deal,
 } from '@/lib/deals';
 import { isVisibleNewsSlug, isVisibleProjectSlug } from '@/lib/deals-related';
+import { dealUnitPrice, dealUnitPriceText, type DealUnitPrice } from '@/lib/deal-unit-price';
 
 export const dynamic = 'force-static';
 
@@ -41,7 +47,7 @@ const LEAD = '各社の発表・適時開示・有価証券報告書などの一
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: '蓄電所の取得・譲渡・出資・ファンドの組成・接続権や用地の取得のうち、各社の発表・適時開示などの一次で確かめた公表事例を、公表日の新しい順に一次の逐語つきで並べた一覧。網羅ではありません。当サイトは掲載の案件の売買を仲介・紹介しません。',
+  description: '蓄電所の取得・譲渡・出資・ファンドの組成・接続権や用地の取得のうち、各社の発表・適時開示などの一次で確かめた公表事例を、公表日の新しい順に一次の逐語つきで並べた一覧。金額と蓄電池の出力が一次に書いてある取得は、1kW・1kWh あたりにも換算しています。網羅ではありません。当サイトは掲載の案件の売買を仲介・紹介しません。',
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     title: TITLE,
@@ -52,6 +58,11 @@ export const metadata: Metadata = {
 };
 
 const linkStyle = { color: 'var(--color-accent)' } as const;
+
+function unitPriceTextOf(id: string): string | null {
+  const u = dealUnitPrice(id);
+  return u ? dealUnitPriceText(u) : null;
+}
 
 function viewOf(d: Deal): DealView {
   return {
@@ -68,6 +79,7 @@ function viewOf(d: Deal): DealView {
     scale: d.scale,
     parties: d.parties,
     price: d.price,
+    unitPrice: unitPriceTextOf(d.id),
     note: d.note,
     sources: d.sources.map((s) => ({
       title: s.displayTitle ?? s.title,
@@ -99,6 +111,10 @@ export default function DealsPage() {
     .map((x) => `${MARK_LABEL[x.m]} ${x.n} 件`)
     .join('、');
   const priced = deals.filter((d) => d.price).length;
+  // 1kW・1kWh あたりに換算できた取得（画面の並びのまま）
+  const unitRows = deals
+    .map((d) => ({ d, u: dealUnitPrice(d.id) }))
+    .filter((x): x is { d: Deal; u: DealUnitPrice } => x.u !== null);
   const publishers = [...new Set(deals.flatMap((d) => d.sources.map((s) => s.publisher.trim())))];
 
   const itemListJsonLd = {
@@ -134,12 +150,38 @@ export default function DealsPage() {
           <h1 className="section-title">{TITLE}</h1>
           <p style={{ fontSize: 17, fontWeight: 700, lineHeight: 1.8, margin: '0 0 12px' }}>{LEAD}</p>
           <p className="section-desc text-base lg:text-lg" style={{ marginBottom: 16, lineHeight: 1.8 }}>
-            {`蓄電所の売買・出資の公表事例 ${deals.length} 件を、公表日（行の出典の一次の日付）の新しい順に並べています（${kindCounts}。1 行が複数の種類を持つことがあります${markCounts ? `。印は${markCounts}` : ''}。価格が一次に書いてある行は ${priced} 件）。段階と当事者は発表の時点のものです。各行の開閉欄に、一次の題名・発行者・日付と、要の欄の逐語を載せています。`}
+            {`蓄電所の売買・出資の公表事例 ${deals.length} 件を、公表日（行の出典の一次の日付）の新しい順に並べています（${kindCounts}。1 行が複数の種類を持つことがあります${markCounts ? `。印は${markCounts}` : ''}。価格が一次に書いてある行は ${priced} 件、そのうち 1kW・1kWh あたりに換算した取得は ${unitRows.length} 件）。段階と当事者は発表の時点のものです。各行の開閉欄に、一次の題名・発行者・日付と、要の欄の逐語を載せています。`}
           </p>
+
+          {unitRows.length > 0 && (
+            <section
+              aria-labelledby="unit-price"
+              data-unit-price-table=""
+              style={{ border: '1px solid var(--color-border)', borderRadius: 8, padding: '12px 14px', margin: '0 0 12px', background: '#fff' }}
+            >
+              <h2 id="unit-price" style={{ fontSize: 17, fontWeight: 700, margin: '0 0 6px' }}>{'1kW・1kWh あたりに換算できた取得'}</h2>
+              <ul style={{ fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: '0 0 6px' }}>
+                {unitRows.map(({ d, u }) => (
+                  <li key={d.id}>
+                    <a href={`#deal-${d.id}`} style={linkStyle}>{`${dealDateLabel(d.announcedOn)}・${d.publisher}（${placeShort(d)}）`}</a>
+                    {`: ${u.input.priceText}・${u.input.outputText}${u.input.capacityText ? `／${u.input.capacityText}` : ''} → 1kW あたり ${u.perKw}${u.perKwh ? `・1kWh あたり ${u.perKwh}` : '（1kWh あたりは出していません）'}`}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 6px', color: 'var(--color-muted)' }}>
+                {'1 か所の蓄電所の取得で、金額と蓄電池の出力が両方一次に書いてある行だけを、当サイトが換算しました（一次の「約」はそのまま付け、上 2 けたに丸めています）。件数が少なく、段階・土地の有無・取引の形がそれぞれ違うので、相場を示すものではありません。'}
+              </p>
+              <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+                {'蓄電所の売り・買いのご相談は、一覧の後の'}
+                <a href="#next-step" style={linkStyle}>{'「運営元からのご案内」'}</a>
+                {'から承ります。'}
+              </p>
+            </section>
+          )}
 
           <DealsList items={views} years={years} />
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '0 20px' }}>
+          <div id="next-step" className="anchor-below-header" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '0 20px' }}>
             <NextStepBox variant="introduce" othersProject />
             <NextStepBox variant="sell" othersProject />
           </div>
@@ -151,7 +193,7 @@ export default function DealsPage() {
             <li>{'1 つの取引は 1 行です。最初に取引を公表した一次を行の出典と公表日にし、同じ取引のほかの発表は「関連の発表」として開閉欄に載せています。月ごとの進捗の発表は、新しく出た取引があるときだけ行にしています。決議や予定の発表が最初の公表だった取引は、後の一次で締結か完了が確かめられたときに、最初の発表の日付で載せています（確かめた一次は、開閉欄の「関連の発表」にあります）。'}</li>
             <li>{'公表の後に、中止や解約が開示された取引は載せません。載せた後に開示されたときは、行を外すか直して、訂正履歴に書きます。'}</li>
             <li>{'段階は発表の時点のもので、一次に書いてある語だけで決めています（書いていなければ「不明」）。発表の後に段階が変わっても、行は書き換えません。'}</li>
-            <li>{'価格は、成約した個別の取引の金額（出資額・ファンドの総額を含む）が一次に書いてあるときだけ、一次のラベルと逐語で載せています。kW・kWh あたりには換算しません。下限だけが開示されているものは「以上」のまま載せます。利回り・想定収益・募集の状況・総事業費の見込みは、一次にあっても価格の欄に載せません（開閉欄の逐語にも、利回り・出資単位・宣伝の言い回し・会社全体の目標は入れていません）。載せていない行は「—」です。'}</li>
+            <li>{'価格は、成約した個別の取引の金額（出資額・ファンドの総額を含む）が一次に書いてあるときだけ、一次のラベルと逐語で載せています。1 か所の蓄電所の取得で、金額と蓄電池の出力が両方一次に書いてある行だけ、1kW・1kWh あたりに換算した値を〔〕で添えています（当サイトの計算。容量は一次の単位が kWh・MWh のときだけ。一次の「約」はそのまま付け、上 2 けたに丸めています）。下限だけが開示されているものは「以上」のまま載せ、換算しません。利回り・想定収益・募集の状況・総事業費の見込みは、一次にあっても価格の欄に載せません（開閉欄の逐語にも、利回り・出資単位・宣伝の言い回し・会社全体の目標は入れていません）。載せていない行は「—」です。'}</li>
             <li>{'規模は、その取引の対象の値で、一次の逐語として確かめたものだけを載せています（目標や計画の値は載せません）。載せていない行は「—」で、一次の書きぶりは開閉欄の逐語にあります。'}</li>
             <li>{'印: 「海外」は案件の所在地が日本の外のもの、「併設」は一次に太陽光発電などと同じ地点とあるもの、「低圧の区画販売」は一次に区画の販売があるものです。'}</li>
             <li>{'エリアは一般送配電の供給エリアです。県の中で供給エリアが分かれる県は、一次の所在地（市区町村）で決めています。'}</li>

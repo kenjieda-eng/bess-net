@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N13",
+    date: "2026-12-17",
+    category: "トラッカー",
+    title: "売買・出資の公表事例に 1kW・1kWh あたりの換算を追加",
+    summary: "1 か所の蓄電所の取得で、金額と蓄電池の出力が両方一次に書いてある行に、1kW・1kWh あたりに換算した値を添えました（当サイトの計算）。換算できた取得は、一覧の前にまとめて並べています。",
+    links: [
+      { label: "蓄電所の売買・出資 公表事例トラッカー", url: "/tracker/deals" },
+    ],
+    ref: "公表事例の金額の列の便（reports/deals-unit-price-2026-12-XX.md）",
+  },
+  {
     id: "N12",
     date: "2026-12-16",
     category: "ページ",

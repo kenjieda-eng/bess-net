@@ -42,6 +42,8 @@ export type DealView = {
   scale: string;
   parties: string[];
   price: { label: string; text: string } | null;
+  /** 1kW・1kWh あたりの換算の 1 文（〔〕つき・換算しない行は null）。公表事例の金額の列の便（2026-12-17）・src/lib/deal-unit-price.ts */
+  unitPrice: string | null;
   note: string;
   sources: {
     title: string;
@@ -73,7 +75,7 @@ function DealCard({ d, hidden }: { d: DealView; hidden: boolean }) {
     `整理番号 ${d.id}`,
   ].join('　');
   return (
-    <article hidden={hidden} id={`deal-${d.id}`} className="deal-card" style={{ border: '1px solid var(--color-border)', borderRadius: 8, padding: '12px 14px', margin: '10px 0', background: '#fff', minWidth: 0, overflowWrap: 'anywhere' }}>
+    <article hidden={hidden} id={`deal-${d.id}`} className="deal-card anchor-below-header" style={{ border: '1px solid var(--color-border)', borderRadius: 8, padding: '12px 14px', margin: '10px 0', background: '#fff', minWidth: 0, overflowWrap: 'anywhere' }}>
       <div style={{ fontSize: 13, ...muted, lineHeight: 1.6 }}>{top}</div>
       <h3 style={{ fontSize: 16, fontWeight: 700, margin: '2px 0 6px', lineHeight: 1.6 }}>{d.heading}</h3>
       <dl className="deal-dl" style={{ display: 'grid', gridTemplateColumns: 'fit-content(40%) minmax(0, 1fr)', gap: '2px 10px', fontSize: 14, margin: 0 }}>
@@ -97,6 +99,12 @@ function DealCard({ d, hidden }: { d: DealView; hidden: boolean }) {
         )}
         <dt style={dt}>{'価格'}</dt>
         <dd style={dd}>{d.price ? `${d.price.label}: ${d.price.text}` : '—'}</dd>
+        {d.unitPrice && (
+          <>
+            <dt style={dt}>{'1kW・1kWh あたり'}</dt>
+            <dd style={dd} data-unit-price="">{d.unitPrice}</dd>
+          </>
+        )}
       </dl>
       {d.note && <p style={{ fontSize: 14, margin: '8px 0 0', lineHeight: 1.7 }}>{`〔${d.note}〕`}</p>}
       <details style={{ marginTop: 8, fontSize: 14, lineHeight: 1.7 }}>
