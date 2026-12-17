@@ -41,3 +41,27 @@ _QUEUE.md の 201 行（GO: ユウ 12/17 19:3x・EDAさん 19:38「GOです」�
 - 幅 375（内蔵ブラウザの mobile）: `scrollWidth` 375＝`clientWidth` 375・はみ出す要素 0。まとめの部分を目で 1 回見た。
 - 幅 1024 で、まとめの 1 行目のリンク（`#deal-D-20260730-01`・荘川）を押した: 行の上端 224px・固定ヘッダーの下端 197px＝**隠れない**。続けてまとめの「運営元からのご案内」（`#next-step`）を押した: ご案内の上端 224px＝隠れない（目で 1 回）。
 - コンソールのエラー 0。
+
+### 本番（commit `27d7523`・push 20:00 → Vercel **success 20:07:46 JST**・`/build-info.json` の builtAt 2026-12-17T20:03:41+09:00）
+
+素の URL（クエリ無し・キャッシュ回避のヘッダ無し）で 1 回ずつ・20:08:1x〜20:08:24 JST・数え方はローカルと同じ。
+
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/tracker/deals` | 200・PRERENDER・0 | `data-unit-price-table` 1・`data-unit-price=""` 2・荘川の文 1・みやまの文 1・「そのうち 1kW・1kWh あたりに換算した取得は 2 件」1・「kW・kWh あたりには換算しません」0・`href="#next-step"` 1・`id="next-step"` 1・`deal-card anchor-below-header` 76・meta description の 1 文あり。**ローカルと同じ**（746,722 バイトも同じ。バイト列は GA の ID などで違う） |
+| `/milestones` | 200・PRERENDER・0 | 最初の項目 **N13**「売買・出資の公表事例に 1kW・1kWh あたりの換算を追加」・次が N12 |
+
+- N13 の日付 2026-12-17 は本番に出た日（JST）と同じ＝直していない（便 §3）。
+- デプロイを待つ間は本番を見に行っていない（GitHub の commit status を見て待った）。
+
+### IndexNow
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/deals-unit-price-2026-12-17.indexnow-urls.txt`（dry run）→ 同じファイルで `--apply` を 1 回（20:08:3x JST）。2 URL（`/tracker/deals`・`/milestones`）・**HTTP 200（受理）**・鍵は `605d…`（本番の鍵のファイル HTTP 200・中身一致）。記録 `reports/deals-unit-price-2026-12-17.indexnow.json`。
+
+## (3) 申告・気づき
+
+1. 停止条件: rm 系・`git push --force`・`.env` の表示・microCMS の書込（DELETE／PUT を含む）は、どれも 0。`.env.local` は値を表示しないシェル読込だけ。
+2. 差分に無い変更は 0（この報告と IndexNow の記録 2 本は除く）。文は足していない・言い換えていない。
+3. 一時物（消していない）: `C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\du1217\`（`deals.patch`〔便の差分の写し〕・`_QUEUE.before.md`・`build.log`・`build_start.txt`・`local\`・`prod\`〔取った HTML と応答ヘッダ〕・`tools\count.py`）。
+4. 手元の `.next` は今ダミーの GA の ID（`G-TEST000000`）の build のまま（本番は Vercel の build で、本物の ID）。
+5. 作業前からある未コミットの差分と、前の build が作った追跡外の生成物（`src/data/substations/*.json`〔追跡外の府県 6 本を含む〕・`scripts/experimental/operators/alias-expansion-report.json`）は commit に入れていない。
