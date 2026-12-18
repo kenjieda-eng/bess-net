@@ -253,6 +253,16 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'powerx-banpu-aizuwakamatsu-delivery-2026-12': '技術',                          // パワーエックス バンプージャパン 会津若松蓄電所への納入（powerx-daiwa-house-kurate-delivery-2026-10 に合わせる）
   'bluefield-aggregation-200mw-2026-12': '市場統計',                              // Bluefield Energy 採用決定容量 200MW（bluefield-aggregation-150mw-2026-11 に合わせる）
   'digitalgrid-bess-300mw-2026-12': '市場統計',                                   // デジタルグリッド 取扱量 300MW（digitalgrid-bess-250mw-2026-11 に合わせる）
+  // 週次ニュース便 12/18（2026-12-18 起草・対象 12/12 00:00〜12/18 12:00 配信）— 各件の _category（ユウ原稿）を正とする
+  'nc-omura-kamisuwa-setti-2026-12': '開発計画',                                  // 日本蓄電池 大村市上諏訪町 設置開始（nc-aira-kajiki-setti-2026-12 に合わせる）
+  'nc-maniwa-bousai-kyotei-2026-12': '地域自治体',                                // 日本蓄電池 真庭市との災害時協定（自治体との災害時協定）
+  'tess-2sites-delivery-2026-12': '技術',                                         // TESS 系統用蓄電所 2 件の納入（powerx-banpu-aizuwakamatsu-delivery-2026-12 に合わせる）
+  'qenest-yorii-unyou-2026-12': '連系',                                           // Q.ENEST 寄居高圧蓄電所 運用開始（qenest-sano-primary-reserve-entry-2026-10 に合わせる）
+  'soden-kainan-unten-2026-12': '連系',                                           // 操電 和歌山海南発電所 運転開始（nuvve-tainai-hirakida-jepx-2026-12 に合わせる）
+  'digitalgrid-morioka-shimoda-juden-2026-12': '連系',                            // デジタルグリッド 盛岡市下田石羽根蓄電所 受電開始（nc-chino-miyagawa-juden-2026-12 に合わせる）
+  'taoke-jalco-otawara-50mw-2026-12': '投資',                                     // TAOKE ENERGY・JALCO 大田原市 50MW 出資参画の合意
+  'powerx-kinan-usa-mashiki-heisetsu-2026-12': '技術',                            // パワーエックスら キナン 宇佐市・益城町 併設の受注（powerx-ces-shodoshima-heisetsu-order-2026-12 に合わせる）
+  'taoke-yokkaichi-ikuwa-renkei-2026-12': '連系',                                 // TAOKE ENERGY 四日市市生桑町 連系完了（taoke-nishimurayama-hiki-renkei-2026-11 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
