@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "post",
+    "slug": "occto-dengen-kaihatsu-doukou-chousa-2026-12",
+    "result": "skip_exists",
+    "id": "mawcg111-ny"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-chousei-iinkai-125-renkeisen-hippaku-konzatsu-2026-12",
+    "result": "skip_exists",
+    "id": "rro-q8dn4"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-gridcode-kentoukai-23-2026-12",
+    "result": "skip_exists",
+    "id": "6i858yez9v"
+  },
+  {
+    "kind": "post",
+    "slug": "env-haikibutsu-shorei-lithium-chikudenchi-kaisei-sekou-2027-04",
+    "result": "skip_exists",
+    "id": "gf0qukwbam"
+  },
+  {
+    "kind": "patch",
+    "key": "A",
+    "id": "5g5xnv4yz",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "B",
+    "id": "pkl98i1pjdh",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "C",
+    "id": "7u7ois04s",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "D",
+    "id": "a_ou73bpa5ql",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "E",
+    "id": "3apxmlozq-zm",
+    "result": "skip_idempotent"
+  }
+]
