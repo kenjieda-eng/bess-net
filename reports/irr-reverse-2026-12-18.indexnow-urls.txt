@@ -1,0 +1,5 @@
+/tools/irr-simulator
+/tools
+/start/buy
+/info/operating-bess-introduction
+/milestones

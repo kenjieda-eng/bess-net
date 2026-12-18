@@ -44,3 +44,30 @@ _QUEUE.md の 202 行（GO: ユウ 12/18 11:2x・EDAさん 12/18 11:26「OKで�
 - `/tools/irr-simulator?ti=10#reverse` で開いた（幅 1024）: 欄が **10**・楽観 30.8 億円・節の上端 224px・固定ヘッダーの下端 197px＝**隠れない**。
 - （便 §2 のユウの確かめの再現）欄を 5 に戻すと URL が `/tools/irr-simulator#reverse`（`ti` が消え `#reverse` は残る）・標準 26.3 億円に戻る。
 - コンソールのエラー 0。
+
+### 本番（commit `68eeb8d`・push 11:36 → Vercel **success 11:43:42 JST**・`/build-info.json` の builtAt 2026-12-18T11:39:41+09:00）
+
+素の URL（クエリ無し・キャッシュ回避のヘッダ無し）で 1 回ずつ・11:44:0x〜11:44:24 JST・数え方はローカルと同じ。
+
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/tools/irr-simulator` | 200・PRERENDER・0 | `id="reverse"` 1・カード 3・「目標 5% に届く価格の上限」3・`id="next-step"` 1・`href="#next-step"` 1・節の中の `/tracker/deals` 1・meta の 1 文あり・標準 26.3 億円＝+8.9＋17.4（楽観 41.8・悲観 7.9 も差 0.0）。**ローカルと同じ**（122,121 バイトも同じ） |
+| `/start/buy`・`/info/operating-bess-introduction` | 200・PRERENDER・0 | `href="/tools/irr-simulator#reverse"` **1・1** |
+| `/tools` | 200・PRERENDER・0 | 「目標の利回りから払える価格の上限の逆算」**1** |
+| `/milestones` | 200・**HIT・age 32** | 最初の項目 **N14**・次が N13（中身は新しい build のもの＝age 32 秒は deploy の後に誰かが開いたため） |
+
+- N14 の日付 2026-12-18 は本番に出た日（JST）と同じ（(0) で直したとおり）。
+- デプロイを待つ間は本番を見に行っていない（GitHub の commit status を見て待った）。
+
+### IndexNow
+
+- `npx tsx scripts/indexnow-submit.ts --urls reports/irr-reverse-2026-12-18.indexnow-urls.txt`（dry run）→ 同じファイルで `--apply` を 1 回（11:44:3x JST）。5 URL（`/tools/irr-simulator`・`/tools`・`/start/buy`・`/info/operating-bess-introduction`・`/milestones`）・**HTTP 200（受理）**・鍵は `605d…`（本番の鍵のファイル HTTP 200・中身一致）。記録 `reports/irr-reverse-2026-12-18.indexnow.json`。
+
+## (3) 申告・気づき
+
+1. 停止条件: rm 系・`git push --force`・`.env` の表示・microCMS の書込（DELETE／PUT を含む）は、どれも 0。`.env.local` は値を表示しないシェル読込だけ。
+2. 差分に無い変更は N14 の `date` の 1 か所だけ（便 §3 の指示どおり・(0)）。文は足していない・言い換えていない。この報告と IndexNow の記録 2 本は除く。
+3. CSV の確かめでは、ボタンを押したときにブラウザがファイルを保存しないよう、ページの中でファイルの中身を受け取る処理を一時的に差し替えて読んだ（EDAさんの Downloads にファイルは作っていない）。
+4. 一時物（消していない）: `C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\ir1218\`（`irr.patch`〔便の差分の写し〕・`_QUEUE.before.md`・`build.log`・`build_start.txt`・`local\`・`prod\`〔取った HTML と応答ヘッダ〕・`tools\count.py`）。
+5. 手元の `.next` は今ダミーの GA の ID（`G-TEST000000`）の build のまま（本番は Vercel の build で、本物の ID）。
+6. 作業前からある未コミットの差分と追跡外の生成物（`src/data/substations/*.json`・`scripts/experimental/operators/alias-expansion-report.json`・`scripts/_precheck_tmp.ts` ほか）は commit に入れていない。
