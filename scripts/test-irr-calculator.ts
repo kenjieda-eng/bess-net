@@ -19,9 +19,11 @@ import {
   calcPayback,
   calculateAll,
   calculateSensitivity,
+  maxPriceForTargetIrrOku,
   type IRRInput,
 } from '../src/lib/irr-calculator';
-import { getScenarioInput, SCENARIO_DEFAULTS } from '../src/lib/irr-defaults';
+import { applyPreset, getScenarioInput, SCENARIO_DEFAULTS, TARGET_IRR_DEFAULT_PCT } from '../src/lib/irr-defaults';
+import { irrReverseRow, manYen2, signedOku, targetIrrLabel } from '../src/lib/irr-reverse';
 import { CAPACITY_MARKET_NATIONAL } from '../src/lib/capacity-market-defaults';
 import { DEPTH_OF_DISCHARGE, PROJECT_LIFETIME_YEARS, ROUND_TRIP_EFFICIENCY } from '../src/lib/storage-assumptions';
 import { LCOS_DEFAULTS } from '../src/lib/lcoe-lcos';
@@ -287,6 +289,73 @@ console.log('\n━━━ Group 6: 統合 calculateAll / Sensitivity ━━━');
       s.capacity_market_minus_10pct_irr < s.baseline_irr,
     `base=${s.baseline_irr?.toFixed(2)}, -10%=${s.capacity_market_minus_10pct_irr?.toFixed(2)}`
   );
+}
+
+console.log('\n━━━ Group 7: 目標の利回りから逆算（IRR の逆算便・2026-12-17） ━━━');
+
+// Test 21: 上限ちょうどの初期の支払いなら IRR ＝ 目標（2 プリセット × 3 シナリオ × 目標 4 通り・補助率 0 にして上限を CAPEX に入れる）
+{
+  let checked = 0;
+  let worst = 0;
+  for (const preset of ['large-scale', 'high-voltage'] as const) {
+    const ins = applyPreset(preset);
+    for (const k of ['optimistic', 'standard', 'pessimistic'] as const) {
+      for (const target of [3, 5, 8, 10]) {
+        const max = maxPriceForTargetIrrOku(ins[k], target);
+        if (max === null) continue;
+        const irr = calcIRR({ ...ins[k], subsidy_rate: 0, capex_oku: max });
+        if (irr === null) { worst = Infinity; continue; }
+        worst = Math.max(worst, Math.abs(irr - target));
+        checked++;
+      }
+    }
+  }
+  assert('逆算: 上限ちょうどの価格で IRR ＝ 目標（ずれ 0.01 ポイント未満）', checked >= 20 && worst < 0.01, `checked=${checked} worst=${worst}`);
+}
+
+// Test 22: 補助率があっても同じ（上限 ÷（1 − 補助率）を CAPEX に入れる＝補助金を差し引いた後の初期投資が上限）
+{
+  const max = maxPriceForTargetIrrOku(STD, 8);
+  const irr = max === null ? null : calcIRR({ ...STD, capex_oku: max / (1 - STD.subsidy_rate / 100) });
+  assert('逆算: 補助率 33% のときも IRR ＝ 目標 8%', irr !== null && Math.abs(irr - 8) < 0.01, `max=${max?.toFixed(4)} irr=${irr?.toFixed(4)}`);
+}
+
+// Test 23: 目標が NPV の割引率と同じなら、上限 ＝ NPV ＋ 補助金を差し引いた後の初期投資（既定の目標は割引率と同じ値）
+{
+  const r = calculateAll(STD);
+  const max = maxPriceForTargetIrrOku(STD, TARGET_IRR_DEFAULT_PCT);
+  assert('逆算: 既定の目標 ＝ NPV の割引率（5%）', TARGET_IRR_DEFAULT_PCT === (STD.discount_rate ?? 5) && TARGET_IRR_DEFAULT_PCT === 5);
+  assert('逆算: 上限 ＝ NPV＠5% ＋ 初期投資（補助金控除後）', max !== null && approx(max, r.npv + r.initial_investment_oku, 1e-9), `max=${max} npv+init=${r.npv + r.initial_investment_oku}`);
+}
+
+// Test 24: 目標が高いほど上限は小さい
+{
+  const a = maxPriceForTargetIrrOku(STD, 5);
+  const b = maxPriceForTargetIrrOku(STD, 8);
+  const c = maxPriceForTargetIrrOku(STD, 12);
+  assert('逆算: 目標 5% > 8% > 12% の順に上限が小さくなる', a !== null && b !== null && c !== null && a > b && b > c, `5%=${a?.toFixed(2)} 8%=${b?.toFixed(2)} 12%=${c?.toFixed(2)}`);
+}
+
+// Test 25: 年次 CF が 0 以下なら上限なし（null）・目標が数でない・−100% 以下も null
+{
+  const loss: IRRInput = { ...STD, opex_yen_per_mw_year: 1e12 };
+  assert('逆算: CF がすべて負なら null', maxPriceForTargetIrrOku(loss, 5) === null);
+  assert('逆算: 目標が NaN なら null', maxPriceForTargetIrrOku(STD, Number.NaN) === null);
+  assert('逆算: 目標 −100% なら null', maxPriceForTargetIrrOku(STD, -100) === null);
+}
+
+// Test 26: 画面の行（irr-reverse.ts）: 1kW・1kWh あたりは上限 ÷ 出力・容量を上 2 けたに丸めた値・差は上限 − 初期投資
+{
+  const row = irrReverseRow(STD, 5);
+  const max = maxPriceForTargetIrrOku(STD, 5)!;
+  const perKw = (max * 1e8) / (STD.output_mw * 1000);
+  const perKwh = (max * 1e8) / (STD.capacity_mwh * 1000);
+  assert('逆算の行: 1kW あたりの文', row.perKw === `${Number((perKw / 1e4).toPrecision(2))}万円`, `${row.perKw}`);
+  assert('逆算の行: 1kWh あたりの文', row.perKwh === `${Number((perKwh / 1e4).toPrecision(2))}万円`, `${row.perKwh}`);
+  assert('逆算の行: 差 ＝ 上限 − 初期投資（補助金控除後）', row.diffOku !== null && approx(row.diffOku, max - STD.capex_oku * (1 - STD.subsidy_rate / 100), 1e-12));
+  assert('逆算の行: 丸めの例（8.75 万円 → 8.8万円・342,000 円 → 34万円）', manYen2(87_500) === '8.8万円' && manYen2(342_000) === '34万円');
+  assert('逆算の行: 目標の表示（5 → 5%・7.25 → 7.25%）', targetIrrLabel(5) === '5%' && targetIrrLabel(7.25) === '7.25%');
+  assert('逆算の行: 差の表示（+8.9・−3.1・0.0）', signedOku(8.94) === '+8.9' && signedOku(-3.06) === '−3.1' && signedOku(0.01) === '0.0');
 }
 
 // ──────────────────────────────────────

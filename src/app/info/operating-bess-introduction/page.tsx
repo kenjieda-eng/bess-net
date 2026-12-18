@@ -209,8 +209,8 @@ export default function OperatingBessIntroductionPage() {
                 希望地点・出力から連系候補変電所を即時抽出
               </li>
               <li>
-                <Link href="/tools/irr-simulator">蓄電池IRRシミュレーター</Link> —
-                取得検討時の事業性を無料試算
+                <Link href="/tools/irr-simulator#reverse">蓄電池IRRシミュレーター</Link> —
+                取得検討時の事業性と、目標の利回りから払える価格の上限を無料試算
               </li>
             </ul>
           </section>

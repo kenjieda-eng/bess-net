@@ -186,7 +186,7 @@ export default function StartBuyPage() {
             <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li><Link href="/info/operating-bess-introduction">稼働中蓄電所のご紹介</Link></li>
               <li><Link href="/buyer/factory-commercial">工場・商業施設の電気代削減（自家消費・BCP）</Link></li>
-              <li><Link href="/tools/irr-simulator">蓄電池 IRR シミュレーター（無料）</Link></li>
+              <li><Link href="/tools/irr-simulator#reverse">蓄電池 IRR シミュレーター（無料・目標の利回りから払える価格の上限も）</Link></li>
               <li><Link href="/tools/grid-connection-check">蓄電池 系統連系診断（無料）</Link></li>
               <li><Link href="/reports/2026">業界レポート2026（全10章）</Link></li>
             </ul>

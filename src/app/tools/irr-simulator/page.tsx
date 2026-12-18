@@ -7,6 +7,8 @@
  *   - revalidate = 86400 (24h、デフォルト値が変更されたら再生成)
  *   - JSON-LD SoftwareApplication schema で SEO リッチリザルト対応
  *   - URL params 連動は IRRSimulator (Client) 側で window.location ベース (落とし穴 #92)
+ *   - IRR の逆算便（2026-12-17）: 結果の下に「目標の利回りから逆算（払える価格の上限）」（#reverse・IRRSimulator）。
+ *     そこから一番下の「運営元からのご案内」（#next-step）へ 1 行。
  */
 
 import Link from 'next/link';
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
   // layout.tsx titleTemplate `%s | 蓄電所ネット` で自動付与 (落とし穴 #86)
   title: '蓄電池IRRシミュレーター (無料・登録不要)',
   description:
-    '系統用蓄電池プロジェクトのIRR・NPV・ペイバック期間を、収益を単純加算する簡易モデルで概算（無料）。容量市場・需給調整市場・スポットアービトラージの収益を入力でき、3シナリオ(楽観/標準/悲観)を並列計算。感応度分析・CSVエクスポート対応。',
+    '系統用蓄電池プロジェクトのIRR・NPV・ペイバック期間を、収益を単純加算する簡易モデルで概算（無料）。容量市場・需給調整市場・スポットアービトラージの収益を入力でき、3シナリオ(楽観/標準/悲観)を並列計算。目標の利回りから払える価格の上限も逆算できます。感応度分析・CSVエクスポート対応。',
   alternates: { canonical: '/tools/irr-simulator' },
   openGraph: {
     title: '蓄電池IRRシミュレーター (無料・登録不要)',
@@ -104,6 +106,7 @@ export default function IrrSimulatorPage() {
     featureList: [
       '3 シナリオ並列計算 (楽観/標準/悲観)',
       'IRR/NPV/ペイバック期間 同時算出',
+      '目標の利回りから払える価格の上限を逆算 (3 シナリオ)',
       '年次累積キャッシュフロー チャート',
       '感応度分析 (スポット価格 ±10%, 容量市場 ±10%)',
       'CSV エクスポート (Excel UTF-8 BOM 対応)',
@@ -300,6 +303,9 @@ export default function IrrSimulatorPage() {
                 <strong>ペイバック</strong>: 累積CFが補助金控除後の初期投資を上回る年 (線形補間)
               </li>
               <li>
+                <strong>逆算（払える価格の上限）</strong>: 1 年目から耐用年数までの年次CFを、目標の利回りで割り引いて足した値（初期の支払いがこの値ちょうどなら IRR は目標と同じ）
+              </li>
+              <li>
                 <strong>OPEX</strong>: 出力 (MW) × 単価 (円/MW/年) で算定
               </li>
               <li>
@@ -350,13 +356,19 @@ export default function IrrSimulatorPage() {
                 <strong>結果確認</strong>: 入力変更で即座に再計算、IRR/NPV/Payback を 3 シナリオ並列で表示
               </li>
               <li>
+                <strong>逆算</strong>: 目標の利回り (%) を入れると、その利回りに届く価格の上限を 3 シナリオで表示
+              </li>
+              <li>
                 <strong>共有 / 出力</strong>: URL 共有 (入力条件付き) or CSV エクスポート (Excel 対応)
               </li>
             </ol>
           </section>
 
           {/* 問い合わせを増やす便その1（2026-12-14）: 取得を考えている方への「運営元からのご案内」（ツールのページなので tool） */}
-          <NextStepBox variant="introduce" tool />
+          {/* IRR の逆算便（2026-12-17）: 逆算の節の 1 行から飛ぶ先（#next-step）。ご案内の文は NextStepBox のまま */}
+          <div id="next-step" className="anchor-below-header">
+            <NextStepBox variant="introduce" tool />
+          </div>
 
           {/* 訂正履歴便（2026-10-16）: 記事末の「訂正履歴」。記録が無いときは何も出さない */}
           <CorrectionHistory path="/tools/irr-simulator" />

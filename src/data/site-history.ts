@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N14",
+    date: "2026-12-18",
+    category: "ツール",
+    title: "IRRシミュレーターに、目標の利回りから払える価格の上限を出す欄を追加",
+    summary: "目標の利回り（IRR）を入れると、楽観・標準・悲観の前提のままで、その利回りに届く価格（初期の支払い）の上限と、1kW・1kWh あたりの値を出します（当サイトの計算）。",
+    links: [
+      { label: "蓄電池IRRシミュレーター", url: "/tools/irr-simulator" },
+    ],
+    ref: "IRR の逆算便（reports/irr-reverse-2026-12-XX.md）",
+  },
+  {
     id: "N13",
     date: "2026-12-17",
     category: "トラッカー",

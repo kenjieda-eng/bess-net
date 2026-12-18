@@ -68,6 +68,12 @@ export const COMMON_DEFAULTS = {
   discount_rate: 5, // NPV 計算用、業界一般的な水準
 };
 
+/**
+ * 目標の利回りの既定値（%・IRR の逆算便・2026-12-17）。NPV の割引率（COMMON_DEFAULTS.discount_rate）と同じ値。
+ * ★当サイトの想定値（一次の公表値ではない・目安や推奨ではない）。画面にもそう書く。
+ */
+export const TARGET_IRR_DEFAULT_PCT = COMMON_DEFAULTS.discount_rate;
+
 /** シナリオ別デフォルト (CAPEX/補助金/市場価格) */
 export const SCENARIO_DEFAULTS: Record<ScenarioKey, Omit<IRRInput, keyof typeof COMMON_DEFAULTS>> = {
   optimistic: {

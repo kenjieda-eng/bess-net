@@ -48,9 +48,12 @@ import {
   getScenarioInput,
   PRESETS,
   applyPreset,
+  TARGET_IRR_DEFAULT_PCT,
   type ScenarioKey,
   type PresetKey,
 } from '@/lib/irr-defaults';
+// IRR の逆算便（2026-12-17）: 目標の利回りから逆算（払える価格の上限）。計算と丸めは irr-reverse.ts → irr-calculator.ts の 1 か所
+import { irrReverseRow, signedOku, targetIrrLabel, type IrrReverseRow } from '@/lib/irr-reverse';
 // Nv-0c ■1: 容量市場の既定値はカタログ（OCCTO 約定結果の全国加重平均）から。画面の年度ラベル・出所もここから出す
 import { CAPACITY_MARKET_NATIONAL as CMN, yenLabel } from '@/lib/capacity-market-defaults';
 import { DEPTH_OF_DISCHARGE, PROJECT_LIFETIME_YEARS, ROUND_TRIP_EFFICIENCY } from '@/lib/storage-assumptions';
@@ -132,6 +135,19 @@ function paramsToInput(sp: URLSearchParams, base: IRRInput): IRRInput {
     }
   }
   return out;
+}
+
+/** IRR の逆算便: 目標の利回り（ti）は既定値と違うときだけ URL に書く（入力の項目と同じ扱い） */
+function appendTargetParam(sp: URLSearchParams, targetIrrPct: number): URLSearchParams {
+  if (targetIrrPct !== TARGET_IRR_DEFAULT_PCT) sp.set('ti', String(targetIrrPct));
+  return sp;
+}
+
+function targetFromParams(sp: URLSearchParams): number {
+  const sv = sp.get('ti');
+  if (sv === null || sv === '') return TARGET_IRR_DEFAULT_PCT;
+  const n = Number(sv);
+  return Number.isFinite(n) && n > -100 ? n : TARGET_IRR_DEFAULT_PCT;
 }
 
 // ─────────────────────────────────────
@@ -291,7 +307,9 @@ function CashflowChart({
 
 function buildCsv(
   inputs: Record<ScenarioKey, IRRInput>,
-  results: Record<ScenarioKey, IRRResult>
+  results: Record<ScenarioKey, IRRResult>,
+  targetIrrPct: number,
+  reverse: Record<ScenarioKey, IrrReverseRow>
 ): string {
   const lines: string[] = [];
   lines.push('# 蓄電池IRRシミュレーター 結果出力 (bess-net.jp/tools/irr-simulator)');
@@ -336,6 +354,17 @@ function buildCsv(
       results.pessimistic.initial_investment_oku.toFixed(2),
     ].join(',')
   );
+  lines.push('');
+
+  // IRR の逆算便（2026-12-17）: 画面の「目標の利回りから逆算」と同じ値（irr-reverse.ts）
+  lines.push('## 目標の利回りから逆算（払える価格の上限）');
+  lines.push(`目標の利回り (%),${targetIrrPct}`);
+  lines.push('# ※ 上限は、年次キャッシュフローを目標の利回りで割り引いて足した値です（価格＝初期の支払い。補助金を差し引いた後の初期投資・取得価格）。');
+  lines.push('# ※ 収益を単純に足す簡易モデルなので、上限も実際より大きく出る方向です。価格の評価や査定ではありません。');
+  lines.push(',楽観,標準,悲観');
+  lines.push(['価格の上限 (億円)', ...SCENARIO_KEYS.map((k) => reverse[k].maxOku?.toFixed(2) ?? '届かない')].join(','));
+  lines.push(['上限の 1kW あたり (万円)', ...SCENARIO_KEYS.map((k) => reverse[k].perKwManYen?.toFixed(1) ?? '')].join(','));
+  lines.push(['上限の 1kWh あたり (万円)', ...SCENARIO_KEYS.map((k) => reverse[k].perKwhManYen?.toFixed(1) ?? '')].join(','));
   lines.push('');
 
   // 入力前提
@@ -521,6 +550,9 @@ export default function IRRSimulator({
   // T4: 貸し手の見方の入力（文字列・初期値はすべて空欄）
   const [lender, setLender] = useState<LenderTextInput>(EMPTY_LENDER_INPUT);
 
+  // IRR の逆算便（2026-12-17）: 目標の利回り（%・3 シナリオ共通・既定は NPV の割引率と同じ当サイトの想定値）
+  const [targetIrr, setTargetIrr] = useState<number>(TARGET_IRR_DEFAULT_PCT);
+
   // ★Nv-0c: URL から復元した容量市場・需給調整が、現在の既定値と違うときに画面で知らせる
   const [urlOverride, setUrlOverride] = useState<{ cm: number; an: number } | null>(null);
 
@@ -543,20 +575,22 @@ export default function IRRSimulator({
         standard: paramsToInput(sp, prev.standard),
       }));
       setLender(lenderFromParams(sp));
+      setTargetIrr(targetFromParams(sp));
     }
     setHydrated(true);
   }, []);
 
   // 入力変更時に URL を更新 (history.replaceState、history 汚染なし)
+  // IRR の逆算便: ページ内の印（#reverse・#next-step）は残す（replaceState で消さない）
   useEffect(() => {
     if (!hydrated || typeof window === 'undefined') return;
-    const sp = appendLenderParams(inputToParams(inputs.standard), lender);
+    const sp = appendTargetParam(appendLenderParams(inputToParams(inputs.standard), lender), targetIrr);
     const qs = sp.toString();
-    const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    if (window.location.pathname + window.location.search !== newUrl) {
+    const newUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    if (window.location.pathname + window.location.search + window.location.hash !== newUrl) {
       window.history.replaceState(null, '', newUrl);
     }
-  }, [inputs.standard, lender, hydrated]);
+  }, [inputs.standard, lender, targetIrr, hydrated]);
 
   // 計算結果 (memo、入力変更時のみ再計算)
   const results = useMemo<Record<ScenarioKey, IRRResult>>(() => ({
@@ -569,6 +603,13 @@ export default function IRRSimulator({
     () => calculateSensitivity(inputs.standard),
     [inputs.standard]
   );
+
+  // IRR の逆算便: 目標の利回りに届く価格の上限（3 シナリオ）
+  const reverse = useMemo<Record<ScenarioKey, IrrReverseRow>>(() => ({
+    optimistic: irrReverseRow(inputs.optimistic, targetIrr),
+    standard: irrReverseRow(inputs.standard, targetIrr),
+    pessimistic: irrReverseRow(inputs.pessimistic, targetIrr),
+  }), [inputs, targetIrr]);
 
   // 個別 field 更新ヘルパ (現在編集中のシナリオに対し)
   const updateField = (field: keyof IRRInput, value: number) => {
@@ -596,12 +637,12 @@ export default function IRRSimulator({
   };
 
   const handleCsvExport = () => {
-    const csv = buildCsv(inputs, results);
+    const csv = buildCsv(inputs, results, targetIrr, reverse);
     downloadCsv(csv, `bess-irr-simulation-${new Date().toISOString().slice(0, 10)}.csv`);
   };
 
   const handleShareUrl = async () => {
-    const sp = appendLenderParams(inputToParams(inputs.standard), lender);
+    const sp = appendTargetParam(appendLenderParams(inputToParams(inputs.standard), lender), targetIrr);
     const qs = sp.toString();
     const url = `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}`;
     try {
@@ -1239,6 +1280,91 @@ export default function IRRSimulator({
           );
         })}
       </div>
+
+      {/* IRR の逆算便（2026-12-17）: 目標の利回りから逆算（払える価格の上限）。チーム議論 12/14 の企画案 ⑦。
+          上の 3 シナリオの入力のまま・データは足さない。「適正」「相場」「査定」とは呼ばない。初期 DOM に載る（#107）。 */}
+      <section
+        id="reverse"
+        className="anchor-below-header"
+        aria-labelledby="reverse-title"
+        data-irr-reverse=""
+        style={{
+          padding: 16,
+          background: 'var(--color-bg-card, #fff)',
+          border: '1px solid var(--color-border)',
+          borderRadius: 6,
+          marginBottom: 24,
+        }}
+      >
+        <h3 id="reverse-title" style={{ fontSize: 16, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>
+          {'目標の利回りから逆算（払える価格の上限）'}
+        </h3>
+        <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
+          {'目標の利回り（IRR）を入れると、上の 3 シナリオの前提のままで、その利回りに届く価格の上限を出します。価格は初期の支払いで、新しく建てるなら補助金を差し引いた後の初期投資、稼働中の蓄電所なら取得価格にあたります。'}
+        </p>
+        <div style={{ maxWidth: 360 }}>
+          <NumberField
+            label="目標の利回り（IRR）"
+            value={targetIrr}
+            onChange={setTargetIrr}
+            step={0.5}
+            min={0}
+            max={50}
+            unit="%"
+            hint={`既定の ${targetIrrLabel(TARGET_IRR_DEFAULT_PCT)} は、上の NPV と同じ割引率で、当サイトの想定値です（目安や推奨ではありません）。`}
+            id="target_irr"
+          />
+        </div>
+        <div
+          role="region"
+          aria-label="逆算の結果"
+          aria-live="polite"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 12,
+            margin: '4px 0 12px',
+          }}
+        >
+          {SCENARIO_KEYS.map((k) => {
+            const rv = reverse[k];
+            return (
+              <div key={k} data-irr-reverse-card={k} style={{ padding: 14, border: `2px solid ${SCENARIO_COLORS[k]}`, borderRadius: 6 }}>
+                <div style={{ fontSize: 15, fontWeight: 700, color: SCENARIO_COLORS[k], marginBottom: 6 }}>{SCENARIO_LABELS[k]}</div>
+                <div style={{ fontSize: 15, color: 'var(--color-muted)' }}>{`目標 ${targetIrrLabel(targetIrr)} に届く価格の上限`}</div>
+                {rv.maxOku !== null && rv.diffOku !== null ? (
+                  <>
+                    <div style={{ fontSize: 26, fontWeight: 700, margin: '2px 0 6px' }}>{`${rv.maxOku.toFixed(1)} 億円`}</div>
+                    {rv.perKw && rv.perKwh && (
+                      <div style={{ fontSize: 15, lineHeight: 1.6 }}>{`1kW あたり ${rv.perKw}・1kWh あたり ${rv.perKwh}`}</div>
+                    )}
+                    <div style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--color-muted)' }}>
+                      {`入力の初期投資（補助金を差し引いた後）${rv.initialOku.toFixed(1)} 億円との差: ${signedOku(rv.diffOku)} 億円`}
+                    </div>
+                  </>
+                ) : (
+                  <div style={{ fontSize: 15, lineHeight: 1.6, marginTop: 4 }}>
+                    {`この前提では、どの価格でも目標に届きません（1〜${inputs[k].lifespan_years} 年目のキャッシュフローを目標の利回りで割り引いた合計が 0 以下）。`}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <ul style={{ fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: '0 0 8px' }}>
+          <li>{'上限は、1 年目から耐用年数までの年次キャッシュフロー（収益 − OPEX・税引前）を、目標の利回りで割り引いて足した値です。価格がこの値ちょうどなら IRR は目標と同じになり、これより高いと目標を下回ります。'}</li>
+          <li>{'収益を単純に足す簡易モデルなので、上限も実際より大きく出る方向です。'}</li>
+          <li>{'稼働中の蓄電所の取得を考えるときは、Step 1 の耐用年数に残りの年数を入れてください（劣化は 1 年目から数え直す簡易な扱いです）。'}</li>
+          <li>{'この値は入力した前提での計算で、蓄電所の価格の評価や査定ではありません。'}</li>
+        </ul>
+        <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+          {'公表された取得の 1kW・1kWh あたりの例は、'}
+          <Link href="/tracker/deals" style={{ color: 'var(--color-accent, #0066cc)' }}>{'売買・出資の公表事例'}</Link>
+          {'にあります。稼働中の蓄電所の取得のご相談は、ページの下の'}
+          <a href="#next-step" style={{ color: 'var(--color-accent, #0066cc)' }}>{'「運営元からのご案内」'}</a>
+          {'から承ります。'}
+        </p>
+      </section>
 
       {/* 年次CF チャート */}
       <h3 style={{ fontSize: 16, fontWeight: 700, marginTop: 24, marginBottom: 8 }}>

@@ -196,6 +196,18 @@ export function calcIRR(input: IRRInput): number | null {
 }
 
 /**
+ * 目標の利回りから逆算（IRR の逆算便・2026-12-17）: 目標の IRR（%）に届く「初期の支払い」（億円）の上限。
+ * ＝ 1〜N 年目の年次キャッシュフローを目標の利回りで割り引いて足した値（初期投資を 0 にした calcNPV と同じ足し算）。
+ *   初期の支払い（補助金を差し引いた後の初期投資・取得価格）がこの値ちょうどなら、IRR は目標と同じ。
+ * 0 以下（どの価格でも目標に届かない）・目標が数でない・−100% 以下のときは null。
+ */
+export function maxPriceForTargetIrrOku(input: IRRInput, targetIrrPct: number): number | null {
+  if (!Number.isFinite(targetIrrPct) || targetIrrPct <= -100) return null;
+  const pv = calcNPV({ ...input, capex_oku: 0 }, targetIrrPct / 100);
+  return pv > 0 ? pv : null;
+}
+
+/**
  * キャッシュフロー列（円・[0] は初期投資の負値・[t] は t 年目）の NPV（億円）。T4 レンダー視点便（2026-10-09）。
  * ★calcNPV と同じ足し算の並び（初期投資から始めて t=1.. を割り引いて足し、最後に 1e8 で割る）。
  *   [0] に calcNPV と同じ初期投資・[t] に annualCashflowYen をそのまま入れれば calcNPV とビット一致する
