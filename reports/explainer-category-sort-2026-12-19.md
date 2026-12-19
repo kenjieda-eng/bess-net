@@ -32,3 +32,32 @@
 - PATCH の後の全欄の GET（22:33:12）: 44 件とも category が目標どおり（動向 37／技術 4／市場制度 2／基礎 1）。PATCH の前と比べて変わった欄は 44 件とも `category`・`updatedAt`・`revisedAt` だけ（後の 2 つは microCMS が付ける。本文・題・導入・出典などは同じ）。
 - 再 dry run（22:33:23）: 書いた 0・skip 44・止めた 0・exit 0（冪等）。
 - microCMS への書き込みは explainer の PATCH 44 件だけ（category の欄だけ。POST・PUT・DELETE 0）。44 本の本番のページは PATCH の前に開いていない（#127）。
+- commit `5a79ce3`（コード＋報告の (0)〜(2) の途中まで）を 22:48:52 に push（webhook を ON に戻した答えの後）。
+- Vercel（GitHub の commit status）:
+  - `5a79ce3`（push）: pending 22:48:53 → **success 22:56:25 JST**。
+  - webhook の build（`b139d44`）: 22:22:30 開始 → success 22:30:51 が 1 本（PATCH の前。22:21 の選択肢の追加のときに webhook がまだ ON だったためと思われる・未確定）。**PATCH の間（22:30:59〜22:33:04）と ON に戻すまで（〜22:48）に webhook の build は 0 本**＝OFF が効いていた。PATCH の結果を載せた build は push の 1 本だけ。
+- 本番（素の URL・1 回ずつ・<script> と `<!-- -->` を除いて数えた）:
+
+| URL | HTTP | x-vercel-cache | age | Date (GMT) | 確かめた中身 |
+|---|---|---|---|---|---|
+| /explainer | 200 | HIT | 19 | 13:56:54 | テーマの欄（`news-hub-chip`）が「制度・市場（57）」「技術（41）」「基礎・入門（16）」「低圧・分散（6）」「安全・法務（17）」「地域・企業動向（37）」の 6 つ・「その他（」0（HIT だが deploy 完了 13:56:25 の後に作られた中身で、数は新しい） |
+| /explainer/category/地域・企業動向（符号化した URL） | 200 | PRERENDER | 0 | 13:57:16 | h1「地域・企業動向の解説記事（37本）」1 |
+| /explainer/category/その他（符号化した URL） | **404** | MISS | 0 | 13:57:17 | — |
+| /explainer/aichi-bess-outlook | 200 | PRERENDER | 0 | 13:57:18 | `<span class="article-category">動向</span>` 1 |
+| /explainer/kyocera-enerezza-clay | 200 | PRERENDER | 0 | 13:57:20 | 技術 1 |
+| /explainer/eu-ets-and-gx-ets-for-bess | 200 | PRERENDER | 0 | 13:57:21 | 市場制度 1 |
+| /explainer/bess-net-launch-2026 | 200 | PRERENDER | 0 | 13:57:23 | 基礎 1 |
+| /milestones | 200 | PRERENDER | 0 | 13:57:24 | 最初の項目が N16（2026年12月19日・ページ・「解説記事のテーマに「地域・企業動向」を追加」） |
+
+  - 数は 1 回目で全部新しかった（10 分待っての見直しは要らなかった）。
+- 本番の sitemap.xml（1 回・200）: `/explainer/category/…` は 6 本（制度・市場・技術・基礎・入門・低圧・分散・安全・法務・地域・企業動向）。「その他」は無い。
+- microCMS の解説の全件（GET・22:58 台）: 264 件・category が空は **0 件**。内訳 低圧投資 87／市場制度 54／技術 43／動向 37／基礎 16／法務 14／低圧 6／補助金 4／安全 3。
+- IndexNow（22:57:51）: `/explainer`・地域・企業動向の一覧・`/milestones` の 3 URL を `--urls reports/explainer-category-sort-2026-12-19.indexnow-urls.txt --apply --log=reports/explainer-category-sort-2026-12-19.indexnow.json` で 1 回。先に dry run で 3 件・変電所の詳細 0・noindex 0・本番の鍵のファイル HTTP 200・中身一致。本実行「1〜3 件目: HTTP 200（受理）」・鍵は `605d…`。記録は `reports/explainer-category-sort-2026-12-19.indexnow.json`。
+
+## (3) 申告・気づき
+1. **便 §4 の手順 4（EDAさんに 2 つを伺う）は、改めては伺っていない**: ①「動向」の追加は `_QUEUE.md` の GO の注記（22:21・選択肢 9 つの画面）に済みとあり、② webhook OFF は EDAさんが本便の依頼に添えた画面で確かめられたため。①は 1 件目（動向）の読み戻しの一致でも確かめた。③ ON は伺って答えを待った（22:48）。
+2. 差分のほかに変えたのは N16 の `ref` の `<実行日>` → `2026-12-19` だけ（便 §3 のとおり。本番に出たのは 12/19 22:56 JST＝`date` も 12/19 のまま）。
+3. PATCH 44 件は全部 2 秒待った後の 1 回目の読みで一致した（S5 の読み直しは使われなかった）。
+4. `/explainer` は x-vercel-cache HIT・age 19 だったが、deploy の完了の後に作られたもので中身は新しかった。
+5. 一時物は scratchpad（リポジトリの外）の `cs1219` に置いたまま（全欄の GET の前後・ログ・カテゴリを変えた JSON の写し・本番の HTML）。消していない。rm・Remove-Item は使っていない。
+6. 訂正履歴は足していない（便に無い）。deploy 後 30 分の確かめはユウ。
