@@ -42,10 +42,22 @@
 
 ### 本番
 
-（下に追記）
+- デプロイ: 解説の POST の webhook のビルド（`dda2c2b`・17:15:21 開始）が 17:23:17 に success（＝トラッカーのリンクより先に解説が本番に出た）。コードの push（`6eac3c9`・17:23:45 開始）が **17:30:37 に success**。`/build-info.json` の builtAt 17:26:37。待つ間は本番を見に行かず、GitHub の commit の状態だけを 1 分ごとに見た。
+- 素の URL（キャッシュよけの引数なし・#112）を curl で 1 回ずつ・5 秒あけ（17:31:09〜17:31:29）: 4 本とも HTTP 200・**PRERENDER・age 0**。
+  - `/tracker/imbalance`: ローカルと同じ（`id="shortage-monthly"` 1・`<td title=` 156・「一次調整力・2025年度 4月: 77.7%」1・「③ 不足率（商品別・年次と月次）」1・解説へのリンク 2・「EPRX に照会中です」1・meta description に「③ 6商品 不足率（年次・月次）」）。
+  - `/explainer/balancing-market-indicators`: ローカルと同じ（h1＝題・「1. 5つの数字と、そこから出す約定率」1・「83.8%」1・出典の 2 資料・「運営元からのご案内」0）。
+  - `/milestones`: 先頭が N15（2026年12月19日）・次が N14（2026年12月18日）。
+- 30 分後の確かめ（鉄則 #5）はユウに任せる（CC は待っていない）。
+
+### IndexNow
+
+`reports/balancing-indicators-2026-12-19.indexnow-urls.txt` の 3 URL（`/tracker/imbalance`・`/explainer/balancing-market-indicators`・`/milestones`）。dry run（3 件・本番の鍵のファイル 200 一致・鍵 `605d…`）→ `--apply`（17:31:46）→ **1〜3 件目 HTTP 200（受理）**。記録 `reports/balancing-indicators-2026-12-19.indexnow.json`（鍵は記録に無い）。
 
 ## (3) 申告・気づき
 
 - **原稿からの変更点（1 つ）**: 解説の category「市場統計」→「市場制度」（上の 2。EDAさんの判断）。ほかは差分のまま。
 - `scripts/post-explainer-json.ts` は、何も付けないと POST する（`--dry-run` で GET だけ）。CLAUDE.md #125（書込スクリプトは既定 dry run・本実行は `--apply`）とは逆の作り。便の手順どおりに使い、スクリプトは変えていない。次に使う便で `--apply` 型にそろえるかはユウの判断に。
 - 気づき（書いていない）: 解説 2 本（`lcoe-and-bess-economics`・`lcoe-and-power-mix`）は category が空のまま（一覧では「その他」）。直すなら PATCH の別便。
+- 気づき（書いていない）: 更新履歴 N15 の `ref` は差分のまま「指標の読み方便（reports/balancing-indicators-2026-12-XX.md）」（`XX` が残っている）。画面には出ない欄で `verify:site-history` は ok。この報告のファイル名は `reports/balancing-indicators-2026-12-19.md`。直すなら次にさわる便で。
+- N15 の `date` は差分のまま 2026-12-19（本番に出たのも 12/19 JST＝直していない）。
+- 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\bi1219\`: `explainer_all.json`・`cat_check.ts`・`get_check.ts`・`after.json`・`check.log`・`dry.log`・`post.log`・`build.log`・`tsc.log`・`local\`・`count.py`・`prod\`）にだけ作った。消していない。ローカルの確かめに内蔵ブラウザの preview（`next start`）を使い、終わってから止めた。
