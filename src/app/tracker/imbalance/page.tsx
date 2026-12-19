@@ -17,6 +17,8 @@
  *   ① balancing-price-{6商品}           全体 落札単価（年次）
  *   ② balancing-price-{6商品}-battery   蓄電池 落札単価（FY2024〜）
  *   ③ balancing-shortage-{6商品}        不足率（FY2024〜）
+ *   ③の月次 src/data/eprx-monthly-shortage.json  不足率の月次（EPRX 年報の表の手転記・カタログは年次のみ。
+ *            年間＝カタログの年次を verify:eprx-shortage で毎ビルド照合・指標の読み方便 2026-12-19）
  *   ※ 三次② 全体は FY2021〜の 5 年トレンド表示
  */
 
@@ -57,6 +59,8 @@ import shortageSec2           from '@/data/eic/balancing-shortage-secondary-2.js
 import shortageTer1           from '@/data/eic/balancing-shortage-tertiary-1.json';
 import shortageTer2           from '@/data/eic/balancing-shortage-tertiary-2.json';
 import shortageComposite      from '@/data/eic/balancing-shortage-composite.json';
+// ③ の月次（EPRX 年報の各商品の不足率の表の転記。生成 scripts/experimental/eprx/extract_monthly_shortage.py）
+import shortageMonthly        from '@/data/eprx-monthly-shortage.json';
 
 // ─── Lc-2 ■4(b): 三次② の値の焼き込みを解消 ──────────────────────────────────
 // 109.43 が metadata.description・openGraph.description・本文注記の 3 箇所に文字列で入っていた（#121 型の多重管理）。
@@ -71,7 +75,7 @@ export const metadata: Metadata = {
   // #88: 手書き「| 蓄電所ネット」を除去（template が自動付与・本番二重を実測し修正 2026-07-15）
   title: '需給調整市場 約定価格トラッカー（商品別・年次）',
   description:
-    `需給調整市場（調整力）の商品別・年次約定価格を業界中立で可視化。① 6商品 全体落札単価 ② 蓄電池の商品別落札単価（三次② FY2024=${ter2Text(TER2_FY2024)} 円/ΔkW・30分）③ 6商品 不足率。出典: EPRX（電力需給調整力取引所）。`,
+    `需給調整市場（調整力）の商品別・年次約定価格を業界中立で可視化。① 6商品 全体落札単価 ② 蓄電池の商品別落札単価（三次② FY2024=${ter2Text(TER2_FY2024)} 円/ΔkW・30分）③ 6商品 不足率（年次・月次）。出典: EPRX（電力需給調整力取引所）。`,
   alternates: { canonical: '/tracker/imbalance' },
   openGraph: {
     title: '需給調整市場 約定価格トラッカー | 蓄電所ネット',
@@ -186,7 +190,7 @@ export default function BalancingTrackerPage() {
           <div className="section-label" style={{ color: '#0c6', fontWeight: 700 }}>★ 当サイト独自 · 商品別 年次トラッカー</div>
           <h1 className="section-title">需給調整市場 約定価格トラッカー</h1>
           <p className="section-desc" style={{ marginBottom: 8, lineHeight: 1.7 }}>
-            電力需給調整力取引所 (EPRX) が公表する調整力の<strong>商品別・年次 約定価格</strong>と<strong>不足率</strong>を可視化。
+            電力需給調整力取引所 (EPRX) が公表する調整力の<strong>商品別・年次 約定価格</strong>と<strong>不足率</strong>（年次・月次）を可視化。
             系統用蓄電池の収益源として注目される需給調整市場（三次調整力②）の動向を業界中立で追跡。
           </p>
           {updatedAt && (
@@ -252,6 +256,7 @@ export default function BalancingTrackerPage() {
               </li>
               <li><Link href="/tools/balancing-revenue">需給調整 収益シナリオ（蓄電池 vs VPP vs 揚水 比較）</Link></li>
               <li><Link href="/buyer/balancing-market">需給調整市場 収益解説（Buyer 向け）</Link></li>
+              <li><Link href="/explainer/balancing-market-indicators">需給調整市場の数字の読み方（募集量・応札量・不足率・落札単価）</Link></li>
               <li><Link href="/dashboard/market">マーケットデータ ダッシュボード</Link></li>
               <li><Link href="/tracker">業界トラッカー（補助金 / 系統 / AG / PF）</Link></li>
               <li>
@@ -419,9 +424,11 @@ function Section3Shortage({ shortageSeries }: { shortageSeries: Record<Product, 
 
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>③ 不足率（商品別・年次）</h2>
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>③ 不足率（商品別・年次と月次）</h2>
       <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 4 }}>
-        単位: % ／ 調達量が必要量を下回った割合。FY2024 以降（定義が 2023〜2024 で変更、FY2024 以降のみ収録）。
+        {/* 指標の読み方便（2026-12-19）: 旧「調達量が必要量を下回った割合」を EPRX 年報の表の定義（調達不足量 / 募集量）に合わせた。
+            募集量は必要量から市場外の調整力などを差し引いた量で、必要量と同じではない。 */}
+        単位: % ／ 不足率＝調達不足量 / 募集量（EPRX「取引実績の取りまとめ結果」の定義）。FY2024 以降（定義が 2023〜2024 で変更、FY2024 以降のみ収録）。
       </p>
       <p style={{ fontSize: 15, padding: '6px 10px', background: 'rgba(220,0,0,0.04)', borderLeft: '3px solid #c00', marginBottom: 16 }}>
         不足率が高い商品 = 調達不足が頻発 → 参入余地・高単価形成の背景。
@@ -470,7 +477,140 @@ function Section3Shortage({ shortageSeries }: { shortageSeries: Record<Product, 
           </tbody>
         </table>
       </div>
+      <ShortageMonthly />
     </section>
+  );
+}
+
+// ─── Section 3 の月次: 不足率の月次ヒートマップ（指標の読み方便・2026-12-19） ──────────────
+// EIC カタログの不足率は年次のみ（FY2024・FY2025 の 2 点）。EPRX 年報（2025年度版）の各商品のページにある
+// 不足率の表（4月〜3月・年間・当年度と前年度の 2 行）を src/data/eprx-monthly-shortage.json に転記し、
+// 年間＝カタログの年次であることを verify:eprx-shortage で毎ビルド照合する（ずれたら警告）。
+// 色: 1 色相（青）の明→暗 5 段（dataviz 参照パレットの sequential 100/250/400/550/700）。数字は全セルに出す（表そのものが表の代替）。
+// 文字色: 段ごとに地色とのコントラストが 4.5:1 以上になる側に固定（明るい 3 段は #191919・暗い 2 段は #ffffff）。
+// 罫線: --color-border は未定義（枠線便で直す予定）なので、この表は定義済みの --color-line と白の間隔（各セル 1px＝隣と合わせ 2px）を使う。
+// border-collapse は separate（collapse だと横スクロール時に固定列の罫線の下から流れたセルが透ける・375px で実測）。
+type ShortageFy = 'FY2025' | 'FY2024';
+type ShortageMonthlyJson = {
+  products: Record<Product, {
+    pdf_page: number;
+    note: string | null;
+    years: Record<ShortageFy, { months: Record<string, number>; annual: number }>;
+  }>;
+};
+const SHORTAGE_MONTHLY = shortageMonthly as unknown as ShortageMonthlyJson;
+const SHORTAGE_FYS: { key: ShortageFy; label: string }[] = [
+  { key: 'FY2025', label: '2025年度' },
+  { key: 'FY2024', label: '2024年度' },
+];
+const SHORTAGE_MONTHS = ['4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月', '1月', '2月', '3月'];
+const HEAT_STEPS = [
+  { from: 0, to: 20, bg: '#cce3fd', fg: '#191919' },
+  { from: 20, to: 40, bg: '#84b9f3', fg: '#191919' },
+  { from: 40, to: 60, bg: '#338ced', fg: '#191919' },
+  { from: 60, to: 80, bg: '#1b64be', fg: '#ffffff' },
+  { from: 80, to: 100, bg: '#0e3d7e', fg: '#ffffff' },
+];
+const heatOf = (v: number) => HEAT_STEPS.find((h) => v < h.to) ?? HEAT_STEPS[HEAT_STEPS.length - 1];
+const heatLabel = (i: number) => {
+  const h = HEAT_STEPS[i];
+  if (i === 0) return `${h.to}% 未満`;
+  if (i === HEAT_STEPS.length - 1) return `${h.from}% 以上`;
+  return `${h.from}〜${h.to}%`;
+};
+
+function ShortageMonthly() {
+  const pages = PRODUCTS.map((p) => SHORTAGE_MONTHLY.products[p].pdf_page).sort((a, b) => a - b).join('・');
+  const noteText = PRODUCTS.map((p) => SHORTAGE_MONTHLY.products[p].note).find((n): n is string => !!n)?.replace(/^※/, '');
+  const withNote = PRODUCTS.filter((p) => SHORTAGE_MONTHLY.products[p].note);
+  const withoutNote = PRODUCTS.filter((p) => !SHORTAGE_MONTHLY.products[p].note);
+  const cellBase = { padding: '6px 4px', textAlign: 'center' as const, border: '1px solid #fff', fontVariantNumeric: 'tabular-nums' as const };
+  const stickyHead = { position: 'sticky' as const, background: '#fff', zIndex: 1, textAlign: 'left' as const, border: '1px solid #fff' };
+  return (
+    <div id="shortage-monthly" style={{ marginTop: 28, scrollMarginTop: 80 }}>
+      <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>月次の推移（4月〜3月）</h3>
+      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 8, lineHeight: 1.7 }}>
+        単位: % ／ EPRX が年度ごとに公表する「取引実績の取りまとめ結果」（以下、年報）の各商品の不足率の表を転記しています。
+        色が濃い月ほど不足率が高い（募集量に対して落札が足りなかった）月です。年間は上の年次の表と同じ値です。
+      </p>
+      <div aria-hidden="true" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px', alignItems: 'center', fontSize: 13, color: 'var(--color-muted)', marginBottom: 8 }}>
+        {HEAT_STEPS.map((h, i) => (
+          <span key={h.from} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <span style={{ display: 'inline-block', width: 14, height: 14, borderRadius: 3, background: h.bg, boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.06)' }} />
+            {heatLabel(i)}
+          </span>
+        ))}
+      </div>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', minWidth: 860, borderCollapse: 'separate', borderSpacing: 0, fontSize: 14, background: '#fff' }}>
+          <caption style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+            需給調整市場 6 商品の不足率（%）の月次。2025年度と2024年度、4月〜3月と年間。
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" style={{ ...stickyHead, left: 0, width: 64, padding: '6px 8px', borderBottom: '2px solid var(--color-line)' }}>商品</th>
+              <th scope="col" style={{ ...stickyHead, left: 64, width: 84, padding: '6px 8px', borderBottom: '2px solid var(--color-line)' }}>年度</th>
+              {SHORTAGE_MONTHS.map((m) => (
+                <th key={m} scope="col" style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 600, borderBottom: '2px solid var(--color-line)' }}>{m}</th>
+              ))}
+              <th scope="col" style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 700, borderBottom: '2px solid var(--color-line)', borderLeft: '2px solid var(--color-line)' }}>年間</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRODUCTS.map((p, pi) => (
+              <Fragment key={p}>
+                {SHORTAGE_FYS.map(({ key, label }, yi) => {
+                  const y = SHORTAGE_MONTHLY.products[p].years[key];
+                  const groupTop = yi === 0 && pi > 0 ? { borderTop: '8px solid #fff' } : {};
+                  return (
+                    <tr key={key}>
+                      {yi === 0 && (
+                        <th scope="rowgroup" rowSpan={SHORTAGE_FYS.length} style={{ ...stickyHead, ...groupTop, left: 0, width: 64, padding: '6px 8px', fontWeight: 600, verticalAlign: 'middle' }}>
+                          {PRODUCT_SHORT[p]}
+                        </th>
+                      )}
+                      <th scope="row" style={{ ...stickyHead, ...groupTop, left: 64, width: 84, padding: '6px 8px', fontWeight: 400, fontSize: 13, color: yi === 0 ? 'var(--color-text)' : 'var(--color-muted)' }}>
+                        {label}
+                      </th>
+                      {SHORTAGE_MONTHS.map((m) => {
+                        const v = y.months[m];
+                        const h = heatOf(v);
+                        return (
+                          <td key={m} title={`${PRODUCT_LABELS[p]}・${label} ${m}: ${v.toFixed(1)}%`} style={{ ...cellBase, ...groupTop, background: h.bg, color: h.fg }}>
+                            {v.toFixed(1)}
+                          </td>
+                        );
+                      })}
+                      <td title={`${PRODUCT_LABELS[p]}・${label} 年間: ${y.annual.toFixed(1)}%`} style={{ ...cellBase, ...groupTop, background: heatOf(y.annual).bg, color: heatOf(y.annual).fg, fontWeight: 700, borderLeft: '2px solid var(--color-line)' }}>
+                        {y.annual.toFixed(1)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul style={{ fontSize: 13, color: 'var(--color-muted)', lineHeight: 1.8, paddingLeft: 18, marginTop: 8, marginBottom: 0 }}>
+        <li>不足率＝調達不足量 / 募集量（年報の表の見出しのとおり）。</li>
+        {noteText && (
+          <li>
+            年報の注記「{noteText}」は {withNote.map((p) => PRODUCT_SHORT[p]).join('・')} のページにあります
+            {withoutNote.length > 0 && <>（{withoutNote.map((p) => PRODUCT_SHORT[p]).join('・')} のページにはこの注記がありません）</>}。
+          </li>
+        )}
+        <li>2024年度の行も 2025年度版の年報の同じ表から転記しています（2024年度版の年報の表は整数表示で、算出の注記も異なるため混ぜていません）。</li>
+        <li>
+          出典: EPRX「取引実績の取りまとめ結果」の 2025年度版 PDF（p.{pages}）を転記・加工。
+          年間の値が上の年次の表（EIC カタログ）と一致することを、ビルドのたびに機械で照合しています。
+        </li>
+        <li>
+          募集量・応札量・不足率・落札単価の読み方は、解説
+          「<Link href="/explainer/balancing-market-indicators">需給調整市場の数字の読み方</Link>」にまとめています。
+        </li>
+      </ul>
+    </div>
   );
 }
 

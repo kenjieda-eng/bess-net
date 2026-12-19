@@ -259,7 +259,7 @@
       "url": "https://www.eprx.or.jp/information/summary.php",
       "title_verbatim": "取引実績の取りまとめ結果 | 取引情報 | 一般社団法人 電力需給調整力取引所",
       "checked_on": "2026-09-20",
-      "used_in": "glossary/power-market-price-trend.detail ／ explainer/balancing-price-cap-10yen-explainer.body（Ck2e 第4版 B01）"
+      "used_in": "glossary/power-market-price-trend.detail ／ explainer/balancing-price-cap-10yen-explainer.body（Ck2e 第4版 B01） ／ src/app/tracker/imbalance/page.tsx（月次の不足率）・explainer/balancing-market-indicators.body・sources（指標の読み方便 2026-12-19）"
     },
     {
       "name": "インターネット広告倫理綱領",
@@ -443,7 +443,7 @@
       "aliases": [
         "2025年度の取引実績について"
       ],
-      "used_in": "src/lib/eprx-monthly.ts・src/lib/balancing-cap.ts（カタログ notes の「出典: …」由来・/tools/balancing-revenue 出典欄。EPRX 月次置換便 2026-10-07）"
+      "used_in": "src/lib/eprx-monthly.ts・src/lib/balancing-cap.ts（カタログ notes の「出典: …」由来・/tools/balancing-revenue 出典欄。EPRX 月次置換便 2026-10-07） ／ src/data/eprx-monthly-shortage.json（各商品の不足率の表 p.8・16・24・32・40・48 を転記。sha256 af43178612d3c4eb…・指標の読み方便 2026-12-19）"
     },
     {
       "name": "NREL ATB",
@@ -592,7 +592,7 @@
       "url": "https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf",
       "title_verbatim": "取引ガイド （全商品） 2026年 7月 1日 第10版（PDF 1頁）",
       "checked_on": "2026-09-22",
-      "used_in": "explainer/balancing-market-practical.sources（A11-2-16-b） / src/data/asset-check-questions.ts（/tools/asset-check）＝E7（E3 の他の一次）"
+      "used_in": "explainer/balancing-market-practical.sources（A11-2-16-b） / src/data/asset-check-questions.ts（/tools/asset-check）＝E7（E3 の他の一次） ／ explainer/balancing-market-indicators.body・sources（p.304「2-5. 約定」の約定の順とマルチプライス・指標の読み方便 2026-12-19）"
     },
     {
       "name": "需給調整市場の参加申込",
@@ -1347,7 +1347,7 @@
       "title_verbatim": "サイトのご利用にあたって | 一般社団法人 電力需給調整力取引所",
       "checked_on": "2026-09-27",
       "note": "Ck-2 ■5（裁定 R21）。当サイトが 2026-09 まで使っていた「EPRX 利用規約」という資料は存在しない。節は「３．リンクについて」「４．著作権等について」で、「§」は一次に 0 件。",
-      "used_in": "src/app/tools/balancing-revenue/page.tsx / src/app/tracker/imbalance/page.tsx / src/lib/eic-license.ts / src/data/eprx-monthly-battery.json"
+      "used_in": "src/app/tools/balancing-revenue/page.tsx / src/app/tracker/imbalance/page.tsx / src/lib/eic-license.ts / src/data/eprx-monthly-battery.json / src/data/eprx-monthly-shortage.json（指標の読み方便 2026-12-19）"
     },
     {
       "name": "蓄電池設備のリスクに応じた防火安全対策検討部会報告書",

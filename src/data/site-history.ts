@@ -25,6 +25,18 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N15",
+    date: "2026-12-19",
+    category: "トラッカー",
+    title: "需給調整市場の不足率を月次でも表示し、数字の読み方の解説を追加",
+    summary: "需給調整市場 約定価格トラッカーの不足率（調達不足量÷募集量）に、商品別の 4 月〜3 月の月次の表を加えました（EPRX の資料の表を転記・加工）。あわせて、募集量・応札量・不足率・落札単価の読み方をまとめた解説を公開しました。",
+    links: [
+      { label: "需給調整市場 約定価格トラッカー", url: "/tracker/imbalance" },
+      { label: "需給調整市場の数字の読み方", url: "/explainer/balancing-market-indicators" },
+    ],
+    ref: "指標の読み方便（reports/balancing-indicators-2026-12-XX.md）",
+  },
+  {
     id: "N14",
     date: "2026-12-18",
     category: "ツール",
