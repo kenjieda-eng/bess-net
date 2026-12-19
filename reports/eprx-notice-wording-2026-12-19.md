@@ -31,9 +31,17 @@
 
 ### 本番
 
-（下に追記）
+- デプロイ: `f28d605`（17:37:26 開始）が **17:45:39 に success**。`/build-info.json` の builtAt 17:41:35。待つ間は本番を見に行かず、GitHub の commit の状態だけを 1 分ごとに見た。
+- 素の URL（キャッシュよけの引数なし・#112）を curl で 1 回ずつ・5 秒あけ（17:46:44〜17:47:02）: 4 本とも HTTP 200・**PRERENDER・age 0**。3 ページの数はローカルと同じ（照会中 0・新しい文 1・旧い言い方 0・`/tracker/imbalance` の `id="shortage-monthly"` 1）。
+- 30 分後の確かめ（鉄則 #5）はユウに任せる（CC は待っていない）。
+
+### IndexNow
+
+`reports/eprx-notice-wording-2026-12-19.indexnow-urls.txt` の 3 URL（上の 3 ページ）。dry run（3 件・本番の鍵のファイル 200 一致・鍵 `605d…`）→ `--apply`（17:47:18）→ **1〜3 件目 HTTP 200（受理）**。記録 `reports/eprx-notice-wording-2026-12-19.indexnow.json`（鍵は記録に無い）。
 
 ## (3) 申告・気づき
 
 - 停止条件の操作 0（rm 系・push --force・.env の表示 0。`.env.local` は読み込みだけ）。microCMS には触れていない（build の取得だけ）。
 - 差分に無い変更はしていない。更新履歴・訂正履歴は足していない（便の起草メモのとおり）。
+- 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\en1219\`: `build.log`・`tsc.log`・`local\`・`prod\`・`count.py`・`in-dry.log`・`in-apply.log`）にだけ作った。消していない。ローカルの確かめに内蔵ブラウザの preview（`next start`）を使い、終わってから止めた。
+- 気づき（便の起草メモと同じ）: microCMS の解説・用語集に同じ「照会中」の文があるかは、この便では調べていない（src では上の 3 か所だけ）。
