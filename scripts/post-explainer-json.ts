@@ -5,17 +5,22 @@
  * 使い方（値はシェルに読み込むだけで表示しない）:
  *   npx tsx scripts/post-explainer-json.ts <json> --check-only   … 形の検査だけ（env 不要・microCMS に触れない）
  *   set -a && . ./.env.local && set +a
- *   npx tsx scripts/post-explainer-json.ts <json> --dry-run      … 形の検査＋同じ slug の有無（GET 1 回）
- *   npx tsx scripts/post-explainer-json.ts <json>                … POST 1 回（同じ slug があれば何もしない）
+ *   npx tsx scripts/post-explainer-json.ts <json>                … 既定は dry run: 形の検査＋同じ slug の有無（GET 1 回）。書かない
+ *   npx tsx scripts/post-explainer-json.ts <json> --apply        … POST 1 回（同じ slug があれば何もしない）
  *
  * 約束:
- *   - POST のみ。PUT・PATCH・DELETE はしない。同じ slug が既にあれば書かずに終わる（二重投稿しない）。
- *   - 形の検査: slug の書き方・必須欄・本文の内部リンクの行き先（src/app にあるルートか）・本文に script／style 属性が無いこと。
+ *   - 既定は dry run。本実行は --apply を明示したときだけ（CLAUDE.md #125。直し便 2026-12-19 で既定を POST から改めた）。
+ *     --dry-run は付けても付けなくても同じ（dry run）。
+ *   - POST のみ。PUT・PATCH・DELETE はしない。同じ slug が既にあれば書かずに終わる（二重投稿しない・もう一度流すと skip）。
+ *   - 形の検査: slug の書き方・必須欄・category がサイトのカテゴリの表（src/lib/explainer-utils.ts の CATEGORY_GROUP_MAP）にあること
+ *     （microCMS の選択肢に無い値は保存のときに黙って捨てられ、空の category になる・#106。2026-12-19 の「市場統計」で実際に起きかけた）・
+ *     本文の内部リンクの行き先（src/app にあるルートか）・本文に script／style 属性が無いこと。
  *   - API キーは表示しない（エラー文にも出さない）。
  * JSON の形: { slug, title, category: string[], lead, body, sources, relatedTerms }（既存の explainer と同じ欄）
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { CATEGORY_GROUP_MAP } from '../src/lib/explainer-utils';
 export {};
 
 type Draft = { slug: string; title: string; category: string[]; lead: string; body: string; sources: string; relatedTerms: string };
@@ -23,9 +28,13 @@ type Draft = { slug: string; title: string; category: string[]; lead: string; bo
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith('--'));
 const CHECK_ONLY = args.includes('--check-only');
-const DRY_RUN = args.includes('--dry-run');
+const APPLY = args.includes('--apply');
 if (!file) {
-  console.error('使い方: npx tsx scripts/post-explainer-json.ts <json> [--check-only | --dry-run]');
+  console.error('使い方: npx tsx scripts/post-explainer-json.ts <json> [--check-only | --apply]（既定は dry run）');
+  process.exit(1);
+}
+if (APPLY && (CHECK_ONLY || args.includes('--dry-run'))) {
+  console.error('--apply と --check-only／--dry-run は一緒に付けない');
   process.exit(1);
 }
 
@@ -37,6 +46,12 @@ for (const k of ['title', 'lead', 'body', 'sources', 'relatedTerms'] as const) {
 }
 if (!Array.isArray(d.category) || d.category.length === 0 || d.category.some((c) => typeof c !== 'string' || !c.trim())) {
   problems.push('category が空（文字列の配列にする）');
+} else {
+  for (const c of d.category) {
+    if (!(c in CATEGORY_GROUP_MAP)) {
+      problems.push(`category「${c}」がサイトのカテゴリの表に無い（使える値: ${Object.keys(CATEGORY_GROUP_MAP).join('・')}。microCMS の選択肢に無い値は黙って捨てられる）`);
+    }
+  }
 }
 if (/<script/i.test(d.body ?? '')) problems.push('本文に script がある');
 if (/\sstyle\s*=/i.test(d.body ?? '')) problems.push('本文に style 属性がある（見た目はサイトの CSS に任せる）');
@@ -90,8 +105,8 @@ async function main() {
     console.log(`  skip 同じ slug が既にある（id=${found.id}）。何も書かずに終わる`);
     return;
   }
-  if (DRY_RUN) {
-    console.log('  dry-run 同じ slug は無い。POST は未実行');
+  if (!APPLY) {
+    console.log('  dry-run 同じ slug は無い。POST は未実行（本実行は --apply）');
     return;
   }
   const payload: Draft = { slug: d.slug, title: d.title, category: d.category, lead: d.lead, body: d.body, sources: d.sources, relatedTerms: d.relatedTerms };

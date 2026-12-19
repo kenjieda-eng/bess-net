@@ -34,7 +34,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
       { label: "需給調整市場 約定価格トラッカー", url: "/tracker/imbalance" },
       { label: "需給調整市場の数字の読み方", url: "/explainer/balancing-market-indicators" },
     ],
-    ref: "指標の読み方便（reports/balancing-indicators-2026-12-XX.md）",
+    ref: "指標の読み方便（reports/balancing-indicators-2026-12-19.md）",
   },
   {
     id: "N14",
@@ -45,7 +45,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "蓄電池IRRシミュレーター", url: "/tools/irr-simulator" },
     ],
-    ref: "IRR の逆算便（reports/irr-reverse-2026-12-XX.md）",
+    ref: "IRR の逆算便（reports/irr-reverse-2026-12-18.md）",
   },
   {
     id: "N13",
@@ -56,7 +56,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "蓄電所の売買・出資 公表事例トラッカー", url: "/tracker/deals" },
     ],
-    ref: "公表事例の金額の列の便（reports/deals-unit-price-2026-12-XX.md）",
+    ref: "公表事例の金額の列の便（reports/deals-unit-price-2026-12-17.md）",
   },
   {
     id: "N12",
@@ -67,7 +67,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "蓄電所を売る前にそろえる書類", url: "/start/sell/documents" },
     ],
-    ref: "売る前にそろえる書類の便（reports/sell-documents-2026-12-XX.md）",
+    ref: "売る前にそろえる書類の便（reports/sell-documents-2026-12-16.md）",
   },
   {
     id: "N11",
@@ -79,7 +79,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
       { label: "蓄電所ネット月報", url: "/market/monthly" },
       { label: "BESS NET Monthly（英語版）", url: "/en/market/monthly" },
     ],
-    ref: "月報の名前の便（reports/market-monthly-rename-2026-12-XX.md）",
+    ref: "月報の名前の便（reports/market-monthly-rename-2026-12-14.md）",
   },
   {
     id: "N10",
@@ -90,7 +90,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "Battery Storage Market Monthly（英語版）", url: "/en/market/monthly" },
     ],
-    ref: "英語版の 3 本目の便（reports/market-monthly-en-2026-12-XX.md）",
+    ref: "英語版の 3 本目の便（reports/market-monthly-en-2026-12-12.md）",
   },
   {
     id: "N9",
@@ -101,7 +101,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "JEPX Spot Price Hub（英語版）", url: "/en/market/jepx" },
     ],
-    ref: "英語版の 2 本目の便（reports/market-jepx-en-2026-12-XX.md）",
+    ref: "英語版の 2 本目の便（reports/market-jepx-en-2026-12-12.md）",
   },
   {
     id: "N8",
@@ -112,7 +112,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "JEPX Weekly Market Memo（英語版）", url: "/en/market/weekly" },
     ],
-    ref: "英語版の便（reports/market-weekly-en-2026-12-XX.md）",
+    ref: "英語版の便（reports/market-weekly-en-2026-12-11.md）",
   },
   {
     id: "N7",
@@ -123,7 +123,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "蓄電所マーケット月報", url: "/market/monthly" },
     ],
-    ref: "月報の便（reports/market-monthly-2026-12-XX.md）",
+    ref: "月報の便（reports/market-monthly-2026-12-07.md）",
   },
   {
     id: "N6",
@@ -134,7 +134,7 @@ export const SITE_HISTORY: readonly SiteHistoryItem[] = [
     links: [
       { label: "JEPX 週次マーケットメモ", url: "/market/weekly" },
     ],
-    ref: "週次メモの便（reports/market-weekly-2026-12-XX.md）",
+    ref: "週次メモの便（reports/market-weekly-2026-12-07.md）",
   },
   {
     id: "N5",
