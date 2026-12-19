@@ -246,7 +246,7 @@ export default function BalancingBenchmarkPage() {
             </a>
             {'「取引実績の取りまとめ結果」より転記・編集。'}
             <br />
-            {'・EPRX「サイトのご利用にあたって」の「４．著作権等について」に従い、出典と、編集・加工等を行った旨を記載しています。同項は商用目的での利用に EPRX との事前契約を求めており、当サイトの利用が該当するかは EPRX に照会中です。'}
+            {'・EPRX「サイトのご利用にあたって」の「４．著作権等について」に従い、出典と、編集・加工等を行った旨を記載しています。同項は商用目的での利用に EPRX との事前契約を求めています。'}
             <br />
             {`・${EPRX_NOTICE_LINES.length > 1 ? '出典表記・利用条件（EIC カタログ license_notice の逐語）' : '出典表記（EIC カタログ license_notice 1 行目の逐語）'}:「`}
             {EPRX_NOTICE_LINES.map((line, i) => (
