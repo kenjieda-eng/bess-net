@@ -10,13 +10,19 @@
  *   set -a && . ./.env.local && set +a
  *   npx tsx scripts/patch-explainer-category.ts <json>                … 既定は dry run: GET で今の値を見て、変える予定を出すだけ
  *   npx tsx scripts/patch-explainer-category.ts <json> --apply        … PATCH（category の欄だけ）→ GET で読み戻し
+ *   21 件以上の JSON の本実行は --apply --webhook-off（EDAさんが microCMS の webhook を OFF にしたのを確かめてから付ける）
  *
  * 約束:
  *   - 既定は dry run。本実行は --apply を明示したときだけ（CLAUDE.md #125）。
  *   - PATCH で送るのは category の欄だけ（ほかの欄は送らない＝差分限定）。DELETE・PUT・POST はしない。
  *   - 今の category が空のものだけ直す。空でなく目標と違うものは書かずに止めて報告（人が決めた値を上書きしない）。
  *   - 目標と同じなら skip（冪等。もう一度流すと全件 skip になる）。
- *   - category はサイトのカテゴリの表（src/lib/explainer-utils.ts の CATEGORY_GROUP_MAP）にある値だけ。
+ *   - category はサイトのカテゴリの表（src/lib/explainer-utils.ts の CATEGORY_GROUP_MAP）にある値だけ（「低圧投資」は通さない:
+ *     記事が /explainer から /lv/invest へ移るので、この道具で付ける値ではない）。
+ *   - 読み戻し: PATCH の直後の GET は古い値を返すことがある（2026-12-19 の 1 件目で実際に起きた・14 秒後には新しい値）。
+ *     2 秒待ってから読み、違えば 3 秒おきに 5 回まで読み直す（最長 約 17 秒）。それでも違えば止める
+ *     （選択肢に無い値が黙って捨てられた＝#106 のときもここで止まる。JSON の 1 件目を新しい値にしておくと、最初の 1 件で気づける）。
+ *   - 21 件以上の本実行は --webhook-off が要る（20 件を超える一括 PATCH は webhook を OFF にしてから・運用の約束）。
  *   - API キーは表示しない（エラー文にも出さない）。
  * JSON の形: [{ "slug": "...", "category": ["基礎"] }]
  */
@@ -30,6 +36,7 @@ const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith('--'));
 const CHECK_ONLY = args.includes('--check-only');
 const APPLY = args.includes('--apply');
+const WEBHOOK_OFF = args.includes('--webhook-off');
 if (!file) {
   console.error('使い方: npx tsx scripts/patch-explainer-category.ts <json> [--check-only | --apply]（既定は dry run）');
   process.exit(1);
@@ -42,7 +49,9 @@ if (APPLY && (CHECK_ONLY || args.includes('--dry-run'))) {
 const fixes = JSON.parse(fs.readFileSync(file, 'utf8')) as Fix[];
 const problems: string[] = [];
 if (!Array.isArray(fixes) || fixes.length === 0) problems.push('JSON が空（[{ slug, category }] の配列にする）');
-if (Array.isArray(fixes) && fixes.length > 20) problems.push(`${fixes.length} 件。20 件を超える PATCH は webhook を OFF にしてから（便を分ける）`);
+if (Array.isArray(fixes) && fixes.length > 20 && APPLY && !WEBHOOK_OFF) {
+  problems.push(`${fixes.length} 件。20 件を超える PATCH は、microCMS の webhook を OFF にしてから --webhook-off を付けて流す`);
+}
 const seen = new Set<string>();
 for (const f of Array.isArray(fixes) ? fixes : []) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.slug ?? '')) problems.push(`slug の書き方が違う: ${f.slug}`);
@@ -79,6 +88,20 @@ async function getBySlug(slug: string): Promise<{ id: string; title: string; cat
   return c ? { id: c.id, title: c.title, category: asList(c.category) } : null;
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** PATCH の後の読み戻し: 2 秒待ってから読み、違えば 3 秒おきに 5 回まで読み直す。 */
+async function readBack(slug: string, target: string[]): Promise<{ cat: string[]; tries: number }> {
+  await sleep(2000);
+  let last: string[] = [];
+  for (let i = 1; i <= 6; i++) {
+    const got = await getBySlug(slug);
+    last = got ? got.category : [];
+    if (same(last, target)) return { cat: last, tries: i };
+    if (i < 6) await sleep(3000);
+  }
+  return { cat: last, tries: 6 };
+}
+
 async function main() {
   let wrote = 0;
   let skipped = 0;
@@ -96,9 +119,11 @@ async function main() {
       body: JSON.stringify({ category: f.category }),
     });
     if (!res.ok) throw new Error(`PATCH ${f.slug} → HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    const after = await getBySlug(f.slug);
-    if (!after || !same(after.category, f.category)) throw new Error(`読み戻しが目標と違う: ${f.slug} → ${after ? after.category.join(',') || '（空）' : '見つからない'}`);
-    console.log(`  ok PATCH ${f.slug}: ${before} → ${after.category.join(',')}（読み戻し一致）`);
+    const rb = await readBack(f.slug, f.category);
+    if (!same(rb.cat, f.category)) {
+      throw new Error(`読み戻しが目標と違う（約 17 秒読み直しても）: ${f.slug} → ${rb.cat.join(',') || '（空）'}。選択肢に無い値なら microCMS が黙って捨てている（#106）`);
+    }
+    console.log(`  ok PATCH ${f.slug}: ${before} → ${rb.cat.join(',')}（読み戻し一致${rb.tries > 1 ? `・${rb.tries} 回目` : ''}）`);
     wrote++;
   }
   console.log(`  計: 書いた ${wrote}・skip ${skipped}・止めた ${held}${APPLY ? '' : '（dry run。本実行は --apply）'}`);

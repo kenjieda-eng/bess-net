@@ -10,6 +10,11 @@ import type { Explainer } from './microcms';
  * 個別カテゴリ名 → 表示用グループ名のマッピング
  * 既存35本で実際に出現するカテゴリ:
  *  市場制度(10) / 技術(7) / 基礎(3) / 補助金(2) / 低圧(2) / 法務(2) / 安全(1) / 空(6)
+ * 2026-12-19 の全件（263 本・CC の GET）: 低圧投資 87（/lv/invest 専用・この表に入れない）/ 市場制度 51 / 技術 39 /
+ *  法務 14 / 基礎 13 / 低圧 6 / 補助金 4 / 安全 3 / 空 46。
+ * 「動向」（カテゴリ振り分け便・2026-12-19）: 都道府県別の蓄電池の動向・企業の参入の解説。空だった解説の大半がこれで、
+ *  ほかの 6 グループのどれにも合わないため、グループ「地域・企業動向」を足した。microCMS の選択肢にも「動向」を足して使う
+ *  （選択肢に無い値は保存のときに黙って捨てられる・#106）。
  */
 export const CATEGORY_GROUP_MAP: Record<string, string> = {
   市場制度: '制度・市場',
@@ -19,6 +24,7 @@ export const CATEGORY_GROUP_MAP: Record<string, string> = {
   低圧: '低圧・分散',
   安全: '安全・法務',
   法務: '安全・法務',
+  動向: '地域・企業動向',
 };
 
 /** UIで表示するグループの順序 */
@@ -29,6 +35,7 @@ export const GROUP_ORDER = [
   '基礎・入門',
   '低圧・分散',
   '安全・法務',
+  '地域・企業動向',
   'その他',
 ];
 
@@ -39,6 +46,7 @@ export const GROUP_COLOR: Record<string, string> = {
   '基礎・入門': 'bg-amber-50 text-amber-700',
   '低圧・分散': 'bg-purple-50 text-purple-700',
   '安全・法務': 'bg-rose-50 text-rose-700',
+  '地域・企業動向': 'bg-cyan-50 text-cyan-700',
   その他: 'bg-gray-100 text-gray-700',
 };
 

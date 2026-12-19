@@ -25,6 +25,18 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N16",
+    date: "2026-12-19",
+    category: "ページ",
+    title: "解説記事のテーマに「地域・企業動向」を追加",
+    summary: "解説記事のテーマに「地域・企業動向」を加え、都道府県ごとの系統用蓄電池の動向や、企業の参入の解説を一覧できるようにしました。テーマが未設定だった解説も、内容に合うテーマに振り分けました。",
+    links: [
+      { label: "解説記事", url: "/explainer" },
+      { label: "地域・企業動向の解説記事一覧", url: "/explainer/category/%E5%9C%B0%E5%9F%9F%E3%83%BB%E4%BC%81%E6%A5%AD%E5%8B%95%E5%90%91" },
+    ],
+    ref: "カテゴリ振り分け便（reports/explainer-category-sort-2026-12-19.md）",
+  },
+  {
     id: "N15",
     date: "2026-12-19",
     category: "トラッカー",

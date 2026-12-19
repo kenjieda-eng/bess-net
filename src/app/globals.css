@@ -1494,6 +1494,9 @@
 .text-purple-700 { color: #6D28D9; }
 .bg-rose-50    { background-color: #FFF1F2; }
 .text-rose-700 { color: #BE123C; }
+/* 地域・企業動向（カテゴリ振り分け便・2026-12-19）。#0E7490 と #ECFEFF の対比 約 5.2:1 */
+.bg-cyan-50    { background-color: #ECFEFF; }
+.text-cyan-700 { color: #0E7490; }
 .bg-gray-100    { background-color: #F3F4F6; }
 .text-gray-700  { color: #374151; }
 

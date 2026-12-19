@@ -15,12 +15,16 @@
  *   - 形の検査: slug の書き方・必須欄・category がサイトのカテゴリの表（src/lib/explainer-utils.ts の CATEGORY_GROUP_MAP）にあること
  *     （microCMS の選択肢に無い値は保存のときに黙って捨てられ、空の category になる・#106。2026-12-19 の「市場統計」で実際に起きかけた）・
  *     本文の内部リンクの行き先（src/app にあるルートか）・本文に script／style 属性が無いこと。
+ *     「低圧投資」（src/lib/lv-invest.ts の LV_INVEST_CATEGORY）は microCMS の選択肢にある実在の値なので通す
+ *     （/lv/invest 専用で /explainer の一覧には出さない＝CATEGORY_GROUP_MAP には無い。カテゴリ振り分け便・2026-12-19）。
+ *     そのときは「LV_INVEST_ARTICLES にも足すこと」と注意を出す（このスクリプトは POST だけ）。
  *   - API キーは表示しない（エラー文にも出さない）。
  * JSON の形: { slug, title, category: string[], lead, body, sources, relatedTerms }（既存の explainer と同じ欄）
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { CATEGORY_GROUP_MAP } from '../src/lib/explainer-utils';
+import { LV_INVEST_CATEGORY } from '../src/lib/lv-invest';
 export {};
 
 type Draft = { slug: string; title: string; category: string[]; lead: string; body: string; sources: string; relatedTerms: string };
@@ -48,8 +52,12 @@ if (!Array.isArray(d.category) || d.category.length === 0 || d.category.some((c)
   problems.push('category が空（文字列の配列にする）');
 } else {
   for (const c of d.category) {
+    if (c === LV_INVEST_CATEGORY) {
+      console.warn(`  注意 category「${c}」は /lv/invest のガイドの記事。src/lib/lv-invest.ts の LV_INVEST_ARTICLES にも足すこと（このスクリプトは POST だけ）`);
+      continue;
+    }
     if (!(c in CATEGORY_GROUP_MAP)) {
-      problems.push(`category「${c}」がサイトのカテゴリの表に無い（使える値: ${Object.keys(CATEGORY_GROUP_MAP).join('・')}。microCMS の選択肢に無い値は黙って捨てられる）`);
+      problems.push(`category「${c}」がサイトのカテゴリの表に無い（使える値: ${[...Object.keys(CATEGORY_GROUP_MAP), LV_INVEST_CATEGORY].join('・')}。microCMS の選択肢に無い値は黙って捨てられる）`);
     }
   }
 }
