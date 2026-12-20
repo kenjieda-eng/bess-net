@@ -35,6 +35,9 @@ import { EXPLAINER_EDU_LINKS } from '@/lib/edu-links';
 import { isLvInvestExplainer } from '@/lib/lv-invest';
 // 更新日の便（2026-12-20）: category だけを書き換えた 46 本は、書き換えの前の更新日を出す（本文を直したら自動で効かなくなる）
 import { explainerShownRevisedAt } from '@/lib/explainer-display-dates';
+// 監修の便（2026-12-20）: 監修者が確認した解説にだけ「監修」の行と JSON-LD の reviewedBy・lastReviewed を出す
+import ExplainerSupervision from '@/components/ExplainerSupervision';
+import { supervisionOf, supervisorJsonLd } from '@/lib/explainer-supervision';
 import ExplainerNextStepBlock from '@/components/ExplainerNextStepBlock';
 import explainerRelatedMap from '@/lib/generated/explainer-related-map.json';
 // 変電所の件数は /grid のカードと同じ値（precompute の summary.total・凍結除外）から出す。焼き込まない（#121・Ck2d ■7）
@@ -166,6 +169,9 @@ export default async function ExplainerDetailPage({
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${siteConfig.url}/explainer/${exp.slug}`,
+      ...(supervisionOf(exp.slug)
+        ? { reviewedBy: supervisorJsonLd(), lastReviewed: supervisionOf(exp.slug)!.checkedOn }
+        : {}),
     },
     mentions: mentions.length > 0 ? mentions : undefined,
     inLanguage: 'ja-JP',
@@ -188,6 +194,7 @@ export default async function ExplainerDetailPage({
           {cat && <span className="article-category">{cat}</span>}
           <h1 className="article-title">{exp.title}</h1>
           <PageDates publishedAt={exp.publishedAt} revisedAt={explainerShownRevisedAt(exp.slug, exp.revisedAt)} path={`/explainer/${params.slug}`} />
+          <ExplainerSupervision slug={exp.slug} />
           <p className="article-lead">{exp.lead}</p>
           <div
             className="article-body"

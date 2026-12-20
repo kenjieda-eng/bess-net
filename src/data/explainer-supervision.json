@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "description": "解説の監修（監修の便・2026-12-20）。EDAさんが毎週の便の「監修シート」に目を通した記事だけ、ここに足す",
+    "decided": "EDAさん 2026-12-20 18:17「江田健二OKです」・19:19「全て任せます　効果の高い方で」＝(b) 毎週の便に監修シート（1 本 1 枚: 題名・最初の 2 文・主な数字と出典・変えた点）を付け、目を通した週の記事すべてに付ける",
+    "rule": "items に無い記事には監修を出さない（お名前を出すのは、実際に確認した記事だけ）。checkedOn は確認した日（JST の暦日 YYYY-MM-DD）。sheet は監修シートのファイル名（OneDrive の 03_5月13日朝_実行）",
+    "used_by": "src/lib/explainer-supervision.ts（src/app/explainer/[slug]/page.tsx の監修の行と JSON-LD の reviewedBy・lastReviewed、src/app/about/supervisor/page.tsx の一覧）",
+    "test": "npx tsx scripts/test-explainer-supervision.ts"
+  },
+  "supervisor": {
+    "name": "江田健二",
+    "roles": [
+      "RAUL株式会社 代表取締役",
+      "一般社団法人エネルギー情報センター 理事"
+    ],
+    "books": "『2時間でわかる 蓄電池ビジネスの未来』ほか、蓄電池・エネルギー分野の著書",
+    "profilePath": "/about/supervisor"
+  },
+  "items": []
+}

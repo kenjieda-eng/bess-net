@@ -107,6 +107,11 @@ export default function AboutPage() {
               <dd>蓄電所ネット（bess-net.jp）</dd>
               <dt>運営</dt>
               <dd>{siteConfig.organization.name}</dd>
+              {/* 監修の便（2026-12-20）: 解説の監修者の紹介へ */}
+              <dt>解説の監修</dt>
+              <dd>
+                <Link href="/about/supervisor">江田健二</Link>（RAUL株式会社 代表取締役／一般社団法人エネルギー情報センター 理事）
+              </dd>
               <dt>公式サイト</dt>
               <dd>
                 <a
