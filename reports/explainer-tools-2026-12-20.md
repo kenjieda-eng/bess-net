@@ -30,3 +30,49 @@
 | /editorial-policy | 200 | `id="related-company"` 1（/about/supervisor からのページ内リンクの行き先） |
 
 - 内蔵ブラウザで /about/supervisor の見える文を読んだ: 江田健二・肩書き 2 つ・著書・監修の範囲・蓄電所ネットとの関係・「監修した解説記事」の 4 節。ローカルのサーバーは確かめの後に止めた。
+- commit `1fc40e4`（コード 14 ファイル＋報告の (0)〜(2) の途中まで）を 20:54:37 に push → Vercel（GitHub の commit status）: pending 20:54:39 → **success 21:01:29 JST**。
+- 本番（素の URL・1 回ずつ・<script> と `<!-- -->` を除いて数えた）:
+
+| URL | HTTP | x-vercel-cache | age | Date (GMT) | 確かめたこと |
+|---|---|---|---|---|---|
+| /about/supervisor | 200 | PRERENDER | 0 | 12:01:55 | h1「監修者について」・「江田健二」4・「2027年1月から、監修した記事を順にここに載せます。」1・`"@type":"ProfilePage"` 1 |
+| /about | 200 | PRERENDER | 0 | 12:01:56 | 「解説の監修」1・`href="/about/supervisor"` 1 |
+
+  - ローカルと同じ。
+- IndexNow（21:02:05）: 上の 2 URL を `--urls reports/explainer-tools-2026-12-20.indexnow-urls.txt --apply --log=reports/explainer-tools-2026-12-20.indexnow.json` で 1 回。先に dry run で 2 件・変電所の詳細 0・noindex 0・本番の鍵のファイル HTTP 200・中身一致。本実行「1〜2 件目: HTTP 200（受理）」・鍵は `605d…`。記録は `reports/explainer-tools-2026-12-20.indexnow.json`。
+
+## (3) 書かない試し a〜c の出力（`.env.local` をシェルに読み込んで・GET だけ・`--apply` は付けていない）
+- 先に道具のコードで、PATCH と POST を送る所が `--apply` のときだけ通ることを確かめた（`scripts/lib/explainer-content-tools.ts` の `if (!cms.apply)` の後）。
+
+a. `npx tsx scripts/check-explainer-quality.ts scripts/explainers/balancing-market-indicators.json`（20:54:01）— 便の見込みどおり（NG 2・WARN 2・exit 1）:
+```
+[check-explainer-quality] balancing-market-indicators.json（balancing-market-indicators・枠 new）: 本文 2604 字・h2 6・表 2・箇条 4・問い 0・内部リンク 7・出典の URL 0
+  WARN 題名 41 字（33 字を超える・検索結果で切れやすい）
+  WARN EPRX の数字（円/ΔkW・30分）がある: next-step-explainers に入れない記事
+  NG   よくある質問の問い 0（3〜6）
+  NG   出典の URL 0 件（new は 2 件以上）
+exit 1
+```
+b. `npx tsx scripts/post-explainer-json.ts scripts/explainers/balancing-market-indicators.json`（フラグなし＝dry run・20:54:05）— 便の見込みどおり（skip・exit 0）:
+```
+[post-explainer-json] scripts/explainers/balancing-market-indicators.json
+  slug: balancing-market-indicators ／ 題 41 字 ／ 導入 159 字 ／ 本文 2604 字（タグ除く）／ 内部リンク 7 本 ／ category: 市場制度
+  ok 形の検査
+  skip 同じ slug が既にある（id=7hl-n3kzs）。何も書かない
+exit 0
+```
+c. `npx tsx scripts/patch-explainer-content.ts "<03_5月13日朝_実行>/道具の便_試し_同じ中身_balancing-market-indicators.json" --explain`（フラグは `--explain` だけ＝dry run・20:54:08）— **「skip … もう目標どおり」・exit 0＝比べ方が microCMS の本当の保存の形に合っている**。`--explain` の 4 字下げの行は出なかった（違う欄が無いため）:
+```
+[patch-explainer-content] 1 件
+  ok 形の検査
+  skip balancing-market-indicators: もう目標どおり
+  計: 書いた 0・skip 1・止めた 0（dry run。本実行は --apply）
+exit 0
+```
+
+## (4) 申告・気づき
+1. 更新履歴（site-history）は便 §3 のとおり足していない。ただし `/about/supervisor` は**今日（2026-12-20）本番に出た新しいページ**で、CLAUDE.md の受け入れ基準は「新しいページ…を公開する便は site-history に 1 件足す（日付は本番に出た日）」。1 月の最初の週の便で足すときは、`/about/supervisor` の公開日は 2026-12-20 になる（「監修の表示を始めた」日とは別）。どちらの日付で書くかはユウの判断に任せる。
+2. microCMS への書き込み 0（試し a〜c は GET だけ）。訂正履歴も足していない。
+3. `scripts/post-explainer-json.ts` の 1 本のときの使い方は今までどおり動いた（試し b）。
+4. 一時物は scratchpad（リポジトリの外）の `et1220` に置いたまま（ローカルと本番の HTML・試しのログ・build のログ・数える Python）。消していない。rm・Remove-Item は使っていない。
+5. deploy 後 30 分の確かめはユウ。
