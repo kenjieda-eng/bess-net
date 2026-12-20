@@ -28,3 +28,20 @@
 
 - ローカルの `/sitemap.xml`: `/explainer/aichi-bess-outlook` の lastmod `2026-07-04T11:52:24.527Z`・`/explainer/balancing-market-indicators` は `2026-12-19T08:15:10.996Z`（12/19 のまま）。46 本の lastmod は 46 件とも表の showUpdatedAt と同じ。解説で lastmod が 2026-12-19 なのは balancing-market-indicators の 1 本だけ。
 - ローカルのサーバーは確かめの後に止めた。
+- commit `17599ef` を 19:54:43 に push → Vercel（GitHub の commit status）: pending 19:54:44 → **success 20:01:42 JST**。
+- 本番（素の URL・1 回ずつ・<script> と `<!-- -->` を除いて数えた）:
+
+| URL | HTTP | x-vercel-cache | age | Date (GMT) | 画面の更新日 | JSON-LD（Article）の dateModified | 「2026年12月19日」 |
+|---|---|---|---|---|---|---|---|
+| /explainer/aichi-bess-outlook | 200 | PRERENDER | 0 | 11:01:59 | **2026年7月4日** | `2026-07-04T11:52:24.527Z` | 0 |
+| /explainer/lcoe-and-bess-economics | 200 | PRERENDER | 0 | 11:02:00 | **2026年10月22日** | `2026-10-22T03:46:15.823Z` | 0 |
+
+  - ローカルと同じ。
+- IndexNow は送っていない（便 §4-5・中身の変更ではないため）。
+
+## (3) 申告・気づき
+1. 差分の 46 件の日時は、ユウの記録（本番の一覧のページ）とは別に、CC が 12/19 の PATCH の直前・直後に取った microCMS の GET とも 184 値すべて一致した（(0) に書いた）。
+2. 本番の sitemap.xml は見ていない（便 §4-4 の本番の確かめは 2 ページだけ）。ローカルでは 46 件の lastmod が全部前の日時だった。
+3. 次に本文以外（カテゴリなど）だけを PATCH すると、同じことがまた起きる。今の `scripts/patch-explainer-category.ts` は前後の日時を `src/data/explainer-category-only-revisions.json` に書き足さないので、そのときは手で足す必要がある（今回は便のとおり何もしていない）。
+4. 一時物は scratchpad（リポジトリの外）の `dd1220` に置いたまま（ローカルと本番の HTML・sitemap・ログ）。消していない。rm・Remove-Item は使っていない。
+5. microCMS への書き込み 0。更新履歴・訂正履歴は足していない（便 §3 のとおり）。deploy 後 30 分の確かめはユウ。
