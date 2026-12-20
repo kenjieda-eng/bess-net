@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N17",
+    date: "2026-12-20",
+    category: "ページ",
+    title: "解説記事の監修者を紹介するページを公開",
+    summary: "解説記事の監修者（江田健二）の肩書きと著書、監修の範囲、蓄電所ネットとの関係をまとめたページを公開しました。",
+    links: [
+      { label: "監修者について", url: "/about/supervisor" },
+    ],
+    ref: "道具の便（reports/explainer-tools-2026-12-20.md）。この 1 件は後から足した（更新履歴の便・reports/site-history-supervisor-2026-12-20.md）",
+  },
+  {
     id: "N16",
     date: "2026-12-19",
     category: "ページ",
