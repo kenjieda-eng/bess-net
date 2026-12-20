@@ -1,0 +1,334 @@
+{
+  "_meta": {
+    "description": "本文を変えずに category の欄だけを PATCH した解説の、画面と検索に出す更新日（更新日の便・2026-12-20）",
+    "why": "2026-12-19 に category だけを書き換えた 46 本（直し便の LCOE 2 本・カテゴリ振り分け便の 44 本）で、microCMS の revisedAt・updatedAt が 2026-12-19 になり、画面の「更新日」・JSON-LD の dateModified・sitemap の lastmod が、本文は変わっていないのに 12/19 になった。書き換えの前の日付に戻して出す。",
+    "rule": "microCMS の revisedAt が cmsRevisedAt と同じあいだだけ showRevisedAt を出す（sitemap は updatedAt と cmsUpdatedAt・showUpdatedAt で同じ）。本文を直して microCMS の日時が変われば、自動で効かなくなる。",
+    "source": "ユウが取った本番の解説一覧（/explainer）のページの記録: 書き換えの前＝44 本は 2026-12-19 21:53 JST・LCOE の 2 本は 2026-12-19 12:06 JST／書き換えの後＝2026-12-20 15:20 JST。元の記録は OneDrive の 03_5月13日朝_実行/更新日の便_前の日付の記録_46本_2026-12-20_ユウ.json",
+    "used_by": "src/lib/explainer-display-dates.ts（src/app/explainer/[slug]/page.tsx の更新日と dateModified・src/app/sitemap.ts の lastmod）",
+    "test": "npx tsx scripts/test-explainer-display-dates.ts"
+  },
+  "items": [
+    {
+      "slug": "aichi-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:20.617Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:20.617Z",
+      "showRevisedAt": "2026-07-04T11:52:24.527Z",
+      "showUpdatedAt": "2026-07-04T11:52:24.527Z"
+    },
+    {
+      "slug": "akita-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:37.256Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:37.256Z",
+      "showRevisedAt": "2026-09-22T11:46:48.729Z",
+      "showUpdatedAt": "2026-09-22T11:46:48.729Z"
+    },
+    {
+      "slug": "aomori-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:17.760Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:17.760Z",
+      "showRevisedAt": "2026-09-22T11:46:40.949Z",
+      "showUpdatedAt": "2026-09-22T11:46:40.949Z"
+    },
+    {
+      "slug": "bess-net-launch-2026",
+      "cmsRevisedAt": "2026-12-19T13:33:00.312Z",
+      "cmsUpdatedAt": "2026-12-19T13:33:00.312Z",
+      "showRevisedAt": "2026-05-11T04:27:35.453Z",
+      "showUpdatedAt": "2026-05-11T04:27:35.453Z"
+    },
+    {
+      "slug": "brazil-bess-market-2025",
+      "cmsRevisedAt": "2026-12-19T13:32:57.546Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:57.546Z",
+      "showRevisedAt": "2026-07-04T11:52:07.589Z",
+      "showUpdatedAt": "2026-07-04T11:52:07.589Z"
+    },
+    {
+      "slug": "byd-japan-bess-entry-2019",
+      "cmsRevisedAt": "2026-12-19T13:32:19.058Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:19.058Z",
+      "showRevisedAt": "2026-07-04T11:51:58.069Z",
+      "showUpdatedAt": "2026-07-04T11:51:58.069Z"
+    },
+    {
+      "slug": "canadian-solar-naebo",
+      "cmsRevisedAt": "2026-12-19T13:32:30.077Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:30.077Z",
+      "showRevisedAt": "2026-09-22T11:45:32.775Z",
+      "showUpdatedAt": "2026-09-22T11:45:32.775Z"
+    },
+    {
+      "slug": "chiba-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:11.970Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:11.970Z",
+      "showRevisedAt": "2026-09-22T11:46:09.289Z",
+      "showUpdatedAt": "2026-09-22T11:46:09.289Z"
+    },
+    {
+      "slug": "eu-ets-and-gx-ets-for-bess",
+      "cmsRevisedAt": "2026-12-19T13:32:54.770Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:54.770Z",
+      "showRevisedAt": "2026-10-22T03:46:00.289Z",
+      "showUpdatedAt": "2026-10-22T03:46:00.289Z"
+    },
+    {
+      "slug": "fluence-japan-entry",
+      "cmsRevisedAt": "2026-12-19T13:32:32.796Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:32.796Z",
+      "showRevisedAt": "2026-07-04T11:52:06.272Z",
+      "showUpdatedAt": "2026-07-04T11:52:06.272Z"
+    },
+    {
+      "slug": "fukui-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:03.560Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:03.560Z",
+      "showRevisedAt": "2026-07-04T11:52:17.711Z",
+      "showUpdatedAt": "2026-07-04T11:52:17.711Z"
+    },
+    {
+      "slug": "fukushima-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:14.864Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:14.864Z",
+      "showRevisedAt": "2026-09-22T11:46:37.110Z",
+      "showUpdatedAt": "2026-09-22T11:46:37.110Z"
+    },
+    {
+      "slug": "gifu-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:56.608Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:56.608Z",
+      "showRevisedAt": "2026-07-04T11:52:38.201Z",
+      "showUpdatedAt": "2026-07-04T11:52:38.201Z"
+    },
+    {
+      "slug": "gunma-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:09.200Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:09.200Z",
+      "showRevisedAt": "2026-09-22T11:46:05.428Z",
+      "showUpdatedAt": "2026-09-22T11:46:05.428Z"
+    },
+    {
+      "slug": "hokkaido-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:06.463Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:06.463Z",
+      "showRevisedAt": "2026-09-22T11:45:36.803Z",
+      "showUpdatedAt": "2026-09-22T11:45:36.803Z"
+    },
+    {
+      "slug": "hyogo-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:51.175Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:51.175Z",
+      "showRevisedAt": "2026-09-22T11:45:53.805Z",
+      "showUpdatedAt": "2026-09-22T11:45:53.805Z"
+    },
+    {
+      "slug": "ishikawa-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:02.127Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:02.127Z",
+      "showRevisedAt": "2026-07-04T11:52:40.170Z",
+      "showUpdatedAt": "2026-07-04T11:52:40.170Z"
+    },
+    {
+      "slug": "itochu-bess-self-developed",
+      "cmsRevisedAt": "2026-12-19T13:32:24.616Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:24.616Z",
+      "showRevisedAt": "2026-07-04T11:52:01.992Z",
+      "showUpdatedAt": "2026-07-04T11:52:01.992Z"
+    },
+    {
+      "slug": "iwate-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:26.269Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:26.269Z",
+      "showRevisedAt": "2026-09-22T11:46:44.790Z",
+      "showUpdatedAt": "2026-09-22T11:46:44.790Z"
+    },
+    {
+      "slug": "jera-cross-bess-hybrid",
+      "cmsRevisedAt": "2026-12-19T13:32:21.879Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:21.879Z",
+      "showRevisedAt": "2026-07-04T11:52:00.366Z",
+      "showUpdatedAt": "2026-07-04T11:52:00.366Z"
+    },
+    {
+      "slug": "kagoshima-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:48.476Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:48.476Z",
+      "showRevisedAt": "2026-09-22T11:45:57.803Z",
+      "showUpdatedAt": "2026-09-22T11:45:57.803Z"
+    },
+    {
+      "slug": "kanagawa-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:42.986Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:42.986Z",
+      "showRevisedAt": "2026-09-22T11:46:21.320Z",
+      "showUpdatedAt": "2026-09-22T11:46:21.320Z"
+    },
+    {
+      "slug": "kumamoto-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:07.888Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:07.888Z",
+      "showRevisedAt": "2026-09-22T11:46:01.723Z",
+      "showUpdatedAt": "2026-09-22T11:46:01.723Z"
+    },
+    {
+      "slug": "kyocera-enerezza-clay",
+      "cmsRevisedAt": "2026-12-19T13:32:43.729Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:43.729Z",
+      "showRevisedAt": "2026-07-04T11:51:59.233Z",
+      "showUpdatedAt": "2026-07-04T11:51:59.233Z"
+    },
+    {
+      "slug": "kyoto-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:40.025Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:40.025Z",
+      "showRevisedAt": "2026-09-22T11:45:48.427Z",
+      "showUpdatedAt": "2026-09-22T11:45:48.427Z"
+    },
+    {
+      "slug": "lcoe-and-bess-economics",
+      "cmsRevisedAt": "2026-12-19T12:18:30.726Z",
+      "cmsUpdatedAt": "2026-12-19T12:18:30.726Z",
+      "showRevisedAt": "2026-10-22T03:46:15.823Z",
+      "showUpdatedAt": "2026-10-22T03:46:15.823Z"
+    },
+    {
+      "slug": "lcoe-and-power-mix",
+      "cmsRevisedAt": "2026-12-19T12:25:30.027Z",
+      "cmsUpdatedAt": "2026-12-19T12:25:30.027Z",
+      "showRevisedAt": "2026-10-22T03:46:17.764Z",
+      "showUpdatedAt": "2026-10-22T03:46:17.764Z"
+    },
+    {
+      "slug": "mie-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:10.724Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:10.724Z",
+      "showRevisedAt": "2026-07-04T11:52:43.878Z",
+      "showUpdatedAt": "2026-07-04T11:52:43.878Z"
+    },
+    {
+      "slug": "miyagi-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:05.005Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:05.005Z",
+      "showRevisedAt": "2026-09-22T11:46:56.925Z",
+      "showUpdatedAt": "2026-09-22T11:46:56.925Z"
+    },
+    {
+      "slug": "nagano-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:53.930Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:53.930Z",
+      "showRevisedAt": "2026-07-07T10:41:01.752Z",
+      "showUpdatedAt": "2026-07-07T10:41:01.752Z"
+    },
+    {
+      "slug": "ngk-nas-exit-ldes-impact",
+      "cmsRevisedAt": "2026-12-19T13:32:49.212Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:49.212Z",
+      "showRevisedAt": "2026-07-04T12:30:29.563Z",
+      "showUpdatedAt": "2026-07-04T12:30:29.563Z"
+    },
+    {
+      "slug": "osaka-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:31.776Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:31.776Z",
+      "showRevisedAt": "2026-09-22T11:45:44.611Z",
+      "showUpdatedAt": "2026-09-22T11:45:44.611Z"
+    },
+    {
+      "slug": "saitama-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:23.522Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:23.522Z",
+      "showRevisedAt": "2026-09-22T11:46:13.177Z",
+      "showUpdatedAt": "2026-09-22T11:46:13.177Z"
+    },
+    {
+      "slug": "shizuoka-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:16.312Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:16.312Z",
+      "showRevisedAt": "2026-07-04T11:52:46.093Z",
+      "showUpdatedAt": "2026-07-04T11:52:46.093Z"
+    },
+    {
+      "slug": "stem-japan-entry",
+      "cmsRevisedAt": "2026-12-19T13:32:40.933Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:40.933Z",
+      "showRevisedAt": "2026-07-04T11:52:14.838Z",
+      "showUpdatedAt": "2026-07-04T11:52:14.838Z"
+    },
+    {
+      "slug": "sumitomo-redox-flow-2025",
+      "cmsRevisedAt": "2026-12-19T13:32:46.446Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:46.446Z",
+      "showRevisedAt": "2026-09-22T11:45:30.830Z",
+      "showUpdatedAt": "2026-09-22T11:45:30.830Z"
+    },
+    {
+      "slug": "tepco-rp-bess",
+      "cmsRevisedAt": "2026-12-19T13:32:35.508Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:35.508Z",
+      "showRevisedAt": "2026-09-22T11:46:29.157Z",
+      "showUpdatedAt": "2026-09-22T11:46:29.157Z"
+    },
+    {
+      "slug": "tesla-autobidder-japan",
+      "cmsRevisedAt": "2026-12-19T13:32:51.956Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:51.956Z",
+      "showRevisedAt": "2026-07-04T11:52:13.145Z",
+      "showUpdatedAt": "2026-07-04T11:52:13.145Z"
+    },
+    {
+      "slug": "tochigi-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:59.370Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:59.370Z",
+      "showRevisedAt": "2026-09-22T11:46:25.258Z",
+      "showUpdatedAt": "2026-09-22T11:46:25.258Z"
+    },
+    {
+      "slug": "toyama-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:34.538Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:34.538Z",
+      "showRevisedAt": "2026-07-04T11:52:30.524Z",
+      "showUpdatedAt": "2026-07-04T11:52:30.524Z"
+    },
+    {
+      "slug": "toyota-bess-2025",
+      "cmsRevisedAt": "2026-12-19T13:32:38.182Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:38.182Z",
+      "showRevisedAt": "2026-07-04T11:52:09.930Z",
+      "showUpdatedAt": "2026-07-04T11:52:09.930Z"
+    },
+    {
+      "slug": "wakayama-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:00.776Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:00.776Z",
+      "showRevisedAt": "2026-09-22T11:45:40.719Z",
+      "showUpdatedAt": "2026-09-22T11:45:40.719Z"
+    },
+    {
+      "slug": "yamagata-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:45.721Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:45.721Z",
+      "showRevisedAt": "2026-09-22T11:46:52.731Z",
+      "showUpdatedAt": "2026-09-22T11:46:52.731Z"
+    },
+    {
+      "slug": "yamaguchi-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:32:13.558Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:13.558Z",
+      "showRevisedAt": "2026-07-04T11:52:44.865Z",
+      "showUpdatedAt": "2026-07-04T11:52:44.865Z"
+    },
+    {
+      "slug": "yamanashi-bess-outlook",
+      "cmsRevisedAt": "2026-12-19T13:31:29.063Z",
+      "cmsUpdatedAt": "2026-12-19T13:31:29.063Z",
+      "showRevisedAt": "2026-09-22T11:46:17.203Z",
+      "showUpdatedAt": "2026-09-22T11:46:17.203Z"
+    },
+    {
+      "slug": "yonden-bess-entry",
+      "cmsRevisedAt": "2026-12-19T13:32:27.338Z",
+      "cmsUpdatedAt": "2026-12-19T13:32:27.338Z",
+      "showRevisedAt": "2026-07-04T11:52:03.813Z",
+      "showUpdatedAt": "2026-07-04T11:52:03.813Z"
+    }
+  ]
+}

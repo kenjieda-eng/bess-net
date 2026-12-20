@@ -33,6 +33,8 @@ import { siteConfig } from '@/lib/site-config';
 import { TOOL_CTAS } from '@/lib/tools-cta';
 import { EXPLAINER_EDU_LINKS } from '@/lib/edu-links';
 import { isLvInvestExplainer } from '@/lib/lv-invest';
+// 更新日の便（2026-12-20）: category だけを書き換えた 46 本は、書き換えの前の更新日を出す（本文を直したら自動で効かなくなる）
+import { explainerShownRevisedAt } from '@/lib/explainer-display-dates';
 import ExplainerNextStepBlock from '@/components/ExplainerNextStepBlock';
 import explainerRelatedMap from '@/lib/generated/explainer-related-map.json';
 // 変電所の件数は /grid のカードと同じ値（precompute の summary.total・凍結除外）から出す。焼き込まない（#121・Ck2d ■7）
@@ -154,7 +156,7 @@ export default async function ExplainerDetailPage({
     headline: exp.title,
     description: exp.lead,
     datePublished: exp.publishedAt,
-    dateModified: exp.revisedAt,
+    dateModified: explainerShownRevisedAt(exp.slug, exp.revisedAt),
     author: { '@type': 'Organization', name: '蓄電所ネット' },
     publisher: {
       '@type': 'Organization',
@@ -185,7 +187,7 @@ export default async function ExplainerDetailPage({
           </p>
           {cat && <span className="article-category">{cat}</span>}
           <h1 className="article-title">{exp.title}</h1>
-          <PageDates publishedAt={exp.publishedAt} revisedAt={exp.revisedAt} path={`/explainer/${params.slug}`} />
+          <PageDates publishedAt={exp.publishedAt} revisedAt={explainerShownRevisedAt(exp.slug, exp.revisedAt)} path={`/explainer/${params.slug}`} />
           <p className="article-lead">{exp.lead}</p>
           <div
             className="article-body"

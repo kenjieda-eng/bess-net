@@ -21,6 +21,8 @@ import { isLvInvestExplainer } from '@/lib/lv-invest';
 import { isExcludedLink } from '@/lib/links-excluded';
 // JEPX 週次マーケットメモ: 号は prebuild の生成物（src/lib/generated/market-weekly.json）にある週だけを載せる（無い号の URL を載せない）
 import { marketWeeklyLastmod, marketWeeklyWeeks } from '@/lib/market-weekly-data';
+// 更新日の便（2026-12-20）: category だけを書き換えた 46 本の lastmod は、書き換えの前の日時
+import { explainerShownUpdatedAt } from '@/lib/explainer-display-dates';
 // 蓄電所マーケット月報: 号は prebuild の生成物（src/lib/generated/market-monthly.json）にある月だけを載せる
 import { marketMonthlyLastmod, marketMonthlyMonths } from '@/lib/market-monthly-data';
 import {
@@ -232,7 +234,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const explainerPublic = explainer.filter((a) => !isLvInvestExplainer(a));
   const explainerUrls: MetadataRoute.Sitemap = explainerPublic.map((a) => ({
     url: `${siteConfig.url}/explainer/${a.slug}`,
-    lastModified: new Date(a.updatedAt),
+    lastModified: new Date(explainerShownUpdatedAt(a.slug, a.updatedAt) ?? a.updatedAt),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
