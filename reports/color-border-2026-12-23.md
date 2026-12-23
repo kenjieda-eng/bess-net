@@ -25,3 +25,15 @@
   - `/grid/hokuriku` 200（記事の末に「訂正履歴」がある）: 旧い名前 0・同じ表記が 2 か所（この 3 件のうち、このページの訂正の 2 件）。
   - `/tools/irr-simulator` 200: 内蔵ブラウザで入力欄の計算後の枠線を読んだ: `:root` の `--color-border` は `#e5e7eb`・定格容量（capacity_mwh）・定格出力・往復効率・設備耐用年数・年間サイクル数・放電深度の 6 つとも `1px solid rgb(229, 231, 235)`。画面でも薄い灰色の枠が出ている（1 枚: `reports/color-border-2026-12-23-irr-inputs.jpg`）。
   - ローカルのサーバーは確かめの後に止めた。
+- commit `4c29e1a`（コード 2 ファイル＋報告の (0)〜(2) の途中まで・入力欄の 1 枚）を 16:52:36 に push → Vercel（GitHub の commit status）: pending 16:52:39 → **success 17:01:40 JST**。
+- 本番（素の URL・1 回ずつ）:
+  - `/corrections` 200・x-vercel-cache PRERENDER・age 0・Date 08:02:05 GMT。「予想潮流等の情報公開 北陸電力送配電」**0**・「北陸電力送配電株式会社「予想潮流等の情報公開」」**3 か所**（ローカルと同じ）。
+  - その HTML が参照する CSS は `/_next/static/css/d89a2b8f6f86a3c7.css` の 1 本（200・76,039 バイト。ユウが見た直す前の `4a2a67202b6fbebf.css` は 76,016 バイト＝足した `--color-border:#e5e7eb;` の 23 バイト分の差）。その中に `--color-border:#e5e7eb` が **1 回**。
+- IndexNow は送っていない（便 §4-5 のとおり）。
+
+## (3) 申告・気づき
+1. **1 回目の build がファイルの書き込みの誤りで落ちた**（(1) に書いた）。同じ時間に別のプロジェクトの `next build` が同じ PC で走っていた。差分とは関係が無いと見て、やり直しの 1 回で通った。次も同じ PC で別の build と重なると、同じことが起きうる。
+2. IRR シミュレーターの入力欄の 1 枚は `reports/color-border-2026-12-23-irr-inputs.jpg`（ローカルの `next start` を内蔵ブラウザで撮った・0.6 倍）。本番では撮っていない（本番の確かめは CSS の中身と /corrections の数で行った）。
+3. microCMS への書き込み 0。更新履歴・訂正履歴は足していない（便 §1 のとおり）。
+4. 一時物は scratchpad（リポジトリの外）の `cb1223` に置いたまま（1 回目と 2 回目の build のログ・ローカルと本番の HTML・本番の CSS・数える Python）。消していない。rm・Remove-Item は使っていない。
+5. deploy 後 30 分の確かめはユウ。
