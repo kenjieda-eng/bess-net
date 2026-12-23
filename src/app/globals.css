@@ -12,6 +12,8 @@
     --color-text: #1A1A1A;
     --color-muted: #6B7280;
     --color-line: #E5E7EB;
+    /* 枠線の色。2026-12 まで未定義で、var(--color-border) に代わりの値の無い所（約 340 か所）の枠線が出ていなかった。--color-line と同じ色 */
+    --color-border: #E5E7EB;
   }
 
   *, *::before, *::after {

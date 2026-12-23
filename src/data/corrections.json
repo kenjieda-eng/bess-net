@@ -5555,7 +5555,7 @@
    "after": "225 件を「未算定」と表示（エリアの「不可」246→21 件・「未算定」225 件。N-1電制適用可 28 件は不変）。\nTOP20 は未算定 20・不可 0、一覧の初期 20 行も未算定 20・不可 0。\n個別ページ（例：「西金沢　77/6kV」「(名称非公開) rikuden_kikan01_HSS014」）も「未算定」、N-1電制適用可能量は「情報なし」",
    "basis": [
     {
-     "name": "予想潮流等の情報公開 北陸電力送配電",
+     "name": "予想潮流等の情報公開",
      "publisher": "北陸電力送配電株式会社",
      "url": "https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html"
     }
@@ -5667,7 +5667,7 @@
      "url": "https://www.hepco.co.jp/network/con_service/public_document/bid_info.html"
     },
     {
-     "name": "予想潮流等の情報公開 北陸電力送配電",
+     "name": "予想潮流等の情報公開",
      "publisher": "北陸電力送配電株式会社",
      "url": "https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html"
     },
@@ -14015,7 +14015,7 @@
    "after": "公表の文字のとおりに表示",
    "basis": [
     {
-     "name": "予想潮流等の情報公開 北陸電力送配電",
+     "name": "予想潮流等の情報公開",
      "publisher": "北陸電力送配電株式会社",
      "url": "https://www.rikuden.co.jp/nw_notification/U_154seiyaku.html"
     }
