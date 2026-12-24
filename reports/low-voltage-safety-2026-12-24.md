@@ -36,6 +36,38 @@
 | 20261224-40 | `glossary/low-voltage-bess` | 「受電設備（キュービクル）や電気主任技術者選任の負担が相対的に軽く」と記載 | 系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました | 経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html<br>e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170 |
 | 20261224-41 | `faq/faq-lv-01` | 「受電設備や保安体制の負担も軽いのが一般的です」と回答 | 系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました | 経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html<br>e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170 |
 
-(3) ローカルと本番の確かめ・IndexNow:（CC が書く）
+(3) ローカルと本番の確かめ・IndexNow:
+- ローカル（`next start`・17:28〜17:39）: 1 回目（17:28:15）は 16 ページとも 200・14 ページは便の確かめどおり。`/explainer/chief-electrical-engineer` の `<h1>` が旧い題名、`/faq` の「保安の手続きは高圧と同じです」が 0 だった＝PATCH の直後のビルドが前の取得結果（`.next/cache/fetch-cache`）で描いた形（#116・12/24 の前の 2 便と同じ）。600 秒の後（17:37:13）に 1 回ずつ開いて作り直させ、2 回目（17:37:54〜17:39:15）は 16 ページとも便の確かめどおり（下の本番と同じ数）。
+- ローカルの内部リンク: 確かめた 16 ページの `<main>` の中の内部リンク 620 本（1 回目）＋作り直した 2 ページで新しく出た 3 本（`/glossary/accident-report`・`/glossary/construction-plan-notification`・`/start/buy`）を開いた → 575 本が 200、**48 本が 404 で、全部 `/faq`**（(4) に書く。本番でも同じ 48 本が `/faq` に在り、試しに開いた 3 本は本番でも 404＝前からのもの）。
+- Vercel: `323e4d1` の commit status は 17:40:05 pending → **17:51:44 success**。本番は短い間隔で見に行かず、success の後に素の URL で 1 回ずつ（5 秒おき・17:52:28〜17:53:59）:
 
-(4) 申告・気づき:（CC が書く）
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/lv/what-is` | 200・PRERENDER・0 | 「低圧と同じ手続きが必要」1・「高圧に比べ負担が軽いことが一般的」訂正履歴の外に 0・訂正履歴 1 |
+| `/lv/regulation-subsidy` | 200・PRERENDER・0 | 「50kW未満の太陽光のような特例はありません」1・訂正履歴 1 |
+| `/lv/buying-guide` | 200・PRERENDER・0 | 「低圧でも保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要です」1・訂正履歴 1 |
+| `/lv/entry-guide` | 200・PRERENDER・0 | 同じ文 1・訂正履歴 1 |
+| `/lv/revenue-model` | 200・PRERENDER・0 | 「保安の監督（電気主任技術者の外部委託など。低圧でも必要）」1 |
+| `/lv/invest/vs-high-voltage` | 200・PRERENDER・0 | 「低圧はこの負担が大幅に軽く」訂正履歴の外に 0・訂正履歴 1 |
+| `/lv/invest/can-individuals-buy` | 200・PRERENDER・0 | 「大規模な保安体制なしで」訂正履歴の外に 0・訂正履歴 1 |
+| `/lv/invest/missing-costs` | 200・PRERENDER・0 | 「保安を任せる費用」1 |
+| `/lv/invest/vs-solar` | 200・PRERENDER・0 | 「保安の手続きも違います」1 |
+| `/explainer/chief-electrical-engineer` | 200・PRERENDER・0 | `<h1>` が新しい題名・監修の行 1・訂正履歴 1 |
+| `/glossary/chief-electrical-engineer` | 200・PRERENDER・0 | 新しい shortDef 1・訂正履歴 1 |
+| `/glossary/external-entrustment-approval` | 200・PRERENDER・0 | 新しい shortDef 1・訂正履歴 1 |
+| `/glossary/low-voltage-bess` | 200・PRERENDER・0 | 新しい shortDef 1・訂正履歴 1 |
+| `/faq` | 200・HIT・83 | 「保安の手続きは高圧と同じです」1・訂正履歴 1（`20261224-41` 1） |
+| `/corrections` | 200・PRERENDER・0 | いま 669 件（訂正 543 件・表示の停止 125 件・表示の再開 1 件）＝658 → 669 |
+| `/about/supervisor` | 200・PRERENDER・0 | 監修した解説記事 8 本（`/explainer/chief-electrical-engineer` が在る） |
+
+  数え方: `<script>` と `<!-- -->` を除き、タグを剥がした見える文字で数えた。「訂正履歴の外」は `id="correction-history"` より前。
+- IndexNow（17:54:28）: 上の 16 URL（`reports/low-voltage-safety-2026-12-24.indexnow-urls.txt`）を `--urls … --apply --log=reports/low-voltage-safety-2026-12-24.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、`1〜16 件目: HTTP 200（受理）`。鍵は先頭 4 文字だけ（`605d…`）。
+
+(4) 申告・気づき:
+- **再実行の HOLD 2（missing-costs・vs-solar）**: (1) に書いたとおり、差し込み型の op（to が from を含む）で書いた後も from が残るための判定の都合。dry run なので書いておらず、GET で新しい文が 1 回ずつなのを確かめた。次の便（解説の便・1 月 1 週）の (c) は置き換え型の op だけなので、同じことは起きないはず。道具の判定を直すかはユウに預ける。
+- **ローカルの旧い中身（#116）**: 解説 1 本と `/faq`。作り直しの後は正しく、本番は Vercel のビルドで新しい中身（本番には出ていない）。
+- **`/faq` の前からある 404 のリンク 48 本**（この便の変更ではない・直していない）: いくつかの答えの下の「▶ 関連用語」「▶ 関連解説」が、在らない用語・解説を指している。本番の `/faq` にも同じ 48 本が在り、`/glossary/bms`・`/explainer/bess-fire-safety`・`/glossary/fit` は本番でも 404。解説 7: `bess-business-entry-decision-tree`・`bess-fire-safety`・`bess-global-trends-2026`・`bess-pf-financing`・`multi-use-operation`・`output-control`・`site-acquisition-bess`。用語 41: `battery-cell`・`battery-degradation`・`battery-industry-associations`・`battery-module`・`battery-pack`・`battery-reuse`・`battery-second-life`・`bess`・`bess-business-entry`・`bess-community-benefit`・`bess-fire-safety`・`bess-global-trends`・`bess-insurance`・`bess-revenue-model`・`bess-subsidies`・`bms`・`carbon-neutrality-2050`・`energy-basic-plan-7`・`environmental-assessment`・`epc`・`fip`・`fit`・`grid-connection`・`grid-connection-process`・`jepx-balancing-market`・`ldes`・`lfp-battery`・`meti-bess-subsidy`・`n1-control`・`n1-control-bess`・`nca-battery`・`nmc-battery`・`non-firm-connection-bess`・`non-recourse-pf`・`o-and-m`・`pcs`・`project-irr`・`sii-bess-subsidy`・`site-acquisition-bess`・`soh`・`tokutei-orosi-kyokyu`。直すなら別の便（faq の関連の欄の PATCH か、表示側で在る slug だけ出す）。
+- build の ★★★ WARN（`verify:eprx-monthly`・FY2026）は前の便と同じ外のカタログ由来で、この便と関係なし。
+- 字数: `check-explainer-quality.ts` は書き直しの本文を 2521 字、書込の道具は 2514 字と数えた（数え方の違い。便の表は 2514）。
+- 一時物: scratchpad（リポジトリの外）の `lv1224/` に、取得した HTML・GET の JSON・確かめの道具・ビルドのログを残した（消していない）。リポジトリ内には一時物を作っていない。
+- 便に無い変更はしていない。本番の確かめは 1 ページ 1 回（`/faq` は書込の後に 1 回多く・17:36:33。404 の出どころの確かめ）と、404 の確かめの 3 URL。30 分後の確かめはユウ。
