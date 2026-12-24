@@ -14356,6 +14356,283 @@
     }
    ],
    "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-17",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-gijutsu-06",
+   "targetTitle": "NAS電池（ナトリウム硫黄電池）の特徴は？",
+   "before": "「日本ガイシ（NGK）が世界で唯一量産」「長期脱炭素オークション（LTDC）対象電源として再注目」と記載",
+   "after": "2025年10月31日に製造と販売の終了が決まり、新しい受注は無い、に書き直しました",
+   "basis": [
+    {
+     "name": "ＮＡＳ電池の製造及び販売活動終了に関するお知らせ（2025年10月31日）",
+     "publisher": "日本ガイシ株式会社",
+     "url": "https://ssl4.eir-parts.net/doc/5333/tdnet/2705281/00.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-18",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-seido-02",
+   "targetTitle": "容量市場とは何ですか？事業者はどう参加できますか？",
+   "before": "参加の条件を「200kW 以上の出力」とし、「落札すれば容量拠出金（kW単価）が年単位で支払われます」と記載",
+   "after": "安定電源は期待容量1,000kW以上など、に修正しました。落札した事業者が受け取るのは容量確保契約金額で、容量拠出金は小売電気事業者などが払うお金です",
+   "basis": [
+    {
+     "name": "かいせつ容量市場スペシャルサイト「参加要件について」",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/capacity-market/youryouteikyou/main/requirement/"
+    },
+    {
+     "name": "かいせつ容量市場スペシャルサイト「落札後の対応」",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/capacity-market/youryouteikyou/main/after/"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-19",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-seido-04",
+   "targetTitle": "長期脱炭素電源オークション（LTDC）とは？",
+   "before": "「落札すると最大20年間の容量拠出金が保証され」「特に長時間放電型（4時間以上）が優位」と記載",
+   "after": "原則20年間の容量収入で、ほかの市場の利益は約9割を還付する、に修正しました。蓄電池の条件は、3万kW以上・連続6時間以上です",
+   "basis": [
+    {
+     "name": "長期脱炭素電源オークション募集要綱（応札年度：2026年度）（案）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/iinkai/youryou_kentoukai/78/youryou_kentoukai_78_besshi04.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-20",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-seido-12",
+   "targetTitle": "長期脱炭素電源オークション（LTDC）第3回の結果は？蓄電池の落札は？",
+   "before": "「蓄電池（リチウムイオン蓄電池・揚水代替）には募集枠40万kWの4倍超の応札が集中し、約81.9万kWが落札」「脱炭素電源の約定総額は約3,503億円/年（前年比 約2.2倍）」と記載",
+   "after": "蓄電池の落札は19件・125.1万kW（81.9万kWは、リチウムイオン蓄電池と揚水〔新設を除く〕の合計）、脱炭素電源の約定総額は年4,748億円（第2回の約1.4倍）、に修正しました。約3,503億円は、還付額の試算を引いたあとの金額の1つです",
+   "basis": [
+    {
+     "name": "容量市場 長期脱炭素電源オークション約定結果（応札年度：2025年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+    },
+    {
+     "name": "容量市場 長期脱炭素電源オークション約定結果（応札年度：2024年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/news/market-board_market_oshirase_2025_20250428_youryouyakujokekka_kouhyou.html"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-21",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-jigyou-06",
+   "targetTitle": "接続検討と接続契約の流れは？",
+   "before": "接続検討の費用を「約100-500万円」と記載",
+   "after": "検討料は1地点22万円（税込み）、に修正しました。回答の期間・保証金・土地の書類も、いまの決まりに合わせました",
+   "basis": [
+    {
+     "name": "発電設備等に関する系統アクセスの流れ",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/access_nagare_20260928.pdf"
+    },
+    {
+     "name": "第13回 次世代電力系統ワーキンググループ 資料（2026年10月6日）",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/saisei_kano/smart_power_grid_wg/013.html"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-22",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-seido-10",
+   "targetTitle": "系統連系協議の流れは？",
+   "before": "出典に、終了した「電源接続案件募集プロセス」のページのURLを記載",
+   "after": "出典を「系統アクセスに関する手続きについて」のページに直しました",
+   "basis": [
+    {
+     "name": "系統アクセスに関する手続きについて",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/institution/access/kentou/index.html"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-23",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-jigyou-08",
+   "targetTitle": "系統用蓄電池のマルチユース運用とは？",
+   "before": "需給調整市場を「kWh 価値」の市場と記載",
+   "after": "需給調整市場で取引するのは調整力（ΔkW）のため、修正しました",
+   "basis": [
+    {
+     "name": "需給調整市場の商品要件と取引スケジュール（第６版）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-24",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-jigyou-09",
+   "targetTitle": "アグリゲーターとは何ですか？",
+   "before": "「METI 登録区分として「特定計量制度の登録事業者」が制度化されており」と記載",
+   "after": "電気事業法の区分は「特定卸供給事業」で、国への届出が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-25",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-jigyou-10",
+   "targetTitle": "蓄電所事業の収益モデル一覧",
+   "before": "長期脱炭素電源オークションの収入を「容量拠出金（LTDC 落札時、20年間固定）」と記載",
+   "after": "容量収入（原則20年間で、ほかの市場の利益は約9割を還付）、に修正しました",
+   "basis": [
+    {
+     "name": "長期脱炭素電源オークション募集要綱（応札年度：2026年度）（案）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/iinkai/youryou_kentoukai/78/youryou_kentoukai_78_besshi04.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-26",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-sonota-09",
+   "targetTitle": "蓄電所の環境影響評価は必要？",
+   "before": "法律の対象の規模を「風力10MW以上」とし、「出力10MW以上の大型案件で都道府県条例による「ミニアセス」」と記載",
+   "after": "風力は出力3万7,500kW以上、太陽光は出力3万kW以上が対象になり得る、に修正しました。条例の規模は自治体ごとに違うため、一律の数字を外しました",
+   "basis": [
+    {
+     "name": "環境影響評価法施行令",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/409CO0000000346"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-27",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-sonota-10",
+   "targetTitle": "蓄電所事業の長期見通し（2030年・2050年）は？",
+   "before": "第7次エネルギー基本計画を「2024年12月閣議決定」とし、2030年の再エネ比率36-38%、2050年の「再エネ50-60%・水素30%程度」を記載",
+   "after": "閣議決定は2025年2月18日で、2040年度の電源構成の見通しは再エネ4〜5割程度・原子力2割程度・火力3〜4割程度、に書き直しました",
+   "basis": [
+    {
+     "name": "最近のエネルギー政策を巡る動向について（2026年1月）",
+     "publisher": "資源エネルギー庁",
+     "url": "https://kinki.env.go.jp/content/000376064.pdf"
+    },
+    {
+     "name": "第7次エネルギー基本計画が閣議決定されました（2025年2月18日）",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/press/2024/02/20250218001/20250218001.html"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-28",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-jigyou-05",
+   "targetTitle": "蓄電所のIRR目安は？",
+   "before": "「業界標準は8-12%（プロジェクトIRR）」「10-15% を狙うケースも」「容量市場のみ依存だと 6-8%」と記載",
+   "after": "裏づけとなる一次資料を確認できなかったため外し、利回りの数字を見るときに確かめることに書き直しました",
+   "basis": [
+    {
+     "name": "需給調整市場のΔkW上限価格について（2026年7月30日）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/information/docs/14b85fbe8942da7d3bdddda80243e7e170f64d9e.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-29",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-hojokin-01",
+   "targetTitle": "系統用蓄電池の主な補助金制度は？",
+   "before": "「補助金は採択倍率高く（3-5倍）」と記載",
+   "after": "裏づけとなる一次資料を確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "令和7年度補正 系統用蓄電システム等導入支援事業",
+     "publisher": "一般社団法人 環境共創イニシアチブ（SII）",
+     "url": "https://sii.or.jp/chikudenchi07r/"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-30",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/glossary/nas-battery",
+   "record": "glossary/nas-battery",
+   "targetTitle": "NAS電池",
+   "before": "「日本ガイシ（NGK）が世界で唯一量産する」「NAS 電池は再注目領域」「日本ガイシは生産能力増強を発表」と記載",
+   "after": "日本ガイシ（いまのNGK株式会社）は2025年10月31日に製造・販売の終了と新規受注の停止を決めています。この内容に書き直しました。裏づけとなる一次資料を確認できなかった導入量・材料の数字は外しました",
+   "basis": [
+    {
+     "name": "ＮＡＳ電池の製造及び販売活動終了に関するお知らせ（2025年10月31日）",
+     "publisher": "日本ガイシ株式会社",
+     "url": "https://ssl4.eir-parts.net/doc/5333/tdnet/2705281/00.pdf"
+    },
+    {
+     "name": "NAS電池（販売終了）",
+     "publisher": "NGK株式会社",
+     "url": "https://www.ngk.co.jp/product/nas.html"
+    }
+   ],
+   "internalRef": "reports/fix-faq-2026-12-24.md (2)"
   }
  ]
 }
