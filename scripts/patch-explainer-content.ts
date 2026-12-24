@@ -20,7 +20,7 @@
  *   - 送るのは JSON にある欄だけ（title・lead・body・sources・relatedTerms）。slug・category は送らない（category は patch-explainer-category.ts）。
  *   - 今の値が目標と同じなら skip（冪等）。本文は microCMS のリッチエディタが保存のときに形を変える（見出しの id・表の tbody／colspan／セルの p・&amp;）ので、
  *     「文（タグと空白を除く）・リンクの行き先・見出しの並び・表の数・箇条の数」で比べる。リンクを足しただけの直しも「違う」と分かる。
- *   - 今の revisedAt が baseRevisedAt と違えば HOLD（書かずに止めて exit 1）。
+ *   - 今の revisedAt が baseRevisedAt と違えば HOLD（書かずに止めて exit 1）。12/19 にカテゴリだけを書き換えた 46 本は、ページに出る更新日が元でも通す（本文は同じ）。
  *   - 読み戻し: 2 秒待ってから読み、違えば 3 秒おきに 5 回まで読み直す（最長 約 17 秒）。それでも違えば止める。
  *   - 書く前に、合格の線の検査（check-explainer-quality.ts）を通しておく（この道具は線を見ない）。
  *   - 本文の script／style 属性・内部リンクの行き先（src/app にあるか）も見る。PATCH と PATCH の間は 1 秒あける。

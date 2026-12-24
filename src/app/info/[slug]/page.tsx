@@ -10,6 +10,7 @@ import {
 import { isExcludedInfo } from '@/lib/info-excluded';
 import { siteConfig } from '@/lib/site-config';
 import { addContactUtmToHtml } from '@/lib/contact-link';
+import { wrapArticleTables } from '@/lib/article-tables';
 
 export const revalidate = 300;
 
@@ -106,7 +107,7 @@ export default async function InfoDetailPage({
           <div
             className="article-body"
             // 入口の掃除と計測便（2026-10-17）: 本文の相談のリンクの href に UTM（表示の文字はそのまま）
-            dangerouslySetInnerHTML={{ __html: addContactUtmToHtml(article.body || '', { campaign: 'info_detail', position: 'body' }) }}
+            dangerouslySetInnerHTML={{ __html: wrapArticleTables(addContactUtmToHtml(article.body || '', { campaign: 'info_detail', position: 'body' })) }}
           />
           {(article.sourceName || article.sourceUrl) && (
             <section className="article-sources">

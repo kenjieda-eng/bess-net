@@ -11,6 +11,7 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { explainerShownRevisedAt } from '../../src/lib/explainer-display-dates';
 import { CATEGORY_GROUP_MAP } from '../../src/lib/explainer-utils';
 import { LV_INVEST_CATEGORY } from '../../src/lib/lv-invest';
 
@@ -369,7 +370,8 @@ export async function runPatch(drafts: PatchDraft[], cms: Cms, io: Io): Promise<
       continue;
     }
     if (cms.explain) for (const k of diff) for (const l of explainDiff(k, cur[k], d[k])) io.log(`    ${d.slug} ${l}`);
-    if (cur.revisedAt !== d.baseRevisedAt) {
+    // 12/19 にカテゴリの欄だけを書き換えた 46 本は、本文が変わっていないので、ページに出している更新日（書き換えの前の日付）が下書きの元でもよい
+    if (cur.revisedAt !== d.baseRevisedAt && explainerShownRevisedAt(d.slug, cur.revisedAt) !== d.baseRevisedAt) {
       io.err(`  HOLD ${d.slug}: 下書きの後に直されている（今 ${cur.revisedAt}・下書き ${d.baseRevisedAt}）。書かない`);
       held++;
       continue;

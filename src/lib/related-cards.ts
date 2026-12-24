@@ -169,7 +169,8 @@ type LiteExplainer = {
   publishedAt?: string;
 };
 let _explainerCache: LiteExplainer[] | null = null;
-async function getAllExplainerLite(): Promise<LiteExplainer[]> {
+/** 解説の軽い一覧（非表示を除く）。/faq の関連解説の名前にも使う（2026-12-24） */
+export async function getAllExplainerLite(): Promise<LiteExplainer[]> {
   if (_explainerCache) return _explainerCache;
   // microCMS API は 1リクエストあたり最大 100 件のため、
   // 100 件超のときはオフセットでページング取得する。

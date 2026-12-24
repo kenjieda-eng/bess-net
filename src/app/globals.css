@@ -4722,3 +4722,72 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+/* 記事の本文の表（2026-12-24）: 箱（.article-table）は src/lib/article-tables.ts が付ける。4 列以上は、せまい画面では横に動かして読む */
+.article-table {
+  margin: 20px 0 24px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+.article-table:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.article-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.article-table th,
+.article-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.article-table th + th,
+.article-table th + td,
+.article-table td + td {
+  border-left: 1px solid var(--color-border);
+}
+.article-table tr:last-child > th,
+.article-table tr:last-child > td {
+  border-bottom: none;
+}
+.article-table thead tr:last-child > th {
+  border-bottom: 1px solid var(--color-border);
+}
+.article-table th {
+  background: var(--color-bg);
+  color: var(--color-navy);
+  font-weight: 700;
+}
+.article-table th p,
+.article-table td p {
+  margin: 0;
+}
+.article-table td:first-child {
+  min-width: 6.5em;
+}
+@media (max-width: 640px) {
+  .article-table table {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .article-table th,
+  .article-table td {
+    padding: 8px 9px;
+  }
+  .article-table[data-cols='4'] table {
+    min-width: 500px;
+  }
+  .article-table[data-cols='5'] table {
+    min-width: 620px;
+  }
+  .article-table[data-cols='6'] table {
+    min-width: 740px;
+  }
+}

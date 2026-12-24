@@ -5,6 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import CorrectionHistory from '@/components/CorrectionHistory';
 import PageDates from '@/components/PageDates';
+import { wrapArticleTables } from '@/lib/article-tables';
 import {
   getSubsidyBySlug,
   getAllSubsidySlugs,
@@ -188,7 +189,7 @@ export default async function SubsidyDetailPage({
               <h2>詳細</h2>
               <div
                 className="article-body"
-                dangerouslySetInnerHTML={{ __html: item.body }}
+                dangerouslySetInnerHTML={{ __html: wrapArticleTables(item.body) }}
               />
             </section>
           )}

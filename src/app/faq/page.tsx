@@ -19,8 +19,11 @@ import FaqClient from './FaqClient';
 // 市場のページの直しの便（2026-12-08）: 社数はビルドの時の 1 か所から（operator-count.ts）
 import { OPERATOR_COUNT_OR_NULL } from '@/lib/operator-count';
 import { siteConfig } from '@/lib/site-config';
-import { GLOSSARY_301_SOURCE_SLUGS, canonicalGlossarySlug, canonicalizeSlugLines } from '@/lib/glossary-301';
+import { GLOSSARY_301_SOURCE_SLUGS, canonicalGlossarySlug } from '@/lib/glossary-301';
 import { linkifyTerms } from '@/lib/linkify';
+import { resolveFaqExplainer, resolveFaqGlossary, type FaqRelatedLink } from '@/lib/faq-related';
+import { getAllExplainerLite } from '@/lib/related-cards';
+import { isLvInvestExplainer } from '@/lib/lv-invest';
 
 // 依頼BG: HTML エスケープ (FAQ answer は plain text なので HTML 化前に必要)
 function escapeHtml(text: string): string {
@@ -73,9 +76,15 @@ export default async function FaqPage() {
   // server-side で linkify 済 HTML を生成して FaqClient に props 経由で渡す
   // (glossaryLite 1,516件を client bundle に同梱しないため)
   let glossaryLite: { term: string; slug: string; english?: string }[] = [];
+  // 関連用語・関連解説の行き先と名前（在るページだけ。faq-related.ts が、書いてある slug を引き当てる）
+  const glossaryTargets = new Map<string, FaqRelatedLink>();
   try {
+    const terms = await getGlossaryLiteList();
+    for (const g of terms) {
+      if (!GLOSSARY_301_SOURCE_SLUGS.has(g.slug)) glossaryTargets.set(g.slug, { href: `/glossary/${g.slug}`, name: g.term });
+    }
     // P4 B-3: 301元エントリの term は canonical slug へ解決して auto-link（L-EIC-022・B-1 除外の昇格）
-    glossaryLite = (await getGlossaryLiteList()).map((g) =>
+    glossaryLite = terms.map((g) =>
       GLOSSARY_301_SOURCE_SLUGS.has(g.slug)
         ? { ...g, slug: canonicalGlossarySlug(g.slug) }
         : g
@@ -89,14 +98,29 @@ export default async function FaqPage() {
   // 検証基準「NEW=6（6/30追加分）」と両立しないため、実データに合わせて調整（要ユウ確認・1定数で変更可）
   const NEW_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
   const nowMs = Date.now();
-  const itemsWithLinkify = items.map((it) => ({
-    ...it,
-    // 追修便③ ■6: 人が選んだ関連用語（改行区切り slug）が 301 元を指す場合は宛先へ付け替える
-    relatedGlossary: canonicalizeSlugLines(it.relatedGlossary),
-    // escapeHtml で安全な HTML 化 → linkifyTerms で <a> 付与
-    answerHtml: glossaryLite.length > 0 ? linkifyTerms(escapeHtml(it.answer), glossaryLite) : undefined,
-    isNew: !!it.publishedAt && nowMs - new Date(it.publishedAt).getTime() < NEW_WINDOW_MS,
-  }));
+  const explainerTargets = new Map<string, FaqRelatedLink>(
+    (await getAllExplainerLite()).map((e) => [
+      e.slug,
+      { href: `${isLvInvestExplainer({ category: e.category ?? [] }) ? '/lv/invest' : '/explainer'}/${e.slug}`, name: e.title },
+    ]),
+  );
+  const dead: string[] = [];
+  const itemsWithLinkify = items.map(({ relatedGlossary, relatedExplainer, ...it }) => {
+    // 関連用語・関連解説（人が選んだ slug）: 301 の元は宛先へ、ページの無い slug は別名へ付け替え、日本語の名前で出す。
+    // 関連解説の欄が空なら、決めておいた解説を出す（faq-related.ts・2026-12-24）
+    const g = resolveFaqGlossary(relatedGlossary, glossaryTargets);
+    const x = resolveFaqExplainer(it.slug, relatedExplainer, explainerTargets);
+    dead.push(...g.dead.map((s) => `用語 ${s}（${it.slug}）`), ...x.dead.map((s) => `解説 ${s}（${it.slug}）`));
+    return {
+      ...it,
+      glossaryLinks: g.links,
+      explainerLinks: x.links,
+      // escapeHtml で安全な HTML 化 → linkifyTerms で <a> 付与
+      answerHtml: glossaryLite.length > 0 ? linkifyTerms(escapeHtml(it.answer), glossaryLite) : undefined,
+      isNew: !!it.publishedAt && nowMs - new Date(it.publishedAt).getTime() < NEW_WINDOW_MS,
+    };
+  });
+  if (dead.length > 0) console.warn(`[faq] WARN 関連のリンクに出せない slug ${dead.length} 件（src/data/faq-related-aliases.ts に足す）: ${dead.join('・')}`);
 
   // P2: 関連コンテンツ件数の動的化（/events 4087833 と同一パターン・失敗時フォールバック）
   // Ck-1a ■2-6: 取れないときは null を返して件数を出さない（固定のフォールバック値は実数と食い違うので使わない）
@@ -198,7 +222,7 @@ export default async function FaqPage() {
             <FaqClient items={itemsWithLinkify} />
           )}
 
-          {/* 内部リンク網状ハブ — FAQ から各コーナーへの導線（各 FAQ の relatedGlossary/relatedExplainer は FaqClient 内で /glossary/{slug} /explainer/{slug} に自動リンク化）*/}
+          {/* 内部リンク網状ハブ — FAQ から各コーナーへの導線（各 FAQ の関連用語・関連解説は、上で行き先と名前にして FaqClient に渡す）*/}
           <section
             style={{
               marginTop: 48,

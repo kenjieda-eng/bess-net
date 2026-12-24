@@ -65,6 +65,13 @@ async function main() {
   ok(applyOps({ body: BODY.replace(OP.from, OP.to) }, [OP]).done === 1, 'もう直っている');
   ok(applyOps({ body: BODY }, [{ ...OP, from: '無い文です', to: '別の文' }]).held.length === 1, '無い文は HOLD');
   ok(applyOps({ body: BODY }, [{ ...OP, from: '無い文です', to: '' }]).done === 1, '消す op は、無ければ済み');
+  {
+    const ADD = { field: 'body' as const, from: '三次調整力①（45分）が入ります。', to: '三次調整力①（45分）が入ります。足した文です。' };
+    const a = applyOps({ body: BODY }, [ADD]);
+    ok(a.applied === 1 && a.next.body === BODY.replace(ADD.from, ADD.to), '文を足す op');
+    const b = applyOps(a.next, [ADD]);
+    ok(b.done === 1 && b.applied === 0 && b.next.body === undefined, '文を足す op は 2 度足さない');
+  }
   ok(applyOps({ body: 'あいうえおか' }, [{ field: 'body', from: 'あいうえおか', to: '$& $1' }]).next.body === '$& $1', '$ を特別扱いしない');
   // 流れ
   {

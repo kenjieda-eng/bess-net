@@ -3,12 +3,18 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { Faq } from '@/lib/microcms';
-import { isExcludedExplainer } from '@/lib/explainer-excluded';
+import type { FaqRelatedLink } from '@/lib/faq-related';
 
 // 依頼BG: FAQ answer の auto-link 適用済 HTML を server から受け取る
 // (server-side で linkifyTerms 済、glossaryLite を bundle 同梱せず安全)
 // isNew はサーバー側（page.tsx）で publishedAt 90日以内を判定して付与（hydration差分回避）
-type FaqWithLinkifiedAnswer = Faq & { answerHtml?: string; isNew?: boolean };
+// glossaryLinks・explainerLinks は page.tsx が行き先と名前にして渡す（在るページだけ・faq-related.ts。2026-12-24）
+type FaqWithLinkifiedAnswer = Omit<Faq, 'relatedGlossary' | 'relatedExplainer'> & {
+  answerHtml?: string;
+  isNew?: boolean;
+  glossaryLinks: FaqRelatedLink[];
+  explainerLinks: FaqRelatedLink[];
+};
 
 const CATEGORY_ORDER = ['制度', '技術', '事業', '補助金', 'その他'];
 
@@ -23,14 +29,6 @@ const CATEGORY_COLORS: Record<string, string> = {
 function firstOf(arr: string[] | string | undefined): string {
   if (Array.isArray(arr)) return arr[0] ?? '';
   return arr ?? '';
-}
-
-function parseSlugList(text: string | undefined): string[] {
-  if (!text) return [];
-  return text
-    .split(/\r?\n/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
 }
 
 /** 出典 URL の欄を空白（半角スペース・改行）で分ける。1 本だけの FAQ は従来どおり 1 本（Ck2e R40・本実行便 2026-10-22） */
@@ -183,9 +181,7 @@ export default function FaqClient({ items }: { items: FaqWithLinkifiedAnswer[] }
           {filtered.map((it) => {
             const isOpen = openIds.has(it.id);
             const category = firstOf(it.category);
-            const glossarySlugs = parseSlugList(it.relatedGlossary);
-            // 是正便 10-13: 非表示の解説（404）へのリンクを出さない（src/lib/explainer-excluded.ts）
-            const explainerSlugs = parseSlugList(it.relatedExplainer).filter((s) => !isExcludedExplainer(s));
+            const { glossaryLinks, explainerLinks } = it;
             return (
               <li
                 key={it.id}
@@ -311,8 +307,8 @@ export default function FaqClient({ items }: { items: FaqWithLinkifiedAnswer[] }
                         {it.answer}
                       </p>
                     )}
-                    {(glossarySlugs.length > 0 ||
-                      explainerSlugs.length > 0 ||
+                    {(glossaryLinks.length > 0 ||
+                      explainerLinks.length > 0 ||
                       it.sourceUrl) && (
                       <div
                         style={{
@@ -324,37 +320,37 @@ export default function FaqClient({ items }: { items: FaqWithLinkifiedAnswer[] }
                           color: 'var(--color-muted)',
                         }}
                       >
-                        {glossarySlugs.length > 0 && (
+                        {glossaryLinks.length > 0 && (
                           <div style={{ marginBottom: 4 }}>
                             ▶ 関連用語:{' '}
-                            {glossarySlugs.map((s, i) => (
-                              <span key={s}>
+                            {glossaryLinks.map((l, i) => (
+                              <span key={l.href}>
                                 {i > 0 && ' / '}
                                 <Link
-                                  href={`/glossary/${s}`}
+                                  href={l.href}
                                   style={{
                                     color: 'var(--color-accent, #0066cc)',
                                   }}
                                 >
-                                  {s}
+                                  {l.name}
                                 </Link>
                               </span>
                             ))}
                           </div>
                         )}
-                        {explainerSlugs.length > 0 && (
+                        {explainerLinks.length > 0 && (
                           <div style={{ marginBottom: 4 }}>
                             ▶ 関連解説:{' '}
-                            {explainerSlugs.map((s, i) => (
-                              <span key={s}>
+                            {explainerLinks.map((l, i) => (
+                              <span key={l.href}>
                                 {i > 0 && ' / '}
                                 <Link
-                                  href={`/explainer/${s}`}
+                                  href={l.href}
                                   style={{
                                     color: 'var(--color-accent, #0066cc)',
                                   }}
                                 >
-                                  {s}
+                                  {l.name}
                                 </Link>
                               </span>
                             ))}

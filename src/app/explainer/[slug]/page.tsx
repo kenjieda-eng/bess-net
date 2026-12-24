@@ -45,6 +45,7 @@ import substationsIndex from '@/data/substations/index.json';
 import NextStepBox from '@/components/NextStepBox';
 import { explainerNextStep } from '@/lib/next-step';
 import { explainerNextStepView } from '@/lib/explainer-next-step';
+import { wrapArticleTables } from '@/lib/article-tables';
 const SUBSTATION_TOTAL_STR = (substationsIndex as unknown as { summary: { total: number } }).summary.total.toLocaleString('en-US');
 
 // E1⑤フォールバック用の precompute 済み関連マップ（同カテゴリ2本・自己除外・runtime 0）
@@ -198,7 +199,7 @@ export default async function ExplainerDetailPage({
           <p className="article-lead">{exp.lead}</p>
           <div
             className="article-body"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+            dangerouslySetInnerHTML={{ __html: wrapArticleTables(bodyHtml) }}
           />
 
           {/* 関連用語バッジ（既存：microCMS リレーション） */}

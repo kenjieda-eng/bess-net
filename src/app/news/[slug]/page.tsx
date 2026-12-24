@@ -23,6 +23,7 @@ import { canonicalizeTermLinks } from '@/lib/glossary-301';
 import { addContactUtmToHtml } from '@/lib/contact-link';
 import NextStepBox from '@/components/NextStepBox';
 import { newsNextStep } from '@/lib/next-step';
+import { wrapArticleTables } from '@/lib/article-tables';
 
 export const revalidate = 600;
 
@@ -199,7 +200,7 @@ export default async function NewsDetailPage({
           <p className="article-lead">{news.lead}</p>
           <div
             className="article-body"
-            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+            dangerouslySetInnerHTML={{ __html: wrapArticleTables(bodyHtml) }}
           />
 
           {/* 関連事業者バッジ（既存：microCMS リレーション） */}

@@ -17,6 +17,7 @@
  * 約束:
  *   - from は今の値の中にちょうど 1 回だけ在ること。0 回・2 回以上なら HOLD（その記事は書かない・exit 1）。
  *     ただし from が 0 回で to が 1 回以上在れば「もう直っている」と見て、その op は飛ばす（冪等）。to が空（文を消す）のときは、from が 0 回なら飛ばす。
+ *     to が from を含む op（文を足す）は、直した後も from が残るので、to がもう在れば飛ばす（2 度足さない）。
  *   - 今の revisedAt が baseRevisedAt と違えば HOLD（runPatch が見る）。既定は dry run。DELETE・PUT・POST はしない。1 回 20 件まで。
  *   - to に script・style 属性を入れない。内部リンクの行き先は src/app に在ること。
  */
@@ -79,7 +80,8 @@ export function applyOps(cur: Fields, ops: Op[]): { next: Fields; held: string[]
       continue;
     }
     const n = count(v, o.from);
-    if (n === 1) {
+    if (o.to.includes(o.from) && count(v, o.to) >= 1) done++;
+    else if (n === 1) {
       next[o.field] = v.replace(o.from, () => o.to);
       applied++;
     } else if (n === 0 && (o.to === '' || count(v, o.to) >= 1)) done++;

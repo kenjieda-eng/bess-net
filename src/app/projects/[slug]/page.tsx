@@ -22,6 +22,7 @@ import {
 } from '@/lib/related-cards';
 import { siteConfig } from '@/lib/site-config';
 import { contactUrl } from '@/lib/contact-link';
+import { wrapArticleTables } from '@/lib/article-tables';
 import NextStepBox from '@/components/NextStepBox';
 
 export const revalidate = 600;
@@ -232,7 +233,7 @@ export default async function ProjectDetailPage({
               <h2>プロジェクト詳細</h2>
               <div
                 className="article-body"
-                dangerouslySetInnerHTML={{ __html: bodyHtml }}
+                dangerouslySetInnerHTML={{ __html: wrapArticleTables(bodyHtml) }}
               />
             </section>
           )}

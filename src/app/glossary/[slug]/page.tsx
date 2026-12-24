@@ -20,6 +20,7 @@ import type { News, Explainer } from '@/lib/microcms';
 // fallback 専用（index 未収録 slug のときのみ呼ぶ。try/catch で 500 回避）
 import { getGlossaryBySlug } from '@/lib/microcms';
 import { siteConfig } from '@/lib/site-config';
+import { wrapArticleTables } from '@/lib/article-tables';
 import { GLOSSARY_EDU_LINKS } from '@/lib/edu-links';
 import { buildGlossaryTitle, buildGlossaryDescription } from '@/lib/glossary-meta';
 import GlossaryNextStepBlock from '@/components/GlossaryNextStepBlock';
@@ -269,7 +270,7 @@ export default async function GlossaryDetailPage({
           <p className="article-lead">{term.shortDef}</p>
 
           {term.detail && (
-            <div className="article-body" dangerouslySetInnerHTML={{ __html: term.detail }} />
+            <div className="article-body" dangerouslySetInnerHTML={{ __html: wrapArticleTables(term.detail) }} />
           )}
 
           {/* 関連用語バッジ */}

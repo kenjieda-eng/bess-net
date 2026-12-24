@@ -5,7 +5,8 @@
  * 出典欄を描く 2 か所（/explainer/[slug]・/lv/invest/[slug]）が同じ規則になるよう、ここ 1 か所に置く（#119）。
  *
  * 規則:
- * - 欄に <a が既にあるもの（HTML で書いた出典）は触らない。
+ * - 欄が HTML のときも、タグと <a>…</a> の中は触らず、外に書いてある素の URL だけをリンクにする
+ *   （2026-12-24 まで、<a が 1 つでもある欄は全部飛ばしていたので、後から足した 1 行がリンクにならなかった）。
  * - URL の終端: 空白・改行・全角の括弧（「」『』（）【】［］）・全角スラッシュ「／」・読点「、」・句点「。」・< > " '。
  * - 取り出した URL の末尾の半角「)」は、URL 内に対応する半角「(」が無い間は 1 文字ずつ外し、外した文字はリンクの外に残す
  *   （GFM の autolink と同じ扱い。平文の出典は「(URL)」の書き方が多数派）。末尾の半角「.」「,」「;」「:」も同じく外す。
@@ -28,10 +29,17 @@ export function splitTrailing(m: string): { url: string; tail: string } {
   return { url, tail };
 }
 
-/** 出典欄の HTML／平文を受け取り、平文のときだけ URL を <a> にして返す */
+/** 出典欄の HTML／平文を受け取り、まだリンクになっていない URL を <a> にして返す（<a>…</a> とタグの中はそのまま） */
 export function linkifyPlainSources(sources: string): string {
-  if (!sources || /<a[\s>]/i.test(sources)) return sources;
-  return sources.replace(URL_RE, (m) => {
+  if (!sources) return sources;
+  return sources
+    .split(/(<a[\s>][\s\S]*?<\/a>|<[^>]*>)/i)
+    .map((part, i) => (i % 2 === 1 ? part : linkifyText(part)))
+    .join('');
+}
+
+function linkifyText(text: string): string {
+  return text.replace(URL_RE, (m) => {
     const { url, tail } = splitTrailing(m);
     if (!/^https?:\/\/[^/]+/.test(url)) return m;
     const href = normalizeSourceLinkHref(url) ?? url;

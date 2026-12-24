@@ -27,6 +27,7 @@ import { getRelatedEntities, buildMentions } from '@/lib/related-cards';
 import { siteConfig } from '@/lib/site-config';
 import { isLvInvestExplainer, LV_INVEST_SEO_MAP } from '@/lib/lv-invest';
 import { contactUrl } from '@/lib/contact-link';
+import { wrapArticleTables } from '@/lib/article-tables';
 
 export const revalidate = 600;
 
@@ -148,7 +149,7 @@ export default async function LvInvestArticlePage({
           <span className="article-category">投資家ガイド</span>
           <h1 className="article-title">{exp.title}</h1>
           <p className="article-lead">{exp.lead}</p>
-          <div className="article-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+          <div className="article-body" dangerouslySetInnerHTML={{ __html: wrapArticleTables(bodyHtml) }} />
 
           {/* 本文「次に読む」の後段: EIC Data 教材への発リンク（相互リンク・リン連携） */}
           <LvInvestEduLinks links={LV_INVEST_SEO_MAP[exp.slug]?.externalLinks} />

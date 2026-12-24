@@ -12,6 +12,7 @@
  *   5. 合格の線（checkQuality）: 枠ごとの字数・見出し・表／箇条・よくある質問・内部リンク・出典の URL・題名・導入・禁止・重なり。
  * 実行: npx tsx scripts/test-explainer-content-tools.ts（失敗があれば exit 1）
  */
+import { CATEGORY_ONLY_REVISIONS } from '../src/lib/explainer-display-dates';
 import {
   bodySig,
   checkPatchDrafts,
@@ -184,6 +185,19 @@ async function main() {
     ok(r.wrote === 0 && r.held === 2 && cms.count('PATCH') === 0, 'PATCH dry run: 書かない・HOLD 2（下書きの後に直された・見つからない）');
     ok(lines.some((l) => l.includes('dry-run grid-capacity-map-reading: title') && l.includes('body') && l.includes('sources')), 'PATCH dry run: 変える欄の予定を出す');
     ok(lines.some((l) => l.includes('HOLD kwh-vs-mwh: 下書きの後に直されている')), 'PATCH dry run: HOLD の理由');
+
+    // 12/19 にカテゴリの欄だけを書き換えた記事（src/data/explainer-category-only-revisions.json）
+    const co = CATEGORY_ONLY_REVISIONS[0];
+    cms.recs.push({ id: 'c1', slug: co.slug, revisedAt: co.cmsRevisedAt, category: ['動向'], title: '旧題', lead: 'x', body: '<p>y</p>', sources: 's', relatedTerms: 't' });
+    lines = [];
+    r = await runPatch([{ slug: co.slug, baseRevisedAt: co.showRevisedAt, tier: 'B', title: '新しい題' }], CMS(false), quietIo(cms, lines));
+    ok(r.held === 0 && lines.some((l) => l.includes(`dry-run ${co.slug}`)), 'PATCH: カテゴリだけの書き換えの前の日付（ページに出る更新日）が元でも HOLD にしない');
+    r = await runPatch([{ slug: co.slug, baseRevisedAt: '2026-01-01T00:00:00.000Z', tier: 'B', title: '新しい題' }], CMS(false), quietIo(cms, lines));
+    ok(r.held === 1, 'PATCH: その記事でも、ほかの日付なら HOLD');
+    cms.recs[2].revisedAt = '2026-12-24T09:00:00.000Z';
+    r = await runPatch([{ slug: co.slug, baseRevisedAt: co.showRevisedAt, tier: 'B', title: '新しい題' }], CMS(false), quietIo(cms, lines));
+    ok(r.held === 1, 'PATCH: カテゴリの後に本文を直していれば HOLD');
+    cms.recs.pop();
 
     lines = [];
     cms.staleReads = 1;
