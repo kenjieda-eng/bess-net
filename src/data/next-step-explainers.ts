@@ -12,6 +12,8 @@ import type { NextStepVariant } from '@/lib/next-step';
 
 export const NEXT_STEP_EXPLAINERS: Readonly<Record<string, NextStepVariant>> = {
   'bess-ma-valuation': 'asset',
+  'buying-operating-bess-checklist': 'introduce',
+  'selling-bess-process': 'sell',
   'bess-investment-funds': 'introduce',
   'dscr-llcr-bess-pf': 'introduce',
   'bess-pf-merchant-vs-multiuse': 'introduce',

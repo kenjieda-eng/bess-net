@@ -172,7 +172,7 @@ export default function StartBuyPage() {
             本サービスは、蓄電所ネットの運営元である{siteConfig.organization.name}（EIC）が承ります。
           </p>
 
-          {/* さらに詳しく（厳選5本） */}
+          {/* さらに詳しく（厳選5本＋買う前に確かめることの解説・1月1週の解説の便） */}
           <section
             style={{
               padding: 16,
@@ -185,6 +185,7 @@ export default function StartBuyPage() {
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>さらに詳しく</h2>
             <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li><Link href="/info/operating-bess-introduction">稼働中蓄電所のご紹介</Link></li>
+              <li><Link href="/explainer/buying-operating-bess-checklist">稼働中の蓄電所を買う前に確かめること（解説）</Link></li>
               <li><Link href="/buyer/factory-commercial">工場・商業施設の電気代削減（自家消費・BCP）</Link></li>
               <li><Link href="/tools/irr-simulator#reverse">蓄電池 IRR シミュレーター（無料・目標の利回りから払える価格の上限も）</Link></li>
               <li><Link href="/tools/grid-connection-check">蓄電池 系統連系診断（無料）</Link></li>

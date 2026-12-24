@@ -1,0 +1,104 @@
+{
+ "_note": "scripts/patch-explainer-ops.ts で流す。from は本番の文",
+ "items": [
+  {
+   "slug": "multi-use-operation-strategy",
+   "baseRevisedAt": "2026-12-24T03:55:27.065Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "e-Flow(AI最適化、中部電力ミライズ系)",
+     "to": "E-Flow(AI最適化、関西電力の100%子会社)"
+    },
+    {
+     "field": "sources",
+     "append": "E-Flow合同会社「日本におけるアグリゲーションビジネスの可能性」（2026年7月2日。自然エネルギー財団のシンポジウムの資料） https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "low-voltage-balancing-market-launch",
+   "baseRevisedAt": "2026-10-22T03:46:21.760Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "METI特定卸供給事業者の登録は2026年3月時点で142社に達し",
+     "to": "経済産業省に特定卸供給事業の届出をした会社は、2026年3月時点で142社に達し"
+    },
+    {
+     "field": "body",
+     "from": "低圧蓄電池の応動性能(0.2秒以内のkW応答)、",
+     "to": "束ねた設備が求められた速さで応じること(いちばん速い一次調整力で10秒以内)、"
+    },
+    {
+     "field": "sources",
+     "append": "E-Flow合同会社「日本におけるアグリゲーションビジネスの可能性」（2026年7月2日。自然エネルギー財団のシンポジウムの資料） https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf"
+    },
+    {
+     "field": "sources",
+     "append": "電力需給調整力取引所「需給調整市場の商品要件と取引スケジュール（第６版）」 https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "jera-cross-bess-hybrid",
+   "baseRevisedAt": "2026-07-04T11:52:00.366Z",
+   "ops": [
+    {
+     "field": "lead",
+     "from": "2024年6月にMETI特定卸供給事業者登録、2025年中に",
+     "to": "2024年6月に経済産業省へ特定卸供給事業の届出をし、2025年中に"
+    },
+    {
+     "field": "body",
+     "from": "METI（経済産業省）の特定卸供給事業者として登録し、",
+     "to": "METI（経済産業省）に特定卸供給事業の届出をし、"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  },
+  {
+   "slug": "itochu-bess-self-developed",
+   "baseRevisedAt": "2026-07-04T11:52:01.992Z",
+   "ops": [
+    {
+     "field": "lead",
+     "from": "2022年11月にMETI特定卸供給事業者登録、2024年中に",
+     "to": "2022年11月に経済産業省へ特定卸供給事業の届出をし、2024年中に"
+    },
+    {
+     "field": "body",
+     "from": "METI（経済産業省）の特定卸供給事業者として登録、2024年中に",
+     "to": "METI（経済産業省）に特定卸供給事業の届出をし、2024年中に"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  },
+  {
+   "slug": "yonden-bess-entry",
+   "baseRevisedAt": "2026-07-04T11:52:03.813Z",
+   "ops": [
+    {
+     "field": "lead",
+     "from": "METI特定卸供給事業者として初期登録し、2024年中に",
+     "to": "特定卸供給事業の届出を早い段階でし、2024年中に"
+    },
+    {
+     "field": "body",
+     "from": "METI（経済産業省）の特定卸供給事業者登録に早期段階で初期登録を行い、2024年中に",
+     "to": "METI（経済産業省）への特定卸供給事業の届出を早い段階で行い、2024年中に"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  }
+ ]
+}

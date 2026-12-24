@@ -203,6 +203,9 @@ export default function DealsPage() {
 
           <h2 style={{ fontSize: 20, fontWeight: 700, margin: '28px 0 8px' }}>{'関連'}</h2>
           <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 22, marginBottom: 20 }}>
+            <li><Link href="/explainer/bess-ma-valuation" style={linkStyle}>蓄電所の売買価格の決まり方（解説）</Link></li>
+            <li><Link href="/explainer/buying-operating-bess-checklist" style={linkStyle}>稼働中の蓄電所を買う前に確かめること（解説）</Link></li>
+            <li><Link href="/explainer/selling-bess-process" style={linkStyle}>蓄電所を売るときの流れ（解説）</Link></li>
             <li><Link href="/tracker" style={linkStyle}>業界トラッカー</Link></li>
             <li><Link href="/projects" style={linkStyle}>全国の蓄電所一覧</Link></li>
             <li><Link href="/operators" style={linkStyle}>事業者ナビ</Link></li>

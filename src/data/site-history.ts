@@ -25,6 +25,19 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N19",
+    date: "2026-12-24",
+    category: "ページ",
+    title: "蓄電所の売買の手引きになる解説を公開",
+    summary: "稼働中の蓄電所を買う前に確かめることと、売るときの流れを、法律や約款、公表された例をもとに整理した解説を公開しました。売買価格の決まり方の解説も書き直しています。",
+    links: [
+      { label: "稼働中の蓄電所を買う前に確かめること", url: "/explainer/buying-operating-bess-checklist" },
+      { label: "蓄電所を売るときの流れ", url: "/explainer/selling-bess-process" },
+      { label: "蓄電所の売買価格の決まり方", url: "/explainer/bess-ma-valuation" },
+    ],
+    ref: "解説の便・1月1週（reports/explainer-week1-2027-01.md）",
+  },
+  {
     id: "N18",
     date: "2026-12-24",
     category: "ページ",

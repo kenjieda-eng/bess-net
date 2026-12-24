@@ -156,7 +156,7 @@ export default function StartSellPage() {
             本サービスは、蓄電所ネットの運営元である{siteConfig.organization.name}（EIC）が承ります。
           </p>
 
-          {/* さらに詳しく（厳選4本＋運営している方の入口・2026-10-17／売る前にそろえる書類・2026-12-16） */}
+          {/* さらに詳しく（厳選4本＋運営している方の入口・2026-10-17／売る前にそろえる書類・2026-12-16／売るときの流れの解説・1月1週の解説の便） */}
           <section
             style={{
               padding: 16,
@@ -168,6 +168,7 @@ export default function StartSellPage() {
           >
             <h2 style={{ fontSize: 15, fontWeight: 700, marginTop: 0, marginBottom: 8 }}>さらに詳しく</h2>
             <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
+              <li><Link href="/explainer/selling-bess-process">蓄電所を売るときの流れ（解説）</Link></li>
               <li><Link href="/start/sell/documents">蓄電所を売る前にそろえる書類</Link></li>
               <li><Link href="/info/operating-bess-introduction">稼働中蓄電所のご紹介</Link></li>
               <li><Link href="/anken">蓄電所の流通案件（全国）</Link></li>

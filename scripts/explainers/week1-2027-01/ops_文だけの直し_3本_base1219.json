@@ -1,0 +1,65 @@
+{
+  "_note": "解説の便・1月1週（2026-12-24）の ops_文だけの直し_5本.json のうち、HOLD になった 3 本だけの写し。baseRevisedAt を 2026-07-04（ページに出る更新日）から、いまの microCMS の revisedAt（2026-12-19 の category の振り分けの PATCH〔category の欄だけ〕の時刻）に置き換えた。ops は元の JSON と同じ。EDAさんの OK（2026-12-24 18:02 ごろ・チャット）の後に CC が作った。",
+  "items": [
+    {
+      "slug": "jera-cross-bess-hybrid",
+      "baseRevisedAt": "2026-12-19T13:32:21.879Z",
+      "ops": [
+        {
+          "field": "lead",
+          "from": "2024年6月にMETI特定卸供給事業者登録、2025年中に",
+          "to": "2024年6月に経済産業省へ特定卸供給事業の届出をし、2025年中に"
+        },
+        {
+          "field": "body",
+          "from": "METI（経済産業省）の特定卸供給事業者として登録し、",
+          "to": "METI（経済産業省）に特定卸供給事業の届出をし、"
+        },
+        {
+          "field": "sources",
+          "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+        }
+      ]
+    },
+    {
+      "slug": "itochu-bess-self-developed",
+      "baseRevisedAt": "2026-12-19T13:32:24.616Z",
+      "ops": [
+        {
+          "field": "lead",
+          "from": "2022年11月にMETI特定卸供給事業者登録、2024年中に",
+          "to": "2022年11月に経済産業省へ特定卸供給事業の届出をし、2024年中に"
+        },
+        {
+          "field": "body",
+          "from": "METI（経済産業省）の特定卸供給事業者として登録、2024年中に",
+          "to": "METI（経済産業省）に特定卸供給事業の届出をし、2024年中に"
+        },
+        {
+          "field": "sources",
+          "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+        }
+      ]
+    },
+    {
+      "slug": "yonden-bess-entry",
+      "baseRevisedAt": "2026-12-19T13:32:27.338Z",
+      "ops": [
+        {
+          "field": "lead",
+          "from": "METI特定卸供給事業者として初期登録し、2024年中に",
+          "to": "特定卸供給事業の届出を早い段階でし、2024年中に"
+        },
+        {
+          "field": "body",
+          "from": "METI（経済産業省）の特定卸供給事業者登録に早期段階で初期登録を行い、2024年中に",
+          "to": "METI（経済産業省）への特定卸供給事業の届出を早い段階で行い、2024年中に"
+        },
+        {
+          "field": "sources",
+          "append": "e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170"
+        }
+      ]
+    }
+  ]
+}

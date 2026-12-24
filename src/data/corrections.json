@@ -14892,6 +14892,328 @@
     }
    ],
    "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-42",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/bess-ma-valuation",
+   "record": "explainer/bess-ma-valuation",
+   "targetTitle": "蓄電所の売買価格の決まり方：3つの評価方法と計算例",
+   "before": "「MW単価3〜5億円、kWh単価100〜250万円」「EBITDAマルチプル：8〜12倍」「商業運転中案件（1MW/4MWh）：2〜4億円」「開発権（認定取得済み）：5,000万円〜2億円」と記載",
+   "after": "裏づけとなる一次資料を確認できず、数字どうしの桁も合わないため、外しました。公表された取得の金額2件（約2MWで約6.84億円と約7億円）と、条件を示した計算の例に差し替えました",
+   "basis": [
+    {
+     "name": "中小M&Aガイドライン（第3版）（2024年8月）",
+     "publisher": "中小企業庁",
+     "url": "https://www.meti.go.jp/press/2024/08/20240830002/20240830002-b.pdf"
+    },
+    {
+     "name": "当社子会社における固定資産（系統用蓄電所）の取得に関するお知らせ（2026年5月25日）",
+     "publisher": "株式会社多摩川ホールディングス",
+     "url": "https://www.tmex.co.jp/dcms_media/other/20260525J.pdf"
+    },
+    {
+     "name": "連結子会社による固定資産の取得（系統用蓄電所）に関するお知らせ（2026年7月30日）",
+     "publisher": "株式会社ジェイホールディングス",
+     "url": "https://jholdings.co.jp/jhwp/wp-content/uploads/2026/07/20260730-0019CTjMdHNwnk.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-43",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/aggregator-business",
+   "record": "explainer/aggregator-business",
+   "targetTitle": "アグリゲーターとは？蓄電所での役割とビジネスモデル",
+   "before": "「日本の電気事業法では「特定卸供給事業者」または「リソースアグリゲーター」と呼ばれます」と記載\n国内の主なアグリゲーターとして、出典の無い会社の一覧を記載",
+   "after": "電気事業法にあるのは「特定卸供給」の区分で、「リソースアグリゲーター」は業界のガイドラインの用語、に修正しました\n一覧は外し、資源エネルギー庁の「特定卸供給事業者一覧」と、当サイトの一覧で確かめられるようにしました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "VPPにおける需要家エネルギーリソースの活用に関するガイドライン 第1版",
+     "publisher": "一般社団法人 日本電機工業会",
+     "url": "https://www.jema-net.or.jp/engineering/hems/evefa20000001h27-att/VPP_guideline.pdf"
+    },
+    {
+     "name": "特定卸供給事業者一覧",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-44",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/ai-optimization-for-bess",
+   "record": "explainer/ai-optimization-for-bess",
+   "targetTitle": "蓄電池の運用のAI最適化とは？エナリスなど国内の取り組み",
+   "before": "「e-Flow(中部電力ミライズ系)」と記載\nTensor Energyについて「METIアグリ登録(2024/11)」と記載",
+   "after": "E-Flowは、関西電力の100%子会社、に修正しました\n特定卸供給事業は登録ではなく届出の制度のため、この記述を外しました",
+   "basis": [
+    {
+     "name": "日本におけるアグリゲーションビジネスの可能性（2026年7月2日）",
+     "publisher": "E-Flow合同会社",
+     "url": "https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf"
+    },
+    {
+     "name": "系統用蓄電池事業の運用受託容量が1.5GWを突破（2026年11月6日）",
+     "publisher": "E-Flow合同会社",
+     "url": "https://eflow.co.jp/news/?p=1602"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-45",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/low-voltage-resources-and-vpp",
+   "record": "explainer/low-voltage-resources-and-vpp",
+   "targetTitle": "VPPとは？低圧の蓄電池・太陽光を束ねるしくみ",
+   "before": "「特定卸供給事業者（アグリゲーター）登録：経産大臣への登録が必要」と記載",
+   "after": "経済産業大臣への届出が必要（他の人から集める電力が1,000kWを超える見込みのとき）、に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "電気事業法施行規則",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/407M50000400077"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-46",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/battery-types-and-specs",
+   "record": "explainer/battery-types-and-specs",
+   "targetTitle": "蓄電池の種類とは？LFP・NMC・ナトリウムイオン・全固体の違い",
+   "before": "重さあたりの容量を、LFPは「90〜160Wh/kg程度」、NMCは「150〜250Wh/kg程度」と、出典なしで記載",
+   "after": "国際エネルギー機関の報告書の値（最新のセルで、LFPは最大205Wh/kg、NMCは最大265Wh/kg）に差し替えました",
+   "basis": [
+    {
+     "name": "Global EV Outlook 2026",
+     "publisher": "国際エネルギー機関（IEA）",
+     "url": "https://www.cleanenergyministerial.org/content/uploads/2026/05/globalevoutlook2026.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-47",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/c-rate-application-design",
+   "record": "explainer/c-rate-application-design",
+   "targetTitle": "Cレートとは？蓄電池の出力と容量の計算方法と目安",
+   "before": "「0.5C×4時間：1MW/4MWh」「1C×2時間：1MW/2MWh」「0.25C×8時間：1MW/8MWh」と記載\nそれぞれの初期投資の額を、出典なしで記載",
+   "after": "1MW・4MWhは0.25C（4時間）、1MW・2MWhは0.5C（2時間）、1MW・8MWhは0.125C（8時間）です。計算の早見表に差し替えました\n裏づけとなる一次資料を確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "リチウムイオン電池の劣化挙動調査（2020年3月・2ページのCレートの定義）",
+     "publisher": "科学技術振興機構 低炭素社会戦略センター",
+     "url": "https://www.jst.go.jp/lcs/pdf/fy2019-sr-01.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-48",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/grid-capacity-map-reading",
+   "record": "explainer/grid-capacity-map-reading",
+   "targetTitle": "空き容量マップの見方：東京電力など10社の調べ方と用語",
+   "before": "東京電力パワーグリッドを「「当社における系統情報について」で詳細マップ公開」と記載",
+   "after": "色分けの空き容量マップは再開しておらず、今は都県ごとの図と一覧表（PDFとCSV）で公表、に修正しました",
+   "basis": [
+    {
+     "name": "当社における系統情報について",
+     "publisher": "東京電力パワーグリッド株式会社",
+     "url": "https://www.tepco.co.jp/pg/consignment/system/"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-49",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/tepco-pg-grid-info-suspension-2026",
+   "record": "explainer/tepco-pg-grid-info-suspension-2026",
+   "targetTitle": "東京電力PGの系統情報の見方：空き容量の調べ方と公開停止の経緯",
+   "before": "東京電力パワーグリッドの区域を「関東1都7県」と記載\n「系統空き容量・予想潮流情報の公開を停止中」と記載（冒頭に再開の追記あり）",
+   "after": "関東の1都6県と山梨県、静岡県の富士川より東（福島・長野・新潟の各県は一部の設備）、に修正しました\n2026年6月2日に再開した後の、今の見方を中心に書き直しました",
+   "basis": [
+    {
+     "name": "当社における系統情報について",
+     "publisher": "東京電力パワーグリッド株式会社",
+     "url": "https://www.tepco.co.jp/pg/consignment/system/"
+    },
+    {
+     "name": "系統情報更新のお知らせ",
+     "publisher": "東京電力パワーグリッド株式会社",
+     "url": "https://www.tepco.co.jp/pg/consignment/system/information/index-j.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-50",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/global-bess-fire-cases",
+   "record": "explainer/global-bess-fire-cases",
+   "targetTitle": "蓄電池の火災事例と原因：国内・海外の事故から分かること",
+   "before": "「2022年4月の電気事業法改正で蓄電所が「事業用電気工作物」として明確化」と記載",
+   "after": "電気事業法で、蓄電用の設備を使う事業が「発電事業」に入ったのは2023年4月1日の施行分のため、この文を外し、2025年11月20日に変わった事故の報告の決まりに差し替えました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "電気関係報告規則",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/340M50000400054"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-51",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/multi-use-operation-strategy",
+   "record": "explainer/multi-use-operation-strategy",
+   "targetTitle": "容量市場×需給調整市場×JEPXのマルチユース運用 ── 蓄電所収益最大化の実務",
+   "before": "「e-Flow(AI最適化、中部電力ミライズ系)」と記載",
+   "after": "E-Flowは関西電力の100%子会社、に修正しました",
+   "basis": [
+    {
+     "name": "日本におけるアグリゲーションビジネスの可能性（2026年7月2日）",
+     "publisher": "E-Flow合同会社",
+     "url": "https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-52",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/low-voltage-balancing-market-launch",
+   "record": "explainer/low-voltage-balancing-market-launch",
+   "targetTitle": "低圧系統用蓄電池の需給調整市場参入 ── 4月実装開始とアグリ事業の本格化",
+   "before": "「METI特定卸供給事業者の登録は2026年3月時点で142社」と記載\n低圧蓄電池の応動性能を「0.2秒以内のkW応答」と記載",
+   "after": "登録ではなく届出のため、「届出は2026年3月時点で142社」に修正しました\n需給調整市場で最も速い一次調整力の応動時間は10秒以内のため、この内容に修正しました",
+   "basis": [
+    {
+     "name": "日本におけるアグリゲーションビジネスの可能性（2026年7月2日）",
+     "publisher": "E-Flow合同会社",
+     "url": "https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "需給調整市場の商品要件と取引スケジュール（第６版）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-53",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/jera-cross-bess-hybrid",
+   "record": "explainer/jera-cross-bess-hybrid",
+   "targetTitle": "JERA Crossの蓄電池事業本格化 ── 火力発電と蓄電池ハイブリッド運用モデル",
+   "before": "特定卸供給事業者として「登録」と記載",
+   "after": "特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "特定卸供給事業者一覧",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-54",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/itochu-bess-self-developed",
+   "record": "explainer/itochu-bess-self-developed",
+   "targetTitle": "伊藤忠商事の系統用蓄電所本格事業化 ── 同社として初の自社開発案件発表",
+   "before": "特定卸供給事業者として「登録」と記載",
+   "after": "特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "特定卸供給事業者一覧",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
+  },
+  {
+   "id": "20261224-55",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/yonden-bess-entry",
+   "record": "explainer/yonden-bess-entry",
+   "targetTitle": "四国電力の系統用蓄電所事業参入 ── 松山35MWh先行案件と四国エリア展開",
+   "before": "特定卸供給事業者として「登録」と記載",
+   "after": "特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "特定卸供給事業者一覧",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week1-2027-01.md (2)"
   }
  ]
 }

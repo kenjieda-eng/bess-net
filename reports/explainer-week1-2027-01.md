@@ -1,0 +1,49 @@
+# 解説の便・1月1週 — 新しい記事 2 本・書き直し 9 本・文だけの直し 5 本
+
+(0) 絶対パス・時刻・HEAD・sha256:
+- 開始 2026-12-24 17:55:41 JST・`C:/Users/kenji/Documents/GitHub/bess-net`・HEAD＝origin/main `5bb22f1`（前の「低圧の保安の便」の報告の commit。code `323e4d1` は Vercel success 17:51:44・`_QUEUE.md` 217 行目は DONE にした後）・ほかの node のプロセス 0。
+- `_QUEUE.md` 218 行目（GO・「EDAさんの OK の日 2026-12-24（17:15・監修シート確認済み）＝監修あり・checkedOn は 2026-12-24」）。
+- sha256 先頭 16 桁（全部一致）: 便 `498048e6054f94c8`・差分 `02bbde1916bf96cb`・`新規_buying-operating-bess-checklist.json` `2a54edf83aafa113`・`新規_selling-bess-process.json` `4028bc8c9c90dc6b`・`直し_aggregator-business.json` `9a9309fc6380a02b`・`直し_ai-optimization-for-bess.json` `39ab6f85cd10900a`・`直し_battery-types-and-specs.json` `5c2015d6eaa2d4c4`・`直し_bess-ma-valuation.json` `1bc4ed85e233dee0`・`直し_c-rate-application-design.json` `b88eb7772b0ce9e8`・`直し_global-bess-fire-cases.json` `f5ba89d253446360`・`直し_grid-capacity-map-reading.json` `753ef3817633fcdc`・`直し_low-voltage-resources-and-vpp.json` `a82223c393c3071b`・`直し_tepco-pg-grid-info-suspension-2026.json` `4f92b4e3f43d151a`・`ops_文だけの直し_5本.json` `64acd08e78f8928c`。
+- `git apply --check` ok → 当てた（8 ファイル・385 行足し・3 行消し）。監修の 12 本の checkedOn は差分のとおり `2026-12-24`（行の「OK の日」と同じ＝直していない）。
+- 新しい 2 本の URL（`/explainer/buying-operating-bess-checklist`・`/explainer/selling-bess-process`）は POST の前に開いていない（#127）。
+
+(1) 合格の線・形の検査・dry run・書き込み・再実行・verify・build・型:
+- `check-explainer-quality.ts`: 11 本とも合格の線 ok（この道具の本文の字数: buying-operating-bess-checklist 2708・selling-bess-process 2577・aggregator-business 3105・ai-optimization-for-bess 2116・battery-types-and-specs 2570・bess-ma-valuation 2354・c-rate-application-design 1976・global-bess-fire-cases 2343・grid-capacity-map-reading 2716・low-voltage-resources-and-vpp 2890・tepco-pg-grid-info-suspension-2026 1905。便の表とは数え方が少し違う）。
+- `--check-only`: post-explainer-json 2 本・patch-explainer-content 9 件・patch-explainer-ops 5 件 op 15、どれも形の検査 ok。
+- dry run（17:56〜57）: POST 2 は「同じ slug は無い」・書き直し 9 は HOLD 0。**文だけの直し 5 のうち 3 本が HOLD**（`jera-cross-bess-hybrid`・`itochu-bess-self-developed`・`yonden-bess-entry`。今の revisedAt 2026-12-19T13:32:21.879Z／24.616Z／27.338Z・下書きの baseRevisedAt 2026-07-04T11:52:00.366Z／01.992Z／03.813Z）。
+  - HOLD の原因: 2026-12-19 22:30〜22:33 の「カテゴリ振り分け便」（`5a79ce3`・`scripts/patch-explainer-category.ts`＝PATCH で送るのは category の欄だけ）が、この 3 本の category を「動向」にした時刻。下書きの baseRevisedAt は、ページに出る更新日（`17599ef`・12/20 で category だけの書き換えの前の日付を出すようにした）から採ったとみられる。本文・lead・sources はその後に変わっていない（便 §2 で from が 12/24 13:57〜58 の本番に 1 回ずつ在ることも確かめ済み）。
+  - 3 本だけ書かずに進めると、訂正 20261224-53〜55（この 3 本の「登録」→「届出」）が、直っていない本文の下に「修正しました」と出る。そこで、HOLD でない 13 件を先に書いてから、EDAさんにチャットで伺った（「この 3 本を書く（base をいまの revisedAt に）」か「書かずに 53〜55 を外す」か）→ **EDAさんの答え（18:02 ごろ）: 「Write them (Recommended)」＝書く**。
+  - 元の JSON は変えず、この 3 本だけの写し `ops_文だけの直し_3本_base1219.json`（baseRevisedAt をいまの revisedAt に置き換えただけ・ops は元と同一を確かめた）を作って、形の検査 ok → dry run HOLD 0・op 9 → `--apply`。
+- 書き込み（順は便どおり (a)→(b)→(c)）:
+  - (a) POST 2（17:58:22〜17:58:36）: `buying-operating-bess-checklist`（id `3-l9ehuuf`）・`selling-bess-process`（id `cb0bf6g33f3y`）。category 法務 を読み戻しで確認。
+  - (b) PATCH 9（17:58:43〜17:59:23）: 9 件とも読み戻し一致。
+  - (c) PATCH 2（17:59:33〜17:59:45）: multi-use-operation-strategy・low-voltage-balancing-market-launch 読み戻し一致（HOLD 3 は書かず）→ 伺いの後に PATCH 3（18:02:36〜18:02:51）: jera-cross-bess-hybrid・itochu-bess-self-developed・yonden-bess-entry 読み戻し一致。
+  - 合計 16 件（POST 2・PATCH 14）。webhook は ON のまま（20 件まで）。
+- もう一度 dry run: POST は skip 2（同じ slug が既にある）・書き直し skip 9・文の直し skip 2（元の JSON。残りの 3 本は元の base のままなので HOLD と出る＝再実行は何も書かない）・3 本の写しは skip 3。
+- 本番に出る日は 12/24（corrections 14 件と N19 の date は `2026-12-24` のまま）。JSON 13 個（元の 12＋3 本の写し）を `scripts/explainers/week1-2027-01/` に写した。
+- `verify-corrections --strict`: 記録 683 件 ok（訂正 557・表示の停止 125・表示の再開 1）。`test-explainer-supervision`: 68 件 ok・監修した記事 20 本。`verify:site-history -- --strict`: 項目 76 件 ok。`verify:next-step`: ok。
+- `npm run build`（`.env.local` を読み込み・ダミーの GA の ID・ほかの node のプロセス 0）: 18:03:45〜18:09:32・BUILD EXIT 0・prebuild の verify は全部 ok（verify:corrections 683 件・verify:site-history 76 件）。★★★ WARN は `verify:eprx-monthly` の FY2026（前の 2 便と同じ・外のカタログ由来・この便と関係なし）。ほかに `[microcms] WARN getExplainerDisplayCount: ページングの欠落 2 件（totalCount 267・取得 265）` が 2 行＝POST した 2 本の分で、ローカルの `.next/cache/fetch-cache` の新旧が混ざった形（#116 と同じ根・本番は Vercel のビルド）。ローカルのトップの「解説記事 177本」（175＋2）は正しかった。
+- `npm run type-check`: EXIT 0。
+
+(2) 訂正として直した所と根拠（下書き: ユウ。`src/data/corrections.json` と同じ）
+
+| id | ページ | 直す前 | 直した後 | 根拠 |
+|---|---|---|---|---|
+| 20261224-42 | `explainer/bess-ma-valuation` | 「MW単価3〜5億円、kWh単価100〜250万円」「EBITDAマルチプル：8〜12倍」「商業運転中案件（1MW/4MWh）：2〜4億円」「開発権（認定取得済み）：5,000万円〜2億円」と記載 | 裏づけとなる一次資料を確認できず、数字どうしの桁も合わないため、外しました。公表された取得の金額2件（約2MWで約6.84億円と約7億円）と、条件を示した計算の例に差し替えました | 中小企業庁「中小M&Aガイドライン（第3版）（2024年8月）」 https://www.meti.go.jp/press/2024/08/20240830002/20240830002-b.pdf<br>株式会社多摩川ホールディングス「当社子会社における固定資産（系統用蓄電所）の取得に関するお知らせ（2026年5月25日）」 https://www.tmex.co.jp/dcms_media/other/20260525J.pdf<br>株式会社ジェイホールディングス「連結子会社による固定資産の取得（系統用蓄電所）に関するお知らせ（2026年7月30日）」 https://jholdings.co.jp/jhwp/wp-content/uploads/2026/07/20260730-0019CTjMdHNwnk.pdf |
+| 20261224-43 | `explainer/aggregator-business` | 「日本の電気事業法では「特定卸供給事業者」または「リソースアグリゲーター」と呼ばれます」と記載<br>国内の主なアグリゲーターとして、出典の無い会社の一覧を記載 | 電気事業法にあるのは「特定卸供給」の区分で、「リソースアグリゲーター」は業界のガイドラインの用語、に修正しました<br>一覧は外し、資源エネルギー庁の「特定卸供給事業者一覧」と、当サイトの一覧で確かめられるようにしました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>一般社団法人 日本電機工業会「VPPにおける需要家エネルギーリソースの活用に関するガイドライン 第1版」 https://www.jema-net.or.jp/engineering/hems/evefa20000001h27-att/VPP_guideline.pdf<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
+| 20261224-44 | `explainer/ai-optimization-for-bess` | 「e-Flow(中部電力ミライズ系)」と記載<br>Tensor Energyについて「METIアグリ登録(2024/11)」と記載 | E-Flowは、関西電力の100%子会社、に修正しました<br>特定卸供給事業は登録ではなく届出の制度のため、この記述を外しました | E-Flow合同会社「日本におけるアグリゲーションビジネスの可能性（2026年7月2日）」 https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf<br>E-Flow合同会社「系統用蓄電池事業の運用受託容量が1.5GWを突破（2026年11月6日）」 https://eflow.co.jp/news/?p=1602<br>e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170 |
+| 20261224-45 | `explainer/low-voltage-resources-and-vpp` | 「特定卸供給事業者（アグリゲーター）登録：経産大臣への登録が必要」と記載 | 経済産業大臣への届出が必要（他の人から集める電力が1,000kWを超える見込みのとき）、に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>e-Gov法令検索「電気事業法施行規則」 https://laws.e-gov.go.jp/law/407M50000400077 |
+| 20261224-46 | `explainer/battery-types-and-specs` | 重さあたりの容量を、LFPは「90〜160Wh/kg程度」、NMCは「150〜250Wh/kg程度」と、出典なしで記載 | 国際エネルギー機関の報告書の値（最新のセルで、LFPは最大205Wh/kg、NMCは最大265Wh/kg）に差し替えました | 国際エネルギー機関（IEA）「Global EV Outlook 2026」 https://www.cleanenergyministerial.org/content/uploads/2026/05/globalevoutlook2026.pdf |
+| 20261224-47 | `explainer/c-rate-application-design` | 「0.5C×4時間：1MW/4MWh」「1C×2時間：1MW/2MWh」「0.25C×8時間：1MW/8MWh」と記載<br>それぞれの初期投資の額を、出典なしで記載 | 1MW・4MWhは0.25C（4時間）、1MW・2MWhは0.5C（2時間）、1MW・8MWhは0.125C（8時間）です。計算の早見表に差し替えました<br>裏づけとなる一次資料を確認できなかったため、外しました | 科学技術振興機構 低炭素社会戦略センター「リチウムイオン電池の劣化挙動調査（2020年3月・2ページのCレートの定義）」 https://www.jst.go.jp/lcs/pdf/fy2019-sr-01.pdf |
+| 20261224-48 | `explainer/grid-capacity-map-reading` | 東京電力パワーグリッドを「「当社における系統情報について」で詳細マップ公開」と記載 | 色分けの空き容量マップは再開しておらず、今は都県ごとの図と一覧表（PDFとCSV）で公表、に修正しました | 東京電力パワーグリッド株式会社「当社における系統情報について」 https://www.tepco.co.jp/pg/consignment/system/ |
+| 20261224-49 | `explainer/tepco-pg-grid-info-suspension-2026` | 東京電力パワーグリッドの区域を「関東1都7県」と記載<br>「系統空き容量・予想潮流情報の公開を停止中」と記載（冒頭に再開の追記あり） | 関東の1都6県と山梨県、静岡県の富士川より東（福島・長野・新潟の各県は一部の設備）、に修正しました<br>2026年6月2日に再開した後の、今の見方を中心に書き直しました | 東京電力パワーグリッド株式会社「当社における系統情報について」 https://www.tepco.co.jp/pg/consignment/system/<br>東京電力パワーグリッド株式会社「系統情報更新のお知らせ」 https://www.tepco.co.jp/pg/consignment/system/information/index-j.html |
+| 20261224-50 | `explainer/global-bess-fire-cases` | 「2022年4月の電気事業法改正で蓄電所が「事業用電気工作物」として明確化」と記載 | 電気事業法で、蓄電用の設備を使う事業が「発電事業」に入ったのは2023年4月1日の施行分のため、この文を外し、2025年11月20日に変わった事故の報告の決まりに差し替えました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>e-Gov法令検索「電気関係報告規則」 https://laws.e-gov.go.jp/law/340M50000400054 |
+| 20261224-51 | `explainer/multi-use-operation-strategy` | 「e-Flow(AI最適化、中部電力ミライズ系)」と記載 | E-Flowは関西電力の100%子会社、に修正しました | E-Flow合同会社「日本におけるアグリゲーションビジネスの可能性（2026年7月2日）」 https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf |
+| 20261224-52 | `explainer/low-voltage-balancing-market-launch` | 「METI特定卸供給事業者の登録は2026年3月時点で142社」と記載<br>低圧蓄電池の応動性能を「0.2秒以内のkW応答」と記載 | 登録ではなく届出のため、「届出は2026年3月時点で142社」に修正しました<br>需給調整市場で最も速い一次調整力の応動時間は10秒以内のため、この内容に修正しました | E-Flow合同会社「日本におけるアグリゲーションビジネスの可能性（2026年7月2日）」 https://www.renewable-ei.org/pdfdownload/activities/01_ERA_GridScaleBatterySymposium_260702.pdf<br>e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>一般社団法人 電力需給調整力取引所「需給調整市場の商品要件と取引スケジュール（第６版）」 https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf |
+| 20261224-53 | `explainer/jera-cross-bess-hybrid` | 特定卸供給事業者として「登録」と記載 | 特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
+| 20261224-54 | `explainer/itochu-bess-self-developed` | 特定卸供給事業者として「登録」と記載 | 特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
+| 20261224-55 | `explainer/yonden-bess-entry` | 特定卸供給事業者として「登録」と記載 | 特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
+
+(3) ローカルと本番の確かめ・IndexNow:（CC が書く）
+
+(4) 申告・気づき:（CC が書く）
