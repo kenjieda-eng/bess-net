@@ -44,6 +44,36 @@
 | 20261224-54 | `explainer/itochu-bess-self-developed` | 特定卸供給事業者として「登録」と記載 | 特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
 | 20261224-55 | `explainer/yonden-bess-entry` | 特定卸供給事業者として「登録」と記載 | 特定卸供給事業は登録ではなく、経済産業大臣への届出の制度のため、「届出」に修正しました | e-Gov法令検索「電気事業法」 https://laws.e-gov.go.jp/law/339AC0000000170<br>資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html |
 
-(3) ローカルと本番の確かめ・IndexNow:（CC が書く）
+(3) ローカルと本番の確かめ・IndexNow:
+- ローカル（`next start`・18:10〜18:24）: 1 回目（18:10:41）は、新しい 2 本（`<h1>` が題名・監修の行 1・`data-next-step-box` が introduce／sell）・`/explainer` の一覧・`/start/buy`・`/start/sell`・`/tracker/deals` のリンク・`/milestones` の先頭・`/sitemap.xml`・`/corrections` 683 件・`/about/supervisor` 20 本は ok。PATCH した 14 本は全部旧い中身（旧い題名・旧い文）＝PATCH の直後のビルドが前の取得結果（`.next/cache/fetch-cache`）で描いた形（#116・12/24 の前の 3 便と同じ）。600 秒の後（18:19:40）に 1 回ずつ開いて作り直させ、2 回目（18:20:35〜）は全部便の確かめどおり（下の本番と同じ数）。
+- ローカルの内部リンク: 新しい 2 本・`/explainer`・`/start/buy`・`/start/sell`・`/tracker/deals`・`/milestones`・`/about/supervisor` の `<main>` の中 211 本＋作り直した 14 本で新しく出た 108 本＝**319 本とも 200**。
+- Vercel: `6e83572` の commit status は **18:33:03 success**。本番は短い間隔で見に行かず、success の後に素の URL で 1 回ずつ（5 秒おき・18:34:07〜18:36:28）:
 
-(4) 申告・気づき:（CC が書く）
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/explainer/buying-operating-bess-checklist` | 200・PRERENDER・0 | `<h1>` が題名・監修の行 1・`data-next-step-box`＝introduce |
+| `/explainer/selling-bess-process` | 200・PRERENDER・0 | `<h1>` が題名・監修の行 1・`data-next-step-box`＝sell |
+| 書き直し 9 本（aggregator-business・ai-optimization-for-bess・battery-types-and-specs・bess-ma-valuation・c-rate-application-design・global-bess-fire-cases・grid-capacity-map-reading・low-voltage-resources-and-vpp・tepco-pg-grid-info-suspension-2026） | 9 本とも 200・PRERENDER・0 | 9 本とも `<h1>` が新しい題名・監修の行 1・訂正履歴 1 |
+| `/explainer/multi-use-operation-strategy` | 200・PRERENDER・0 | 「関西電力の100%子会社」本文 1・「中部電力ミライズ系」本文 0・訂正履歴 1 |
+| `/explainer/low-voltage-balancing-market-launch` | 200・PRERENDER・0 | 「経済産業省に特定卸供給事業の届出をした会社は」1・「いちばん速い一次調整力で10秒以内」1・訂正履歴 1 |
+| `/explainer/jera-cross-bess-hybrid`・`itochu-bess-self-developed`・`yonden-bess-entry` | 3 本とも 200・PRERENDER・0 | 「特定卸供給事業の届出」3（lead・本文・出典）・「特定卸供給事業者として登録」（四国電力は「特定卸供給事業者登録」）本文 0・訂正履歴 1 |
+| `/explainer` | 200・HIT・12 | 新しい 2 本が一覧に 1 回ずつ |
+| `/start/buy`・`/start/sell` | 200・PRERENDER・0 | 買う前の記事 1・売るときの記事 1 |
+| `/tracker/deals` | 200・HIT・154 | bess-ma-valuation・buying-operating-bess-checklist・selling-bess-process 1 本ずつ |
+| `/milestones` | 200・PRERENDER・0 | 先頭（年の見出しの次）が「蓄電所の売買の手引きになる解説を公開」 |
+| `/sitemap.xml` | 200・PRERENDER・0 | 新しい 2 本 1 回ずつ |
+| `/corrections` | 200・HIT・168 | いま 683 件（訂正 557 件・表示の停止 125 件・表示の再開 1 件）＝669 → 683 |
+| `/about/supervisor` | 200・HIT・196 | 監修した解説記事 20 本 |
+
+  数え方: `<script>` と `<!-- -->` を除き、タグを剥がした見える文字で数えた。「本文」は `id="correction-history"` より前。HIT の 4 ページも中身は新しい（deploy の後に描かれたもの）。
+- IndexNow（18:36:33）: 23 URL（新しい 2 本・書き直し 9 本・文の直し 5 本・`/explainer`・`/start/buy`・`/start/sell`・`/tracker/deals`・`/milestones`・`/corrections`・`/about/supervisor`。`reports/explainer-week1-2027-01.indexnow-urls.txt`）を `--urls … --apply --log=reports/explainer-week1-2027-01.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、`1〜23 件目: HTTP 200（受理）`。鍵は先頭 4 文字だけ（`605d…`）。
+
+(4) 申告・気づき:
+- **HOLD 3 本を、EDAさんに伺って書いた**（(1) のとおり）。便の決まり「HOLD が出た分は書かずに残す」から外れたので申告する。理由: (i) HOLD の原因は 12/19 の category だけの PATCH（`patch-explainer-category.ts` は category の欄だけを送る）で、本文・lead・sources は下書きの元のまま、(ii) 書かないと訂正 53〜55 が直っていない本文の下に出る。元の JSON は変えず、base だけを置き換えた 3 本の写しで書いた。
+  - 同じ形（category の振り分けで revisedAt だけが新しい 44 本）は、ページに出る更新日（12/20 `17599ef`）を下書きの元にすると、これからも HOLD になる。下書きの baseRevisedAt は microCMS の `revisedAt`（API の値）から採るのがよい（ユウへ）。
+- **出典の足しの見え方（3 本）**: jera-cross-bess-hybrid・itochu-bess-self-developed・yonden-bess-entry は、もとの出典の欄が HTML（`<p><a href="…">公式サイト</a></p>`）なので、足した 1 行「e-Gov 法令検索「電気事業法」（特定卸供給事業の届出） https://laws.e-gov.go.jp/law/339AC0000000170」は、段落の後ろの素の文字で出て、URL はリンクにならない（読める・中身は正しい）。ほかの 2 本（もとが素の文字）はリンクになる。直すなら、HTML の欄には `<p><a …>` で足す（道具の op を HTML の欄で分ける）か、表示側で HTML の欄の素の URL もリンクにする（ユウへ）。
+- **ローカルの旧い中身（#116）**: PATCH した 14 本。作り直しの後は正しく、本番は Vercel のビルドで新しい中身。ビルドのログの `getExplainerDisplayCount: ページングの欠落 2 件`（totalCount 267・取得 265）も同じ根（ローカルの fetch-cache の新旧の混ざり）で、ローカルのトップの解説の本数 177 は正しかった。
+- build の ★★★ WARN（`verify:eprx-monthly`・FY2026）は前の便と同じ外のカタログ由来で、この便と関係なし。
+- 新しい 2 本の URL は POST の前に開いていない（#127）。本番の確かめは 1 ページ 1 回。
+- 一時物: scratchpad（リポジトリの外）の `wk0101/` に、取得した HTML・dry run と書き込みのログ・確かめの道具・ビルドのログ・3 本の写しの元を残した（消していない）。リポジトリ内には一時物を作っていない。
+- 便に無い変更は、上の 3 本の写しの JSON（`scripts/explainers/week1-2027-01/ops_文だけの直し_3本_base1219.json`）を足したことだけ。30 分後の確かめはユウ。
