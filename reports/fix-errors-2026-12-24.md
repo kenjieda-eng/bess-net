@@ -98,6 +98,124 @@ PATCH（(a) 12:54:21〜12:54:52・(b) 12:54:59〜12:55:50）:
 
 書き直し 7 本のうち `capacity-market-advanced`（発動指令電源）と `grid-scale-bess`（BESSとは）は、間違いではなく中身の足しと書き直しのため、訂正履歴には入れていない。
 
-(3) ローカルと本番の確かめ・IndexNow:（CC が書く）
+(3) ローカルと本番の確かめ・IndexNow
 
-(4) 申告・気づき・HOLD:（CC が書く）
+- build: 12:57:22〜13:02:37・`BUILD EXIT 0`（`.env.local` をシェルに読み込み・`NEXT_PUBLIC_GA_ID=G-TEST000000`）。prebuild 全部 ok（`verify:corrections` 記録 644 件・`verify:site-history` 項目 75 件・`verify:explainer-supervision` 29 件・監修 7 本）。`✓ Generating static pages (5714/5714)`。★WARN 0
+- `npm run type-check` → `TC EXIT 0`・`error TS` 0 件
+- ローカル（`next start`・<script> と `<!-- -->` を除いた HTML。文字の数は、タグを外した見える文で数えた）
+  - ★1 回目（13:04〜13:05）は、19 本とも**旧い題名・旧い本文**だった（監修の行・/corrections の 644 件・/about/supervisor の 7 本はリポの JSON 由来なので新しい）。ビルドの HTML（`.next/server/app/explainer/capacity-market-penalty-calc.html`）の `<h1>` も旧いまま。一方 `.next/cache/fetch-cache` の同じ記事の取得結果（13:01 に書かれた）は新しい題名・revisedAt `2026-12-24T03:54:24.185Z`。＝ビルドが、期限切れの旧い取得結果（前回のビルドのもの）をそのまま使って描き、裏で取り直した（落とし穴 #116 の形。ページの revalidate は 600 秒）。
+  - そこで、ビルドの 600 秒後（13:12:11）に 19 本と `/about/supervisor` を 1 回ずつ開いて作り直させ（ローカルだけ・microCMS への取得は 1 本 1 回まで）、15 秒後に全部を取り直した。結果（13:12:50〜13:14:37）:
+
+```
+capacity-market-penalty-calc: 200 cache=- age=- date=Thu, 24 Dec 2026 04:12:50 GMT h1=新しい題名 監修の行=1 訂正履歴=1 「10秒・30秒・10分」=1
+ngk-nas-exit-ldes-impact: 200 cache=- age=- date=Thu, 24 Dec 2026 04:12:55 GMT h1=新しい題名 監修の行=1 訂正履歴=1 「2025年10月31日」=3（本文） 「世界で唯一量産」全体=1・訂正履歴より前=0
+sumitomo-redox-flow-2025: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:01 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+long-term-decarbonization-auction: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:06 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+ltdc-3rd-auction-ccs-ldes: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:11 GMT h1=新しい題名 監修の行=1 訂正履歴=1 表の行数（tbody）=[6, 20, 6]
+capacity-market-advanced: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:17 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+grid-scale-bess: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:22 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+capacity-market: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:28 GMT 監修の行=0 訂正履歴=1
+bess-safety-and-fire: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:33 GMT 監修の行=0 訂正履歴=1
+bess-supply-chain-responsibility: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:38 GMT 監修の行=0 訂正履歴=1
+global-bess-fire-cases: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:44 GMT 監修の行=0 訂正履歴=1
+imbalance-pricing-and-bess: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:49 GMT 監修の行=0 訂正履歴=1
+kwh-vs-mwh: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:54 GMT 監修の行=0 訂正履歴=1
+multi-use-operation-strategy: 200 cache=- age=- date=Thu, 24 Dec 2026 04:13:59 GMT 監修の行=0 訂正履歴=1
+renewable-curtailment-and-bess: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:05 GMT 監修の行=0 訂正履歴=1
+large-bess-ems-architecture: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:10 GMT 監修の行=0 訂正履歴=1
+balancing-market-fcr-detail: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:15 GMT 監修の行=0 訂正履歴=1 「三次調整力①（15分以内）」=1
+bess-pf-merchant-vs-multiuse: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:21 GMT 監修の行=0 訂正履歴=1
+subsidies-guide: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:26 GMT 監修の行=0 訂正履歴=1
+/about/supervisor: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:32 GMT 監修した解説記事 li=7 hrefs=['/explainer/capacity-market-advanced', '/explainer/capacity-market-penalty-calc', '/explainer/grid-scale-bess', '/explainer/long-term-decarbonization-auction', '/explainer/ltdc-3rd-auction-ccs-ldes', '/explainer/ngk-nas-exit-ldes-impact', '/explainer/sumitomo-redox-flow-2025']
+    発動指令電源とは？容量市場のリクワイアメントとベースライン（2026年12月24日 確認）
+    容量市場のリクワイアメントとは？ペナルティの計算と蓄電池の例（2026年12月24日 確認）
+    BESSとは？系統用蓄電池の仕組み・収益源・参入の手順（2026年12月24日 確認）
+    長期脱炭素電源オークションとは？蓄電池の条件と落札結果（2026年12月24日 確認）
+    長期脱炭素電源オークション第3回の結果：蓄電池の落札19件（2026年12月24日 確認）
+    NAS電池とは？NGK（日本ガイシ）の製造終了と代わりの蓄電池（2026年12月24日 確認）
+    レドックスフロー電池とは？住友電工の実績と国内の系統用の案件（2026年12月24日 確認）
+/corrections: 200 cache=- age=- date=Thu, 24 Dec 2026 04:14:37 GMT いま 644 件（訂正 518 件・表示の停止 125 件・表示の再開 1 件） 20261224-=16
+```
+
+  - 読み方:
+    - `capacity-market-penalty-calc` の「10秒・30秒・10分」1 は、記事末の訂正履歴の「直す前」の文（「発動指令電源では応答時間（10秒・30秒・10分以内）の遵守が必須」と記載）。本文（訂正履歴より前）は 0。
+    - `ngk-nas-exit-ldes-impact` の「世界で唯一量産」は本文 0・訂正履歴の「直す前」に 1。「2025年10月31日」は本文に 3。
+    - `ltdc-3rd-auction-ccs-ldes` の 2 つ目の表は tbody 20 行＝1 行目が見出し（事業者／案件名／電池の種類／落札容量）・落札の行 19。
+    - 訂正履歴が 1 の `capacity-market-advanced`・`grid-scale-bess`・`subsidies-guide` は、前からの記録（20260930・20261022）だけ。今回の 20261224 は無い（差分のとおり）。
+    - `/corrections` は 644 件（本番の 12:58 の値は 628 件＝16 件増）。
+  - 19 本の本文（題名〜訂正履歴の前）にある内部リンク 222 種は、ローカルで全部 200。
+  - ローカルのサーバーは確かめの後に止めた。
+- commit `7e7ad13`（13 ファイル）→ push 13:15:54 → Vercel `success`（GitHub の commit の状態: pending 13:15:54 → success 13:25:53）。本番は短い間隔で見に行っていない（1 分おきに commit の状態だけを見た）。
+  - webhook のビルド（PATCH 19 本ぶん）: 13:02:22 success 1・13:09:37 success 1（最後の PATCH のぶん）・ほか 16 本は「Canceled from the Vercel Dashboard」（途中のものが取り消される・いつもの形）。
+- 本番（素の URL・1 回ずつ 5 秒おき・13:26:12〜13:28:08）:
+
+```
+capacity-market-penalty-calc: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:12 GMT h1=新しい題名 監修の行=1 訂正履歴=1 「10秒・30秒・10分」=1
+ngk-nas-exit-ldes-impact: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:18 GMT h1=新しい題名 監修の行=1 訂正履歴=1 「2025年10月31日」=3（本文） 「世界で唯一量産」全体=1・訂正履歴より前=0
+sumitomo-redox-flow-2025: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:24 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+long-term-decarbonization-auction: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:30 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+ltdc-3rd-auction-ccs-ldes: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:36 GMT h1=新しい題名 監修の行=1 訂正履歴=1 表の行数（tbody）=[6, 20, 6]
+capacity-market-advanced: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:41 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+grid-scale-bess: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:47 GMT h1=新しい題名 監修の行=1 訂正履歴=1
+capacity-market: 200 cache=HIT age=27 date=Thu, 24 Dec 2026 04:26:25 GMT 監修の行=0 訂正履歴=1
+bess-safety-and-fire: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:26:59 GMT 監修の行=0 訂正履歴=1
+bess-supply-chain-responsibility: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:04 GMT 監修の行=0 訂正履歴=1
+global-bess-fire-cases: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:10 GMT 監修の行=0 訂正履歴=1
+imbalance-pricing-and-bess: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:16 GMT 監修の行=0 訂正履歴=1
+kwh-vs-mwh: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:22 GMT 監修の行=0 訂正履歴=1
+multi-use-operation-strategy: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:27 GMT 監修の行=0 訂正履歴=1
+renewable-curtailment-and-bess: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:33 GMT 監修の行=0 訂正履歴=1
+large-bess-ems-architecture: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:39 GMT 監修の行=0 訂正履歴=1
+balancing-market-fcr-detail: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:45 GMT 監修の行=0 訂正履歴=1 「三次調整力①（15分以内）」=1
+bess-pf-merchant-vs-multiuse: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:51 GMT 監修の行=0 訂正履歴=1
+subsidies-guide: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:27:56 GMT 監修の行=0 訂正履歴=1
+/about/supervisor: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:28:03 GMT 監修した解説記事 li=7 hrefs=['/explainer/capacity-market-advanced', '/explainer/capacity-market-penalty-calc', '/explainer/grid-scale-bess', '/explainer/long-term-decarbonization-auction', '/explainer/ltdc-3rd-auction-ccs-ldes', '/explainer/ngk-nas-exit-ldes-impact', '/explainer/sumitomo-redox-flow-2025']
+    発動指令電源とは？容量市場のリクワイアメントとベースライン（2026年12月24日 確認）
+    容量市場のリクワイアメントとは？ペナルティの計算と蓄電池の例（2026年12月24日 確認）
+    BESSとは？系統用蓄電池の仕組み・収益源・参入の手順（2026年12月24日 確認）
+    長期脱炭素電源オークションとは？蓄電池の条件と落札結果（2026年12月24日 確認）
+    長期脱炭素電源オークション第3回の結果：蓄電池の落札19件（2026年12月24日 確認）
+    NAS電池とは？NGK（日本ガイシ）の製造終了と代わりの蓄電池（2026年12月24日 確認）
+    レドックスフロー電池とは？住友電工の実績と国内の系統用の案件（2026年12月24日 確認）
+/corrections: 200 cache=PRERENDER age=0 date=Thu, 24 Dec 2026 04:28:08 GMT いま 644 件（訂正 518 件・表示の停止 125 件・表示の再開 1 件） 20261224-=16
+```
+
+  - 便の 10 の確かめはローカルと同じ: `capacity-market-penalty-calc` 新しい題名・監修の行 1・訂正履歴 1・「10秒・30秒・10分」は本文 0（1 は訂正履歴の「直す前」）／`ngk-nas-exit-ldes-impact` 新しい題名・「2025年10月31日」本文に 3・「世界で唯一量産」本文 0（訂正履歴の「直す前」に 1）／`ltdc-3rd-auction-ccs-ldes` 一覧の表は見出し 1＋落札 19 行／`balancing-market-fcr-detail`「三次調整力①（15分以内）」1／`/about/supervisor` 監修した解説 7 本（新しい題名・2026年12月24日 確認）／`/corrections` 644 件（628 → 644・16 件増）。
+  - x-vercel-cache は 20 本が `PRERENDER`（age 0）、`capacity-market` だけ `HIT`（age 27＝新しい deploy の後に誰かが開いたもの・中身は新しい）。旧い中身は 0 本（ローカルで起きた #116 の形は、本番では出なかった）。
+  - 足しの確かめ（本番の HTML・タグを外して NFKC・空白を除いて比べた）: (b) の文の op 23 は全部「to が本文に在り・from が本文に無い」。出典の足し 10 のうち 8 は URL がそのまま出典欄に在る。(a) の 7 本は、JSON の見出し（h2〜h4）・段落・リードが全部本文に在る。
+
+```
+capacity-market TF TF TF S S
+bess-safety-and-fire TF TF TF S
+bess-supply-chain-responsibility TF S
+global-bess-fire-cases TF TF S
+imbalance-pricing-and-bess TF
+kwh-vs-mwh TF TF S
+multi-use-operation-strategy TF s!
+renewable-curtailment-and-bess TF S
+large-bess-ems-architecture TF S
+balancing-market-fcr-detail TF TF TF TF TF TF s!
+bess-pf-merchant-vs-multiuse TF
+subsidies-guide TF
+ops NG 0
+capacity-market-advanced h 10 missing 0 p 11 missing 0 lead True
+capacity-market-penalty-calc h 11 missing 0 p 12 missing 0 lead True
+grid-scale-bess h 12 missing 0 p 10 missing 0 lead True
+long-term-decarbonization-auction h 12 missing 0 p 12 missing 0 lead True
+ltdc-3rd-auction-ccs-ldes h 9 missing 0 p 7 missing 0 lead True
+ngk-nas-exit-ldes-impact h 10 missing 0 p 11 missing 0 lead True
+sumitomo-redox-flow-2025 h 12 missing 0 p 9 missing 0 lead True
+```
+
+  - （`s!` の 2 つ＝`multi-use-operation-strategy`・`balancing-market-fcr-detail` の EPRX の出典の足しは、(4) の 2 を参照。microCMS には PDF の URL のまま入っている）
+- IndexNow（13:28:54）: 直した 19 本と `/corrections`・`/about/supervisor` の 21 URL（`reports/fix-errors-2026-12-24.indexnow-urls.txt`）を `--urls … --apply --log=reports/fix-errors-2026-12-24.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、`1〜21 件目: HTTP 200（受理）`。鍵は先頭 4 文字だけ（`605d…`）。
+
+(4) 申告・気づき・HOLD
+
+- HOLD は 0 本（19 本とも書いた）。microCMS の書き込みは PATCH 19 だけ（DELETE・PUT・POST 0）。差分に無い変更はしていない。
+1. **ローカルのビルドが旧い本文で描いた（#116）**: PATCH（12:54〜12:55）の 2 分後に始めたビルド（12:57）で、19 本の HTML が旧い題名・旧い本文のまま出た。`.next/cache/fetch-cache` の取得結果（前回のビルドのもの・revalidate 600 秒は過ぎていた）をそのまま使って描き、裏で取り直した形（取り直した結果は 13:01 に新しい値で書かれていた）。ローカルでは、ページの 600 秒の後に 1 回ずつ開いて作り直させてから確かめた。本番（Vercel のビルド）は 19 本とも新しい中身で、この形は出なかった。PATCH の直後にローカルでビルドして確かめる便（解説の直しの便）は、同じことが起きうる（ローカルの確かめで旧い中身が出たら、まず fetch-cache を疑う）。
+2. **EPRX の出典の足しは、出典欄ではトップへのリンクになる**: `multi-use-operation-strategy`・`balancing-market-fcr-detail` に足した「需給調整市場の商品要件と取引スケジュール（第６版）」の行は、microCMS には PDF の URL（`https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf`）のまま入っている。出典欄を描く `src/lib/source-links.ts` が `normalizeSourceLinkHref`（`src/lib/eic-license.ts`）を通すので、EPRX と JEPX の URL はトップ（`https://www.eprx.or.jp/`）として出る（前からの決まり・表示も href もトップ）。一方、記事末の訂正履歴の「一次」は PDF の URL のまま出ている。直すかどうかはユウの判断に任せる（触っていない）。
+3. **`balancing-market-fcr-detail` の op6 で、本文の `/glossary/power-conditioning-system`（PCS）へのリンクが 1 本減った**: from の文（「…<a href="/glossary/power-conditioning-system">PCS</a>の応答時間（数十ms）で十分。」）の中のリンクで、to はリンクの無い文（下書きどおり）。`bess-safety-and-fire` は to の文の中に `/incidents` が 1 本増えた。
+4. **build の前に、ほかのプロジェクトの処理を待った**: 12:56:33 から `C:\dev\ANAsyumiCursorNext` の `tsc --noEmit` が走っていたので、終わる（12:57:19）のを待ってから build を始めた（そのプロセスには触っていない）。
+5. 一時物は scratchpad（リポジトリの外）の `fe1224` に置いたまま（dry run と PATCH の出力・build のログ・ローカルと本番の HTML・数える Python）。消していない。rm・Remove-Item は使っていない。
+6. 30 分後の確かめはユウ（CC は待っていない）。次の行「よくある質問の直しの便」は、この便の DONE・Vercel success の後に続けて流す。
