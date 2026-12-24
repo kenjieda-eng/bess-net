@@ -51,6 +51,11 @@ const TRACKERS = [
 /** 4 軸とは別の種類の一覧（見出しを分けて下に置く）。ハブの JSON-LD には 4 軸と合わせて入れる（売買事例の一覧便・裁定 §3-12） */
 const OTHER_LISTS = [
   {
+    href: '/tracker/imbalance',
+    title: '需給調整市場 約定価格トラッカー',
+    desc: '需給調整市場の落札の値段と不足率を、商品ごと・年度ごと・月ごとに並べた一覧。蓄電池だけの平均と、電源ごとの落札の割合も',
+  },
+  {
     href: '/tracker/balancing-rules',
     title: '需給調整市場 制度変更トラッカー',
     desc: '上限価格・募集量・商品仕様・ガイドライン・蓄電池に関わる要件の改定のうち一次が取れたものを、公表日と適用日（実需給日）を分けて一次の逐語つきで並べた一覧（網羅ではありません）',
@@ -125,9 +130,10 @@ export default function TrackerHubPage() {
           </p>
 
           {/* T8 実装便（2026-10-14）: 上の 4 軸（当サイトの更新タイムライン）とは別の種類＝制度の改定の一覧。見出しを分けて「4 軸」の文を保つ */}
-          <h2 style={{ fontSize: 20, fontWeight: 700, margin: '32px 0 8px' }}>{'制度の改定'}</h2>
+          <h2 style={{ fontSize: 20, fontWeight: 700, margin: '32px 0 8px' }}>{'需給調整市場の値段と制度の改定'}</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 16, marginTop: 12 }}>
-            <Link href="/tracker/balancing-rules" style={{
+            {/* 2026年度上期の値の便（2026-12-24）: 値段の一覧への入口が、このハブに無かった */}
+            <Link href="/tracker/imbalance" style={{
               display: 'block', padding: 16,
               border: '1px solid var(--color-border)', borderRadius: 8,
               textDecoration: 'none', color: 'inherit', background: 'white',
@@ -135,6 +141,17 @@ export default function TrackerHubPage() {
               <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{OTHER_LISTS[0].title}</div>
               <p style={{ fontSize: 15, lineHeight: 1.6, margin: 0, color: 'var(--color-text)' }}>
                 {OTHER_LISTS[0].desc}
+              </p>
+              <div style={{ fontSize: 13, color: 'var(--color-accent)', marginTop: 8 }}>値段の一覧を見る →</div>
+            </Link>
+            <Link href="/tracker/balancing-rules" style={{
+              display: 'block', padding: 16,
+              border: '1px solid var(--color-border)', borderRadius: 8,
+              textDecoration: 'none', color: 'inherit', background: 'white',
+            }}>
+              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{OTHER_LISTS[1].title}</div>
+              <p style={{ fontSize: 15, lineHeight: 1.6, margin: 0, color: 'var(--color-text)' }}>
+                {OTHER_LISTS[1].desc}
               </p>
               <div style={{ fontSize: 13, color: 'var(--color-accent)', marginTop: 8 }}>改定の一覧を見る →</div>
             </Link>
@@ -148,9 +165,9 @@ export default function TrackerHubPage() {
               border: '1px solid var(--color-border)', borderRadius: 8,
               textDecoration: 'none', color: 'inherit', background: 'white',
             }}>
-              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{OTHER_LISTS[1].title}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 6 }}>{OTHER_LISTS[2].title}</div>
               <p style={{ fontSize: 15, lineHeight: 1.6, margin: 0, color: 'var(--color-text)' }}>
-                {OTHER_LISTS[1].desc}
+                {OTHER_LISTS[2].desc}
               </p>
               <div style={{ fontSize: 13, color: 'var(--color-accent)', marginTop: 8 }}>事例の一覧を見る →</div>
             </Link>

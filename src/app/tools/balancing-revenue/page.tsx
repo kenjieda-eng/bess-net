@@ -21,7 +21,11 @@
  * v4 (2026-05-26): 電源種別比較 5種完結（+火力6+水力5）
  *  - catalog 2026-05-26（balancing 系 39）
  *  - thermal 6 + hydro 5 (三次②なし) 追加 → BalancingSourceComparison に注入
- *  - 二極構造: 新型（蓄電池・VPP）vs 従来型（火力・水力・揚水）
+ *
+ * v6 (2026-12-24・2026年度上期の値の便): EPRX の上期の資料（2026年12月10日公表・12月23日修正）の値を足した
+ *  - 既定の期間を 2024年度 → 2026年9月（いちばん新しい月・上限が 10 円になった最初の月）に。上期の平均も選べる
+ *  - 三次②の落札率の既定を 2% → 0.4%（落札された量のうち蓄電池が占める割合）に
+ *  - 「二極構造」「上限価格付近に集中」「高速応動の希少価値」の説明を外し、値の幅と新しい月の値で書いた
  */
 
 import { Fragment } from 'react';
@@ -32,18 +36,44 @@ import SiteFooter from '@/components/SiteFooter';
 import CorrectionHistory from '@/components/CorrectionHistory';
 import {
   BalancingRevenueEstimator,
+  type EstimatorFacts,
+  type EstimatorPeriod,
+  type MonthlyRange,
   type ProductKey,
-  type FyKey,
 } from '@/components/BalancingRevenueEstimator';
 import {
   BalancingSourceComparison,
-  type PricesBySourceFy,
-  type CompFyKey,
+  type CompFacts,
+  type CompPeriod,
   type CompProduct,
   type CompSource,
+  type PricesBySource,
 } from '@/components/BalancingSourceComparison';
 import { siteConfig } from '@/lib/site-config';
-import { BALANCING_BATTERY_FALLBACK, BALANCING_FY_DATE, BALANCING_FY_PUBLISHED } from '@/lib/balancing-fallback';
+import {
+  BALANCING_BATTERY_FALLBACK,
+  BALANCING_FY_DATE,
+  BALANCING_FY_META,
+  BALANCING_FY_PUBLISHED,
+  type BalancingFyKey,
+} from '@/lib/balancing-fallback';
+// 2026年度上期の値（EPRX の上期の資料の転記・年次の系列には混ぜない）
+import {
+  HALF_DOC,
+  HALF_LABEL,
+  HALF_LAST_MONTH,
+  HALF_LAST_MONTH_LABEL,
+  HALF_LAST_YM,
+  HALF_PAGES,
+  HALF_PUBLISHED,
+  HALF_SHORT_LABEL,
+  HALF_TERTIARY2_OVER_50,
+  halfSourceMean,
+  halfSourceMonths,
+  halfSourceRange,
+  halfVolumeShare,
+  type HalfSource,
+} from '@/lib/eprx-half';
 
 // Lc-1(2026-09-20): ライセンス表記の逐語表示と、カタログに残る 404 license_url の正規化
 import { eprxNoticeLinesForDisplay, normalizeLicenseUrl, EPRX_TOP } from '@/lib/eic-license';
@@ -110,12 +140,12 @@ export const revalidate = 86400; // 24h
 export const metadata: Metadata = {
   title: '需給調整 収益シナリオ（蓄電池）',
   description:
-    '需給調整市場 6 商品（一次〜三次②・複合）の蓄電池落札単価（EPRX 実績）に落札率・容量・コマ数を掛けた概算年間収益を試算。蓄電池・VPP・揚水・火力・水力の5種完結 落札単価比較（二極構造）も掲載。単価は約定時水準（L-EIC-018）。FY2024 通年確定値を既定表示。',
+    `需給調整市場で蓄電池が落札した値段（EPRX の実績・${HALF_LAST_MONTH_LABEL}まで）に、出力・コマ数・落札率を掛けて、1年の収入をおおまかに計算します。蓄電池・VPP・火力・水力・揚水の値段の比較つき。登録不要・無料。`,
   alternates: { canonical: '/tools/balancing-revenue' },
   openGraph: {
     title: '需給調整 収益シナリオ（蓄電池）| 蓄電所ネット',
     description:
-      'EPRX 蓄電池単価ベースの概算収益シナリオ。蓄電池・VPP・揚水・火力・水力 5種完結の電源種別比較（二極構造）も収録。FY2024（通年・確定）を既定、FY2025（通年・確定）もトグルで確認可能。',
+      `蓄電池が需給調整市場で得られる収入を、EPRX の実績（${HALF_LAST_MONTH_LABEL}まで）でおおまかに計算。電源ごとの値段の比較つき。`,
     type: 'website',
     images: ['/og-image.png'],
   },
@@ -147,72 +177,110 @@ function valueAtDate(data: CatalogData, isoDate: string): number | null {
   return pt?.value ?? null;
 }
 
-/** FY キー → catalog の date は SSOT（balancing-fallback.ts）を参照 */
-const DATE_MAP: Record<FyKey, string> = BALANCING_FY_DATE;
-
-/**
- * fallback は src/lib/balancing-fallback.ts（SSOT）を参照する。
- * ★2026-08-24: 従来は本ファイルと BalancingRevenueEstimator.tsx の2箇所で同じ値を別々に持つ
- *   二重管理だった（落とし穴 #121）。両方を SSOT 参照に寄せた。
- * ★EPRX の約定実績 年平均であって ΔkW 上限価格ではない（上限は 2026/8/31 実需給分まで 15.00 円、
- *   2026/9/1 実需給分から 10.00 円。EPRX 2026-07-30 公表）。実績値を上限値に書き換えないこと。
- */
-const FALLBACK_BY_FY: Record<FyKey, Record<ProductKey, number>> = BALANCING_BATTERY_FALLBACK;
+/** 年度のキー → catalog の date は SSOT（balancing-fallback.ts）を参照 */
+const FY_KEYS = Object.keys(BALANCING_FY_DATE) as BalancingFyKey[];
+/** 画面の並び（新しい順） */
+const FY_KEYS_DESC = [...FY_KEYS].reverse();
+const PRODUCT_KEYS: ProductKey[] = ['primary', 'secondary-1', 'secondary-2', 'tertiary-1', 'tertiary-2', 'composite'];
+const COMP_PRODUCT: Record<ProductKey, CompProduct> = {
+  primary: '一次',
+  'secondary-1': '二次①',
+  'secondary-2': '二次②',
+  'tertiary-1': '三次①',
+  'tertiary-2': '三次②',
+  composite: '複合',
+};
+/** 上期の資料の電源の区分 → 比較の表の列 */
+const HALF_SOURCES: { half: HalfSource; comp: CompSource }[] = [
+  { half: 'battery', comp: 'battery' },
+  { half: 'vpp', comp: 'vpp' },
+  { half: 'thermal', comp: 'thermal' },
+  { half: 'hydro_pumped', comp: 'hydroPumped' },
+];
 
 export default function BalancingRevenuePage() {
-  const productSources: { key: ProductKey; data: CatalogData }[] = [
-    { key: 'primary',     data: primaryBatteryData    as CatalogData },
-    { key: 'secondary-1', data: secondary1BatteryData as CatalogData },
-    { key: 'secondary-2', data: secondary2BatteryData as CatalogData },
-    { key: 'tertiary-1',  data: tertiary1BatteryData  as CatalogData },
-    { key: 'tertiary-2',  data: tertiary2BatteryData  as CatalogData },
-    { key: 'composite',   data: compositeBatteryData  as CatalogData },
+  // ─── 蓄電池の年平均（カタログ。読めなければ fallback＝src/lib/balancing-fallback.ts） ───
+  // ★EPRX の約定実績の年平均であって ΔkW 上限価格ではない。実績値を上限値に書き換えないこと。
+  const batteryAnnual: Record<ProductKey, CatalogData> = {
+    primary: primaryBatteryData as CatalogData,
+    'secondary-1': secondary1BatteryData as CatalogData,
+    'secondary-2': secondary2BatteryData as CatalogData,
+    'tertiary-1': tertiary1BatteryData as CatalogData,
+    'tertiary-2': tertiary2BatteryData as CatalogData,
+    composite: compositeBatteryData as CatalogData,
+  };
+  const annualPrices = (fy: BalancingFyKey): Record<ProductKey, number> =>
+    Object.fromEntries(
+      PRODUCT_KEYS.map((p) => [p, valueAtDate(batteryAnnual[p], BALANCING_FY_DATE[fy]) ?? BALANCING_BATTERY_FALLBACK[fy][p]]),
+    ) as Record<ProductKey, number>;
+  const pricesByFy = Object.fromEntries(FY_KEYS.map((fy) => [fy, annualPrices(fy)])) as Record<BalancingFyKey, Record<ProductKey, number>>;
+
+  // ─── 年度の中の幅（月ごとの平均の最小〜最大） ───
+  // 年平均だけを出すと「その値段がずっと続く」と読まれる。三次②は 2024年度に 9.81〜234.89（24 倍）動いた。
+  // ★getVerifiedMonthlyStats は「月次平均（丸め）＝表示中の年平均」が成り立つときだけ値を返す（ずれたら幅を出さない）。
+  const rangesOf = (fy: BalancingFyKey): Partial<Record<ProductKey, MonthlyRange>> => {
+    const out: Partial<Record<ProductKey, MonthlyRange>> = {};
+    for (const p of PRODUCT_KEYS) {
+      const st = getVerifiedMonthlyStats(fy, p, pricesByFy[fy][p]);
+      if (st) out[p] = { min: st.min, max: st.max, awardedMonths: st.awardedMonths };
+    }
+    return out;
+  };
+
+  // ─── 2026年度上期（年度の途中の値・src/lib/eprx-half.ts） ───
+  const lastMonth = (s: HalfSource, p: ProductKey): number | null => halfSourceMonths(s, p)[HALF_LAST_MONTH];
+  const halfRanges: Partial<Record<ProductKey, MonthlyRange>> = {};
+  for (const p of PRODUCT_KEYS) {
+    const range = halfSourceRange('battery', p);
+    if (range) halfRanges[p] = range;
+  }
+  const capChangedInLastMonth = `${CAP_NOTE.from.y}-${String(CAP_NOTE.from.m).padStart(2, '0')}` === HALF_LAST_YM;
+
+  const periods: EstimatorPeriod[] = [
+    {
+      key: HALF_LAST_YM,
+      label: HALF_LAST_MONTH_LABEL,
+      badge: 'いちばん新しい月',
+      note: `${capChangedInLastMonth ? `上限の価格が ${CAP_NOTE.after} 円に下がった最初の月。` : ''}1か月だけの平均です（EPRX ${HALF_PUBLISHED}）`,
+      prices: Object.fromEntries(PRODUCT_KEYS.map((p) => [p, lastMonth('battery', p) ?? 0])) as Record<ProductKey, number>,
+      ranges: {},
+    },
+    {
+      key: 'FY2026H1',
+      label: HALF_LABEL,
+      note: `月ごとの平均を、当サイトが平均しました（EPRX ${HALF_PUBLISHED}）`,
+      prices: Object.fromEntries(PRODUCT_KEYS.map((p) => [p, halfSourceMean('battery', p) ?? 0])) as Record<ProductKey, number>,
+      ranges: halfRanges,
+    },
+    ...FY_KEYS_DESC.map((fy) => ({
+      key: fy,
+      label: BALANCING_FY_META[fy].label,
+      note: BALANCING_FY_META[fy].note,
+      prices: pricesByFy[fy],
+      ranges: rangesOf(fy),
+    })),
   ];
-
-  // FY2024 と FY2025 の単価マップを catalog から構築（読めなければ fallback）
-  const pricesByFy: Record<FyKey, Record<ProductKey, number>> = {
-    FY2024:   { ...FALLBACK_BY_FY.FY2024 },
-    FY2025: { ...FALLBACK_BY_FY.FY2025 },
+  const baseFy = FY_KEYS_DESC[0];
+  const facts: EstimatorFacts = {
+    latestLabel: HALF_LAST_MONTH_LABEL,
+    baseLabel: BALANCING_FY_META[baseFy].shortLabel,
+    drops: ([['primary', '一次調整力'], ['tertiary-1', '三次調整力①']] as const).flatMap(([p, label]) => {
+      const latest = lastMonth('battery', p);
+      return latest !== null && latest < pricesByFy[baseFy][p] ? [{ label, latest, base: pricesByFy[baseFy][p] }] : [];
+    }),
+    tertiary2: {
+      periodLabel: HALF_SHORT_LABEL,
+      batterySharePct: halfVolumeShare('battery', 'tertiary-2'),
+      over50VolumePct: HALF_TERTIARY2_OVER_50?.volume_pct ?? null,
+      over50CostPct: HALF_TERTIARY2_OVER_50?.cost_pct ?? null,
+    },
   };
 
-  for (const fyKey of ['FY2024', 'FY2025'] as FyKey[]) {
-    for (const { key, data } of productSources) {
-      const v = valueAtDate(data, DATE_MAP[fyKey]);
-      if (v !== null) pricesByFy[fyKey][key] = v;
-    }
-  }
-
-  // ─── Lc-2 ■4: 年度内の幅（月次の最小〜最大）────────────────────────────────
-  // 年平均だけを出すと「その水準が年間続く」と読まれる。三次②は FY2024 で 9.81〜234.89（24 倍）動く。
-  // 月次はカタログの月次系列（balancing-price-monthly-{product}-battery・EPRX 月次置換便 2026-10-07）を使う。
-  // ★getVerifiedMonthlyStats は「月次平均（丸め）＝表示中の年平均」が成り立つときだけ値を返す。
-  //   月次と年次は同じカタログでも別系列として改訂されうるので、ずれたら幅を出さずに縮退する（scripts/verify-eprx-monthly.ts が build で警告）。
-  const rangesByFy: Record<FyKey, Partial<Record<ProductKey, { min: number; max: number; awardedMonths: number }>>> = {
-    FY2024: {},
-    FY2025: {},
-  };
-  for (const fyKey of ['FY2024', 'FY2025'] as FyKey[]) {
-    for (const { key } of productSources) {
-      const stats = getVerifiedMonthlyStats(fyKey, key, pricesByFy[fyKey][key]);
-      if (stats) {
-        rangesByFy[fyKey][key] = { min: stats.min, max: stats.max, awardedMonths: stats.awardedMonths };
-      }
-    }
-  }
-  const tertiary2Fy2024 = rangesByFy.FY2024['tertiary-2'];
-
-  // ─── pricesBySourceFy（電源種別比較用） ────────────────────────────────────
+  // ─── 電源の種類ごとの比較 ────────────────────────────────────
   type SourceSeries = { product: CompProduct; data: CatalogData }[];
-  const batterySeries: SourceSeries = [
-    { product: '一次',  data: primaryBatteryData    as CatalogData },
-    { product: '二次①', data: secondary1BatteryData as CatalogData },
-    { product: '二次②', data: secondary2BatteryData as CatalogData },
-    { product: '三次①', data: tertiary1BatteryData  as CatalogData },
-    { product: '三次②', data: tertiary2BatteryData  as CatalogData },
-    { product: '複合',  data: compositeBatteryData  as CatalogData },
-  ];
+  const batterySeries: SourceSeries = PRODUCT_KEYS.map((p) => ({ product: COMP_PRODUCT[p], data: batteryAnnual[p] }));
   const vppSeries: SourceSeries = [
-    // 二次①②は系列なし（VPP は約定ゼロ）
+    // 二次①は系列なし（VPP は約定ゼロ）
     { product: '一次',  data: primaryVppData   as CatalogData },
     { product: '三次①', data: tertiary1VppData as CatalogData },
     { product: '三次②', data: tertiary2VppData as CatalogData },
@@ -243,7 +311,7 @@ export default function BalancingRevenuePage() {
     { product: '三次①', data: tertiary1HydroData  as CatalogData },
     { product: '複合',  data: compositeHydroData  as CatalogData },
   ];
-  // 2026-08-24: FY2025 から水力・揚水は合算系列（hydro / pumped は FY2024 で終端）
+  // 2026-08-24: 2025年度から水力・揚水は合算系列（hydro / pumped は 2024年度で終端）
   const hydroPumpedSeries: SourceSeries = [
     { product: '一次',  data: primaryHydroPumpedData    as CatalogData },
     { product: '二次①', data: secondary1HydroPumpedData as CatalogData },
@@ -260,23 +328,55 @@ export default function BalancingRevenuePage() {
     hydro:   hydroSeries,
     hydroPumped: hydroPumpedSeries,
   };
-
-  const pricesBySourceFy: PricesBySourceFy = {
-    battery:     { FY2024: {}, FY2025: {} },
-    vpp:         { FY2024: {}, FY2025: {} },
-    pumped:      { FY2024: {}, FY2025: {} },
-    thermal:     { FY2024: {}, FY2025: {} },
-    hydro:       { FY2024: {}, FY2025: {} },
-    hydroPumped: { FY2024: {}, FY2025: {} },
-  };
-  for (const src of ['battery', 'vpp', 'pumped', 'thermal', 'hydro', 'hydroPumped'] as CompSource[]) {
+  const pricesBySource = Object.fromEntries(
+    (Object.keys(sourceSeries) as CompSource[]).map((src) => [src, { FY2026H1: {}, FY2025: {}, FY2024: {} }]),
+  ) as PricesBySource;
+  for (const src of Object.keys(sourceSeries) as CompSource[]) {
     for (const { product, data: d } of sourceSeries[src]) {
-      for (const fyKey of ['FY2024', 'FY2025'] as CompFyKey[]) {
-        const v = valueAtDate(d, DATE_MAP[fyKey as FyKey]);
-        if (v !== null) pricesBySourceFy[src][fyKey][product] = v;
+      for (const fy of FY_KEYS) {
+        const v = valueAtDate(d, BALANCING_FY_DATE[fy]);
+        if (v !== null) pricesBySource[src][fy][product] = v;
       }
     }
   }
+  for (const { half, comp } of HALF_SOURCES) {
+    for (const p of PRODUCT_KEYS) pricesBySource[comp].FY2026H1[COMP_PRODUCT[p]] = halfSourceMean(half, p);
+  }
+  const compPeriods: CompPeriod[] = [
+    { key: 'FY2026H1', label: HALF_LABEL, badge: 'いちばん新しい', note: `月ごとの平均を、当サイトが平均しました（EPRX ${HALF_PUBLISHED}）` },
+    ...FY_KEYS_DESC.map((fy) => ({ key: fy, label: BALANCING_FY_META[fy].label, note: BALANCING_FY_META[fy].note })),
+  ];
+  /** 三次②を除く商品の、年度の平均の値の並び */
+  const annualValues = (srcs: CompSource[]): number[] =>
+    srcs.flatMap((src) =>
+      FY_KEYS.flatMap((fy) => Object.entries(pricesBySource[src][fy]).filter(([prod]) => prod !== '三次②').map(([, v]) => v)),
+    ).filter((v): v is number => typeof v === 'number');
+  const batteryPast = annualValues(['battery']);
+  const othersPast = annualValues(['thermal', 'hydro', 'pumped', 'hydroPumped']);
+  const otherShares = PRODUCT_KEYS.filter((p) => p !== 'primary')
+    .map((p) => halfVolumeShare('battery', p))
+    .filter((v): v is number => v !== null);
+  const compFacts: CompFacts = {
+    past: {
+      batteryMin: Math.min(...batteryPast),
+      batteryMax: Math.max(...batteryPast),
+      othersMin: Math.min(...othersPast),
+      othersMax: Math.max(...othersPast),
+    },
+    latest: {
+      label: HALF_LAST_MONTH_LABEL,
+      rows: PRODUCT_KEYS.filter((p) => p !== 'tertiary-2').flatMap((p) => {
+        const battery = lastMonth('battery', p);
+        const thermal = lastMonth('thermal', p);
+        return battery !== null && thermal !== null ? [{ product: COMP_PRODUCT[p], battery, thermal }] : [];
+      }),
+    },
+    share: {
+      periodLabel: HALF_LABEL,
+      primary: halfVolumeShare('battery', 'primary'),
+      othersMax: otherShares.length > 0 ? Math.max(...otherShares) : null,
+    },
+  };
 
   // JSON-LD
   const softwareJsonLd = {
@@ -284,7 +384,7 @@ export default function BalancingRevenuePage() {
     '@type': 'SoftwareApplication',
     name: '需給調整 収益シナリオ（蓄電池）',
     description:
-      '需給調整市場 6 商品の蓄電池落札単価（EPRX 実績）に落札率・容量・コマ数を掛けた概算年間収益を試算するツール。',
+      '需給調整市場で蓄電池が落札した値段（EPRX 実績）に、出力・コマ数・落札率を掛けて、1年の収入をおおまかに計算するツール。',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web Browser',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
@@ -330,18 +430,14 @@ export default function BalancingRevenuePage() {
 
           <div className="section-label">EPRX 実約定価格・6商品 · 無料・登録不要</div>
           <h1 className="section-title">需給調整 収益シナリオ（蓄電池）</h1>
-          <p
-            className="section-desc text-base lg:text-lg"
-            style={{ marginBottom: 8, lineHeight: 1.7 }}
-          >
-            需給調整市場 6 商品（一次・二次①②・三次①②・複合）の
-            <strong>蓄電池落札単価（EPRX 実績）</strong>に
-            落札率・容量・年間コマ数を掛けた<strong>概算年間収益</strong>を試算します。
+          <p className="section-desc text-base lg:text-lg" style={{ marginBottom: 8, lineHeight: 1.7 }}>
+            需給調整市場の 6 つの商品（一次・二次①②・三次①②・複合）について、<strong>蓄電池が落札した値段（EPRX の実績）</strong>に、
+            出力・コマ数・落札率を掛けて、<strong>1年の収入をおおまかに計算</strong>します。
           </p>
-          <p style={{ fontSize: 15, color: '#6b7280', marginBottom: 24, lineHeight: 1.6 }}>
-            単価は「蓄電池が約定したときの水準」（volume 非加重、L-EIC-018）です。
-            既定は <strong>FY2024（通年・確定）</strong>。<strong>FY2025（通年・確定）</strong> もトグルで切替可能（FY2025 は EPRX 2026年6月18日公表の通年確報）。
-            前提次第で結果が大きく変わる<strong>感応度ツール</strong>としてご活用ください。
+          <p style={{ fontSize: 15, color: '#6b7280', marginBottom: 24, lineHeight: 1.7 }}>
+            はじめに選んであるのは、いちばん新しい{HALF_LAST_MONTH_LABEL}の平均です。{HALF_SHORT_LABEL}・2025年度・2024年度の平均にも切り替えられます。
+            仕組みと条件は、<Link href="/explainer/balancing-market" style={{ color: 'var(--color-accent)' }}>需給調整市場の解説</Link>と
+            <Link href="/explainer/balancing-price-cap-10yen-explainer" style={{ color: 'var(--color-accent)' }}>上限価格の解説</Link>にまとめています。
           </p>
 
           {/* ─── メインツール ─── */}
@@ -354,21 +450,16 @@ export default function BalancingRevenuePage() {
               marginBottom: 24,
             }}
           >
-            <BalancingRevenueEstimator
-              pricesByFy={pricesByFy}
-              rangesByFy={rangesByFy}
-              capNote={CAP_NOTE}
-              defaultFy="FY2024"
-            />
+            <BalancingRevenueEstimator periods={periods} facts={facts} capNote={CAP_NOTE} />
           </div>
           {/* T1 実装便: 入札ベンチマークへの相互リンク（1 行） */}
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '-8px 0 24px' }}>
-            {'自社の月ごとの落札単価と約定率を EPRX 公表の月次平均と比べるには、'}
+            {'自社の月ごとの落札単価と約定率を、EPRX が公表した月ごとの平均と比べるには、'}
             <Link href="/tools/balancing-benchmark" style={{ color: 'var(--color-accent)' }}>需給調整 入札ベンチマーク（蓄電池）</Link>
             {'を使えます（単価・約定率・容量はサイトに残りません）。'}
           </p>
 
-          {/* ─── 電源種別比較（5種完結）二極構造 ─── */}
+          {/* ─── 電源の種類ごとの比較 ─── */}
           <section style={{ marginBottom: 24 }}>
             <h2
               style={{
@@ -378,7 +469,7 @@ export default function BalancingRevenuePage() {
                 marginBottom: 6,
               }}
             >
-              蓄電池・VPP・揚水・火力・水力／5種完結
+              蓄電池と、ほかの電源の値段をくらべる
             </h2>
             <p
               style={{
@@ -388,7 +479,7 @@ export default function BalancingRevenuePage() {
                 lineHeight: 1.6,
               }}
             >
-              需給調整市場における「二極構造」——新型（蓄電池・VPP）は各年度当時の上限価格付近、従来型（火力・水力・揚水）は 1〜5 円の基準線——を5電源種別で比較します。
+              需給調整市場では、蓄電池のほかに、火力・水力・揚水と、小さな設備を束ねた VPP も落札しています。落札できたときの値段の平均を、電源の種類ごとに並べました。
             </p>
             <div
               style={{
@@ -398,18 +489,14 @@ export default function BalancingRevenuePage() {
                 padding: '24px 20px',
               }}
             >
-              <BalancingSourceComparison
-                pricesBySourceFy={pricesBySourceFy}
-                capNote={CAP_NOTE}
-                defaultFy="FY2024"
-              />
+              <BalancingSourceComparison pricesBySource={pricesBySource} periods={compPeriods} facts={compFacts} capNote={CAP_NOTE} />
             </div>
           </section>
 
           {/* ─── 蓄電池コストが収益に与える影響（感度解説）Phase C-1 ─── */}
           <section style={{ marginBottom: 24 }}>
             <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-navy)', marginBottom: 8 }}>
-              蓄電池コストが収益に与える影響（事業性の感度）
+              設備の費用が変わると、利回りはどう変わるか
             </h2>
             <div style={{
               background: '#fff',
@@ -418,15 +505,7 @@ export default function BalancingRevenuePage() {
               padding: '20px 20px',
             }}>
               <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
-                {/* ★Lc-2 ■4(b): 109.43 を本文に焼き込んでいた（CLAUDE.md「数値は焼き込まず動的参照」違反）。
-                    カタログ参照に変え、同時に年度内の幅を併記する（■4(e) 年平均と幅を同じ視野に）。 */}
-                需給調整 三次②で蓄電池が約定する単価（FY2024 年平均{' '}
-                {pricesByFy.FY2024['tertiary-2'].toFixed(2)} 円/ΔkW・30分
-                {tertiary2Fy2024
-                  ? `、月次では ${tertiary2Fy2024.min.toFixed(2)}〜${tertiary2Fy2024.max.toFixed(2)}・約定 ${tertiary2Fy2024.awardedMonths} か月`
-                  : ''}
-                ）に対し、
-                蓄電池の設備コストが下がるほど IRR は上振れします。
+                設備の費用が下がるほど、同じ収入でも IRR（投資の利回り）は上がります。
                 {/* Ck-1 A9: 「約 ¥83,000/kWh（…USD/JPY 158.34）」を焼き込んでいた。為替・版はカタログから（nrel-atb-reference.ts）。
                     シナリオ名も IRR シミュレーターの実際の名前（楽観/標準/悲観）に合わせた（旧「楽観/実データ/保守」は CAPEX ボタンの名前と混同）。 */}
                 {BATTERY_CAPEX && (
@@ -436,15 +515,14 @@ export default function BalancingRevenuePage() {
                     約 ¥{BATTERY_CAPEX.mid.toLocaleString('ja-JP')}/kWh（米国前提・4時間構成・USD/JPY {BATTERY_CAPEX.fxJpyPerUsd}＝{BATTERY_CAPEX.fxMonthLabel}の月中平均・日本銀行）。
                   </>
                 )}
-                コストが ±20% 動くと事業性がどう変わるかは{' '}
+                費用が 20% 上下すると IRR がどう変わるかは{' '}
                 <Link href="/tools/irr-simulator" style={{ color: 'var(--color-accent)' }}>IRR シミュレーター</Link>の
-                3シナリオ（楽観/標準/悲観）で試算できます。
+                3 つのシナリオ（楽観・標準・悲観）で試算できます。
               </p>
               <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
-                背景は解説{' '}
+                設備の費用と、いくつかの市場の収入を合わせて考える方法は、解説{' '}
                 <Link href="/explainer/lcoe-and-bess-economics" style={{ color: 'var(--color-accent)' }}>「LCOEと蓄電池の経済性」</Link>
-                を参照。「再エネ大量導入時代に蓄電池がなぜ経済性を持つか」を、コスト（LCOS）と
-                複数市場の収益から解説しています。
+                にまとめています。
               </p>
             </div>
           </section>
@@ -505,14 +583,18 @@ export default function BalancingRevenuePage() {
             <br />
             {/* ★Lc-2 ■4(d) → EPRX 月次置換便（2026-10-07）: 幅の出所はカタログの月次系列。
                 読者にも依頼者にも、どの資料の何ページから来た数値かが分かる形にする（ページはカタログ notes の「出典: …p.NN」から）。 */}
-            ・上表の「月次 …〜…」は年度内の幅で、出所は{' '}
+            ・表の「月ごと …〜…」は、その期間の中の幅です。年度の幅の出所は{' '}
             <a href={EPRX_TOP} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent)' }}>
               EPRX
             </a>
             「取引実績の取りまとめ結果」{MONTHLY_SOURCE ? `（${MONTHLY_SOURCE}）` : ''}の電源種別別 月次平均落札単価です
             {EPRX_MONTHLY_SOURCE.sourceName ? `（EIC カタログの月次系列・カタログの出典表記: ${EPRX_MONTHLY_SOURCE.sourceName}）` : '（EIC カタログの月次系列）'}。
-            未約定の月は幅に含めません（「約定 N か月」がその月数）。
-            月次の単純平均が上の年平均と一致することを毎ビルド検査しています（一致しない場合は幅を表示しません）。
+            落札の無かった月は幅に含めません。年度の平均は、月ごとの平均を単純に平均した値と一致することを確かめています（一致しない場合は幅を表示しません）。
+            <br />
+            {/* 2026年度上期の値の便（2026-12-24）: 上期の資料の名前とページは src/lib/eprx-half.ts（転記の JSON）から */}
+            ・{HALF_LAST_MONTH_LABEL}と{HALF_LABEL}の値の出所は、同じく{HALF_DOC}の、電源ごとの月の平均（{HALF_PAGES.source}）・
+            電源ごとの約定量の割合（{HALF_PAGES.volume}）・三次調整力②の値段の分布（{HALF_PAGES.over50}）です。上期の平均は、月ごとの平均を当サイトが単純に平均しました。
+            通年の資料が公表されると、値が変わることがあります。
             <br />
             {/* EPRX 月次置換便 §3: 上限価格の履歴の出所（カタログ）と、カタログ未収載の改定の一次 */}
             ・ΔkW 上限価格の値は、EPRX「取引実績の取りまとめ結果」{CAP_SOURCE ? `（${CAP_SOURCE}）` : ''}の「落札単価の分布」ページの上限価格表
@@ -521,8 +603,8 @@ export default function BalancingRevenuePage() {
             {capRevisionCitationText(CAP_NOTE)}
             によります。
             <br />
-            ・FY2024・FY2025 とも通年の確定値です（FY2024 は EPRX {BALANCING_FY_PUBLISHED.FY2024}公表、FY2025 は EPRX{' '}
-            {BALANCING_FY_PUBLISHED.FY2025}公表の通年確報で旧・上期暫定値から改訂）。FY2025 は水力と揚水が EPRX 側で合算公表に変わったため、電源種別比較の FY2025 は「水力・揚水（合算）」の1行で表示しています。
+            ・2024年度・2025年度は1年分の値です（2024年度は EPRX {BALANCING_FY_PUBLISHED.FY2024}公表、2025年度は EPRX {BALANCING_FY_PUBLISHED.FY2025}公表）。
+            2025年度から、EPRX の資料で水力と揚水が合算になったため、「水力・揚水（合算）」の1列で表示しています。
             <br />
             ・データ加工・提供:{' '}
             <a
@@ -533,11 +615,9 @@ export default function BalancingRevenuePage() {
             >
               data.eic-jp.org
             </a>{' '}
-            （{siteConfig.organization.name}、catalog 2026-05-26（balancing 系 39））。
+            （{siteConfig.organization.name}）。
             <br />
-            ・本ツールは断定的な収益予測ではありません。投資判断には一次資料および専門家への確認を推奨します。
-            <br />
-            ・落札量（volume）は EPRX が図のみ・数値非公開のため系列化せず、不足率を調達逼迫度の代理として併用。市場規模は必要時にグラフ目視の概算（注釈付き・精度限定）。
+            ・このツールは収入を約束するものではありません。投資の判断では、一次資料と専門家の確認をお願いします。
             <br />
             ・感度解説内の蓄電池CAPEX参考値は{' '}
             {/* 版はカタログから（上の参考行と同じ BATTERY_CAPEX.atbYear・#121）。焼き込んだ「2024」が ATB 2025 の着地で取り残されかけた（2026-10-02） */}

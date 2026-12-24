@@ -25,6 +25,11 @@
  *   軸6: 上限価格の注記と利用条件 … src/lib/balancing-cap.ts の capNoteProblems()（注記の文が成り立つか）・
  *        月次 12 本（蓄電池 6・全電源 6）と上限 5 本の license_notice／license_url が、ページに出している年次（一次 battery）と同一か
  *
+ * 年度の途中の値（2026年度上期の値の便・2026-12-24）:
+ *   軸7: src/data/eprx-2026h1.json（上期の資料の転記）の蓄電池・全部の電源の月次（6 商品 × 6 か月 × 2＝72 セル）＝ カタログ月次・
+ *        約定量の割合の「電源の合計＝資料の合計」・いちばん新しい月がカタログの最後の月と同じか（新しい資料が出たら気づく）・
+ *        月次 notes に上期の資料名があるか（無い間は、出典の行を転記の JSON の資料名で出す）
+ *
  * 落とし穴 #119 に従い、幅の算出と一致判定は src/lib/eprx-monthly.ts、上限の判定は src/lib/balancing-cap.ts の関数を使う（表示側と同じ実装）。
  * 表示側が自動で縮退するのは軸1 だけ（月次平均≠ページの年平均の商品の幅を出さない）なので、この検査は**警告**（exit 0）に留めつつ、
  * 不一致は機能の欠落か出典の欠落としてログで目立つ形にする。
@@ -128,10 +133,13 @@ async function main(): Promise<void> {
     return;
   }
   const lib = await import('../src/lib/eprx-monthly');
+  const half = await import('../src/lib/eprx-half');
 
   // 軸1〜3（ページの年度 × 6 商品）
   let checked = 0;
   for (const fy of lib.listFiscalYears()) {
+    // 年度の途中の年度は、年次の系列に混ぜず src/lib/eprx-half.ts から出している（軸7 で見る）
+    if (fy === half.HALF_FY) continue;
     if (!FY_KEYS.includes(fy)) {
       problems.push(`${fy}: カタログ月次にページの年度に無い年度がある（軸3）。年度を足すときは src/lib/balancing-fallback.ts の BALANCING_FY_DATE・page の年度・台帳をまとめて更新する`);
     }
@@ -241,6 +249,38 @@ async function main(): Promise<void> {
     console.log('[verify:eprx-monthly] 軸4 skip 手転記 JSON が無い（撤去済みなら本軸も外す）');
   }
 
+  // 軸7: 年度の途中の値（上期の資料の転記）＝ カタログ月次
+  const halfDiffs: string[] = [];
+  let halfCells = 0;
+  let halfNotesMissing = 0;
+  const halfYm = (m: string) => `${half.HALF_FY.replace(/^FY/, '')}-${String(Number(m.replace('月', ''))).padStart(2, '0')}`;
+  if (FY_KEYS.includes(half.HALF_FY)) {
+    halfDiffs.push(`${half.HALF_FY} が年次の系列（BALANCING_FY_DATE）にも入っている。通年の値が入ったら src/lib/eprx-half.ts と使っている画面を片付ける`);
+  }
+  for (const p of PRODUCTS) {
+    for (const kind of ['battery', 'all'] as const) {
+      const cat = new Map(lib.getMonthlyPoints(kind, p).map((x) => [x.ym, x.value]));
+      const own = kind === 'battery' ? half.halfSourceMonths('battery', p) : half.halfAllMonths(p);
+      for (const m of half.HALF_MONTHS) {
+        halfCells++;
+        const c = cat.has(halfYm(m)) ? cat.get(halfYm(m)) : undefined;
+        if (c === undefined || (own[m] === null) !== (c === null) || (own[m] !== null && Math.abs((own[m] as number) - (c as number)) > 1e-9)) {
+          halfDiffs.push(`${p} ${kind} ${halfYm(m)}: 転記 ${own[m]} ／ カタログ ${c === undefined ? '（点なし）' : c}`);
+        }
+      }
+      if (!lib.monthlySourceOf(kind, half.HALF_FY, p)) halfNotesMissing++;
+    }
+  }
+  const lastYm = lib.monthlyCoverageYms().slice(-1)[0];
+  if (lastYm !== half.HALF_LAST_YM) halfDiffs.push(`カタログの最後の月 ${lastYm} ≠ 転記の最後の月 ${half.HALF_LAST_YM}（新しい資料が出ていないか確かめる）`);
+  console.log(`[verify:eprx-monthly] 軸7 ${half.HALF_LABEL}の転記 ${halfDiffs.length === 0 ? `＝ カタログ月次: ${halfCells} セル全一致  ok` : `: ${halfDiffs.length} 件  ★NG`}`);
+  for (const d of halfDiffs) problems.push(`軸7 ${d}`);
+  if (halfNotesMissing > 0) {
+    console.log(
+      `[verify:eprx-monthly] 情報: カタログ月次 ${halfNotesMissing} 本の notes に、上期の資料名がまだ無い（EIC Data の夜の更新で入る）。出典の行は、転記の JSON の資料名で出している`,
+    );
+  }
+
   // 軸5: 出典の読み取り（出典欄から出所が抜けないこと・資料名が台帳にあること）
   const sourceProblems: string[] = [];
   const shownDocNames = new Set<string>();
@@ -280,6 +320,7 @@ async function main(): Promise<void> {
     sourceProblems.push(`月次の出典の行が ${monthlyLines.length} 行（ページの年度は ${FY_KEYS.length}）`);
   }
   for (const l of monthlyLines) for (const n of docNamesIn(l)) shownDocNames.add(n);
+  for (const n of docNamesIn(half.HALF_DOC)) shownDocNames.add(n);
 
   const capMissing = CAP_PRODUCTS.filter((p) => !fs.existsSync(path.join(EIC_DIR, `balancing-price-cap-${p}.json`)));
   let capNoteLine = '';

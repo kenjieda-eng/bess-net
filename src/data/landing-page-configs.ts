@@ -8,35 +8,11 @@
  *   - Day 3 (5/21): Seller 4 ページ詳細追記 (投入文面 43)
  */
 
-// ★Lc-2 ■4(b): 三次② FY2024 の単価 3 値（蓄電池 / VPP / 揚水）を本文に焼き込んでいた。
-//   同じ値が /tools/balancing-revenue・/tracker/imbalance・BalancingSourceComparison にも散在しており（#121 型）、
-//   カタログが改訂されるとここだけ古くなる。カタログ参照に寄せる。
-import tertiary2Battery from '@/data/eic/balancing-price-tertiary-2-battery.json';
-import tertiary2Vpp from '@/data/eic/balancing-price-tertiary-2-vpp.json';
-import tertiary2Pumped from '@/data/eic/balancing-price-tertiary-2-pumped.json';
 import { contactUrl } from '@/lib/contact-link';
 import { GRID_COMPANY_COUNT, SUBSTATION_TOTAL_STR } from '@/lib/site-counts';
 
-/** カタログ JSON から指定日の値を読む（読めなければ null） */
-function catalogValue(json: unknown, date: string): number | null {
-  const pts = (json as { points?: { date: string; value: number | null }[] }).points ?? [];
-  return pts.find((p) => p.date === date)?.value ?? null;
-}
-const FY2024 = '2024-04-01';
-const T2_BATTERY = catalogValue(tertiary2Battery, FY2024);
-const T2_VPP = catalogValue(tertiary2Vpp, FY2024);
-const T2_PUMPED = catalogValue(tertiary2Pumped, FY2024);
-/**
- * 「蓄電池109.43/VPP46.24/揚水0.72(三次②FY2024)＝約N倍」相当の文を動的に作る。
- * 値も倍率も catalog から算出（焼き込まない・#121）。倍率は現行データで 152 倍。
- * ★Ck-2 ■5（H-1a-7・裁定 R20）: これらの電源種別別の年平均は EPRX の公表値ではなく、
- *   EPRX が公表した月次値から当サイトが算出した約定月の単純平均。算出主体を画面に明記する。
- */
-const T2_SPREAD_TEXT =
-  T2_BATTERY !== null && T2_VPP !== null && T2_PUMPED !== null
-    ? `蓄電池${T2_BATTERY}/VPP${T2_VPP}/揚水${T2_PUMPED}(三次②FY2024・円/ΔkW・30分／EPRX公表の月次値から当サイト集計)＝約${Math.round(T2_BATTERY / T2_PUMPED)}倍の二極構造`
-    : '蓄電池・VPPと揚水の間にある大きな価格差';
-
+// ★このファイルのページには相談のボタンがあるので、需給調整市場の値段（EPRX の数値）は書かない。値は /tracker/imbalance と
+//   /tools/balancing-revenue に置き、ここからはリンクで案内する（2026-12-24 に、三次②の値段と「約N倍の二極構造」を外した）。
 export type LandingPageType = 'buyer' | 'seller';
 
 export interface LandingPagePainPoint {
@@ -322,51 +298,51 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
   'buyer/balancing-market': {
     slug: 'buyer/balancing-market',
     type: 'buyer',
-    title: '需給調整市場参加検討｜kWh+kW 価値で複合収益',
+    title: '需給調整市場に蓄電池で参加する｜商品の違い・条件・値段の調べ方',
     description:
-      '需給調整市場 (5 商品 × 9 エリア) への参加を検討中の蓄電池事業者向け。一次・二次・三次調整力の最新動向、収益試算、参入条件を実データで解説。エネルギー情報センターが業界中立で支援。',
+      '需給調整市場への参加を検討している蓄電池の事業者向け。5つの商品の違い、参加の条件、落札の値段の調べ方、ほかの市場との組み合わせ方を整理。エネルギー情報センターが業界中立の立場で相談を受けています。',
     ogImage: '/og/buyer-balancing-market.png',
-    heroH1: '需給調整市場で kWh+kW 複合収益を最大化する',
+    heroH1: '需給調整市場への参加を、数字で見きわめる',
     heroSubcopy:
-      '需給調整市場は一次・二次・三次調整力の 5 商品 × 9 エリア構成。蓄電池の応答速度・容量を最大活用、kWh と kW の複合収益で安定運用を実現。最新の入札動向と参入条件を解説します。',
+      '需給調整市場では、応じる速さと続ける時間の違う 5 つの商品が取引されています。2026年は、上限の価格と蓄電池の落札の値段が大きく下がりました。商品の違いと参加の条件、いまの値段の調べ方を整理します。',
     heroCtaLabel: '需給調整市場参入相談はこちら',
     heroCtaUrl: contactUrl({ campaign: 'lp_balancing_market', position: 'hero' }),
     painPoints: [
       {
         icon: '🔄',
-        title: '5 商品 × 9 エリアの選択が複雑',
+        title: 'どの商品に出せばよいか分からない',
         description:
-          '一次調整力 / 二次調整力①② / 三次調整力①② の特性比較、北海道〜九州の 9 エリア別需要・約定価格分析、複合的な最適化判断が必要。',
+          '一次・二次①②・三次①②の 5 つがあり、応じる速さ、続ける時間、指令を受ける通信の方法が違います。蓄電池の大きさと、使える通信の方法から絞り込みます。',
       },
       {
         icon: '⚡',
-        title: '応答速度要件への対応',
+        title: '参加の条件と審査',
         description:
-          '一次調整力は 10 秒以内、三次調整力①は 5-15 分応答。蓄電池の制御システム・通信遅延の最適化が参入成功の鍵。',
+          '応じる速さは、一次調整力が 10 秒以内、二次調整力が 5 分以内、三次調整力①が 15 分以内です。書類と、必要なら試験で、性能を確かめる審査があります。',
       },
       {
         icon: '💹',
-        title: '約定価格の変動把握',
+        title: '値段が大きく動いている',
         description:
-          '需給調整市場の約定価格は日々変動。5 商品 × 9 エリア = 45 系列のリアルタイム把握が業界事業者にとって負担。',
+          '蓄電池が落札する値段は、2026年の夏から大きく下がりました。前の年度の実績で作った計画は、そのままでは使えません。月ごとの値段は、約定価格トラッカー(/tracker/imbalance)で確かめられます。',
       },
       {
         icon: '🎯',
-        title: '容量市場との並行参加最適化',
+        title: 'ほかの市場との組み合わせ',
         description:
-          '同一蓄電池で容量市場 + 需給調整 + JEPX の 3 階建て収益が可能。但し同時参加制約、優先順位、停止リスク管理が複雑。',
+          '1 つの蓄電所で、容量市場と卸電力市場(JEPX)にも参加できます。ただし、同じ時間の同じ出力を 2 つの市場に売ることはできないので、時間ごとにどの市場を使うかを決めます。',
       },
     ],
     dataReferences: [
       {
-        label: '需給調整市場 一次調整力 約定価格',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-primary-clearing',
-        indicatorIds: ['balancing-primary-clearing'],
+        label: '需給調整市場 一次調整力 落札の値段(月ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-monthly-primary',
+        indicatorIds: ['balancing-price-monthly-primary'],
       },
       {
-        label: '需給調整市場 三次調整力② 約定価格',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-tertiary2-clearing',
-        indicatorIds: ['balancing-tertiary2-clearing'],
+        label: '需給調整市場 三次調整力① 落札の値段(月ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-monthly-tertiary-1',
+        indicatorIds: ['balancing-price-monthly-tertiary-1'],
       },
       {
         label: 'JEPX 東京エリア価格 (スポット参考)',
@@ -379,24 +355,27 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
         indicatorIds: ['fuel-lng-jp-cif'],
       },
     ],
-    dataSectionTitle: '需給調整市場 5 商品 × 9 エリアの最新動向',
+    dataSectionTitle: '需給調整市場と、関係する市場のデータ',
     tools: [
+      {
+        label: '需給調整 収益シナリオ',
+        url: '/tools/balancing-revenue',
+        description: '落札の値段×出力×落札率で、1年の収入をおおまかに計算。いちばん新しい月の値段も選べます。',
+      },
+      {
+        label: '需給調整市場 約定価格トラッカー',
+        url: '/tracker/imbalance',
+        description: '商品ごと・月ごとの落札の値段と不足率、電源ごとの落札の割合。',
+      },
       {
         label: 'IRR シミュレーター',
         url: '/tools/irr-simulator',
-        description:
-          '需給調整 + 容量市場 + JEPX の 3 階建て収益モデルで IRR 試算。蓄電池プロジェクトの投資判断を支援。',
+        description: '需給調整・容量市場・JEPX の収入を合わせて、IRR(投資の利回り)と回収の年数を試算。',
       },
       {
         label: '容量市場入札ツール',
         url: '/tools/capacity-market-bid',
         description: '容量市場との並行参加検討。',
-      },
-      {
-        label: '火災リスク自己診断',
-        url: '/tools/fire-risk-check',
-        description:
-          '需給調整市場参加に向けて設置検討中の蓄電池の火災リスクを自己診断。UL9540A / NFPA855 準拠。',
       },
     ],
     insightSlugs: [
@@ -406,29 +385,29 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
     ],
     faqs: [
       {
-        question: '需給調整市場の 5 商品の違いは?',
+        question: '需給調整市場の 5 つの商品は、何が違いますか?',
         answer:
-          '一次調整力 (10 秒以内応答)、二次調整力① (5 分以内)、二次調整力② (5 分以内)、三次調整力① (15 分以内)、三次調整力② (45 分以内)。蓄電池は応答速度に優位性があり、特に一次・二次調整力で高収益化可能です。',
+          '応じる速さと続ける時間が違います。一次調整力は 10 秒以内(5 分以上続ける)、二次調整力①と②は 5 分以内(30 分)、三次調整力①は 15 分以内(30 分)、三次調整力②は 60 分以内(30 分)です。蓄電池は速く応じられるので、2026年4〜9月に蓄電池が落札した量は、ほとんどが一次調整力でした。',
       },
       {
-        question: '9 エリア別の参加判断は?',
+        question: '高圧の蓄電所 1 か所でも参加できますか?',
         answer:
-          'エリア別に需要規模・約定価格・電源構成が異なります。北海道・東北は再エネ変動が大きく調整力需要高、九州は太陽光抑制対応で調整力需要急増。最新動向は当ページデータセクションで継続更新。',
+          '入札の最低の量は 1,000kW なので、1,000kW 以上を出せれば 1 か所でも参加できます。それより小さい設備は、アグリゲーターを通してほかの設備と束ねます。低圧(50kW 未満)の設備も、2026年4月から束ねて参加できるようになりました。',
       },
       {
-        question: '容量市場との並行参加は可能?',
+        question: '容量市場と両方に参加できますか?',
         answer:
-          '可能です。同一蓄電池で kW 価値 (容量市場) + kWh+kW 価値 (需給調整) + JEPX スポット = 3 階建て収益モデル。但し優先順位・停止リスク管理が複雑、IRR シミュレーターで詳細試算推奨。',
+          'できます。容量市場は、将来の供給力を約束してお金を受け取る市場です。ただし、容量市場で求められた時間に供給力を出せるようにしておく必要があるので、その時間の使い方を先に決めておきます。',
       },
       {
-        question: '蓄電池の応答速度要件への対応は?',
+        question: 'いまの落札の値段は、どこで見られますか?',
         answer:
-          '一次調整力 10 秒以内応答にはバッテリー制御システム + 通信遅延の最適化が必須。リチウムイオン蓄電池は応答速度に優位性、PCS (パワーコンディショナ) の選定が鍵。',
+          '商品ごと・月ごとの値段は、当サイトの約定価格トラッカー(/tracker/imbalance)にまとめています。蓄電池だけの平均と、全部の電源の平均を分けて見られます。上限の価格の移り変わりは、制度変更トラッカー(/tracker/balancing-rules)にあります。',
       },
       {
-        question: '今後の需給調整市場の見通しは?',
+        question: 'これから値段はどうなりますか?',
         answer:
-          '再エネ大量導入に伴い調整力需要は拡大基調。特に蓄電池は応答速度・容量制御の柔軟性で参入優位性が大きい。最新の市場動向は当ページデータセクション + Insight 記事で継続更新します。',
+          '決まった見通しはありません。売りの量が増え、募集する量が減ると、値段は下がりやすくなります。国は、上限の価格をさらに下げる場合の順番も示しています。計画では、いまの値段より低い場合も計算しておくことをおすすめします。',
       },
     ],
     ctaPrimary: { label: '需給調整市場参入相談はこちら', url: contactUrl({ campaign: 'lp_balancing_market', position: 'cta' }) },
@@ -602,14 +581,14 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
         indicatorIds: ['capacity-main-auction-price-national'],
       },
       {
-        label: '需給調整(三次②) 蓄電池 年平均落札単価',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-tertiary-2-battery',
-        indicatorIds: ['balancing-price-tertiary-2-battery'],
+        label: '需給調整(一次) 蓄電池の落札の値段(月ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-monthly-primary-battery',
+        indicatorIds: ['balancing-price-monthly-primary-battery'],
       },
       {
-        label: '需給調整(三次②) 不足率',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-shortage-tertiary-2',
-        indicatorIds: ['balancing-shortage-tertiary-2'],
+        label: '需給調整(一次) 不足率(年度ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-shortage-primary',
+        indicatorIds: ['balancing-shortage-primary'],
       },
     ],
     dataSectionTitle: '参入判断に効く市場データ (data.eic-jp.org 提供)',
@@ -623,7 +602,7 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
         label: '需給調整 収益シナリオ',
         url: '/tools/balancing-revenue',
         description:
-          '蓄電池の需給調整収益を単価×自社入札量×落札率で試算(過大評価を避ける設計)。蓄電池 vs VPP vs 揚水の二極構造比較つき。',
+          '落札の値段×出力×落札率で、1年の収入をおおまかに計算。いちばん新しい月の値段も選べます。',
       },
       {
         label: '容量市場 応札試算',
@@ -691,13 +670,13 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
         icon: '🎲',
         title: '収益のブレ(市場依存)とリスク評価',
         description:
-          `蓄電池・VPPは高単価商品(三次②等)で「当たれば」単価が桁違い、ただし約定は稀。揚水は1〜4円の基準線。${T2_SPREAD_TEXT}をデータで把握。`,
+          '需給調整市場では、蓄電池が落札する値段が2026年の夏から大きく下がりました。前の年度の実績で作った収支の計画は、そのままでは使えません。月ごとの値段と、電源ごとの落札の割合を、約定価格トラッカー(/tracker/imbalance)で確かめられます。',
       },
       {
         icon: '⚠️',
         title: '「単価×全量」の過大評価に注意',
         description:
-          '蓄電池の年平均単価は約定したときの単価水準(落札量で加重していない)。総収益は「単価×自社入札量×落札率」で、約定の希少性を必ず織り込む(過大評価を避ける)。',
+          '公表されている蓄電池の単価は、落札できたときの値段の平均です。出した分が全部その値段で売れるわけではないので、収入は「単価×自社の入札量×落札率」で見積もります。',
       },
       {
         icon: '🔍',
@@ -708,14 +687,14 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
     ],
     dataReferences: [
       {
-        label: '需給調整(三次②) 蓄電池 年平均落札単価',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-tertiary-2-battery',
-        indicatorIds: ['balancing-price-tertiary-2-battery'],
+        label: '需給調整(一次) 蓄電池の落札の値段(月ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-monthly-primary-battery',
+        indicatorIds: ['balancing-price-monthly-primary-battery'],
       },
       {
-        label: '需給調整(三次②) 揚水 年平均落札単価(比較基準)',
-        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-tertiary-2-pumped',
-        indicatorIds: ['balancing-price-tertiary-2-pumped'],
+        label: '需給調整(一次) 全部の電源の落札の値段(月ごと)',
+        dataUrl: 'https://data.eic-jp.org/catalog/balancing-price-monthly-primary',
+        indicatorIds: ['balancing-price-monthly-primary'],
       },
       {
         label: '容量市場 約定価格(メインオークション・全国)',
@@ -758,10 +737,10 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
         description: '容量市場+JEPX+需給調整の3階建て収益でIRR/回収年数を試算。',
       },
       {
-        label: '需給調整 収益シナリオ(二極構造比較)',
+        label: '需給調整 収益シナリオ',
         url: '/tools/balancing-revenue',
         description:
-          '蓄電池 vs VPP vs 揚水の単価二極構造を可視化。単価×入札量×落札率で過大評価を避ける設計。',
+          '落札の値段×出力×落札率で、1年の収入をおおまかに計算。いちばん新しい月の値段も選べます。',
       },
       {
         label: '容量市場 応札試算',
@@ -784,7 +763,7 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
       {
         question: '蓄電池の高い単価をそのまま収益に掛けてよい?',
         answer:
-          'いいえ。蓄電池の年平均単価は「約定したときの単価水準」で、落札量で加重されていません。総収益は「単価×自社入札量×落札率」で、約定の希少性(低い約定率)を必ず織り込んでください。当ツールはこの過大評価を避ける設計です。',
+          'いいえ。公表されている蓄電池の単価は、落札できたときの値段の平均で、出した分が全部その値段で売れるわけではありません。収入は「単価×自社の入札量×落札率」で見積もってください。値段は月によって大きく動くので、いちばん新しい月の値でも確かめることをおすすめします。',
       },
       {
         question: '案件評価で見るべきポイントは?',

@@ -20,6 +20,8 @@
  *   ③の月次 src/data/eprx-monthly-shortage.json  不足率の月次（EPRX 年報の表の手転記・カタログは年次のみ。
  *            年間＝カタログの年次を verify:eprx-shortage で毎ビルド照合・指標の読み方便 2026-12-19）
  *   ※ 三次② 全体は FY2021〜の 5 年トレンド表示
+ *   ④ 2026年度上期 src/lib/eprx-half.ts  上期の資料の転記（全体・蓄電池の月ごと、不足率、電源ごとの約定量の割合・2026-12-24）。
+ *      年度の途中の値なので、年次の系列（カタログ）には混ぜず、列と行を分けて出す
  */
 
 import { Fragment } from 'react';
@@ -61,6 +63,25 @@ import shortageTer2           from '@/data/eic/balancing-shortage-tertiary-2.jso
 import shortageComposite      from '@/data/eic/balancing-shortage-composite.json';
 // ③ の月次（EPRX 年報の各商品の不足率の表の転記。生成 scripts/experimental/eprx/extract_monthly_shortage.py）
 import shortageMonthly        from '@/data/eprx-monthly-shortage.json';
+import { getMonthlyStats } from '@/lib/eprx-monthly';
+// 2026年度上期の値（2026年度上期の値の便・2026-12-24）
+import {
+  HALF_DOC,
+  HALF_LABEL,
+  HALF_LAST_MONTH,
+  HALF_LAST_MONTH_LABEL,
+  HALF_MONTHS,
+  HALF_PAGES,
+  HALF_SHORT_LABEL,
+  halfAllMean,
+  halfAllMonths,
+  halfProductMix,
+  halfShortage,
+  halfShortageMonths,
+  halfSourceMean,
+  halfSourceMonths,
+  halfVolumeShare,
+} from '@/lib/eprx-half';
 
 // ─── Lc-2 ■4(b): 三次② の値の焼き込みを解消 ──────────────────────────────────
 // 109.43 が metadata.description・openGraph.description・本文注記の 3 箇所に文字列で入っていた（#121 型の多重管理）。
@@ -70,16 +91,18 @@ import shortageMonthly        from '@/data/eprx-monthly-shortage.json';
 const TER2_FY2024 = getPoint(priceBatteryTer2 as unknown as CatalogJson, '2024-04');
 const TER2_FY2025 = getPoint(priceBatteryTer2 as unknown as CatalogJson, '2025-04');
 const ter2Text = (v: number | null) => (v === null ? '—' : v.toFixed(2));
+/** 三次② 2024年度の、月ごとの平均の幅（カタログの月次から・焼き込まない） */
+const TER2_FY2024_RANGE = getMonthlyStats('FY2024', 'tertiary-2');
 
 export const metadata: Metadata = {
   // #88: 手書き「| 蓄電所ネット」を除去（template が自動付与・本番二重を実測し修正 2026-07-15）
-  title: '需給調整市場 約定価格トラッカー（商品別・年次）',
+  title: `需給調整市場 約定価格トラッカー（商品別・月別・${HALF_LAST_MONTH_LABEL}まで）`,
   description:
-    `需給調整市場（調整力）の商品別・年次約定価格を業界中立で可視化。① 6商品 全体落札単価 ② 蓄電池の商品別落札単価（三次② FY2024=${ter2Text(TER2_FY2024)} 円/ΔkW・30分）③ 6商品 不足率（年次・月次）。出典: EPRX（電力需給調整力取引所）。`,
+    `需給調整市場の落札の値段と不足率を、商品ごと・年度ごと・月ごとに一覧。${HALF_LAST_MONTH_LABEL}までの蓄電池の平均（一次調整力 ${ter2Text(halfSourceMonths('battery', 'primary')[HALF_LAST_MONTH])} 円・三次調整力① ${ter2Text(halfSourceMonths('battery', 'tertiary-1')[HALF_LAST_MONTH])} 円/ΔkW・30分）と、電源ごとの落札の割合も。EPRX の公表値を転記・加工。`,
   alternates: { canonical: '/tracker/imbalance' },
   openGraph: {
     title: '需給調整市場 約定価格トラッカー | 蓄電所ネット',
-    description: `EPRX 公表の調整力 約定価格（商品別・年次）を可視化。蓄電池三次② FY2024=${ter2Text(TER2_FY2024)} 円/ΔkW・30分。`,
+    description: `需給調整市場の落札の値段と不足率を、商品ごと・年度ごと・月ごとに一覧（${HALF_LAST_MONTH_LABEL}まで）。`,
     type: 'website',
     images: ['/og-image.png'],
   },
@@ -123,13 +146,6 @@ const PRODUCT_SHORT: Record<Product, string> = {
 function getPoint(json: CatalogJson, datePrefix: string): number | null {
   const pt = json.points.find((p) => p.date.startsWith(datePrefix));
   return pt?.value ?? null;
-}
-
-// ─── FY ラベル変換 ─────────────────────────────────────────────────────────────
-function fyLabel(dateStr: string): string {
-  // "2024-04-01" → "FY2024"
-  const year = parseInt(dateStr.slice(0, 4), 10);
-  return `FY${year}`;
 }
 
 export default function BalancingTrackerPage() {
@@ -187,18 +203,18 @@ export default function BalancingTrackerPage() {
             <Link href="/tracker">業界トラッカー</Link> /{' '}
             需給調整 約定価格
           </p>
-          <div className="section-label" style={{ color: '#0c6', fontWeight: 700 }}>★ 当サイト独自 · 商品別 年次トラッカー</div>
+          <div className="section-label">EPRX の公表値 · 商品ごと・月ごと</div>
           <h1 className="section-title">需給調整市場 約定価格トラッカー</h1>
           <p className="section-desc" style={{ marginBottom: 8, lineHeight: 1.7 }}>
-            電力需給調整力取引所 (EPRX) が公表する調整力の<strong>商品別・年次 約定価格</strong>と<strong>不足率</strong>（年次・月次）を可視化。
-            系統用蓄電池の収益源として注目される需給調整市場（三次調整力②）の動向を業界中立で追跡。
+            電力需給調整力取引所（EPRX）が公表する、需給調整市場の<strong>落札の値段</strong>と<strong>不足率</strong>を、商品ごと・年度ごと・月ごとに並べています。
+            いちばん新しい値は{HALF_LAST_MONTH_LABEL}です。
           </p>
           {updatedAt && (
             <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 16 }}>
               {/* ★Lc-2: 資料名を実在の名称に是正。EPRX の公表ページは「取引実績の取りまとめ結果」
                   （https://www.eprx.or.jp/information/summary.php の <title>/<h1> で 2026-09-20 実測）。
                   「調整力の取引結果まとめ」は当サイトの言い換えで、EPRX 側に存在しない名称だった。 */}
-              データ更新: {updatedAt.slice(0, 10)} ／ 出典: 一般社団法人 電力需給調整力取引所（EPRX）「取引実績の取りまとめ結果」を加工
+              年度の値のデータ更新: {updatedAt.slice(0, 10)} ／ 出典: 一般社団法人 電力需給調整力取引所（EPRX）「取引実績の取りまとめ結果」を加工（{HALF_SHORT_LABEL}は{HALF_DOC}）
             </p>
           )}
           <p style={{ fontSize: 13, color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.7 }}>
@@ -226,13 +242,14 @@ export default function BalancingTrackerPage() {
           {/* ─ L-EIC-018 重要注記 ─ */}
           <section style={{ padding: 14, marginBottom: 24, background: 'rgba(0,102,204,0.06)', border: '1px solid var(--color-accent)', borderRadius: 6 }}>
             <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              <strong>⚠ 読み方の注意（L-EIC-018）:</strong>{' '}
-              蓄電池の落札単価は「<strong>約定したときの単価水準</strong>」（volume 非加重の約定時平均）であり、
-              「単価 × 市場全量」で総収益を試算することはできません（高単価は小ボリュームの約定に乗る）。
-              また本データは「<strong>調整力 約定価格</strong>」（EPRX 公表）です。
-              実需給差分に基づく「インバランス料金」とは異なるデータです。
+              <strong>読み方の注意:</strong>{' '}
+              蓄電池の値段は、<strong>落札できたときの平均</strong>です。市場全体の量を、この値段で売れるわけではありません（高い値段は、ごく少ない量の落札で付いています）。
+              また、計画とのずれに対して払う「インバランス料金」とは別のデータです。
             </p>
           </section>
+
+          {/* ─ 2026年度上期の動き ─ */}
+          <SectionHalf />
 
           {/* ─ Section 1: 全体 落札単価 ─ */}
           <Section1Overall overallSeries={overallSeries} />
@@ -256,7 +273,8 @@ export default function BalancingTrackerPage() {
                   インバランス料金の仕組み ↗
                 </a>
               </li>
-              <li><Link href="/tools/balancing-revenue">需給調整 収益シナリオ（蓄電池 vs VPP vs 揚水 比較）</Link></li>
+              <li><Link href="/tools/balancing-revenue">需給調整 収益シナリオ（1年の収入の見込み・電源ごとの値段の比較）</Link></li>
+              <li><Link href="/explainer/balancing-price-cap-10yen-explainer">需給調整市場の上限価格の解説</Link></li>
               <li><Link href="/buyer/balancing-market">需給調整市場 収益解説（Buyer 向け）</Link></li>
               <li><Link href="/explainer/balancing-market-indicators">需給調整市場の数字の読み方（募集量・応札量・不足率・落札単価）</Link></li>
               <li><Link href="/dashboard/market">マーケットデータ ダッシュボード</Link></li>
@@ -285,7 +303,7 @@ export default function BalancingTrackerPage() {
 }
 
 // ─── ヘルパー: 水平バー ────────────────────────────────────────────────────────
-function HBar({ value, max, color, label }: { value: number | null; max: number; color: string; label?: string }) {
+function HBar({ value, max, color, label, digits = 2 }: { value: number | null; max: number; color: string; label?: string; digits?: number }) {
   if (value === null) return <span style={{ fontSize: 15, color: '#aaa' }}>—</span>;
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
@@ -294,51 +312,115 @@ function HBar({ value, max, color, label }: { value: number | null; max: number;
         <div style={{ width: `${pct}%`, background: color, height: '100%', borderRadius: 3, transition: 'width 0.3s' }} />
       </div>
       <span style={{ fontSize: 15, minWidth: 56, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
-        {value.toFixed(2)}{label}
+        {value.toFixed(digits)}{label}
       </span>
     </div>
   );
 }
 
+// ─── 2026年度上期の動き（年度の途中の値・src/lib/eprx-half.ts） ──────────────────
+const f2 = (v: number | null | undefined) => (typeof v === 'number' ? v.toFixed(2) : '—');
+const thBase = { padding: '8px 10px', borderBottom: '2px solid var(--color-border)', textAlign: 'right' as const, whiteSpace: 'nowrap' as const };
+const tdBase = { padding: '8px 10px', textAlign: 'right' as const, whiteSpace: 'nowrap' as const, fontVariantNumeric: 'tabular-nums' as const };
+
+function SectionHalf() {
+  const b = (p: Product, m: string) => halfSourceMonths('battery', p)[m];
+  const all = (p: Product, m: string) => halfAllMonths(p)[m];
+  // 蓄電池の平均が、全部の電源の平均より低くなった商品（いちばん新しい月）
+  const lower = PRODUCTS.filter((p) => {
+    const x = b(p, HALF_LAST_MONTH);
+    const y = all(p, HALF_LAST_MONTH);
+    return typeof x === 'number' && typeof y === 'number' && x < y;
+  });
+  const shares = PRODUCTS.map((p) => ({ p, v: halfVolumeShare('battery', p) })).filter((x): x is { p: Product; v: number } => x.v !== null);
+  const primaryMix = halfProductMix('battery', 'primary');
+  return (
+    <section id="half" style={{ marginBottom: 40, scrollMarginTop: 80 }}>
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>{HALF_LABEL}の動き：蓄電池の値段が大きく下がった</h2>
+      <p style={{ fontSize: 15, lineHeight: 1.8, marginBottom: 12 }}>
+        蓄電池が落札した値段の平均は、二次①・二次②・三次①で7月から、一次と複合で9月に、大きく下がりました。EPRX は、7月からの動きは入札のしかたの変化など、
+        9月の動きは上限の価格の引き下げの影響と説明しています。
+        {lower.length > 0 && `${HALF_LAST_MONTH_LABEL}は、${lower.map((p) => PRODUCT_SHORT[p]).join('・')}で、蓄電池の平均が全部の電源の平均より低くなりました。`}
+      </p>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', minWidth: 640, borderCollapse: 'collapse', fontSize: 15 }}>
+          <caption style={{ textAlign: 'left', fontSize: 14, color: 'var(--color-muted)', paddingBottom: 6 }}>
+            月ごとの落札単価の平均（円/ΔkW・30分）
+          </caption>
+          <thead>
+            <tr style={{ background: 'var(--color-bg)' }}>
+              <th scope="col" style={{ ...thBase, textAlign: 'left' }}>商品</th>
+              <th scope="col" style={{ ...thBase, textAlign: 'left' }}>電源</th>
+              {HALF_MONTHS.map((m) => <th key={m} scope="col" style={thBase}>{m}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {PRODUCTS.map((p) => (
+              <Fragment key={p}>
+                <tr>
+                  <th scope="rowgroup" rowSpan={2} style={{ ...tdBase, textAlign: 'left', fontWeight: 600, borderBottom: '1px solid var(--color-border)' }}>{PRODUCT_SHORT[p]}</th>
+                  <th scope="row" style={{ ...tdBase, textAlign: 'left', fontWeight: 600 }}>蓄電池</th>
+                  {HALF_MONTHS.map((m) => <td key={m} style={{ ...tdBase, fontWeight: 600 }}>{f2(b(p, m))}</td>)}
+                </tr>
+                <tr style={{ borderBottom: '1px solid var(--color-border)', color: 'var(--color-muted)' }}>
+                  <th scope="row" style={{ ...tdBase, textAlign: 'left', fontWeight: 400 }}>全部の電源</th>
+                  {HALF_MONTHS.map((m) => <td key={m} style={tdBase}>{f2(all(p, m))}</td>)}
+                </tr>
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {shares.length > 0 && (
+        <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 12, marginBottom: 0 }}>
+          <strong>だれが落札したか:</strong> {HALF_LABEL}に落札された量のうち、蓄電池の割合は{' '}
+          {shares.map(({ p, v }) => `${PRODUCT_SHORT[p]} ${v} %`).join('、')} です。
+          {primaryMix !== null && `蓄電池が落札した量の ${primaryMix} %は、一次調整力でした。`}
+        </p>
+      )}
+      <p style={{ fontSize: 13, color: 'var(--color-muted)', lineHeight: 1.8, marginTop: 8, marginBottom: 0 }}>
+        出典: EPRX{HALF_DOC}の表とグラフ（全部の電源 {HALF_PAGES.all}、蓄電池 {HALF_PAGES.source}、量の割合 {HALF_PAGES.volume}）を転記・加工。
+        量の割合は、複合商品で落札した分をそれぞれの商品に振り分けた集計です。通年の資料が公表されると、値が変わることがあります。
+      </p>
+    </section>
+  );
+}
+
 // ─── Section 1: 全体 落札単価 ─────────────────────────────────────────────────
 function Section1Overall({ overallSeries }: { overallSeries: Record<Product, CatalogJson> }) {
-  const fy24vals = PRODUCTS.map((p) => getPoint(overallSeries[p], '2024'));
-  const fy25vals = PRODUCTS.map((p) => getPoint(overallSeries[p], '2025'));
-  const allVals = [...fy24vals, ...fy25vals].filter((v): v is number => v !== null);
-  const maxVal = Math.max(...allVals, 1);
+  // 新しい順（狭い画面では右の列が隠れるため）
+  const cols = PRODUCTS.map((p) => [halfAllMean(p), getPoint(overallSeries[p], '2025'), getPoint(overallSeries[p], '2024')]);
+  const maxVal = Math.max(...cols.flat().filter((v): v is number => v !== null), 1);
+  const th = { padding: '8px 12px', textAlign: 'left' as const, borderBottom: '2px solid var(--color-border)' };
 
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>① 全体 落札単価（商品別・年次）</h2>
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>① 全部の電源の落札単価（商品ごと・年度ごと）</h2>
       <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 16 }}>
         {/* ★Lc-3: Lc-2 の取りこぼし。EPRX の実在名は「取引実績の取りまとめ結果」（同社ページの <title>/<h1> で実測）。 */}
-        単位: 円/ΔkW・30min ／ 出典: EPRX「取引実績の取りまとめ結果」の年次 PDF を転記・加工
+        単位: 円/ΔkW・30分 ／ 出典: EPRX「取引実績の取りまとめ結果」の PDF を転記・加工
       </p>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
           <thead>
             <tr style={{ background: 'var(--color-bg)' }}>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', width: 120 }}>商品</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 200 }}>FY2024（確定）</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 200 }}>FY2025（通年）</th>
+              <th style={{ ...th, width: 90, whiteSpace: 'nowrap' }}>商品</th>
+              <th style={{ ...th, minWidth: 180 }}>{HALF_LABEL}</th>
+              <th style={{ ...th, minWidth: 180 }}>2025年度</th>
+              <th style={{ ...th, minWidth: 180 }}>2024年度</th>
             </tr>
           </thead>
           <tbody>
-            {PRODUCTS.map((p) => {
-              const v24 = getPoint(overallSeries[p], '2024');
-              const v25 = getPoint(overallSeries[p], '2025');
-              return (
-                <tr key={p} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                  <td style={{ padding: '10px 12px', fontWeight: 600 }}>{PRODUCT_SHORT[p]}</td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v24} max={maxVal} color="#4a90d9" label=" 円" />
+            {PRODUCTS.map((p, i) => (
+              <tr key={p} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                <td style={{ padding: '10px 12px', fontWeight: 600, whiteSpace: 'nowrap' }}>{PRODUCT_SHORT[p]}</td>
+                {cols[i].map((v, j) => (
+                  <td key={j} style={{ padding: '10px 12px' }}>
+                    <HBar value={v} max={maxVal} color={['#2f6fb0', '#6aa6e0', '#9cc4ea'][j]} label=" 円" />
                   </td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v25} max={maxVal} color="#7ab8f5" label=" 円" />
-                  </td>
-                </tr>
-              );
-            })}
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -348,70 +430,52 @@ function Section1Overall({ overallSeries }: { overallSeries: Record<Product, Cat
 
 // ─── Section 2: 蓄電池 落札単価 ───────────────────────────────────────────────
 function Section2Battery({ batterySeries }: { batterySeries: Record<Product, CatalogJson> }) {
-  const fy24vals = PRODUCTS.map((p) => getPoint(batterySeries[p], '2024'));
-  const fy25vals = PRODUCTS.map((p) => getPoint(batterySeries[p], '2025'));
-  const allVals = [...fy24vals, ...fy25vals].filter((v): v is number => v !== null);
-  const maxVal = Math.max(...allVals, 1);
+  const heads = [HALF_LAST_MONTH_LABEL, HALF_LABEL, '2025年度', '2024年度'];
+  const cols = Object.fromEntries(
+    PRODUCTS.map((p) => [
+      p,
+      [halfSourceMonths('battery', p)[HALF_LAST_MONTH], halfSourceMean('battery', p), getPoint(batterySeries[p], '2025'), getPoint(batterySeries[p], '2024')],
+    ]),
+  ) as Record<Product, (number | null)[]>;
+  // 三次②だけ値段が 1 桁高いので、棒の基準を分ける（同じ基準だと、ほかの商品の動きが見えない）
+  const maxOf = (ps: Product[]) => Math.max(...ps.flatMap((p) => cols[p]).filter((v): v is number => v !== null), 1);
+  const maxT2 = maxOf(['tertiary-2']);
+  const maxMain = maxOf(PRODUCTS.filter((p) => p !== 'tertiary-2'));
+  const th = { padding: '8px 12px', textAlign: 'left' as const, borderBottom: '2px solid var(--color-border)' };
 
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>② 蓄電池 落札単価（商品別・年次）</h2>
-      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 4 }}>
-        単位: 円/ΔkW・30min ／ FY2024 以降のデータ（EPRX 公表値）
-      </p>
-      <p style={{ fontSize: 15, padding: '6px 10px', background: 'rgba(0,102,204,0.06)', borderLeft: '3px solid var(--color-accent)', marginBottom: 16 }}>
-        ⚠ L-EIC-018: 蓄電池単価は約定時の単価水準（volume 非加重）。総収益 ≠ 単価 × 全量。
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>② 蓄電池の落札単価（商品ごと・年度ごと）</h2>
+      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 16 }}>
+        単位: 円/ΔkW・30分 ／ 月ごとの平均を、当サイトが単純に平均した値です。棒の長さは、三次②とそれ以外の商品で基準を分けています。
       </p>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
           <thead>
             <tr style={{ background: 'var(--color-bg)' }}>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', width: 120 }}>商品</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 220 }}>FY2024（確定）</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 220 }}>FY2025（通年）</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', width: 80 }}>前年比</th>
+              <th style={{ ...th, width: 90, whiteSpace: 'nowrap' }}>商品</th>
+              {heads.map((h) => <th key={h} style={{ ...th, minWidth: 160 }}>{h}</th>)}
             </tr>
           </thead>
           <tbody>
-            {PRODUCTS.map((p) => {
-              const v24 = getPoint(batterySeries[p], '2024');
-              const v25 = getPoint(batterySeries[p], '2025');
-              const isTer2 = p === 'tertiary-2';
-              const ratio = v24 && v25 ? (v25 / v24 - 1) * 100 : null;
-              return (
-                <tr key={p} style={{
-                  borderBottom: '1px solid var(--color-border)',
-                  background: isTer2 ? 'rgba(255,100,0,0.05)' : undefined,
-                }}>
-                  <td style={{ padding: '10px 12px', fontWeight: 600 }}>
-                    {PRODUCT_SHORT[p]}
-                    {isTer2 && <span style={{ marginLeft: 6, fontSize: 12, padding: '2px 5px', background: '#f60', color: 'white', borderRadius: 3 }}>注目</span>}
+            {PRODUCTS.map((p) => (
+              <tr key={p} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                <td style={{ padding: '10px 12px', fontWeight: 600, whiteSpace: 'nowrap' }}>{PRODUCT_SHORT[p]}</td>
+                {cols[p].map((v, j) => (
+                  <td key={j} style={{ padding: '10px 12px' }}>
+                    <HBar value={v} max={p === 'tertiary-2' ? maxT2 : maxMain} color={['#0f2d4f', '#2f6fb0', '#6aa6e0', '#9cc4ea'][j]} label=" 円" />
                   </td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v24} max={maxVal} color={isTer2 ? '#e06020' : '#4a90d9'} label=" 円" />
-                  </td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v25} max={maxVal} color={isTer2 ? '#f09060' : '#7ab8f5'} label=" 円" />
-                  </td>
-                  <td style={{ padding: '10px 12px', fontSize: 15 }}>
-                    {ratio !== null ? (
-                      <span style={{ color: ratio > 0 ? '#090' : '#c00', fontWeight: 600 }}>
-                        {ratio > 0 ? '▲' : '▼'}{Math.abs(ratio).toFixed(0)}%
-                      </span>
-                    ) : '—'}
-                  </td>
-                </tr>
-              );
-            })}
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: 15, marginTop: 8, color: 'var(--color-muted)' }}>
-        {/* ★Lc-2 ■4(b): 109.43 / 19.31 をカタログ参照に。
-            「旧・上期暫定値 33.52 円」だけは現カタログに存在しない歴史的値のため文字列のまま残す
-            （改訂前の値は再生成されない＝動的参照にできない。#123 の時点明示として残す）。 */}
-        ※ 三次②（三次調整力②）FY2024={ter2Text(TER2_FY2024)} 円 は他商品の 10〜15 倍水準。FY2025 通年は {ter2Text(TER2_FY2025)} 円に低下（EPRX 2026年6月18日公表の通年確報。旧・上期暫定値 33.52 円から改訂）。
-        蓄電池の単価優位は小ボリューム・高値での約定構造を反映しています（L-EIC-018）。
+      <p style={{ fontSize: 15, marginTop: 8, color: 'var(--color-muted)', lineHeight: 1.7 }}>
+        三次②は値段が高く見えますが、落札できるのはごくわずかです（{HALF_SHORT_LABEL}は、落札された量の {halfVolumeShare('battery', 'tertiary-2')} %）。
+        {TER2_FY2024_RANGE && `2024年度の ${ter2Text(TER2_FY2024)} 円は、月によって ${TER2_FY2024_RANGE.min.toFixed(2)}〜${TER2_FY2024_RANGE.max.toFixed(2)} 円と大きく動いた値の平均です。`}
+        2025年度は {ter2Text(TER2_FY2025)} 円でした。
+        {HALF_SHORT_LABEL}に高い値段が続いたのは、地域によって売りが足りない時間に、高い値段の札が落札されたためだと、EPRX は説明しています。
       </p>
     </section>
   );
@@ -419,63 +483,42 @@ function Section2Battery({ batterySeries }: { batterySeries: Record<Product, Cat
 
 // ─── Section 3: 不足率 ────────────────────────────────────────────────────────
 function Section3Shortage({ shortageSeries }: { shortageSeries: Record<Product, CatalogJson> }) {
-  const fy24vals = PRODUCTS.map((p) => getPoint(shortageSeries[p], '2024'));
-  const fy25vals = PRODUCTS.map((p) => getPoint(shortageSeries[p], '2025'));
-  const allVals = [...fy24vals, ...fy25vals].filter((v): v is number => v !== null);
-  const maxVal = Math.max(...allVals, 1);
+  const cols = PRODUCTS.map((p) => [halfShortage(p), getPoint(shortageSeries[p], '2025'), getPoint(shortageSeries[p], '2024')]);
+  const maxVal = Math.max(...cols.flat().filter((v): v is number => v !== null), 1);
+  const th = { padding: '8px 12px', textAlign: 'left' as const, borderBottom: '2px solid var(--color-border)' };
 
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>③ 不足率（商品別・年次と月次）</h2>
-      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 4 }}>
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>③ 不足率（商品ごと・年度ごとと月ごと）</h2>
+      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 4, lineHeight: 1.7 }}>
         {/* 指標の読み方便（2026-12-19）: 旧「調達量が必要量を下回った割合」を EPRX 年報の表の定義（調達不足量 / 募集量）に合わせた。
             募集量は必要量から市場外の調整力などを差し引いた量で、必要量と同じではない。 */}
-        単位: % ／ 不足率＝調達不足量 / 募集量（EPRX「取引実績の取りまとめ結果」の定義）。FY2024 以降（定義が 2023〜2024 で変更、FY2024 以降のみ収録）。
+        単位: % ／ 不足率＝調達不足量 / 募集量（EPRX「取引実績の取りまとめ結果」の定義）。2023年度と2024年度の間で定義が変わったため、2024年度から載せています。
       </p>
-      <p style={{ fontSize: 15, padding: '6px 10px', background: 'rgba(220,0,0,0.04)', borderLeft: '3px solid #c00', marginBottom: 16 }}>
-        不足率が高い商品 = 調達不足が頻発 → 参入余地・高単価形成の背景。
+      <p style={{ fontSize: 15, padding: '6px 10px', background: 'rgba(0,102,204,0.06)', borderLeft: '3px solid var(--color-accent)', marginBottom: 16, lineHeight: 1.7 }}>
+        不足率が高いのは、募集した量に対して売りが足りない商品です。足りない商品ほど高い値段の札も落札されやすく、足りてくると値段は下がりやすくなります。
       </p>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
           <thead>
             <tr style={{ background: 'var(--color-bg)' }}>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', width: 120 }}>商品</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 200 }}>FY2024（確定）</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', minWidth: 200 }}>FY2025（通年）</th>
-              <th style={{ padding: '8px 12px', textAlign: 'left', borderBottom: '2px solid var(--color-border)', width: 80 }}>YoY</th>
+              <th style={{ ...th, width: 90, whiteSpace: 'nowrap' }}>商品</th>
+              <th style={{ ...th, minWidth: 180 }}>{HALF_LABEL}</th>
+              <th style={{ ...th, minWidth: 180 }}>2025年度</th>
+              <th style={{ ...th, minWidth: 180 }}>2024年度</th>
             </tr>
           </thead>
           <tbody>
-            {PRODUCTS.map((p) => {
-              const v24 = getPoint(shortageSeries[p], '2024');
-              const v25 = getPoint(shortageSeries[p], '2025');
-              const high = v24 !== null && v24 >= 50;
-              const ratio = v24 && v25 ? (v25 / v24 - 1) * 100 : null;
-              return (
-                <tr key={p} style={{
-                  borderBottom: '1px solid var(--color-border)',
-                  background: high ? 'rgba(200,0,0,0.04)' : undefined,
-                }}>
-                  <td style={{ padding: '10px 12px', fontWeight: 600 }}>
-                    {PRODUCT_SHORT[p]}
-                    {high && <span style={{ marginLeft: 6, fontSize: 12, padding: '2px 5px', background: '#c00', color: 'white', borderRadius: 3 }}>高不足</span>}
+            {PRODUCTS.map((p, i) => (
+              <tr key={p} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                <td style={{ padding: '10px 12px', fontWeight: 600, whiteSpace: 'nowrap' }}>{PRODUCT_SHORT[p]}</td>
+                {cols[i].map((v, j) => (
+                  <td key={j} style={{ padding: '10px 12px' }}>
+                    <HBar value={v} max={maxVal} color={['#2f6fb0', '#6aa6e0', '#9cc4ea'][j]} label="%" digits={1} />
                   </td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v24} max={maxVal} color={high ? '#c44' : '#4a90d9'} label="%" />
-                  </td>
-                  <td style={{ padding: '10px 12px' }}>
-                    <HBar value={v25} max={maxVal} color={high ? '#d88' : '#7ab8f5'} label="%" />
-                  </td>
-                  <td style={{ padding: '10px 12px', fontSize: 15 }}>
-                    {ratio !== null ? (
-                      <span style={{ color: ratio > 0 ? '#c00' : '#090', fontWeight: 600 }}>
-                        {ratio > 0 ? '▲' : '▼'}{Math.abs(ratio).toFixed(0)}%
-                      </span>
-                    ) : '—'}
-                  </td>
-                </tr>
-              );
-            })}
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -521,6 +564,16 @@ const heatLabel = (i: number) => {
   return `${h.from}〜${h.to}%`;
 };
 
+/** 月ごとの表の行（新しい年度から）。2026年度は上期の 6 か月だけ（src/lib/eprx-half.ts・下期は空欄） */
+type ShortageRow = { key: string; label: string; months: Record<string, number | null>; total: number; totalLabel: string };
+const shortageRowsOf = (p: Product): ShortageRow[] => [
+  { key: 'half', label: HALF_SHORT_LABEL.replace('上期', ''), months: halfShortageMonths(p), total: halfShortage(p), totalLabel: '上期' },
+  ...SHORTAGE_FYS.map(({ key, label }) => {
+    const y = SHORTAGE_MONTHLY.products[p].years[key];
+    return { key, label, months: y.months, total: y.annual, totalLabel: '年間' };
+  }),
+];
+
 function ShortageMonthly() {
   const pages = PRODUCTS.map((p) => SHORTAGE_MONTHLY.products[p].pdf_page).sort((a, b) => a - b).join('・');
   const noteText = PRODUCTS.map((p) => SHORTAGE_MONTHLY.products[p].note).find((n): n is string => !!n)?.replace(/^※/, '');
@@ -532,8 +585,8 @@ function ShortageMonthly() {
     <div id="shortage-monthly" style={{ marginTop: 28, scrollMarginTop: 80 }}>
       <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>月次の推移（4月〜3月）</h3>
       <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 8, lineHeight: 1.7 }}>
-        単位: % ／ EPRX が年度ごとに公表する「取引実績の取りまとめ結果」（以下、年報）の各商品の不足率の表を転記しています。
-        色が濃い月ほど不足率が高い（募集量に対して落札が足りなかった）月です。年間は上の年次の表と同じ値です。
+        単位: % ／ EPRX が公表する「取引実績の取りまとめ結果」（以下、年報）の各商品の不足率の表を転記しています。
+        色が濃い月ほど不足率が高い（募集量に対して落札が足りなかった）月です。右端は上の表と同じ値で、2026年度は{HALF_LABEL.replace(/^.*（|）$/g, '')}の分です。
       </p>
       <div aria-hidden="true" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px', alignItems: 'center', fontSize: 13, color: 'var(--color-muted)', marginBottom: 8 }}>
         {HEAT_STEPS.map((h, i) => (
@@ -546,7 +599,7 @@ function ShortageMonthly() {
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', minWidth: 860, borderCollapse: 'separate', borderSpacing: 0, fontSize: 14, background: '#fff' }}>
           <caption style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
-            需給調整市場 6 商品の不足率（%）の月次。2025年度と2024年度、4月〜3月と年間。
+            需給調整市場 6 商品の不足率（%）の月次。2026年度上期・2025年度・2024年度、4月〜3月と年間。
           </caption>
           <thead>
             <tr>
@@ -555,19 +608,18 @@ function ShortageMonthly() {
               {SHORTAGE_MONTHS.map((m) => (
                 <th key={m} scope="col" style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 600, borderBottom: '2px solid var(--color-line)' }}>{m}</th>
               ))}
-              <th scope="col" style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 700, borderBottom: '2px solid var(--color-line)', borderLeft: '2px solid var(--color-line)' }}>年間</th>
+              <th scope="col" style={{ padding: '6px 4px', textAlign: 'center', fontWeight: 700, borderBottom: '2px solid var(--color-line)', borderLeft: '2px solid var(--color-line)' }}>年間・上期</th>
             </tr>
           </thead>
           <tbody>
             {PRODUCTS.map((p, pi) => (
               <Fragment key={p}>
-                {SHORTAGE_FYS.map(({ key, label }, yi) => {
-                  const y = SHORTAGE_MONTHLY.products[p].years[key];
+                {shortageRowsOf(p).map(({ key, label, months, total, totalLabel }, yi, rows) => {
                   const groupTop = yi === 0 && pi > 0 ? { borderTop: '8px solid #fff' } : {};
                   return (
                     <tr key={key}>
                       {yi === 0 && (
-                        <th scope="rowgroup" rowSpan={SHORTAGE_FYS.length} style={{ ...stickyHead, ...groupTop, left: 0, width: 64, padding: '6px 8px', fontWeight: 600, verticalAlign: 'middle' }}>
+                        <th scope="rowgroup" rowSpan={rows.length} style={{ ...stickyHead, ...groupTop, left: 0, width: 64, padding: '6px 8px', fontWeight: 600, verticalAlign: 'middle' }}>
                           {PRODUCT_SHORT[p]}
                         </th>
                       )}
@@ -575,7 +627,10 @@ function ShortageMonthly() {
                         {label}
                       </th>
                       {SHORTAGE_MONTHS.map((m) => {
-                        const v = y.months[m];
+                        const v = months[m];
+                        if (typeof v !== 'number') {
+                          return <td key={m} title={`${PRODUCT_LABELS[p]}・${label} ${m}: まだ公表されていません`} style={{ ...cellBase, ...groupTop, color: 'var(--color-muted)' }}>—</td>;
+                        }
                         const h = heatOf(v);
                         return (
                           <td key={m} title={`${PRODUCT_LABELS[p]}・${label} ${m}: ${v.toFixed(1)}%`} style={{ ...cellBase, ...groupTop, background: h.bg, color: h.fg }}>
@@ -583,8 +638,8 @@ function ShortageMonthly() {
                           </td>
                         );
                       })}
-                      <td title={`${PRODUCT_LABELS[p]}・${label} 年間: ${y.annual.toFixed(1)}%`} style={{ ...cellBase, ...groupTop, background: heatOf(y.annual).bg, color: heatOf(y.annual).fg, fontWeight: 700, borderLeft: '2px solid var(--color-line)' }}>
-                        {y.annual.toFixed(1)}
+                      <td title={`${PRODUCT_LABELS[p]}・${label} ${totalLabel}: ${total.toFixed(1)}%`} style={{ ...cellBase, ...groupTop, background: heatOf(total).bg, color: heatOf(total).fg, fontWeight: 700, borderLeft: '2px solid var(--color-line)' }}>
+                        {total.toFixed(1)}
                       </td>
                     </tr>
                   );
@@ -604,8 +659,8 @@ function ShortageMonthly() {
         )}
         <li>2024年度の行も 2025年度版の年報の同じ表から転記しています（2024年度版の年報の表は整数表示で、算出の注記も異なるため混ぜていません）。</li>
         <li>
-          出典: EPRX「取引実績の取りまとめ結果」の 2025年度版 PDF（p.{pages}）を転記・加工。
-          年間の値が上の年次の表（EIC カタログ）と一致することを、ビルドのたびに機械で照合しています。
+          出典: EPRX「取引実績の取りまとめ結果」の 2025年度版 PDF（p.{pages}）と、2026年度は{HALF_DOC}（{HALF_PAGES.shortage}）を転記・加工。
+          2024年度・2025年度の年間の値は、上の年度ごとの表（EIC カタログ）と一致することを機械で照合しています。
         </li>
         <li>
           募集量・応札量・不足率・落札単価の読み方は、解説
@@ -618,20 +673,24 @@ function ShortageMonthly() {
 
 // ─── Section 4: 三次② 全体 5年トレンド ───────────────────────────────────────
 function Section4Ter2Trend({ ter2Overall }: { ter2Overall: CatalogJson }) {
-  const pts = ter2Overall.points.filter((p) => p.value !== null) as { date: string; value: number }[];
-  if (pts.length === 0) return null;
+  const annual = ter2Overall.points.filter((p) => p.value !== null) as { date: string; value: number }[];
+  if (annual.length === 0) return null;
+  const pts = [
+    ...annual.map((p) => ({ key: p.date, label: `${p.date.slice(0, 4)}年度`, value: p.value })),
+    { key: 'half', label: HALF_SHORT_LABEL, value: halfAllMean('tertiary-2') },
+  ];
   const maxVal = Math.max(...pts.map((p) => p.value), 1);
 
   return (
     <section style={{ marginBottom: 40 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>④ 三次調整力② 全体 落札単価 — 5年トレンド</h2>
-      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 16 }}>
-        単位: 円/ΔkW・30min ／ 蓄電池参入前後の需給構造変化を可視化
+      <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 4 }}>④ 三次調整力②の落札単価の移り変わり（全部の電源）</h2>
+      <p style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 16, lineHeight: 1.7 }}>
+        単位: 円/ΔkW・30分 ／ 三次②は、需給調整市場でいちばん早く始まった商品です（2021年4月）。
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {pts.map((pt) => (
-          <div key={pt.date} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ fontSize: 15, fontWeight: 600, minWidth: 70 }}>{fyLabel(pt.date)}</span>
+          <div key={pt.key} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span style={{ fontSize: 15, fontWeight: 600, minWidth: 110 }}>{pt.label}</span>
             <div style={{ flex: 1, background: '#eee', borderRadius: 3, height: 22, overflow: 'hidden' }}>
               <div style={{
                 width: `${Math.round((pt.value / maxVal) * 100)}%`,

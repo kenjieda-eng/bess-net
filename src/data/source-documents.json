@@ -446,6 +446,18 @@
       "used_in": "src/lib/eprx-monthly.ts・src/lib/balancing-cap.ts（カタログ notes の「出典: …」由来・/tools/balancing-revenue 出典欄。EPRX 月次置換便 2026-10-07） ／ src/data/eprx-monthly-shortage.json（各商品の不足率の表 p.8・16・24・32・40・48 を転記。sha256 af43178612d3c4eb…・指標の読み方便 2026-12-19）"
     },
     {
+      "name": "summary_2026.pdf",
+      "publisher": "一般社団法人 電力需給調整力取引所（EPRX）",
+      "url": "https://www.eprx.or.jp/information/summary_2026.pdf",
+      "title_verbatim": "2026年度上期の取引実績について",
+      "checked_on": "2026-12-24",
+      "aliases": [
+        "2026年度上期の取引実績について"
+      ],
+      "note": "2026-12-24 に取得（5,351,553 バイト・sha256 b1f0139d829533b9…）。表紙は 2026年12月10日・「2026年12月23日 45スライド修正」。通年の資料が同じ URL で出ると中身が変わる見込み。",
+      "used_in": "src/data/eprx-2026h1.json（/tracker/imbalance・/tools/balancing-revenue。2026年度上期の値の便 2026-12-24） ／ src/lib/eprx-monthly.ts（カタログ notes の「出典: …」由来・/tools/balancing-benchmark 出典欄）"
+    },
+    {
       "name": "NREL ATB",
       "publisher": "National Renewable Energy Laboratory（NREL）",
       "url": "https://atb.nlr.gov/electricity/2025/about",

@@ -16,6 +16,8 @@
  * ★catalog（src/data/eic/balancing-price-*-battery.json）が読めた場合は page.tsx が
  *   実データで上書きするため、ここは保険値。値を更新するときは catalog の実値と一致させる。
  *
+ * ★年度の途中の値（2026年度上期）はここに入れない。src/lib/eprx-half.ts から出す（通年の確定値と混ぜない・2026-12-24）。
+ *
  * 値の出所: data.eic-jp.org catalog 2026-08-24（indicator_count 609）
  *   FY2024 = 2024-04-01（通年・確定）
  *   FY2025 = 2025-04-01（通年・確定。2026-06-18 公表の確報。旧・上期暫定値から改訂）
@@ -72,16 +74,16 @@ export const BALANCING_FY_PUBLISHED: Record<BalancingFyKey, string> = {
   FY2025: '2026年6月18日',
 };
 
-/** FY セレクタの表示ラベル・注記（表示側で二重に書かないよう SSOT 化） */
-export const BALANCING_FY_META: Record<BalancingFyKey, { label: string; note: string; badge: string }> = {
+/** 期間を選ぶ欄の題と注記（表示側で二重に書かないよう SSOT 化。2026-12-24 に「FY2024（通年・確定）」から年度の書き方に変えた） */
+export const BALANCING_FY_META: Record<BalancingFyKey, { label: string; shortLabel: string; note: string }> = {
   FY2024: {
-    label: 'FY2024（通年・確定）',
-    note: `2024/4〜2025/3 通年 — EPRX ${BALANCING_FY_PUBLISHED.FY2024}公表`,
-    badge: '既定',
+    label: '2024年度（4月〜翌3月）',
+    shortLabel: '2024年度',
+    note: `1年の平均（EPRX ${BALANCING_FY_PUBLISHED.FY2024}公表）`,
   },
   FY2025: {
-    label: 'FY2025（通年・確定）',
-    note: `2025/4〜2026/3 通年 — EPRX ${BALANCING_FY_PUBLISHED.FY2025}公表（旧・上期暫定値から改訂）`,
-    badge: '通年・確定',
+    label: '2025年度（4月〜翌3月）',
+    shortLabel: '2025年度',
+    note: `1年の平均（EPRX ${BALANCING_FY_PUBLISHED.FY2025}公表）`,
   },
 };

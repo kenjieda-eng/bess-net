@@ -23,6 +23,7 @@
 // ★相対 import（@/ ではない）。このモジュールは scripts/verify-eprx-monthly.ts からも tsx で読まれるため、
 //   src/lib/substations-frozen.ts と同じく「アプリとスクリプトの両方が読むファイル」の作法に合わせる。
 // ★src/data/eic/ は prebuild（precompute-eic-data）が作る生成物。verify-eprx-monthly は存在を確かめてから本モジュールを読む。
+import { HALF_DOC, HALF_FY, HALF_PAGES } from './eprx-half';
 import primaryMonthly from '../data/eic/balancing-price-monthly-primary-battery.json';
 import secondary1Monthly from '../data/eic/balancing-price-monthly-secondary-1-battery.json';
 import secondary2Monthly from '../data/eic/balancing-price-monthly-secondary-2-battery.json';
@@ -131,9 +132,12 @@ function fyYear(fy: string): string {
  */
 function sourceOfFy(notes: string | undefined, fy: string): { title: string; page: number } | null {
   if (!notes) return null;
-  const re = new RegExp(`(「${fyYear(fy)}年度の取引実績について」（[^）]*）)p\\.(\\d+)`);
-  const m = notes.match(re);
-  return m ? { title: m[1], page: Number(m[2]) } : null;
+  // 通年の資料が無い年度は、上期の資料（「2026年度上期の取引実績について」）から読む（2026年度上期の値の便・2026-12-24）
+  for (const name of [`${fyYear(fy)}年度の取引実績について`, `${fyYear(fy)}年度上期の取引実績について`]) {
+    const m = notes.match(new RegExp(`(「${name}」（[^）]*）)p\\.(\\d+)`));
+    if (m) return { title: m[1], page: Number(m[2]) };
+  }
+  return null;
 }
 
 /**
@@ -226,7 +230,10 @@ export function monthlySourceLinesOf(fys: readonly string[], kind: MonthlyKind =
       const srcs = PRODUCTS.map((p) => sourceOfFy(series[p].meta.notes, fy)).filter(
         (s): s is { title: string; page: number } => s !== null,
       );
-      if (srcs.length === 0) return null;
+      if (srcs.length === 0) {
+        // カタログの notes に上期の資料名がまだ無いとき（EIC Data の夜の更新の前のビルド）は、転記の JSON の資料名とページで出す
+        return fy === HALF_FY ? `${HALF_DOC}${kind === 'all' ? HALF_PAGES.all : HALF_PAGES.source}` : null;
+      }
       const pages = [...new Set(srcs.map((s) => s.page))].sort((a, b) => a - b);
       return `${srcs[0].title}p.${pages.join('・p.')}`;
     })
