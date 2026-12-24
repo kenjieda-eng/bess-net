@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N18",
+    date: "2026-12-24",
+    category: "ページ",
+    title: "2026年の系統用蓄電池の制度変更をまとめた解説を公開",
+    summary: "系統用蓄電池の事業に関わった2026年の制度の変更を、系統接続・需給調整市場・インバランス料金・容量市場などに分け、適用日と一次資料つきで一覧にした解説を公開しました。",
+    links: [
+      { label: "2026年 系統用蓄電池の制度変更まとめ", url: "/explainer/bess-rule-changes-2026" },
+    ],
+    ref: "新しい記事の便（reports/explainer-post-bess-rule-changes-2026-2026-12-24.md）",
+  },
+  {
     id: "N17",
     date: "2026-12-20",
     category: "ページ",
