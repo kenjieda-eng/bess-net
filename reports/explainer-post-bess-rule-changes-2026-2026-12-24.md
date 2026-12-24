@@ -45,3 +45,25 @@ exit 0
   - `/milestones` 200: 先頭が「2026年12月24日」「ページ」「2026年の系統用蓄電池の制度変更をまとめた解説を公開」・`href="/explainer/bess-rule-changes-2026"` 1・次が N17（12/20）。
   - `/sitemap.xml`: `<loc>https://bess-net.jp/explainer/bess-rule-changes-2026</loc>` 1。
   - トップの数字「解説記事 175本」（前は 174）。ローカルのサーバーは確かめの後に止めた。
+- Vercel（GitHub の commit status）:
+  - POST の webhook の build（`337ef33`）: pending 09:33:44 → success 09:42:12 JST（POST 09:33:34 の後）。
+  - commit `c8a0288`（N18・JSON の記録・報告の途中まで）を 09:40:47 に push → pending 09:40:48 → **success 09:49:59 JST**。
+- 本番（素の URL・1 回ずつ・<script> と `<!-- -->` を除いて数えた）:
+
+| URL | HTTP | x-vercel-cache | age | Date (GMT) | 確かめたこと |
+|---|---|---|---|---|---|
+| /explainer/bess-rule-changes-2026 | 200 | PRERENDER | 0 | 00:51:10 | h1＝題名・カテゴリ「市場制度」・h2 **8**・表 **1**・よくある質問の問い **4**・出典の URL **27**・「監修:」0・reviewedBy 0 |
+| /explainer | 200 | HIT | 49 | 00:50:17 | 「制度・市場（58）」・新しい記事へのリンク 1（HIT だが中身は新しい） |
+| /milestones | 200 | PRERENDER | 0 | 00:51:14 | 先頭が「2026年12月24日」「ページ」「2026年の系統用蓄電池の制度変更をまとめた解説を公開」・`href="/explainer/bess-rule-changes-2026"` 1 |
+| /sitemap.xml | 200 | PRERENDER | 0 | 00:51:16 | `/explainer/bess-rule-changes-2026` 1 |
+
+  - ローカルと同じ。
+- IndexNow（09:51:34）: 上の 3 URL を `--urls reports/explainer-post-bess-rule-changes-2026-2026-12-24.indexnow-urls.txt --apply --log=reports/explainer-post-bess-rule-changes-2026-2026-12-24.indexnow.json` で 1 回。先に dry run で 3 件・変電所の詳細 0・noindex 0・本番の鍵のファイル HTTP 200・中身一致。本実行「1〜3 件目: HTTP 200（受理）」・鍵は `605d…`。
+
+## (3) 申告・気づき
+1. 差分のほかに変えたのは N18 の `ref` の `<実行日>` → `2026-12-24` だけ（便 §4-5 のとおり。本番に出たのも 12/24＝`date` はそのまま）。
+2. 本文の字数は道具によって数え方が違う: `check-explainer-quality.ts`・`post-explainer-json.ts` は 4,348 字（便の数と同じ）、CC の読み戻しの照合（タグと全部の空白を除く）は 4,278 字。どちらも送った JSON と microCMS の保存値で同じ数になった。
+3. 本文の出典（経産省・EGC のページ）は CC では取りに行っていない（便 §3 のとおり）。一次の照合はユウの記録による。
+4. microCMS への書き込みは explainer の POST 1 件だけ。`src/data/next-step-explainers.ts` には足していない・監修の表示は付けていない（便のとおり）。訂正履歴は足していない。
+5. 一時物は scratchpad（リポジトリの外）の `rc1224` に置いたまま（検査と POST のログ・読み戻しの JSON・ローカルと本番の HTML・数える Python）。消していない。rm・Remove-Item は使っていない。
+6. deploy 後 30 分の確かめはユウ。
