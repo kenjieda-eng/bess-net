@@ -1,0 +1,232 @@
+{
+ "_note": "scripts/patch-explainer-ops.ts で流す。from は 12/24 の本番の文",
+ "items": [
+  {
+   "slug": "capacity-market",
+   "baseRevisedAt": "2026-10-22T03:47:31.403Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "発動指令電源は、需給逼迫時にOCCTOからの指令を受けて発電・放電する電源です。年間に発動可能な時間数や応動時間に基づいて評価されます。",
+     "to": "発動指令電源は、1,000kW未満の設備などをまとめて参加する区分です。その地域の一般送配電事業者から、応動の3時間以上前に指令を受けて、3時間の供給力を出します（1日1回、年12回まで）。"
+    },
+    {
+     "field": "body",
+     "from": "蓄電池は、容量と出力の比率（時間定格）によって評価が変わります。一般に4時間定格（出力100MW・容量400MWh）以上の蓄電池が発動指令電源として評価されやすく、逆に短時間定格の蓄電池は評価が低くなる傾向があります。",
+     "to": "期待容量が1,000kW以上で、1日1回以上、連続3時間以上の運転を続けられる蓄電池は、安定電源としての参加が基本です（対象実需給年度2027年度向けのメインオークションから登録できるようになりました）。"
+    },
+    {
+     "field": "body",
+     "from": "4時間定格以上の蓄電池が一般に評価されやすい",
+     "to": "1,000kW以上で連続3時間以上の運転ができる蓄電池は、安定電源としての参加が基本"
+    },
+    {
+     "field": "sources",
+     "append": "電力広域的運営推進機関「容量市場業務マニュアル 実需給期間中リクワイアメント対応（発動指令電源）編（対象実需給年度：2026年度）第2版」（2026年4月27日） https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2026_jitsujukyu_kanren/260427_2026_gyoumumanual_rikuwaiamento_hatsudoushirei.pdf"
+    },
+    {
+     "field": "sources",
+     "append": "電力広域的運営推進機関 かいせつ容量市場スペシャルサイト「参加要件について」 https://www.occto.or.jp/capacity-market/youryouteikyou/main/requirement/"
+    }
+   ]
+  },
+  {
+   "slug": "bess-safety-and-fire",
+   "baseRevisedAt": "2026-10-22T03:45:40.335Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "日本では、蓄電池設備は消防法における「指定可燃物（電気を貯蔵する設備）」として規制されます。",
+     "to": "日本では、蓄電池容量が10kWhを超える設備などが、消防法にもとづく省令と市町村の火災予防条例で「蓄電池設備」として規制されます（出火を防ぐ措置をした20kWh以下のものを除く）。"
+    },
+    {
+     "field": "body",
+     "from": "2023年の消防法施行令改正で、屋外設置の系統用蓄電池に対する基準が明文化されました。",
+     "to": "屋外に置く蓄電池設備は、建築物から3m以上離すことが省令の基準です（延焼を防ぐ措置をしたものなどは例外）。くわしい決まりは市町村の条例で定まるので、計画地の消防署に確かめます。"
+    },
+    {
+     "field": "body",
+     "from": "2025年に設立された業界団体「日本蓄電池ESS協議会（仮称）」では、安全規格の標準化、事故事例データベースの構築、業界全体での情報共有を進めています。",
+     "to": "事故の情報を業界で共有し、同じ失敗を防ぐことが大切です。当サイトでは、国内外の火災・トラブルの事例を、出典つきで<a href=\"/incidents\">火災・トラブル事例DB</a>にまとめています。"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov法令検索「対象火気設備等の位置、構造及び管理並びに対象火気器具等の取扱いに関する条例の制定に関する基準を定める省令」（第3条・第16条） https://laws.e-gov.go.jp/law/414M60000008024"
+    }
+   ]
+  },
+  {
+   "slug": "bess-supply-chain-responsibility",
+   "baseRevisedAt": "2026-10-22T03:45:46.343Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "日本では電気事業法+資源有効利用促進法で広域認定制度があり、Canadian Solar(e-STORAGE)等の海外メーカーは広域認定取得済み。",
+     "to": "日本には、使い終わった製品をメーカーなどが広い範囲で回収・処理することを、環境大臣が認定する「広域認定制度」がある（廃棄物処理法 第9条の9・第15条の4の3）。電池を選ぶときは、メーカーがこの認定や回収の体制を持つかを確かめる。"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov法令検索「廃棄物の処理及び清掃に関する法律」（第9条の9・第15条の4の3） https://laws.e-gov.go.jp/law/345AC0000000137"
+    }
+   ]
+  },
+  {
+   "slug": "global-bess-fire-cases",
+   "baseRevisedAt": "2026-10-22T03:46:02.200Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "豪エネルギー規制委員会(AEMO)はBESS消防対応規程を強化、ガス検知・温度監視の常時運用を義務化。",
+     "to": ""
+    },
+    {
+     "field": "body",
+     "from": "消防法上は「危険物施設」として位置付けられ、自治体条例による追加要件も多い(東京都・大阪府等)。",
+     "to": "消防の面では、蓄電池容量が10kWhを超える設備などが「蓄電池設備」として省令と市町村の火災予防条例の対象になる。"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov法令検索「対象火気設備等の位置、構造及び管理並びに対象火気器具等の取扱いに関する条例の制定に関する基準を定める省令」（第3条・第16条） https://laws.e-gov.go.jp/law/414M60000008024"
+    }
+   ]
+  },
+  {
+   "slug": "imbalance-pricing-and-bess",
+   "baseRevisedAt": "2026-10-22T03:46:12.116Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "特に夏季ピーク時の余剰太陽光(マイナス価格化)、冬季夕方の需要急増時の高インバランス価格を狙う運用が効果的。",
+     "to": "太陽光が余って電気が安くなる春や秋の昼に充電し、需給が厳しくなる夕方などに放電できるようにしておく運用が基本になる。"
+    }
+   ]
+  },
+  {
+   "slug": "kwh-vs-mwh",
+   "baseRevisedAt": "2026-09-29T02:21:38.229Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "「100kWhの設備は100MWの設備の1/1000」",
+     "to": "「100kWhの設備は、100MWhの設備の10分の1」"
+    },
+    {
+     "field": "body",
+     "from": "これは正しい。100kWh = 0.1MWh です。",
+     "to": "違います。1MWh＝1,000kWhなので、100kWhは0.1MWhです。100MWhの設備の1,000分の1に当たります。"
+    },
+    {
+     "field": "sources",
+     "append": "e-Gov法令検索「計量単位令」（キロは10の3乗、メガは10の6乗） https://laws.e-gov.go.jp/law/404CO0000000357"
+    }
+   ]
+  },
+  {
+   "slug": "multi-use-operation-strategy",
+   "baseRevisedAt": "2026-10-22T03:46:27.696Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "需給調整市場の応札枠をkW帯で確保(週・日単位)",
+     "to": "需給調整市場の応札枠をkW帯で確保(前日に入札・30分単位)"
+    },
+    {
+     "field": "sources",
+     "append": "電力需給調整力取引所「需給調整市場の商品要件と取引スケジュール（第６版）」（2026年3月13日） https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "renewable-curtailment-and-bess",
+   "baseRevisedAt": "2026-10-22T03:47:27.352Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "制御の優先順位は、原則として「電源の優先順位ルール」に従い、太陽光・風力の順、自家消費を含む既存電源・新設電源など複数の要素で決まります。",
+     "to": "抑える順番は「優先給電ルール」で決まっています。まず火力の出力を下げ、揚水や蓄電設備で電気をためます。次にほかのエリアへ送り、バイオマスの出力を下げます。それでも余るときに、太陽光・風力の出力を抑えます（電力広域的運営推進機関「送配電等業務指針」第173条・第174条）。"
+    },
+    {
+     "field": "sources",
+     "append": "電力広域的運営推進機関「送配電等業務指針」（第173条・第174条） https://www.occto.or.jp/assets/occto/article/index/shishin2612_2.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "large-bess-ems-architecture",
+   "baseRevisedAt": "2026-05-05T14:38:42.824Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "<strong>JEPX応札</strong>：市場最適化層で前日17時に決定",
+     "to": "<strong>JEPX応札</strong>：市場最適化層で決め、スポット市場の締切（受け渡しの前日の午前10時）までに入札"
+    },
+    {
+     "field": "sources",
+     "append": "日本卸電力取引所「取引規程」（第16条 入札受付時間） https://www.jepx.jp/"
+    }
+   ]
+  },
+  {
+   "slug": "balancing-market-fcr-detail",
+   "baseRevisedAt": "2026-10-22T03:47:07.298Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "需給調整市場は応答時間別に5商品：",
+     "to": "需給調整市場には、応動時間の違う5つの商品があります："
+    },
+    {
+     "field": "body",
+     "from": "（FCR、10秒）・<a href=\"/glossary/secondary-reserve-1\">二次調整力①</a>（5分）・二次調整力②（5分・周波数追従）・<a href=\"/glossary/tertiary-reserve-1\">三次調整力①</a>（45分）・三次調整力②（60分）。",
+     "to": "（FCR、10秒以内）・<a href=\"/glossary/secondary-reserve-1\">二次調整力①</a>（5分以内）・二次調整力②（5分以内）・<a href=\"/glossary/tertiary-reserve-1\">三次調整力①</a>（15分以内）・三次調整力②（60分以内）。"
+    },
+    {
+     "field": "body",
+     "from": "<strong>(B) 持続時間</strong>：5分間最大出力維持",
+     "to": "<strong>(B) 継続時間</strong>：5分以上"
+    },
+    {
+     "field": "body",
+     "from": "<strong>(C) 制御精度</strong>：±2%以内",
+     "to": "<strong>(C) 最低入札量</strong>：1MW（1kW刻み）"
+    },
+    {
+     "field": "body",
+     "from": "<strong>(D) 通信</strong>：1秒周期でのテレメータリング",
+     "to": "<strong>(D) 監視</strong>：1〜数秒の間隔（一部はオフラインの監視も可）"
+    },
+    {
+     "field": "body",
+     "from": "FCRはミリ秒単位の応答が要求されるため、火力（数分の応答）・揚水（数十秒）に対し蓄電池は圧倒的優位。<a href=\"/glossary/power-conditioning-system\">PCS</a>の応答時間（数十ms）で十分。",
+     "to": "FCRでは10秒以内の応動が求められます。蓄電池は出力を速く変えられるので、この条件に合わせやすい電源です。"
+    },
+    {
+     "field": "sources",
+     "append": "電力需給調整力取引所「需給調整市場の商品要件と取引スケジュール（第６版）」（2026年3月13日） https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "bess-pf-merchant-vs-multiuse",
+   "baseRevisedAt": "2026-10-22T03:45:36.335Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "(eRex 2MW/8MWh案件)",
+     "to": "(出光興産・レノバ・長瀬産業の共同事業。兵庫県姫路市、出力15MW・容量48MWh)"
+    }
+   ]
+  },
+  {
+   "slug": "subsidies-guide",
+   "baseRevisedAt": "2026-10-22T03:46:39.276Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "蓄電池関連の補助金は、執行機関別に以下のように分類できます。",
+     "to": "蓄電池関連の補助金を、窓口になる機関ごと（経産省・エネ庁、SII、NEDO、自治体）に、次の節から説明します。"
+    }
+   ]
+  }
+ ]
+}

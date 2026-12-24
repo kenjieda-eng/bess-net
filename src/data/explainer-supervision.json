@@ -15,5 +15,13 @@
     "books": "『2時間でわかる 蓄電池ビジネスの未来』ほか、蓄電池・エネルギー分野の著書",
     "profilePath": "/about/supervisor"
   },
-  "items": []
+  "items": [
+    { "slug": "capacity-market-penalty-calc", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "ngk-nas-exit-ldes-impact", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "sumitomo-redox-flow-2025", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "long-term-decarbonization-auction", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "ltdc-3rd-auction-ccs-ldes", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "capacity-market-advanced", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" },
+    { "slug": "grid-scale-bess", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_解説7本と小さな直し_ユウ.html" }
+  ]
 }

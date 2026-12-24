@@ -14038,6 +14038,324 @@
     }
    ],
    "internalRef": "reports/grid-hokkaido-2026-12-16b.md (4)・(5)・(6)／reports/grid-hokkaido-2026-12-16.md (3)・(4)／reports/grid-hokkaido-dryrun-2026-12-16.md (12)／scripts/experimental/hokkaido/update_plan_202612.json"
+  },
+  {
+   "id": "20261224-01",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/capacity-market-penalty-calc",
+   "record": "explainer/capacity-market-penalty-calc",
+   "targetTitle": "容量市場のリクワイアメントとは？ペナルティの計算と蓄電池の例",
+   "before": "ペナルティの計算を「未達時間×未達電力量×単価」、OCCTO公表の標準式を「未達kW × 容量料金単価 × ペナルティ率」と記載\n「発動指令電源では応答時間（10秒・30秒・10分以内）の遵守が必須」と記載\n「年間収益が想定の60〜80%まで圧縮」「年間収益の20〜40%減事例」「ペナルティバッファ（収益見込みの15〜20%）」と記載",
+   "after": "容量確保契約約款の計算式（安定電源と発動指令電源で別）に差し替えました\n発動指令は応動の3時間以上前に届き、1回3時間、1日1回・年12回まで、に修正しました\n裏づけとなる一次資料を確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "容量市場 容量確保契約約款（対象実需給年度：2024-2029年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/market-board/market/jitsujukyukanren/260730_kakuhokeiyaku_2024-2029.pdf"
+    },
+    {
+     "name": "容量市場業務マニュアル 実需給期間中リクワイアメント対応（発動指令電源）編（対象実需給年度：2026年度）第2版",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2026_jitsujukyu_kanren/260427_2026_gyoumumanual_rikuwaiamento_hatsudoushirei.pdf"
+    },
+    {
+     "name": "かいせつ容量市場スペシャルサイト「落札後の対応」",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/capacity-market/youryouteikyou/main/after/"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-02",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/ngk-nas-exit-ldes-impact",
+   "record": "explainer/ngk-nas-exit-ldes-impact",
+   "targetTitle": "NAS電池とは？NGK（日本ガイシ）の製造終了と代わりの蓄電池",
+   "before": "NAS電池を「日本ガイシ（NGK）が世界で唯一量産する」とし、「長期脱炭素電源オークション（LTDC）対象電源として再注目される」「生産能力増強発表（2024年以降）」と記載",
+   "after": "日本ガイシ（いまのNGK株式会社）は2025年10月31日にNAS電池の製造・販売の終了と新規受注の停止を決めており、最終の出荷は2027年1月ごろの予定です。この内容に書き直しました",
+   "basis": [
+    {
+     "name": "ＮＡＳ電池の製造及び販売活動終了に関するお知らせ（2025年10月31日）",
+     "publisher": "日本ガイシ株式会社",
+     "url": "https://ssl4.eir-parts.net/doc/5333/tdnet/2705281/00.pdf"
+    },
+    {
+     "name": "NAS電池（販売終了）",
+     "publisher": "NGK株式会社",
+     "url": "https://www.ngk.co.jp/product/nas.html"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-03",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/sumitomo-redox-flow-2025",
+   "record": "explainer/sumitomo-redox-flow-2025",
+   "targetTitle": "レドックスフロー電池とは？住友電工の実績と国内の系統用の案件",
+   "before": "競合する技術として「NAS電池: 日本ガイシが量産、6時間以上の長時間放電で経済優位」と記載",
+   "after": "NAS電池は2025年10月に製造と販売の終了が決まっているため、その内容に修正しました",
+   "basis": [
+    {
+     "name": "ＮＡＳ電池の製造及び販売活動終了に関するお知らせ（2025年10月31日）",
+     "publisher": "日本ガイシ株式会社",
+     "url": "https://ssl4.eir-parts.net/doc/5333/tdnet/2705281/00.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-04",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/long-term-decarbonization-auction",
+   "record": "explainer/long-term-decarbonization-auction",
+   "targetTitle": "長期脱炭素電源オークションとは？蓄電池の条件と落札結果",
+   "before": "約定電源は「20年契約による容量拠出金（基本収入）に加え、容量市場・需給調整市場・卸電力市場への参加が可能で、複数収益源スタッキングにより事業性を最大化できる」と記載\n応札年度2024年度の蓄電池・揚水について「募集上限75万kWに対し、応札容量約780万kW（5倍超の応札超過）から96.1万kWが約定」と記載",
+   "after": "ほかの市場で得た利益は約9割を還付する決まりで、収入を受け取る期間中はメインオークション・追加オークションに参加できない、に修正しました。落札した事業者が受け取るのは容量拠出金ではなく容量確保契約金額です\n蓄電池の応札は695.6万kW、落札は27件・137.0万kW（落札率20%）、に修正しました（96.1万kWは、運転継続時間が3時間以上6時間未満の蓄電池・揚水の落札量です）",
+   "basis": [
+    {
+     "name": "長期脱炭素電源オークション募集要綱（応札年度：2026年度）（案）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/iinkai/youryou_kentoukai/78/youryou_kentoukai_78_besshi04.pdf"
+    },
+    {
+     "name": "容量市場 長期脱炭素電源オークション約定結果（応札年度：2024年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/news/market-board_market_oshirase_2025_20250428_youryouyakujokekka_kouhyou.html"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-05",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/ltdc-3rd-auction-ccs-ldes",
+   "record": "explainer/ltdc-3rd-auction-ccs-ldes",
+   "targetTitle": "長期脱炭素電源オークション第3回の結果：蓄電池の落札19件",
+   "before": "第2回（応札年度2024年度）を「27件・137万kWが落札、応札約780万kWに対し落札96.1万kW(落札率24%)」と記載",
+   "after": "蓄電池の応札は695.6万kW、落札は27件・137.0万kW（落札率20%）、に修正しました（約780万kWは揚水を含む応札の量、96.1万kWは運転継続時間が3時間以上6時間未満の蓄電池・揚水の落札量です）",
+   "basis": [
+    {
+     "name": "容量市場 長期脱炭素電源オークション約定結果（応札年度：2024年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/news/market-board_market_oshirase_2025_20250428_youryouyakujokekka_kouhyou.html"
+    },
+    {
+     "name": "容量市場 長期脱炭素電源オークション約定結果（応札年度：2025年度）",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2025_boshuyoukou_long/260513_longauction_youryouyakujokekka_kouhyou_ousatsu2025.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-06",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/capacity-market",
+   "record": "explainer/capacity-market",
+   "targetTitle": "容量市場と蓄電池：参加方法・約定価格・収益試算の基礎",
+   "before": "発動指令電源を「需給逼迫時にOCCTOからの指令を受けて発電・放電する電源」と記載\n「一般に4時間定格以上の蓄電池が発動指令電源として評価されやすく」と記載",
+   "after": "指令を出すのはその地域の一般送配電事業者で、応動の3時間以上前に届く、に修正しました\n期待容量1,000kW以上で、1日1回以上、連続3時間以上の運転を続けられる蓄電池は、安定電源としての参加が基本、に修正しました",
+   "basis": [
+    {
+     "name": "容量市場業務マニュアル 実需給期間中リクワイアメント対応（発動指令電源）編（対象実需給年度：2026年度）第2版",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/various/capacity-market/jitsujukyukanren/2026_jitsujukyu_kanren/260427_2026_gyoumumanual_rikuwaiamento_hatsudoushirei.pdf"
+    },
+    {
+     "name": "かいせつ容量市場スペシャルサイト「参加要件について」",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/capacity-market/youryouteikyou/main/requirement/"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-07",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/bess-safety-and-fire",
+   "record": "explainer/bess-safety-and-fire",
+   "targetTitle": "蓄電池の安全性と火災対策：消防法・離隔距離・近隣対応の実務",
+   "before": "蓄電池設備は消防法の「指定可燃物（電気を貯蔵する設備）」として規制される、と記載\n「2023年の消防法施行令改正で、屋外設置の系統用蓄電池に対する基準が明文化されました」と記載\n業界団体「日本蓄電池ESS協議会（仮称）」の取り組みを紹介",
+   "after": "蓄電池容量が10kWhを超える設備などが、省令と市町村の火災予防条例で「蓄電池設備」として規制される、に修正しました\n屋外に置く蓄電池設備は建築物から3m以上離すことが省令の基準（例外あり）、に修正しました\n団体の実在を一次資料で確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "対象火気設備等の位置、構造及び管理並びに対象火気器具等の取扱いに関する条例の制定に関する基準を定める省令",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/414M60000008024"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-08",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/bess-supply-chain-responsibility",
+   "record": "explainer/bess-supply-chain-responsibility",
+   "targetTitle": "蓄電所のサプライチェーン責任 ── LIB原料調達・人権リスク",
+   "before": "広域認定制度の根拠を「電気事業法+資源有効利用促進法」とし、「Canadian Solar(e-STORAGE)等の海外メーカーは広域認定取得済み」と記載",
+   "after": "根拠は廃棄物処理法（第9条の9・第15条の4の3）で、環境大臣が認定する、に修正しました。特定のメーカーの取得の記述は、一次資料で確認できなかったため外しました",
+   "basis": [
+    {
+     "name": "廃棄物の処理及び清掃に関する法律",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/345AC0000000137"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-09",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/global-bess-fire-cases",
+   "record": "explainer/global-bess-fire-cases",
+   "targetTitle": "蓄電池火災のグローバル事例 ── 韓国・米国・豪州の教訓",
+   "before": "「豪エネルギー規制委員会(AEMO)はBESS消防対応規程を強化、ガス検知・温度監視の常時運用を義務化」と記載\n日本の消防法上「危険物施設」として位置付けられる、と記載",
+   "after": "機関の名前が正しくなく、強化・義務化の内容も一次資料で確認できなかったため、この文を外しました\n蓄電池容量が10kWhを超える設備などが「蓄電池設備」として省令と市町村の火災予防条例の対象になる、に修正しました",
+   "basis": [
+    {
+     "name": "対象火気設備等の位置、構造及び管理並びに対象火気器具等の取扱いに関する条例の制定に関する基準を定める省令",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/414M60000008024"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-10",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/imbalance-pricing-and-bess",
+   "record": "explainer/imbalance-pricing-and-bess",
+   "targetTitle": "インバランス料金と蓄電池 ── 短周期収益機会の見極め方",
+   "before": "「夏季ピーク時の余剰太陽光(マイナス価格化)」を狙う運用が効果的、と記載",
+   "after": "太陽光が余って電気が安くなる春や秋の昼に充電する、に修正しました。マイナス価格の記述は、日本のスポット市場の価格として確認できなかったため外しました",
+   "basis": [
+    {
+     "name": "市場情報（スポット市場）",
+     "publisher": "一般社団法人 日本卸電力取引所",
+     "url": "https://www.jepx.jp/"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-11",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/kwh-vs-mwh",
+   "record": "explainer/kwh-vs-mwh",
+   "targetTitle": "kWhとMWhの違い：蓄電池の単位を正しく使い分ける",
+   "before": "「100kWhの設備は100MWの設備の1/1000」を「これは正しい」と説明（容量のkWhと出力のMWを比べていた）",
+   "after": "100kWhは0.1MWhで、100MWhの設備の1,000分の1に当たる、に修正しました",
+   "basis": [
+    {
+     "name": "計量単位令",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/404CO0000000357"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-12",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/multi-use-operation-strategy",
+   "record": "explainer/multi-use-operation-strategy",
+   "targetTitle": "容量市場×需給調整市場×JEPXのマルチユース運用 ── 蓄電所収益最大化の実務",
+   "before": "需給調整市場の応札枠を「週・日単位」で確保、と記載",
+   "after": "2026年3月14日から全商品が前日の取引・30分単位のため、「前日に入札・30分単位」に修正しました",
+   "basis": [
+    {
+     "name": "需給調整市場の商品要件と取引スケジュール（第６版）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-13",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/renewable-curtailment-and-bess",
+   "record": "explainer/renewable-curtailment-and-bess",
+   "targetTitle": "再エネ出力制御と蓄電池の役割：制御電源の収益機会と運用",
+   "before": "制御の順番を「電源の優先順位ルール」に従い「太陽光・風力の順」と記載",
+   "after": "「優先給電ルール」の順番（火力の抑制・揚水や蓄電設備の活用・ほかのエリアへの送電・バイオマスの抑制のあとに、太陽光・風力）に修正しました",
+   "basis": [
+    {
+     "name": "送配電等業務指針",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/assets/occto/article/index/shishin2612_2.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-14",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/large-bess-ems-architecture",
+   "record": "explainer/large-bess-ems-architecture",
+   "targetTitle": "大規模BESSのEMS構成と階層制御 ── 統合制御の技術アーキテクチャ",
+   "before": "JEPXへの応札を「前日17時に決定」と記載",
+   "after": "スポット市場の入札の締切は、受け渡しの前日の午前10時、に修正しました",
+   "basis": [
+    {
+     "name": "取引規程（第16条 入札受付時間）",
+     "publisher": "一般社団法人 日本卸電力取引所",
+     "url": "https://www.jepx.jp/"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-15",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/balancing-market-fcr-detail",
+   "record": "explainer/balancing-market-fcr-detail",
+   "targetTitle": "需給調整市場 一次調整力（FCR）詳解 ── 高速応答が要求される最高峰市場",
+   "before": "三次調整力①の応動時間を「45分」、二次調整力②を「周波数追従」と記載\n一次調整力の要件を「5分間最大出力維持」「制御精度±2%以内」「1秒周期でのテレメータリング」「ミリ秒単位の応答が要求される」と記載",
+   "after": "三次調整力①は15分以内、二次調整力②は5分以内、に修正しました\n応動時間10秒以内・継続時間5分以上・最低入札量1MW・監視の間隔1〜数秒（一部はオフラインの監視も可）、に修正しました（制御精度の数字は、一次資料で確認できなかったため外しました）",
+   "basis": [
+    {
+     "name": "需給調整市場の商品要件と取引スケジュール（第６版）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-16",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/bess-pf-merchant-vs-multiuse",
+   "record": "explainer/bess-pf-merchant-vs-multiuse",
+   "targetTitle": "系統用蓄電池プロジェクトファイナンス ── フルマーチャント vs マルチユース",
+   "before": "2023年8月の国内初の案件を「eRex 2MW/8MWh案件」と記載",
+   "after": "出光興産・レノバ・長瀬産業の共同事業（兵庫県姫路市、出力15MW・容量48MWh）、に修正しました",
+   "basis": [
+    {
+     "name": "再エネ導入の鍵、系統用蓄電池事業に国内初の融資（2024年11月8日）",
+     "publisher": "三井住友フィナンシャルグループ",
+     "url": "https://www.smfg.co.jp/sustainability/social_value/interview/0021.html"
+    }
+   ],
+   "internalRef": "reports/fix-errors-2026-12-24.md (2)"
   }
  ]
 }
