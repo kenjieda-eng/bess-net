@@ -24,6 +24,7 @@ import { LANDING_PAGE_CONFIGS } from '../src/data/landing-page-configs';
 import { AREA_META } from '../src/app/grid/[slug]/area-meta';
 import { POLICY_DETAIL_SLUGS } from '../src/lib/policy-utils';
 import { GLOBAL_MARKETS } from '../src/data/global-markets';
+import { LV_INVEST_ARTICLES } from '../src/lib/lv-invest';
 
 import { INTERNAL } from './lib/internal-words';
 export {};
@@ -97,7 +98,7 @@ if (hiddenWithCorrectionsOnly.length) notes.push(`訂正だけで対象が除外
 //     一覧のページ（/events・/policy-calendar・/subsidies・/projects〔2026-11-21 projects の合計を正す便で追加〕）は記事末を持たない＝/corrections にだけ載る。
 //     変数の部分は、ページが実在する値の集合に展開する（.+ で置くと、どのパスにも一致して検査が素通りになる）:
 //       ${config.slug} → 着地ページの設定の slug・/grid/${meta.slug} → エリア（変電所の詳細は記事末を持たない）・
-//       /policy-calendar/${params.slug} → 詳細を持つ slug（それ以外は 404）・/global/${countryKey} → 国のキー。
+//       /policy-calendar/${params.slug} → 詳細を持つ slug（それ以外は 404）・/global/${countryKey} → 国のキー・/lv/invest/${params.slug} → 投資家ガイドの記事の slug。
 //     その他の ${params.slug}（microCMS の詳細ページ）は 1 階層の任意の slug（表示中かどうかは 2 で見る）。
 const LIST_PAGES = new Set(['/events', '/policy-calendar', '/subsidies', '/projects']);
 const EXPAND: [RegExp, string[]][] = [
@@ -105,6 +106,7 @@ const EXPAND: [RegExp, string[]][] = [
   [/^\/grid\/\$\{meta\.slug\}$/, Object.keys(AREA_META).map((s) => `/grid/${s}`)],
   [/^\/policy-calendar\/\$\{[^}]+\}$/, POLICY_DETAIL_SLUGS.map((s) => `/policy-calendar/${s}`)],
   [/^\/global\/\$\{countryKey\}$/, Object.keys(GLOBAL_MARKETS).map((s) => `/global/${s}`)],
+  [/^\/lv\/invest\/\$\{params\.slug\}$/, LV_INVEST_ARTICLES.map((a) => `/lv/invest/${a.slug}`)],
 ];
 const exactPaths = new Set<string>();
 const templates: RegExp[] = [];

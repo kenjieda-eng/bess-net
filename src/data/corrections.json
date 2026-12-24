@@ -14633,6 +14633,265 @@
     }
    ],
    "internalRef": "reports/fix-faq-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-31",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/what-is",
+   "targetTitle": "低圧蓄電所（低圧系統用蓄電池）とは？仕組み・高圧との違いをわかりやすく解説",
+   "before": "低圧蓄電所の保安体制を「高圧に比べ負担が軽いことが一般的」とし、「電気主任技術者の選任等が必要」を高圧だけの欄に記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-32",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/regulation-subsidy",
+   "targetTitle": "低圧蓄電所の制度・規制と補助金 ── 電気事業法・保安・計量・支援策の現在地",
+   "before": "「高圧（電気主任技術者の選任等が必要）に比べ低圧は負担が軽いのが一般的です」と記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-33",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/buying-guide",
+   "targetTitle": "低圧蓄電所の購入・投資ガイド ── 分譲購入の流れと中立チェックリスト",
+   "before": "低圧の手続きについて「高圧より負担が軽いのは事実ですが、系統連系・契約・消防関連の確認は低圧でも必要です」とし、保安の手続きに触れていませんでした",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-34",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/entry-guide",
+   "targetTitle": "低圧蓄電所の事業参入ガイド ── 用地・系統連系・機器選定・アグリゲーター契約",
+   "before": "保安について「設備構成で適用が変わります」と記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-35",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/invest/vs-high-voltage",
+   "record": "explainer/vs-high-voltage",
+   "targetTitle": "高圧蓄電所と低圧蓄電所、初心者にはどちらが近い？",
+   "before": "「高圧以上では電気主任技術者の選任や保安規程など、電気事業法上の体制整備が本格的に必要になります。低圧はこの負担が大幅に軽く」と記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-36",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/lv/invest/can-individuals-buy",
+   "record": "explainer/can-individuals-buy",
+   "targetTitle": "個人でも低圧蓄電所を購入できますか？",
+   "before": "低圧を「大規模な保安体制なしで持てる小さな設備のための区分」と記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-37",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/explainer/chief-electrical-engineer",
+   "record": "explainer/chief-electrical-engineer",
+   "targetTitle": "蓄電所に電気主任技術者は必要？低圧の扱いと外部委託の条件",
+   "before": "選任義務の対象を「自家用電気工作物（高圧以上の蓄電所が該当）」と記載\n第三種電気主任技術者の範囲を「5万V未満（高圧6.6kV含む）」とだけ記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧でも対象になる、に修正しました\n電圧5万V未満で、出力5,000kW以上の発電所と蓄電所を除く、に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "電気事業法施行規則",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/407M50000400077"
+    },
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-38",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/glossary/chief-electrical-engineer",
+   "record": "glossary/chief-electrical-engineer",
+   "targetTitle": "電気主任技術者",
+   "before": "外部委託承認制度の要件を「受託者が経済産業大臣（または産業保安監督部長）の承認を得ている」と記載\n第三種の範囲を「5万V未満（高圧6.6kV含む）」とだけ記載\n外部委託の費用の相場を「10MW級：月額数十万円〜100万円程度」「50MW級：月額100万円〜数百万円」と記載",
+   "after": "承認を受けるのは、委託する側の設置者、に修正しました\n電圧5万V未満で、出力5,000kW以上の発電所と蓄電所を除く、に修正しました\n外部委託が使えるのは出力5,000kW未満の蓄電所だけで、金額の裏づけも確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "電気事業法施行規則",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/407M50000400077"
+    },
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-39",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/glossary/external-entrustment-approval",
+   "record": "glossary/external-entrustment-approval",
+   "targetTitle": "外部委託承認制度",
+   "before": "委託先が「経済産業省・産業保安監督部の審査を経て承認・登録されます」とし、設置者は「委託契約締結後に産業保安監督部へ届出を行います」と記載\n「特高・大規模設備は第一種、中規模特高・高圧大容量は第二種」の有資格者への委託が必要、と記載",
+   "after": "設置者（蓄電所の持ち主）が、産業保安監督部の承認を受ける制度、に修正しました\n蓄電所で使えるのは出力5,000kW未満で電圧7,000V以下のものだけで、特別高圧の蓄電所では使えない、に修正しました",
+   "basis": [
+    {
+     "name": "電気事業法施行規則",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/407M50000400077"
+    },
+    {
+     "name": "外部委託承認制度",
+     "publisher": "関東東北産業保安監督部",
+     "url": "https://www.safety-kanto.meti.go.jp/electric/jikayou/e_gaibuitaku.html"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-40",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/glossary/low-voltage-bess",
+   "record": "glossary/low-voltage-bess",
+   "targetTitle": "低圧蓄電所",
+   "before": "「受電設備（キュービクル）や電気主任技術者選任の負担が相対的に軽く」と記載",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
+  },
+  {
+   "id": "20261224-41",
+   "date": "2026-12-24",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-lv-01",
+   "targetTitle": "低圧蓄電所とは何ですか？高圧の蓄電所と何が違いますか？",
+   "before": "「受電設備や保安体制の負担も軽いのが一般的です」と回答",
+   "after": "系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要、に修正しました",
+   "basis": [
+    {
+     "name": "電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き",
+     "publisher": "経済産業省",
+     "url": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html"
+    },
+    {
+     "name": "電気事業法",
+     "publisher": "e-Gov法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ],
+   "internalRef": "reports/low-voltage-safety-2026-12-24.md (2)"
   }
  ]
 }

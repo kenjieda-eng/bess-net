@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import RelatedTermBadges from '@/components/RelatedTermBadges';
 import LvInvestTrustBlock from '@/components/LvInvestTrustBlock';
 import LvInvestEduLinks from '@/components/LvInvestEduLinks';
@@ -197,6 +198,7 @@ export default async function LvInvestArticlePage({
             </a>
           </div>
 
+          <CorrectionHistory path={`/lv/invest/${params.slug}`} />
           <p className="back-link">
             <Link href="/lv/invest">← 投資家のための低圧蓄電所ガイドへ戻る</Link>
           </p>

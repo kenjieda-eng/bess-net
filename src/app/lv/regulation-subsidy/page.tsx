@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import LvContactCta from '@/components/LvContactCta';
 import { siteConfig } from '@/lib/site-config';
 
@@ -82,7 +83,7 @@ export default function LvRegulationSubsidyPage() {
             <h2>保安と消防</h2>
             <ul style={{ paddingLeft: 20, lineHeight: 1.9 }}>
               <li>
-                <strong>保安</strong>: 電気工作物としての区分・必要な保安体制は設備構成により異なります。高圧（電気主任技術者の選任等が必要）に比べ低圧は負担が軽いのが一般的です（→ 解説①の<Link href="/lv/what-is">比較表</Link>）。
+                <strong>保安</strong>: 系統に単独でつなぐ蓄電所は、低圧（50kW未満）でも電気事業法の「事業用電気工作物」に当たり、保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要です。50kW未満の太陽光のような特例はありません（→ <Link href="/explainer/chief-electrical-engineer">電気主任技術者の解説</Link>）。
               </li>
               <li>
                 <strong>消防</strong>: リチウムイオン電池の電解液は消防法上の危険物（第4類）に該当し、容量・電解液量に応じて届出や市町村の火災予防条例の基準が適用される場合があります。2024年にも規制の見直しが行われるなど動きが続く領域です（出典: 総務省消防庁「蓄電池設備のリスクに応じた防火安全対策検討部会報告書」令和5年3月／消防庁予防課長「改正火災予防条例（例）の運用等について（通知）」令和5年5月31日・消防予第332号〈令和6年1月1日から適用〉）。<strong>所轄消防への事前確認が実務の基本</strong>です。
@@ -165,6 +166,18 @@ export default function LvRegulationSubsidyPage() {
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>出典</h3>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li>
+                経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」{' '}
+                <a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html
+                </a>
+              </li>
+              <li>
+                e-Gov 法令検索「電気事業法」（第38条・第42条・第43条）{' '}
+                <a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://laws.e-gov.go.jp/law/339AC0000000170
+                </a>
+              </li>
+              <li>
                 OCCTO 第57回 需給調整市場検討小委員会 資料3{' '}
                 <a href="https://www.occto.or.jp/assets/iinkai/chouseiryoku/jukyuchousei/2025/files/jukyu_shijyo_57_03.pdf" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
                   https://www.occto.or.jp/assets/iinkai/chouseiryoku/jukyuchousei/2025/files/jukyu_shijyo_57_03.pdf
@@ -198,6 +211,7 @@ export default function LvRegulationSubsidyPage() {
           </section>
 
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16 }}>公開日: 2026-07-19</p>
+          <CorrectionHistory path="/lv/regulation-subsidy" />
           <p className="back-link">
             <Link href="/lv">← 低圧蓄電所 総合ガイドへ戻る</Link>
           </p>

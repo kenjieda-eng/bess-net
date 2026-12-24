@@ -7,6 +7,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import LvContactCta from '@/components/LvContactCta';
 import { siteConfig } from '@/lib/site-config';
 
@@ -104,14 +105,14 @@ export default function LvWhatIsPage() {
                   <tr><td style={TD}>連系する電圧</td><td style={TD}>600V以下</td><td style={TD}>600V超〜7,000V以下</td></tr>
                   <tr><td style={TD}>設備規模の目安</td><td style={TD}>PCS出力50kW未満・容量は高圧より小規模</td><td style={TD}>MWh級の大容量案件が中心</td></tr>
                   <tr><td style={TD}>受電設備</td><td style={TD}>キュービクル不要の構成が一般的</td><td style={TD}>キュービクル等の受電設備が必要</td></tr>
-                  <tr><td style={TD}>保安体制</td><td style={TD}>高圧に比べ負担が軽いことが一般的（適用は設備構成により異なる）</td><td style={TD}>電気主任技術者の選任等が必要</td></tr>
+                  <tr><td style={TD}>保安体制</td><td style={TD}>保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要</td><td style={TD}>低圧と同じ手続きが必要</td></tr>
                   <tr><td style={TD}>市場参加の形</td><td style={TD}>アグリゲーター経由が基本</td><td style={TD}>直接参加・アグリゲーター経由の両方</td></tr>
                   <tr><td style={TD}>投資規模の桁感</td><td style={TD}>相対的に小さく個人・中小も参入</td><td style={TD}>数億円規模が中心で法人・ファンドが中心</td></tr>
                 </tbody>
               </table>
             </div>
             <p style={{ fontSize: 15, color: 'var(--color-muted)' }}>
-              保安規制・手続きの適用は設備構成や設置形態により異なります。個別案件では施工事業者・所管窓口への確認が必要です。
+              保安体制は、系統に単独でつなぐ蓄電所の場合です。50kW未満の太陽光のような特例は、蓄電所にはありません（→ <Link href="/explainer/chief-electrical-engineer">電気主任技術者の解説</Link>）。個別の案件は、施工事業者と産業保安監督部に確かめてください。
             </p>
 
             <h2>なぜいま注目されるのか</h2>
@@ -123,7 +124,7 @@ export default function LvWhatIsPage() {
                 <strong>区画販売（分譲）型の広がり</strong>: 低圧太陽光で定着した「区画を購入して事業収入を得る」モデルが蓄電所にも広がり、開発・販売の動きが活発化していると報じられています（出典: 日経BP メガソーラービジネス）。
               </li>
               <li>
-                <strong>相対的に低い参入ハードル</strong>: 高圧案件に比べ初期投資・手続き負担が小さく、土地活用や分散投資の選択肢として検討されるようになっています。
+                <strong>相対的に低い参入ハードル</strong>: 高圧案件に比べて初期投資が小さく、キュービクル（受変電設備）も要らないため、土地活用や分散投資の選択肢として検討されるようになっています。
               </li>
             </ol>
 
@@ -144,6 +145,18 @@ export default function LvWhatIsPage() {
           <section className="article-sources" style={{ marginTop: 24 }}>
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>出典</h3>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
+              <li>
+                経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」{' '}
+                <a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html
+                </a>
+              </li>
+              <li>
+                e-Gov 法令検索「電気事業法」（第38条・第42条・第43条）{' '}
+                <a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://laws.e-gov.go.jp/law/339AC0000000170
+                </a>
+              </li>
               <li>
                 関西電力「高圧電力とは？低圧電力や特別高圧電力との違い」{' '}
                 <a href="https://sol.kepco.jp/useful/aircontrol/w/koatsudenryokui/" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
@@ -166,6 +179,7 @@ export default function LvWhatIsPage() {
           </section>
 
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16 }}>公開日: 2026-07-18</p>
+          <CorrectionHistory path="/lv/what-is" />
           <p className="back-link">
             <Link href="/lv">← 低圧蓄電所 総合ガイドへ戻る</Link>
           </p>

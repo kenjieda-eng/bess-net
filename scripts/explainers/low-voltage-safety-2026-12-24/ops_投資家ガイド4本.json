@@ -1,0 +1,75 @@
+{
+ "_note": "scripts/patch-explainer-ops.ts で流す。from は本番の文",
+ "items": [
+  {
+   "slug": "vs-high-voltage",
+   "baseRevisedAt": "2026-07-25T04:43:19.189Z",
+   "ops": [
+    {
+     "field": "lead",
+     "from": "ただし「低圧のほうが簡単」なのは手続きと規模の話であって、投資判断が簡単という意味ではありません。",
+     "to": "ただし、低圧が小さく始められるのは設備と金額の話です。保安の手続きは高圧と同じように必要で、投資の判断が簡単になるわけでもありません。"
+    },
+    {
+     "field": "body",
+     "from": "高圧以上では",
+     "to": "系統に単独でつなぐ蓄電所には、"
+    },
+    {
+     "field": "body",
+     "from": "上の体制整備が本格的に必要になります。低圧はこの負担が大幅に軽く、それが「個人でも持てる」最大の理由です。ただし軽いのは保安手続きであって、事業リスクが軽いわけではありません。",
+     "to": "上の手続きが要ります。これは低圧でも同じで、50kW未満の太陽光のような特例はありません。低圧が個人に近いのは、キュービクル（受変電設備）が要らず、1か所あたりの費用が小さいからです。保安は、外部委託の承認を受けて電気保安法人などに任せられます。任せる費用を、収支の計算に入れてください。"
+    },
+    {
+     "field": "sources",
+     "append": "経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html ／ e-Gov 法令検索「電気事業法」（第38条・第42条・第43条） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  },
+  {
+   "slug": "missing-costs",
+   "baseRevisedAt": "2026-07-26T11:09:29.998Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "<li>通信費・遠隔監視費 — 月額の積み上げ</li>",
+     "to": "<li>保安を任せる費用 — 低圧でも、電気主任技術者の選任（または外部委託の承認）と保安規程の届出が要る。外部に任せれば毎年かかる</li><li>通信費・遠隔監視費 — 月額の積み上げ</li>"
+    },
+    {
+     "field": "sources",
+     "append": "経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html ／ e-Gov 法令検索「電気事業法」（第38条・第42条・第43条） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  },
+  {
+   "slug": "can-individuals-buy",
+   "baseRevisedAt": "2026-07-25T06:18:47.388Z",
+   "ops": [
+    {
+     "field": "lead",
+     "from": "購入できます。低圧という区分はもともと、大規模な保安体制なしで持てる小さな設備のための区分で、個人の所有を妨げる制度はありません。",
+     "to": "購入できます。個人が低圧の蓄電所を持つことを妨げる制度はありません。持ち主には、低圧でも保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が求められます。"
+    },
+    {
+     "field": "sources",
+     "append": "経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html ／ e-Gov 法令検索「電気事業法」（第38条・第42条・第43条） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  },
+  {
+   "slug": "vs-solar",
+   "baseRevisedAt": "2026-07-25T04:43:14.241Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "「何%までの劣化を、どんな条件で保証するのか」まで見る必要があります。</p>",
+     "to": "「何%までの劣化を、どんな条件で保証するのか」まで見る必要があります。</p><p>保安の手続きも違います。50kW未満の太陽光では、電気主任技術者の選任と保安規程の届出は要りません。系統に単独でつなぐ蓄電所では、低圧でも両方が必要です（外部委託の承認を受けて、専門の会社に任せることもできます）。毎年の費用として、収支に入れておきます。</p>"
+    },
+    {
+     "field": "sources",
+     "append": "経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」 https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html ／ e-Gov 法令検索「電気事業法」（第38条・第42条・第43条） https://laws.e-gov.go.jp/law/339AC0000000170"
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import LvContactCta from '@/components/LvContactCta';
 import { siteConfig } from '@/lib/site-config';
 import { contactUrl } from '@/lib/contact-link';
@@ -119,7 +120,7 @@ export default function LvEntryGuidePage() {
             <h2>STEP5 保安・消防・計量の確認</h2>
             <ul style={{ paddingLeft: 20, lineHeight: 1.9 }}>
               <li>
-                保安（電気工作物の扱い）・消防（危険物関連の届出等）・計量（受電点/機器個別計測）は設備構成で適用が変わります。詳細は解説⑥（<Link href="/lv/regulation-subsidy">制度・規制と補助金</Link>）に整理しました。所轄・専門家への確認を前提にしてください。
+                保安は、低圧でも保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要です（→ <Link href="/explainer/chief-electrical-engineer">電気主任技術者の解説</Link>）。消防（危険物関連の届出等）・計量（受電点/機器個別計測）は、設備の構成で適用が変わります。詳細は解説⑥（<Link href="/lv/regulation-subsidy">制度・規制と補助金</Link>）に整理しました。所轄・専門家への確認を前提にしてください。
               </li>
             </ul>
 
@@ -158,6 +159,18 @@ export default function LvEntryGuidePage() {
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>出典</h3>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li>
+                経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」{' '}
+                <a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html
+                </a>
+              </li>
+              <li>
+                e-Gov 法令検索「電気事業法」（第38条・第42条・第43条）{' '}
+                <a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://laws.e-gov.go.jp/law/339AC0000000170
+                </a>
+              </li>
+              <li>
                 九州電力送配電「蓄電池等の低圧電線路への連系申込みについて」{' '}
                 <a href="https://www.kyuden.co.jp/td/service/application/interconnection.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
                   https://www.kyuden.co.jp/td/service/application/interconnection.html
@@ -179,6 +192,7 @@ export default function LvEntryGuidePage() {
           </section>
 
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16 }}>公開日: 2026-07-19</p>
+          <CorrectionHistory path="/lv/entry-guide" />
           <p className="back-link">
             <Link href="/lv">← 低圧蓄電所 総合ガイドへ戻る</Link>
           </p>

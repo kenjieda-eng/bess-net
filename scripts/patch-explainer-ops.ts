@@ -73,7 +73,7 @@ export function applyOps(cur: Fields, ops: Op[]): { next: Fields; held: string[]
     if (o.append !== undefined) {
       if (v.includes(o.append)) done++;
       else {
-        next[o.field] = `${v.trimEnd()}\n${o.append}`;
+        next[o.field] = v.trim() ? `${v.trimEnd()}\n${o.append}` : o.append;
         applied++;
       }
       continue;

@@ -57,6 +57,7 @@ async function main() {
   ok(checkOps([item([{ field: 'body', append: SRC } as never])]).length > 0, 'append は sources だけ');
   ok(applyOps({ sources: '出典\n' }, [{ field: 'sources', append: SRC }]).next.sources === `出典\n${SRC}`, '出典を 1 行足す');
   ok(applyOps({ sources: `出典\n${SRC}` }, [{ field: 'sources', append: SRC }]).done === 1, '同じ出典は足さない');
+  ok(applyOps({ sources: '' }, [{ field: 'sources', append: SRC }]).next.sources === SRC, '出典が空なら、改行を付けずに入れる');
   // applyOps
   ok(applyOps({ body: BODY }, [OP]).next.body === BODY.replace(OP.from, OP.to), '1 回だけ置き換え');
   ok(applyOps({ body: BODY }, [{ ...OP, from: '同じ文。同じ' }]).held.length === 0, '1 回なら通る');

@@ -9,6 +9,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import LvContactCta from '@/components/LvContactCta';
 import { siteConfig } from '@/lib/site-config';
 import { contactUrl } from '@/lib/contact-link';
@@ -115,7 +116,7 @@ export default function LvBuyingGuidePage() {
                 <strong>土地</strong>: 所有か賃借か、地目・造成の状況、水害等のハザード該当。賃借なら期間と更新条件。
               </li>
               <li>
-                <strong>保安・消防</strong>: リチウムイオン電池の電解液は消防法上の危険物（第4類）に該当するため、設備の容量・電解液量によっては届出等や市町村の火災予防条例に基づく基準が適用される場合があります（近年も規制見直しが継続）。適用の有無は設備構成と自治体により異なるため、所轄消防への確認状況を販売会社に尋ねてください（出典: 総務省消防庁「蓄電池設備のリスクに応じた防火安全対策検討部会報告書」令和5年3月／消防庁予防課長「改正火災予防条例（例）の運用等について（通知）」令和5年5月31日・消防予第332号〈令和6年1月1日から適用〉）。制度全体の整理は解説「<Link href="/lv/regulation-subsidy">制度・規制と補助金</Link>」へ。
+                <strong>保安・消防</strong>: 系統に単独でつなぐ蓄電所は、低圧でも保安規程の届出と、電気主任技術者の選任（または外部委託の承認）が必要です（→ <Link href="/explainer/chief-electrical-engineer">電気主任技術者の解説</Link>）。保安を任せる毎年の費用が、収支の資料に入っているかを確かめてください。リチウムイオン電池の電解液は消防法上の危険物（第4類）に該当するため、設備の容量・電解液量によっては届出等や市町村の火災予防条例に基づく基準が適用される場合があります（近年も規制見直しが継続）。適用の有無は設備構成と自治体により異なるため、所轄消防への確認状況を販売会社に尋ねてください（出典: 総務省消防庁「蓄電池設備のリスクに応じた防火安全対策検討部会報告書」令和5年3月／消防庁予防課長「改正火災予防条例（例）の運用等について（通知）」令和5年5月31日・消防予第332号〈令和6年1月1日から適用〉）。制度全体の整理は解説「<Link href="/lv/regulation-subsidy">制度・規制と補助金</Link>」へ。
               </li>
               <li>
                 <strong>出口</strong>: 将来の売却可能性（中古市場は形成途上）、撤去費用の見込み、販売会社・運用会社が事業撤退した場合の扱い。
@@ -128,7 +129,7 @@ export default function LvBuyingGuidePage() {
                 <strong>「利回りは保証されている」</strong>: 収益の源泉は市場取引であり、本質的に変動します。「保証」がある場合は、誰がどう裏付けるのかを確認してください。
               </li>
               <li>
-                <strong>「低圧だから手続きは何もない」</strong>: 高圧より負担が軽いのは事実ですが、系統連系・契約・消防関連の確認は低圧でも必要です。
+                <strong>「低圧だから手続きは何もない」</strong>: キュービクルが要らないなど設備は簡単になりますが、保安規程の届出、電気主任技術者の選任（または外部委託の承認）、系統連系、契約、消防の確認は、低圧でも必要です。
               </li>
             </ul>
 
@@ -160,6 +161,18 @@ export default function LvBuyingGuidePage() {
             <h3 style={{ fontSize: 15, fontWeight: 700 }}>出典</h3>
             <ul style={{ fontSize: 15, lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
               <li>
+                経済産業省「電力貯蔵装置（蓄電池）・蓄電所を設置する場合の手引き」{' '}
+                <a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/detail/denryokucyozousouchi.html
+                </a>
+              </li>
+              <li>
+                e-Gov 法令検索「電気事業法」（第38条・第42条・第43条）{' '}
+                <a href="https://laws.e-gov.go.jp/law/339AC0000000170" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
+                  https://laws.e-gov.go.jp/law/339AC0000000170
+                </a>
+              </li>
+              <li>
                 経済産業省 第4回 電力安定供給ワーキンググループ{' '}
                 <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/004.html" target="_blank" rel="noopener noreferrer" style={{ wordBreak: 'break-all' }}>
                   https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/stable_power_supply_wg/004.html
@@ -175,6 +188,7 @@ export default function LvBuyingGuidePage() {
           </section>
 
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16 }}>公開日: 2026-07-19</p>
+          <CorrectionHistory path="/lv/buying-guide" />
           <p className="back-link">
             <Link href="/lv">← 低圧蓄電所 総合ガイドへ戻る</Link>
           </p>
