@@ -178,7 +178,7 @@ const MIN_QUERY_LENGTH = 3;
 
 /**
  * ニュースの詳細ページの「蓄電所一覧で見る」の中身。
- * linkedSlugs＝これまでの「関連プロジェクト」（名前の全部が本文に出てくるもの）。先に並べる。
+ * linkedSlugs＝これまでの「関連プロジェクト」（名前の全部が本文に出てくるもの）。名前で当たったものと合わせて、記事に出てくる順に並べる。
  */
 export function buildNewsProjectSection(
   input: {
@@ -195,15 +195,28 @@ export function buildNewsProjectSection(
   const bySlug = new Map(projects.map((p) => [p.slug, p] as const));
   const text = `${input.title || ''} ${input.lead || ''} ${input.bodyPlain || ''}`;
 
-  const cards: NewsProjectCard[] = [];
+  // 小さな直し（2026-12-25 夕）: 記事に出てくる順に並べる（題名 → 導入文 → 本文）。
+  // それまでは linkedSlugs（これまでの「関連プロジェクト」）を先頭に置いていたので、オリックスの米原湖東蓄電所の記事で、
+  // 本文の終わりに名前が出るだけの米沢・由布が先になり、記事の主題の米原湖東が 3 番目になっていた（CC の報告 12/25）。
+  // 位置が分からないもの（別の呼び名で当たった linkedSlugs）は後ろ。同じ位置なら、先に見つけた順。
+  const found: Array<{ p: ProjectLike; at: number; order: number }> = [];
   const seen = new Set<string>();
-  const add = (p: ProjectLike | undefined) => {
-    if (!p || seen.has(p.slug) || cards.length >= MAX_PROJECT_CARDS) return;
-    seen.add(p.slug);
-    cards.push(toCard(p));
+  const positionOf = (p: ProjectLike): number => {
+    const core = projectCoreName(p.name);
+    let at = text.indexOf(p.name);
+    if (at < 0 && core) at = text.indexOf(core);
+    return at < 0 ? Number.MAX_SAFE_INTEGER : at;
   };
-  for (const slug of input.linkedSlugs || []) add(bySlug.get(slug));
-  for (const p of findProjectsByName(text, projects, MAX_PROJECT_CARDS)) add(p);
+  const note = (p: ProjectLike | undefined) => {
+    if (!p || seen.has(p.slug)) return;
+    seen.add(p.slug);
+    found.push({ p, at: positionOf(p), order: found.length });
+  };
+  const linked = input.linkedSlugs || [];
+  for (const slug of linked) note(bySlug.get(slug));
+  for (const p of findProjectsByName(text, projects, MAX_PROJECT_CARDS + linked.length)) note(p);
+  found.sort((x, y) => x.at - y.at || x.order - y.order);
+  const cards: NewsProjectCard[] = found.slice(0, MAX_PROJECT_CARDS).map((f) => toCard(f.p));
 
   const rows = projects.map((p) => toListRow(p, day0));
   const searches: NewsProjectSearch[] = [];

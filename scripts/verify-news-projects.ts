@@ -130,7 +130,30 @@ check('枠: 蓄電所は出てくる順（米原湖東 → 紀の川）', sec.ca
 check('枠: 蓄電所の中身', sec.cards[0], { slug: 'orix-maibara', name: '米原湖東蓄電所（オリックス・東芝プラント）', place: '滋賀県米原市', outputMw: 134, capacityMwh: 548, status: '稼働中' });
 check('枠: 検索は、出した会社 → 本文の事業者（同じ語は 1 回）', sec.searches.map((s) => `${s.q}:${s.count}`), ['オリックス:2', '関西電力:1']);
 const sec2 = buildNewsProjectSection({ title: '新出光、熊本県長洲町の「長洲蓄電所」の本格運用を開始', bodyPlain: '', sourceName: '株式会社新出光', linkedSlugs: ['kirishima-bess'] }, projects);
-check('枠: これまでの関連プロジェクトは先頭に', sec2.cards.map((c) => c.slug), ['kirishima-bess']);
+check('枠: これまでの関連プロジェクトだけでも出る（位置が分からなくても）', sec2.cards.map((c) => c.slug), ['kirishima-bess']);
+// 2026-12-25 夕の小さな直し: 記事に出てくる順（オリックスの記事で、米沢・由布が先・主題の米原湖東が 3 番目になっていた）
+const orixBody = 'オリックスは2022年に蓄電所事業へ参入し、「紀の川蓄電所」を運営するほか、「由布蓄電所」「米沢蓄電所」の開発を進めている。';
+const withYufu: ProjectLike[] = [
+  ...projects,
+  P('mufg-trust-yonezawa-bess', '米沢蓄電所', '山形県', '米沢市', 75, 309, ''),
+  P('mufg-trust-yufu-bess', '由布蓄電所', '大分県', '由布市', 70, 280, ''),
+];
+const sec3 = buildNewsProjectSection(
+  {
+    title: 'オリックス、滋賀県米原市「米原湖東蓄電所」（定格出力134MW／定格容量548MWh）の商業運転を12月1日に開始すると発表',
+    lead: 'オリックスは2026年11月24日、滋賀県米原市の蓄電所「米原湖東蓄電所」の商業運転を12月1日から始めると発表した。',
+    bodyPlain: orixBody,
+    sourceName: 'オリックス株式会社',
+    linkedSlugs: ['mufg-trust-yonezawa-bess', 'mufg-trust-yufu-bess'],
+  },
+  withYufu,
+);
+check('枠: 記事に出てくる順（題名の米原湖東 → 本文の紀の川 → 由布。4 つ目の米沢は入らない）', sec3.cards.map((c) => c.slug), ['orix-maibara', 'kepco-orix-kinokawa', 'mufg-trust-yufu-bess']);
+check(
+  '枠: 位置が分からないものは後ろ',
+  buildNewsProjectSection({ title: '「米原湖東蓄電所」の商業運転を開始', bodyPlain: '', linkedSlugs: ['kirishima-bess'] }, projects).cards.map((c) => c.slug),
+  ['orix-maibara', 'kirishima-bess'],
+);
 check('枠: 当たらない会社の検索は出さない', sec2.searches, []);
 check('枠: 2 文字の会社の名前では検索しない', buildNewsProjectSection({ title: 'x', bodyPlain: '', sourceName: '株式会社丸紅' }, projects).searches, []);
 check('枠: 蓄電所の一覧が空なら空', buildNewsProjectSection({ title: '米原湖東蓄電所', bodyPlain: '', sourceName: 'オリックス株式会社' }, []), { cards: [], searches: [] });

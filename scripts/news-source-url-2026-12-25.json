@@ -1,0 +1,10 @@
+{
+  "_note": "ニュースの出典の URL の差し替え（2026-12-25・ユウ）。TDnet の PDF（約 1 か月で消える）→ 東証の上場会社情報サービス（JPX）にある同じ PDF。12/25 16:52 に素の curl で確かめた: from＝404・to＝200（668,114 バイト・sha256 の先頭 16 桁 aee69d4881975ea4・Birdman 2026年7月2日「系統用蓄電池設備の完工及び運用開始に関するお知らせ」）。",
+  "items": [
+    {
+      "slug": "birdman-sakaiminato-bess-unten-2026-07",
+      "from": "https://www.release.tdnet.info/inbs/140120260702586749.pdf",
+      "to": "https://www2.jpx.co.jp/disc/70630/140120260702586749.pdf"
+    }
+  ]
+}

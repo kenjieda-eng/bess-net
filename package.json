@@ -27,6 +27,7 @@
     "verify:next-step": "tsx scripts/verify-next-step.ts",
     "verify:news-related": "tsx scripts/verify-news-related.ts",
     "verify:news-projects": "tsx scripts/verify-news-projects.ts",
+    "verify:patch-news-source-url": "tsx scripts/verify-patch-news-source-url.ts",
     "verify:site-history": "tsx scripts/verify-site-history.ts",
     "verify:explainer-supervision": "tsx scripts/test-explainer-supervision.ts",
     "test:explainer-tools": "tsx scripts/test-explainer-content-tools.ts",

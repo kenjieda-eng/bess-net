@@ -1045,6 +1045,11 @@
     white-space: pre-line;
     line-height: 1.7;
   }
+  /* 小さな直し（2026-12-25 夕）: 出典の欄に URL をそのまま文字で出しているので、長い URL が折り返さず、
+     幅 390px でページ全体が横にはみ出していた（ニュースの記事で 591px など・CC の報告 12/25）。URL の途中でも折り返す。 */
+  .article-sources p, .article-sources > div {
+    overflow-wrap: anywhere;
+  }
 
   /* ===== 補助金・プロジェクト共通テーブル ===== */
   .subsidy-status-section, .project-status-section {
