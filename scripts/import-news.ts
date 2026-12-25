@@ -263,6 +263,16 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'taoke-jalco-otawara-50mw-2026-12': '投資',                                     // TAOKE ENERGY・JALCO 大田原市 50MW 出資参画の合意
   'powerx-kinan-usa-mashiki-heisetsu-2026-12': '技術',                            // パワーエックスら キナン 宇佐市・益城町 併設の受注（powerx-ces-shodoshima-heisetsu-order-2026-12 に合わせる）
   'taoke-yokkaichi-ikuwa-renkei-2026-12': '連系',                                 // TAOKE ENERGY 四日市市生桑町 連系完了（taoke-nishimurayama-hiki-renkei-2026-11 に合わせる）
+  // 取りこぼしニュース便 12/25（2026-12-25 起草・10/28〜12/17 の発表・PR TIMES に出ていない発表）— 各件の _category（ユウ原稿）を正とする
+  'idex-nagasu-rf-unyou-2026-10': '連系',                                         // 新出光 長洲蓄電所 本格運用の開始（soden-kainan-unten-2026-12 に合わせる）
+  'jrwest-chugoku-epco-bess-kyodo-kento-2026-10': '開発計画',                     // JR西日本・中国電力 共同検討の基本合意（個別の案件はまだ無い）
+  'jalco-narita-shinsui-enki-2026-11': '開発計画',                                // JALCO 成田蓄電所 引渡し・運転開始の予定の変更（まだ運転していない）
+  'orix-maibara-koto-134mw-unten-2026-11': '連系',                                // オリックス 米原湖東蓄電所 商業運転の開始
+  'kaihan-soit31-sashikae-2026-11': '開発計画',                                   // 海帆 取得する案件の入れ替え
+  'sce-choshu-shunan-unyou-2026-12': '連系',                                      // エスクリプトエナジー SCE長州周南蓄電所 運用開始
+  'glome-toyooka-tanto-primary-2026-12': '連系',                                  // グローム 第1号施設 一次調整力への参入（qenest-sano-primary-reserve-entry-2026-10 に合わせる）
+  'jellybeans-jbs-3sites-chushi-2026-12': '技術',                                 // ジェリービーンズグループ 蓄電池の受注の中止（受注・納入の記事は「技術」＝tess-2sites-delivery-2026-12）
+  'birdman-sakaiminato-primary-entry-2026-12': '連系',                            // Birdman 境港市 一次調整力への参入
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
