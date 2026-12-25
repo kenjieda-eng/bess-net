@@ -13,9 +13,12 @@ import {
   getNewsBySlugWithRelations,
   getIndustryNewsSlugs,
   getLinkableTargets,
+  getAllProjectsLite,
 } from '@/lib/microcms';
 import { linkifyHTML } from '@/lib/linkify';
-import { getRelatedEntities, buildMentions } from '@/lib/related-cards';
+import { getRelatedEntities, buildMentions, htmlToPlain } from '@/lib/related-cards';
+import { buildNewsProjectSection } from '@/lib/news-projects';
+import { fmtMW, fmtMWh, fmtTotal } from '@/lib/projects-list';
 import { isExcludedNews } from '@/lib/news-excluded';
 import { isOnTopicNewsArticle } from '@/lib/news-topic-gate';
 import { siteConfig } from '@/lib/site-config';
@@ -130,6 +133,26 @@ export default async function NewsDetailPage({
     limit: { operator: 5, project: 5, explainer: 2 },
   });
 
+  // ニュースのページの直し便・その 2（2026-12-25）: 「蓄電所一覧で見る」
+  //  - 記事に名前が出てくる蓄電所のページへのリンク（これまでの「関連プロジェクト」＝名前の全部が出てくるもの、も先頭に入れる）
+  //  - 記事を出した会社・本文に出てくる事業者の名前で、蓄電所一覧を検索したときの件数と出力の合計（リンク先の一覧の行の数と同じ数え方）
+  const projectSection = buildNewsProjectSection(
+    {
+      title: news.title,
+      lead: news.lead,
+      bodyPlain: htmlToPlain(news.body || ''),
+      sourceName: news.sourceName,
+      operatorNames: related.operators.map((o) => o.name),
+      linkedSlugs: related.projects.map((p) => p.slug),
+    },
+    await getAllProjectsLite(),
+  );
+  // 蓄電所一覧が取れなかったときは、これまでの「関連プロジェクト」の中身をそのまま出す
+  const projectCards =
+    projectSection.cards.length > 0
+      ? projectSection.cards
+      : related.projects.map((p) => ({ slug: p.slug, name: p.name, place: '', outputMw: null, capacityMwh: null, status: '' }));
+
   const cat = (news.category && news.category[0]) || '';
   const nextStep = newsNextStep(
     news.slug,
@@ -149,7 +172,7 @@ export default async function NewsDetailPage({
   // 依頼Y: JSON-LD mentions
   const mentions = buildMentions({
     operators: related.operators,
-    projects: related.projects,
+    projects: projectCards.map((p) => ({ slug: p.slug, name: p.name })),
     news: [],
     explainers: related.explainers,
   });
@@ -232,18 +255,40 @@ export default async function NewsDetailPage({
             </section>
           )}
 
-          {/* 依頼Y: 関連プロジェクト */}
-          {related.projects.length > 0 && (
-            <section className="page-section">
-              <h3 className="related-h3">関連プロジェクト</h3>
-              <ul className="related-operator-badges">
-                {related.projects.map((p) => (
-                  <li key={p.slug}>
-                    <Link
-                      href={`/projects/${p.slug}`}
-                      className="related-operator-badge"
-                    >
-                      {p.name}
+          {/* 蓄電所一覧で見る（2026-12-25・その 2。それまでの「関連プロジェクト」を広げた） */}
+          {(projectCards.length > 0 || projectSection.searches.length > 0) && (
+            <section className="page-section news-projects-section">
+              <h3 className="related-h3">蓄電所一覧で見る</h3>
+              <ul className="lv-invest-rows">
+                {projectCards.map((p) => {
+                  const meta = [
+                    p.place,
+                    p.outputMw != null || p.capacityMwh != null ? `${fmtMW(p.outputMw)}／${fmtMWh(p.capacityMwh)}` : '',
+                    p.status,
+                  ].filter(Boolean);
+                  return (
+                    <li key={p.slug}>
+                      <Link href={`/projects/${p.slug}`}>
+                        <span>
+                          {p.name}
+                          {meta.length > 0 && (
+                            <span style={{ display: 'block', color: 'var(--color-muted)', fontSize: 13 }}>{meta.join('・')}</span>
+                          )}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+                {projectSection.searches.map((s) => (
+                  <li key={`q-${s.q}`}>
+                    <Link href={`/projects?q=${encodeURIComponent(s.q)}`}>
+                      <span>
+                        蓄電所一覧を「{s.q}」で検索
+                        <span style={{ display: 'block', color: 'var(--color-muted)', fontSize: 13 }}>
+                          {s.count.toLocaleString('en-US')} 件
+                          {s.mwCount > 0 ? `・出力の合計 ${fmtTotal(s.mw)} MW（出力の分かる ${s.mwCount.toLocaleString('en-US')} 件）` : ''}
+                        </span>
+                      </span>
                     </Link>
                   </li>
                 ))}

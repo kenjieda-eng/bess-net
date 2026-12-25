@@ -1,0 +1,143 @@
+/**
+ * scripts/verify-news-projects.ts — ニュースの記事から「蓄電所一覧」へつなぐ照合（src/lib/news-projects.ts）の試験
+ *（ニュースのページの直し便・その 2・2026-12-25）
+ *
+ * 固定するもの: 名前（芯）での照合が別の蓄電所に当たらないこと、検索の件数が蓄電所一覧の検索と同じ数え方であること。
+ * 蓄電所の行は、2026-12-25 の本番の /projects のもの（14 行＋同じ名前の 2 行）。
+ * 使い方: npm run verify:news-projects（失敗があれば exit 1）。microCMS は読まない。
+ */
+import {
+  buildNewsProjectSection,
+  findProjectsByName,
+  indexOfCore,
+  isCorroborated,
+  isMatchableCore,
+  operatorParts,
+  operatorShortName,
+  projectCoreName,
+  searchProjects,
+  MAX_PROJECT_CARDS,
+  MAX_PROJECT_SEARCHES,
+} from '../src/lib/news-projects';
+import { matchKeyword, tokens, toListRow, type ProjectLike } from '../src/lib/projects-list';
+
+export {};
+
+const TAG = '[verify:news-projects]';
+let ng = 0;
+let n = 0;
+function check(name: string, got: unknown, want: unknown) {
+  n++;
+  const a = JSON.stringify(got);
+  const b = JSON.stringify(want);
+  if (a !== b) {
+    ng++;
+    console.log(`${TAG} NG   ${name}: ${a}（期待 ${b}）`);
+  }
+}
+
+const P = (slug: string, name: string, prefecture: string, city: string, outputMw: number | null, capacityMwh: number | null, operator: string): ProjectLike => ({
+  slug, name, prefecture, city, outputMw, capacityMwh, operator, status: ['稼働中'],
+});
+const projects: ProjectLike[] = [
+  P('orix-maibara', '米原湖東蓄電所（オリックス・東芝プラント）', '滋賀県', '米原市', 134, 548, 'オリックス'),
+  P('kepco-orix-kinokawa', '紀の川蓄電所（オリックス・関西電力）', '和歌山県', '紀の川市', 48, 113, '関西電力・オリックス（共同出資）'),
+  P('will-kinokawa', '紀の川蓄電所（ウィル）', '和歌山県', '紀の川市', 1.99, 8.128, 'ウィル（アグリゲーション：RE100電力）'),
+  P('renova-tomakomai', '苫小牧蓄電所（レノバ）', '北海道', '苫小牧市', 90, 360, 'レノバ'),
+  P('marubeni-ina', '伊那蓄電所（丸紅・パワーエックス・ニシム電子）', '長野県', '伊那市', 2, 8, '丸紅'),
+  P('kirishima-bess', '霧島蓄電所', '鹿児島県', '霧島市', 1.99, 8.128, '合同会社霧島蓄電所'),
+  P('yonden-matsuyama', '松山蓄電所（四国電力・CHC Japan）', '愛媛県', '松山市', 12, 35.8, '四国電力・CHC Japan（松山みかんエナジー合同会社）'),
+  P('osakagas-suita', '千里蓄電所', '大阪府', '吹田市', 11, 23, '大阪ガス他3社'),
+  P('banpu-fukushima-bess', '会津若松蓄電所（バンプージャパン）', '福島県', '会津若松市', 26, 109.6, '会津若松バッテリー事業合同会社（バンプージャパン株式会社の出資先）'),
+  P('tadasunomori-kani-bess', '岐阜県可児市の系統用蓄電所（糺の森）', '岐阜県', '可児市', 1.999, 6.266, '株式会社糺の森'),
+  P('nc-ikeda-yawata-bess', 'NC池田町八幡蓄電所', '岐阜県', '揖斐郡池田町', 1.988, 8.146, '日本蓄電池株式会社'),
+  P('nc-ibigawa', 'NC揖斐川町谷汲名札蓄電所', '岐阜県', '揖斐郡揖斐川町', 1.988, 8.146, '合同会社NCパイオニア（リミックスポイント×日本蓄電池）'),
+  P('js-tamana-nagasu-bess', '熊本県玉名郡長洲町の系統用蓄電所（J＆S蓄電）', '熊本県', '長洲町', 1.999, 8.4, 'J＆S蓄電合同会社'),
+  P('pr-co69153-ibaraki-3', 'ノーバル・パワーC2（ノーバル・ソーラー）', '茨城県', '常総市', 1.927, 4.888, '合同会社ノーバル・ソーラー（ノーバル・ホールディングス）'),
+  P('tagawa-130mwh', '田川蓄電所（ヘキサ・エネルギーサービス）', '福岡県', '田川市', 29.97, 130.39, 'ヘキサ・エネルギーサービス合同会社'),
+  P('tagawa-ntt-kyuden-bess', '田川蓄電所', '福岡県', '田川市', 1.4, null, 'NTTアノードエナジー／九州電力／三菱商事'),
+  P('tsu-bess', '津蓄電所', '三重県', '津市', 2, 8, 'A社'),
+];
+const slugs = (text: string, limit = 3) => findProjectsByName(text, projects, limit).map((p) => p.slug);
+
+// ───────────────────────── 芯 ─────────────────────────
+check('芯: かっこを外す', projectCoreName('米原湖東蓄電所（オリックス・東芝プラント）'), '米原湖東蓄電所');
+check('芯: 説明の形は使わない', isMatchableCore(projectCoreName('岐阜県可児市の系統用蓄電所（糺の森）')), false);
+check('芯: 説明の形は使わない（長洲町）', isMatchableCore(projectCoreName('熊本県玉名郡長洲町の系統用蓄電所（J＆S蓄電）')), false);
+check('芯: 4 文字は使わない', isMatchableCore('津蓄電所'), false);
+check('芯: 「の」が入っていても、説明の形でなければ使う', isMatchableCore('でんきの駅富合'), true);
+check('芯: 5 文字は使う', isMatchableCore('霧島蓄電所'), true);
+
+// ───────────────────────── 位置 ─────────────────────────
+check('別の名前の一部には当てない（JAPEX苫小牧蓄電所）', indexOfCore('JAPEX苫小牧蓄電所で系統用蓄電システムが採用', '苫小牧蓄電所'), -1);
+check('別の名前の一部には当てない（三峰川伊那蓄電所）', indexOfCore('丸紅株式会社の「三峰川伊那蓄電所」に納入', '伊那蓄電所'), -1);
+check('かぎ括弧の中は当てる', indexOfCore('レノバの「苫小牧蓄電所」が着工', '苫小牧蓄電所'), 5);
+check('ひらがなの後ろは当てる', indexOfCore('国内最大級の米原湖東蓄電所で稼働予定', '米原湖東蓄電所'), 6);
+check('文の頭は当てる', indexOfCore('千里蓄電所の商業運転開始について', '千里蓄電所'), 0);
+check('数字の境目（C2 を C20 に当てない）', indexOfCore('「ノーバル・パワーC20」を開発', 'ノーバル・パワーC2'), -1);
+check('数字の境目（C2 は当てる）', indexOfCore('「ノーバル・パワーC2」を開発', 'ノーバル・パワーC2'), 1);
+
+// ───────────────────────── 事業者の名前 ─────────────────────────
+check('法人の形を外す', operatorShortName('オリックス株式会社'), 'オリックス');
+check('全角の＆はそのまま', operatorShortName('株式会社グリーンエナジー＆カンパニー'), 'グリーンエナジー＆カンパニー');
+check('1 社ずつに分ける（他3社）', operatorParts('大阪ガス他3社'), ['大阪ガス']);
+check('1 社ずつに分ける（・とかっこ）', operatorParts('関西電力・オリックス（共同出資）'), ['関西電力・オリックス(共同出資)', '関西電力', 'オリックス', '共同出資']);
+
+// ───────────────────────── 名前での照合 ─────────────────────────
+check('米原湖東蓄電所', slugs('オリックス、滋賀県米原市「米原湖東蓄電所」（定格出力134MW／定格容量548MWh）の商業運転を12月1日に開始すると発表'), ['orix-maibara']);
+check('JAPEX の苫小牧に、レノバの苫小牧を当てない', slugs('JAPEX苫小牧蓄電所で系統用蓄電システムが採用'), []);
+check('説明の形の名前は当てない', slugs('TESSグループ、岐阜県可児市の系統用蓄電所で設置工事を受注'), []);
+check(
+  '2 つ出てくれば、出てくる順',
+  slugs('日本蓄電池、岐阜県揖斐郡の「NC池田町八幡蓄電所」と「NC揖斐川町谷汲名札蓄電所」が12月1日に受電開始'),
+  ['nc-ikeda-yawata-bess', 'nc-ibigawa'],
+);
+check('同じ名前が 2 つ: 事業者が分からなければ当てない', slugs('国内初の長期脱炭素電源オークション採択案件「田川蓄電所」竣工式を開催'), []);
+check('同じ名前が 2 つ: 事業者が記事にあれば、その 1 つ', slugs('ヘキサ・エネルギーサービス、「田川蓄電所」竣工式を開催'), ['tagawa-130mwh']);
+check('同じ名前が 2 つ: 「・」で区切った 1 社でもよい', slugs('オリックスと関西電力の「紀の川蓄電所」が運転開始'), ['kepco-orix-kinokawa']);
+check('短い名前: 数字が合えば当てる', slugs('Shizen Connect、四国初の特別高圧系統用蓄電所「松山蓄電所」（12MW/35.8MWh）の制御システムに採用'), ['yonden-matsuyama']);
+check('短い名前: 市町村が合えば当てる', slugs('愛媛県松山市の「松山蓄電所」を見学'), ['yonden-matsuyama']);
+check('短い名前: 事業者が合えば当てる（他3社）', slugs('大阪ガス国内第1号「千里蓄電所」が商業運転を開始'), ['osakagas-suita']);
+check('短い名前: ほかに合うものが無ければ当てない', slugs('日立製作所の系統用蓄電システムを活用した松山蓄電所が運転開始'), []);
+check('短い名前: 数字は別の数字の一部に当てない', isCorroborated(projects[6], '松山蓄電所（112MW／135.85MWh）'), false);
+check('7 文字以上の名前は、名前だけで当てる', slugs('パワーエックス、「会津若松蓄電所」に系統用蓄電システム40台を納入'), ['banpu-fukushima-bess']);
+check('limit', slugs('「NC池田町八幡蓄電所」と「NC揖斐川町谷汲名札蓄電所」', 1), ['nc-ikeda-yawata-bess']);
+check('文字が無ければ空', slugs(''), []);
+
+// ───────────────────────── 検索の件数 ─────────────────────────
+const rows = projects.map((p) => toListRow(p, () => null));
+const orix = searchProjects('オリックス', rows);
+check('検索: オリックス（事業者の欄と名前に当たる 2 行）', [orix.count, orix.mw, orix.mwCount], [2, 182, 2]);
+check('検索: 一覧の検索と同じ数', orix.count, rows.filter((r) => matchKeyword(r, tokens('オリックス')).hit).length);
+const nc = searchProjects('日本蓄電池', rows);
+check('検索: 日本蓄電池', [nc.count, Math.round(nc.mw * 1000) / 1000, nc.mwCount], [2, 3.976, 2]);
+check('検索: 出力の無い行は合計に入れない', (() => { const s = searchProjects('田川', rows); return [s.count, s.mwCount]; })(), [2, 2]);
+check('検索: 当たらなければ 0', searchProjects('存在しない会社', rows).count, 0);
+check('検索: 空の語は 0', searchProjects('  ', rows).count, 0);
+
+// ───────────────────────── 枠の中身 ─────────────────────────
+const sec = buildNewsProjectSection(
+  {
+    title: 'オリックス、滋賀県米原市「米原湖東蓄電所」（定格出力134MW／定格容量548MWh）の商業運転を12月1日に開始すると発表',
+    lead: 'オリックスは2026年11月24日、滋賀県米原市の蓄電所「米原湖東蓄電所」の商業運転を12月1日から始めると発表した。',
+    bodyPlain: 'オリックスは2022年に蓄電所事業へ参入し、「紀の川蓄電所」を運営する。',
+    sourceName: 'オリックス株式会社',
+    operatorNames: ['オリックス株式会社', '関西電力株式会社'],
+  },
+  projects,
+);
+check('枠: 蓄電所は出てくる順（米原湖東 → 紀の川）', sec.cards.map((c) => c.slug), ['orix-maibara', 'kepco-orix-kinokawa']);
+check('枠: 蓄電所の中身', sec.cards[0], { slug: 'orix-maibara', name: '米原湖東蓄電所（オリックス・東芝プラント）', place: '滋賀県米原市', outputMw: 134, capacityMwh: 548, status: '稼働中' });
+check('枠: 検索は、出した会社 → 本文の事業者（同じ語は 1 回）', sec.searches.map((s) => `${s.q}:${s.count}`), ['オリックス:2', '関西電力:1']);
+const sec2 = buildNewsProjectSection({ title: '新出光、熊本県長洲町の「長洲蓄電所」の本格運用を開始', bodyPlain: '', sourceName: '株式会社新出光', linkedSlugs: ['kirishima-bess'] }, projects);
+check('枠: これまでの関連プロジェクトは先頭に', sec2.cards.map((c) => c.slug), ['kirishima-bess']);
+check('枠: 当たらない会社の検索は出さない', sec2.searches, []);
+check('枠: 2 文字の会社の名前では検索しない', buildNewsProjectSection({ title: 'x', bodyPlain: '', sourceName: '株式会社丸紅' }, projects).searches, []);
+check('枠: 蓄電所の一覧が空なら空', buildNewsProjectSection({ title: '米原湖東蓄電所', bodyPlain: '', sourceName: 'オリックス株式会社' }, []), { cards: [], searches: [] });
+check('枠の上限', [MAX_PROJECT_CARDS, MAX_PROJECT_SEARCHES], [3, 2]);
+
+if (ng > 0) {
+  console.log(`${TAG} 失敗 ${ng} 件（${n} 件中）`);
+  process.exit(1);
+}
+console.log(`${TAG} OK（${n} 件）`);

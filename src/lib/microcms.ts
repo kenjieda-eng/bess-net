@@ -801,6 +801,62 @@ export const getAllSubstationsWithCoords = async (): Promise<
   return _substationGeoAllCache;
 };
 
+/**
+ * 蓄電所一覧に載せている projects の軽い一覧（ニュースのページの直し便・その 2・2026-12-25）。
+ * ニュースの詳細ページの「蓄電所一覧で見る」（名前での照合・検索の件数）に使う。本文・緯度経度は取らない。
+ * 一覧から外したもの（EXCLUDED・301 元）は入れない（/projects の掲載件数と同じ集合）。
+ * プロセスの中で 1 回だけ取る。途中で失敗したら覚えない（空を覚えると、次の描画でも枠が出なくなる）。
+ */
+export type ProjectLite = Pick<Project, 'slug' | 'name'> & {
+  status?: string[] | null;
+  prefecture?: string | null;
+  city?: string | null;
+  outputMw?: number | null;
+  capacityMwh?: number | null;
+  operator?: string | null;
+  epc?: string | null;
+  cod?: string | null;
+};
+let _projectLiteCache: ProjectLite[] | null = null;
+export const getAllProjectsLite = async (): Promise<ProjectLite[]> => {
+  if (_projectLiteCache) return _projectLiteCache;
+  const out: ProjectLite[] = [];
+  try {
+    const limit = MICROCMS_PAGE_LIMIT;
+    for (let offset = 0; offset < MICROCMS_MAX_OFFSET; offset += limit) {
+      const data = await client.getList<Project>({
+        endpoint: 'projects',
+        queries: {
+          limit,
+          offset,
+          orders: '-publishedAt',
+          fields: 'slug,name,status,prefecture,city,outputMw,capacityMwh,operator,epc,cod',
+        },
+      });
+      for (const p of data.contents) {
+        if (!p.slug || !p.name || isListExcludedProject(p.slug)) continue;
+        out.push({
+          slug: p.slug,
+          name: p.name,
+          status: p.status ?? null,
+          prefecture: p.prefecture ?? null,
+          city: p.city ?? null,
+          outputMw: typeof p.outputMw === 'number' ? p.outputMw : null,
+          capacityMwh: typeof p.capacityMwh === 'number' ? p.capacityMwh : null,
+          operator: p.operator ?? null,
+          epc: p.epc ?? null,
+          cod: p.cod ?? null,
+        });
+      }
+      if (data.contents.length < limit) break;
+    }
+    _projectLiteCache = out;
+    return out;
+  } catch {
+    return [];
+  }
+};
+
 export const getProjectList = async (queries?: MicroCMSQueries) => {
   return await client.getList<Project>({ endpoint: 'projects', queries });
 };
