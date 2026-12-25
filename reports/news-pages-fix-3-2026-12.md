@@ -7,9 +7,9 @@
 - 開始の時刻（JST）と main の HEAD: 2026-12-25 17:45:37・`560f3d4`（＝origin/main）
 - 差分の sha256 の先頭 16 桁: `606d450c9c33aff3`（便と同じ）。`git apply --check` ok → 当てた（8 ファイル・362 行足し・8 行削り）
 - ほかのプロジェクトの build: 開始の時に、別のプロジェクト（eic-data-web）の build が 17:43 から走っていた。当てるところまで進め、bess-net の build はそれが終わるのを待ってから始めた（下の (1)）。
-- commit:
-- Vercel の success の時刻（コード）:
-- PATCH の時刻と、その後の Vercel の success の時刻:
+- commit: `f1f54cc`（コード＋この報告の下書き・8 ファイルを名前で add・18:12:42 に push）。この報告の仕上げは次の commit。
+- Vercel の success の時刻（コード）: 18:20:39（GitHub の commit status・09:20:39Z）。本番の `/build-info.json` は builtAt 18:16:23。
+- PATCH の時刻と、その後の Vercel の success の時刻: PATCH 18:22:12（revisedAt `2026-12-25T09:22:12.974Z`）→ webhook の build `5xtQHV…`（18:22:22 開始）→ success 18:35:57。待つ間は本番を見に行っていない。
 
 ## (1) build と確かめ（CC が書く）
 - `npm run build`（prebuild の `[verify:news-projects]`）・`npm run type-check`・`npm run verify:patch-news-source-url`:
@@ -27,6 +27,14 @@
     - 解説の中の表（TABLE）は 390px より広いが、ページ全体の横幅は 390 のまま（表の側で収まっている。本便の外）。
   - 幅 1,200px: 3 本とも、出典の欄の高さが規則の有り・無しで同じ（解説 383px・ニュース 26px＝URL が 1 行に収まる所では折り返しが起きない）。見た目は前と同じ。
 - PATCH（dry run の表示・--apply の表示・読み戻し）:
+  - 書く前の確かめ（18:21:32・素の curl・UA は curl のまま・1 回ずつ）: TDnet `https://www.release.tdnet.info/inbs/140120260702586749.pdf`＝404（225 バイト・転送 0）。JPX `https://www2.jpx.co.jp/disc/70630/140120260702586749.pdf`＝200（668,114 バイト・application/pdf・転送 0・sha256 の先頭 16 桁 `aee69d4881975ea4`＝便と同じ）。
+  - 前の値の GET（読むだけ・PATCH の前に保存）: 1 件・id `ayvqsuf_15v`・revisedAt `2026-08-02T11:23:38.687Z`。sourceUrl は TDnet の URL、body（417 字）の中に TDnet の URL が 1 か所（「関連：」のリンク）。
+  - `--check-only`: `ok 形の検査`（1 件）。
+  - dry run（18:21:59）: `birdman-sakaiminato-bess-unten-2026-07（id ayvqsuf_15v・revisedAt 2026-08-02T11:23:38.687Z）: sourceUrl を替える・本文の中の 1 か所を替える`・計 書いた 0・skip 0・HOLD 0。
+  - `--apply`（18:22:10〜18:22:14）: `書いた・読み戻し ok（revisedAt 2026-12-25T09:22:12.974Z）`・計 書いた 1・skip 0・HOLD 0。PATCH の時刻は 18:22:12（revisedAt）。
+  - もう 1 回 dry run: `skip birdman-sakaiminato-bess-unten-2026-07: もう直っている`・計 書いた 0・skip 1・HOLD 0。
+  - 後の値の GET と、前の値との突き合わせ（欄ごと）: 変わったのは sourceUrl・body・revisedAt・updatedAt だけ。title・lead・tags・category・sourceName・publishedAt・createdAt・relatedOperators・relatedTerms・slug・id は同じ。sourceUrl は JPX の URL。body は「前の body の TDnet の URL を JPX の URL に替えたもの」と 1 文字も違わない（417 → 415 字・`release.tdnet.info` 0・JPX の URL 1）。
+  - microCMS への書き込みはこの PATCH 1 件だけ（POST・DELETE・PUT 0）。webhook は止めていない。
 
 ## (2) 何を直したか
 1. **「蓄電所一覧で見る」の並び**（`src/lib/news-projects.ts`）: 記事に出てくる順（題名 → 導入文 → 本文）に並べる。
@@ -48,3 +56,18 @@
 - **microCMS は手元で読めない**ので、PATCH の道具は、にせの取得先での試験（24 件）まで。本物は CC の dry run で確かめる。
 
 ## (4) 本番（CC が書く）
+- 取り方: 素の URL（クエリ無し・キャッシュ回避ヘッダ無し）・curl・1 ページ 1 回・5 秒おき。数えるのは `<script>` を外し `<!-- -->` を剥がした後の HTML。
+- コードの公開（success 18:20:39）の後:
+  - 18:21:08 `/news/orix-maibara-koto-134mw-unten-2026-11`: 200・x-vercel-cache PRERENDER・age 0。「蓄電所一覧で見る」は 米原湖東（`/projects/orix-maibara`）→ 紀の川（`/projects/kepco-orix-kinokawa`）→ 由布（`/projects/mufg-trust-yufu-bess`）と「オリックス」2 件・182.0 MW＝ローカルと同じ。
+  - 18:21:14 `/news/powerx-banpu-aizuwakamatsu-delivery-2026-12`: 200・PRERENDER・age 0。会津若松の 1 行と「パワーエックス」1 件・2.0 MW＝ローカルと同じ（前とも同じ）。
+  - 本番の CSS（`/_next/static/css/672501159cc0bb35.css`・2 本の記事が読むもの）に `.article-sources p,.article-sources>div{overflow-wrap:anywhere}` が在る。
+- PATCH の後の webhook の build（success 18:35:57）の後:
+  - 18:37:03 `/news/birdman-sakaiminato-bess-unten-2026-07`: 200・PRERENDER・age 0。`release.tdnet.info` は 0（script の中も 0）。`https://www2.jpx.co.jp/disc/70630/140120260702586749.pdf` は script の外に 3 か所＝本文の関連リンク「Birdmanの適時開示（2026年7月2日）」の href 1・出典の欄の href と文字の 2（出典の欄: 「株式会社Birdman ／ https://www2.jpx.co.jp/disc/70630/140120260702586749.pdf」）。
+  - 題名（h1）は PATCH の前の title と同じ。本文の段落は、前の body の 2 段落とも本番の文に在る（2/2）。公開日の表示は 2026/8/2（前と同じ publishedAt）。
+- IndexNow（18:37:27）: `/news/birdman-sakaiminato-bess-unten-2026-07`・`/news/orix-maibara-koto-134mw-unten-2026-11` の 2 URL を 1 回。dry run（鍵 605d…・本番の鍵のファイル 200・中身一致）→ `--urls=reports/news-pages-fix-3-2026-12.indexnow-urls.txt --apply --log=reports/news-pages-fix-3-2026-12.indexnow.json` で HTTP 200（受理）。
+- 30 分後の確かめはユウ（CC は待っていない）。
+
+## (5) 申告（CC）
+- 一時物はリポジトリの外（scratchpad の `np1225/p3`）に作り、消していない: build のログ・待ちのログ 3 本・本番とローカルの取得物・PDF 2 本（TDnet の 404 の本文 225 バイト・JPX の PDF）・PATCH の前後の GET の JSON（`before.json`・`after.json`）・GET の小さなスクリプト `get_news.mjs`（読むだけ）・全ページの数え上げの結果。
+- 書込前に書込対象の URL（`/news/birdman-sakaiminato-bess-unten-2026-07`）は開いていない（#127）。本番で開いたのは webhook の build の success の後の 1 回だけ。
+- 内蔵ブラウザで開いたのはローカル（`next start`）だけ。幅は確かめの後に元に戻した。
