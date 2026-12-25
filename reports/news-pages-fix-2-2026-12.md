@@ -7,8 +7,8 @@ EDAさん 2026-12-25 10:26「3回に増やす　全てやる方向で　ベス�
 - いま読んでいる便のファイルの絶対パス: `C:\Users\kenji\OneDrive\デスクトップ\AI2026\蓄電所ネット\03_5月13日朝_実行\ニュースのページの直し便_その2_Claude_Code投入_2026-12-25起草_ユウ.md`（sha256 の先頭 16 桁 `15513d9a9a42ff6a`＝`_QUEUE.md` 224 行と一致）
 - 開始の時刻（JST）と main の HEAD: **2026-12-25 13:55**・**`ff4c06f`**（origin/main と同じ）。その 1（223 行）は DONE（`04f9eeb`・`ff4c06f`）で、`src/lib/news-related-explainers.ts` が main に在ることを確かめてから当てた。
 - 差分の sha256 の先頭 16 桁: **`208e9c8bff53cc09`**（便の値と一致）。`git apply --check` OK → 当てた（6 ファイル）。
-- commit:
-- Vercel の success の時刻:
+- commit: **`24acb11`**（コード＋この報告の (0)(1)・14:08:06 に push）。報告の (4) は後の docs の commit。
+- Vercel の success の時刻: **2026-12-25 14:15:07 JST**（`24acb11`・14:08:08 開始）。`/build-info.json` の builtAt 14:10:58。待つ間は本番を見に行かず、GitHub の commit の状態だけを 1 分ごとに見た。
 
 ## (1) build と確かめ（CC が書く）
 - `npm run build`（13:56:02〜14:00:26・exit 0・`.env.local` をシェルに読み込み・`NEXT_PUBLIC_GA_ID=G-TEST000000`・5,723 ページ）: prebuild は全部 ok・ログに **`[verify:news-projects] OK（46 件）`** と **`[verify:news-related] OK（69 件）`**。`npm run type-check` exit 0。
@@ -64,3 +64,25 @@ EDAさん 2026-12-25 10:26「3回に増やす　全てやる方向で　ベス�
 - 枠の見た目は、サイトの CSS を読み込んだ静的な HTML で、幅 1,200px と 390px で見た（横のはみ出し 0）。**本物のページは手元で出せない**（microCMS を読めない）ので、CC の build と本番で確かめる。
 
 ## (4) 本番（CC が書く）
+
+- 照合（14:15:35〜14:16:01・素の URL・1 本ずつ 5 秒あけ・1 回だけ・403 の challenge は出なかった）。5 本とも 200・x-vercel-cache **PRERENDER・age 0**（公開〔14:15:07〕の後。STALE は無い）。中身はローカルと全部同じ:
+
+| 記事 | 「蓄電所一覧で見る」 |
+|---|---|
+| `orix-maibara-koto-134mw-unten-2026-11` | 在る。米沢蓄電所（山形県米沢市・75 MW／309 MWh・建設中）・由布蓄電所（大分県由布市・70 MW／280 MWh・建設中）・**米原湖東蓄電所（オリックス・東芝プラント）（滋賀県米原市・134 MW／548 MWh・稼働中）→ `/projects/orix-maibara`**・「蓄電所一覧を「オリックス」で検索」2 件・出力の合計 182.0 MW。JSON-LD の mentions に `orix-maibara` ほか 2 |
+| `powerx-banpu-aizuwakamatsu-delivery-2026-12` | 在る。**会津若松蓄電所（バンプージャパン）（福島県会津若松市・26 MW／109.6 MWh・建設中）→ `/projects/banpu-fukushima-bess`**・「パワーエックス」1 件・2.0 MW |
+| `hexa-bibai-kumamoto-pf-aurora-2026-12` | 無い |
+| `birdman-sakaiminato-primary-entry-2026-12` | 無い |
+| `jalco-narita-shinsui-enki-2026-11` | 在る。「TAOKE ENERGY」18 件・35.1 MW だけ |
+
+- 5 本とも「関連プロジェクト」の見出しは 0。
+- ローカルの build の出力に無かった行のリンク先（(1) の 42 種類）のうち 3 つを本番で開いた（`buddynet-fujinomiya-bess`・`nc-karatsu-hamatama-bess`・`mufg-trust-yonezawa-bess`・5 秒おき）: 3 つとも **200・PRERENDER**＝本番の build では作られている。ローカルだけの古い slug の一覧（#116）だったことの裏づけ。
+- IndexNow: `reports/news-pages-fix-2-2026-12.indexnow-urls.txt` の 2 URL（orix・powerx）。dry run（2 件・本番の鍵のファイル 200 一致・鍵 `605d…`）→ `--apply`（14:16:41）→ **1〜2 件目 HTTP 200（受理）**。1 回だけ。記録 `reports/news-pages-fix-2-2026-12.indexnow.json`（鍵は記録に無い）。
+
+### 申告
+- 停止条件の操作 0（rm 系・push --force・.env の表示 0。`.env.local` は読み込みだけ）。microCMS の書き込み 0（GET は build と、projects の slug の一覧の照合 1 回）。
+- 便の 5 の 3 の「蓄電所の行のリンク先が、どれも build の出力に在るページであること（無いリンク 0）」は、build の出力のファイルでは 42 種類が無かった。ページを開いて 42 本とも 200（ローカル）・3 本は本番でも 200 を確かめ、リンク切れではないと判断して commit を止めなかった（(1) に経緯）。
+- `getAllProjectsLite`（ニュースの詳細ページが新しく読む projects の軽い一覧）: プロセスの中で 1 回・100 件ずつ（453 件＝5 ページ）。projects の publishedAt は 453 件で重複 0（12/25 の GET）なので、`orders: '-publishedAt'` だけのページングで境目の重複・欠落は起きない（#124）。すでに同じ作りの `getLinkableTargets` と同じ負荷の型で、鉄則 #4 の目安より十分に小さい。
+- 幅 390px でページ全体が横にはみ出すのは、出典の URL の文字（前からの作り・この便で触っていない）。(1) に書いた。
+- 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\np1225\p2\`: `local\`・`prod\`・`deadchk\`〔42 本の HTML〕・`build.log`・`typecheck.log`・`chk_p2.py`・`scan_p2.py`・`scan_p2.txt`・`projects_slugs.json`・`built_projects.txt`・`missing_built.txt`・`dead_targets.txt`・`deadchk.log`・`deploy2.log`）にだけ作った。消していない。
+- `_QUEUE.md` の 224 行を DONE にした。30 分後の本番の確かめはユウ。CC は 1 回見て終えた。
