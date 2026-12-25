@@ -7,8 +7,8 @@ EDAさん 2026-12-25 10:26「3回に増やす　全てやる方向で　ベス�
 - いま読んでいる便のファイルの絶対パス: `C:\Users\kenji\OneDrive\デスクトップ\AI2026\蓄電所ネット\03_5月13日朝_実行\ニュースのページの直し便_その1_Claude_Code投入_2026-12-25起草_ユウ.md`（sha256 の先頭 16 桁 `05d530efd2bf6c47`＝`_QUEUE.md` 223 行と一致）
 - 開始の時刻（JST）と main の HEAD: **2026-12-25 13:19**・**`bddf0f8`**（origin/main と同じ）。GO は 223・224 の 2 行で、223 から 1 本ずつ（224 は 223 の DONE の後）。
 - 差分の sha256 の先頭 16 桁: **`a8b3fb483ccacb52`**（便の値と一致）。`git apply --check` OK → 当てた（11 ファイル・+828／−25）。
-- commit:
-- Vercel の success の時刻:
+- commit: **`04f9eeb`**（コード＋この報告の (0)(1)・13:46:25 に push）。報告の (4) は後の docs の commit。
+- Vercel の success の時刻: **2026-12-25 13:53:33 JST**（`04f9eeb`・13:46:27 開始）。`/build-info.json` の builtAt 13:49:23。待つ間は本番を見に行かず、GitHub の commit の状態だけを 1 分ごとに見た。
 
 ## (1) build と確かめ（CC が書く）
 - `npm run build`（13:23:30〜13:29:54・exit 0・`.env.local` をシェルに読み込み・`NEXT_PUBLIC_GA_ID=G-TEST000000`・5,714 ページ）: prebuild は全部 ok・ログに **`[verify:news-related] OK（69 件）`**。`npm run type-check` exit 0。
@@ -76,3 +76,24 @@ EDAさん 2026-12-25 10:26「3回に増やす　全てやる方向で　ベス�
 - 手元では microCMS を読めないので、ページの見た目は見ていない（CC の build と本番で確かめる）。
 
 ## (4) 本番（CC が書く）
+
+- 照合（13:53:45〜13:54:24・素の URL・1 本ずつ 5 秒あけ・1 回だけ・403 の challenge は出なかった）。6 本とも 200・x-vercel-cache **PRERENDER・age 0**（公開〔13:53:33〕の後の生成。STALE は無い）:
+
+| ページ | 結果（ローカルと同じ目） |
+|---|---|
+| `/news` | 「編集部の深掘り」0・「今週のまとめ」の枠 0・「新しい解説」の枠 1（5 本はローカルと同じ 5 本＋「解説の一覧へ」）・「いちばん新しい記事: 2026年12月25日」・「1264件中」 |
+| `/news/hexa-bibai-kumamoto-pf-aurora-2026-12` | `/operators/honeycomb-1` 0（script を含めて）・JSON-LD の「ハニカム1合同会社」0・「ハニカム11合同会社」の文字 1・`/operators/mufg-bank` 2・関連解説 `bess-pf-merchant-vs-multiuse` → `long-term-decarbonization-auction`・`fluence-japan-entry`／`toyota-bess-2025` 0 |
+| `/news/powerx-banpu-aizuwakamatsu-delivery-2026-12` | 関連解説 `fukushima-bess-outlook` → `container-bess-comparison`・`tesla-autobidder-japan` 0 |
+| `/news/birdman-sakaiminato-primary-entry-2026-12` | 関連解説 `balancing-market-fcr-detail` → `balancing-market-indicators` |
+| `/news/jalco-narita-shinsui-enki-2026-11` | 関連解説 `bess-safety-and-fire` → `balancing-market-indicators` |
+| `/news/orix-maibara-koto-134mw-unten-2026-11` | 関連解説 `long-term-decarbonization-auction` → `ltdc-3rd-auction-ccs-ldes` |
+
+- `npm run verify:linkify`（入れ子のリンクの検査・本番を読む道具）: push の前（当てる前の本番）と公開の後の 2 回とも **15 ページ clean**。
+- IndexNow: `reports/news-pages-fix-2026-12.indexnow-urls.txt` の 3 URL（`/news`・hexa・powerx）。dry run（3 件・本番の鍵のファイル 200 一致・鍵 `605d…`）→ `--apply`（13:54:56）→ **1〜3 件目 HTTP 200（受理）**。1 回だけ。記録 `reports/news-pages-fix-2026-12.indexnow.json`（鍵は記録に無い）。
+
+### 申告
+- 停止条件の操作 0（rm 系・push --force・.env の表示 0。`.env.local` は読み込みだけ）。microCMS の書き込み 0（GET は build と `verify:news-related --cms`）。
+- `/news` は、解説の一覧（`getAllExplainerLite`・プロセスの中で 1 回・ニュースの詳細ページがすでに使っているもの）を新しく読む。ページは 1 つ・revalidate 300 なので、増える microCMS の取得は 5 分に 2 本ほど（解説は 177 本〔トップの表示〕＝100 件ずつ 2 ページ）。鉄則 #4 の目安より十分に小さい。
+- 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\np1225\`: `before\`〔当てる前の build のページ 4 つ〕・`local\`・`prodbefore\`・`prod1\`・`build.log`・`typecheck.log`・`verify_cms.log`・`verify_linkify.log`・`verify_linkify_after.log`・`scan_build.py`・`scan_build.txt`・`chk_pages.py`・`deploy1.log`）にだけ作った。消していない。`verify:linkify` の 1 回目のログだけ、うっかり `/tmp/vl.log` に書いた（消していない・同じ中身を scratchpad に写した）。
+- build の出力の全ページの走査は、このディスクでは 830 秒かかった（os.walk）。数は上の (1)。
+- `_QUEUE.md` の 223 行を DONE にした。30 分後の本番の確かめはユウ。CC は 1 回見て終えた。
