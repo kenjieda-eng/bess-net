@@ -14,6 +14,8 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import NewsArchiveNav from '@/components/NewsArchiveNav';
 import NewsBrowser from './NewsBrowser';
+import { getAllExplainerLite } from '@/lib/related-cards';
+import { isFreshWeekly, latestPublishedAt, WEEKLY_FRESH_DAYS } from '@/lib/news-shelves';
 
 export const revalidate = 300;
 
@@ -30,15 +32,24 @@ export default async function NewsListPage() {
   // N3: 既取得 items から導出（追加fetch/新規クライアント配布なし＝負荷中立）
   const byNewest = (a: { publishedAt: string }, b: { publishedAt: string }) =>
     new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
-  // 編集部の深掘り = slug が news-（news-weekly- を除く）。最新5本。
-  const editorialPicks = items
-    .filter((n) => n.slug.startsWith('news-') && !n.slug.startsWith('news-weekly-'))
-    .sort(byNewest)
-    .slice(0, 5);
-  // 今週のまとめ = slug が news-weekly-。最新1本・無ければ枠ごと非表示（8/1〜運用予定）。
-  const weeklyRoundup = items
+  // ニュースのページの直し便（2026-12-25）: 上の 2 つの枠を「新しいものだけ」にする。
+  //  - 今週のまとめ = slug が news-weekly- の最新 1 本。ただし、いちばん新しい記事の日から WEEKLY_FRESH_DAYS 日より前のものは出さない
+  //   （12/25 の時点で 9/25 のまとめが 3 か月出たままだった。日付は「今日」ではなく記事どうしで比べる＝ページに今日の日付を焼かない）。
+  //  - 「編集部の深掘り」（slug が news- の最新 5 本）は、5 月と 1 月の記事が出たままだったので、「新しい解説」（公開日の新しい 5 本）に替える。
+  //    解説の一覧が取れないときは、枠ごと出さない。
+  const newestAt = latestPublishedAt(items);
+  const weeklyLatest = items
     .filter((n) => n.slug.startsWith('news-weekly-'))
     .sort(byNewest)[0];
+  const weeklyRoundup =
+    weeklyLatest && isFreshWeekly(weeklyLatest.publishedAt, newestAt, WEEKLY_FRESH_DAYS) ? weeklyLatest : undefined;
+  const newExplainers = (await getAllExplainerLite())
+    .filter((e) => !!e.publishedAt)
+    .sort((a, b) => ((a.publishedAt || '') < (b.publishedAt || '') ? 1 : (a.publishedAt || '') > (b.publishedAt || '') ? -1 : 0))
+    .slice(0, 5);
+  const newestDay = newestAt
+    ? new Date(newestAt).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
 
   // カテゴリ別・年別 SSRハブへのクロスリンク導線（件数>0 のみ）
   const catCounts = newsCountByCategory(items);
@@ -74,6 +85,11 @@ export default async function NewsListPage() {
             系統用蓄電池(BESS)・低圧リソース事業の業界ニュースを、編集部発で発信しています。
             カテゴリ・年・キーワードで絞り込み可能です。
           </p>
+          {newestDay && (
+            <p className="news-latest-day" style={{ fontSize: 14, color: 'var(--color-muted)', margin: '-12px 0 20px' }}>
+              いちばん新しい記事: {newestDay}
+            </p>
+          )}
 
           {items.length === 0 ? (
             <div className="empty-state">
@@ -81,7 +97,7 @@ export default async function NewsListPage() {
             </div>
           ) : (
             <>
-              {/* N3: 今週のまとめ（予約枠・記事未存在なら非表示・日付は焼かない） */}
+              {/* N3: 今週のまとめ（予約枠・記事が無い／古いなら非表示・日付は焼かない） */}
               {weeklyRoundup && (
                 <section className="page-section news-shelf">
                   <h2 className="news-shelf-title">今週のまとめ</h2>
@@ -93,17 +109,20 @@ export default async function NewsListPage() {
                 </section>
               )}
 
-              {/* N3: 編集部の深掘り 固定枠（news- 最新5本・pr-除外） */}
-              {editorialPicks.length > 0 && (
+              {/* 新しい解説（公開日の新しい 5 本）。2026-12-25 に「編集部の深掘り」（news- の最新 5 本）から替えた */}
+              {newExplainers.length > 0 && (
                 <section className="page-section news-shelf">
-                  <h2 className="news-shelf-title">編集部の深掘り</h2>
+                  <h2 className="news-shelf-title">新しい解説</h2>
                   <ul className="lv-invest-rows">
-                    {editorialPicks.map((n) => (
-                      <li key={n.id}>
-                        <Link href={`/news/${n.slug}`}>{n.title}</Link>
+                    {newExplainers.map((e) => (
+                      <li key={e.slug}>
+                        <Link href={`/explainer/${e.slug}`}>{e.title}</Link>
                       </li>
                     ))}
                   </ul>
+                  <p style={{ fontSize: 14, marginTop: 8 }}>
+                    <Link href="/explainer">解説の一覧へ</Link>
+                  </p>
                 </section>
               )}
 

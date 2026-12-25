@@ -10,6 +10,8 @@
  * 後方互換: linkifyTerms(html, terms) は維持（内部で linkifyHTML を呼ぶ）
  */
 
+import { isBoundaryMatchAt } from './match-boundary';
+
 export type LinkTarget = {
   text: string;
   url: string;
@@ -256,7 +258,9 @@ function findNonOverlappingMatch(
     const overlap = ranges.some(
       (r) => !(end <= r.start || idx >= r.end)
     );
-    if (!overlap) return idx;
+    // ニュースのページの直し便（2026-12-25）: 数字で終わる（始まる）名前は、すぐ後ろ（前）が数字なら当てない
+    //（「ハニカム11合同会社」に「ハニカム1」が当たり、「ハニカム1」だけがリンクになっていた。match-boundary.ts）
+    if (!overlap && isBoundaryMatchAt(text, idx, needle, 'digit')) return idx;
     // 次の候補探索を進める
     from = idx + 1;
   }

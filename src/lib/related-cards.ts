@@ -25,6 +25,8 @@ import { findWithinRadius } from './geo-distance';
 import { nearbyProjectsFrom, type NearbyProject } from './nearby-projects';
 import { isExcludedExplainer } from './explainer-excluded';
 import relatedNewsMap from './generated/related-news-map.json';
+import { indexOfBounded } from './match-boundary';
+import { buildRelatedIndex, pickNewsRelatedExplainers, type RelatedIndex } from './news-related-explainers';
 
 /* ----------------------------- フィルタ条件 ----------------------------- */
 // 依頼W.5/W.6 の linkify と同じ NG_TERMS / 最小文字数を使う（同期維持）
@@ -300,7 +302,9 @@ async function findRelatedByLinkable(
     if (t.text.length < minLen) continue;
     const slug = t.url.split('/').pop() || '';
     if (!slug || slug === excludeSlug || seen.has(slug)) continue;
-    if (baseText.indexOf(t.text) < 0) continue;
+    // ニュースのページの直し便（2026-12-25）: 数字で終わる（始まる）名前は、すぐ後ろ（前）が数字なら当てない
+    //（本文の「ハニカム11合同会社」から、別の会社「ハニカム1合同会社」が「本文で言及された事業者」と JSON-LD の mentions に出ていた）
+    if (indexOfBounded(baseText, t.text, 0, 'digit') < 0) continue;
     matches.push({
       slug,
       name: slugToBestName.get(slug) || t.text,
@@ -463,6 +467,43 @@ async function findRelatedExplainers(
   return matches;
 }
 
+/* ----------------------------- ニュースの関連解説（2026-12-25） ----------------------------- */
+let _newsRelatedIndex: RelatedIndex | null = null;
+/** ニュースの関連解説の下ごしらえ（解説の一覧＋用語集の用語）。プロセスの中で 1 回作る。どちらかが空なら覚えない */
+async function getNewsRelatedIndex(): Promise<RelatedIndex> {
+  if (_newsRelatedIndex) return _newsRelatedIndex;
+  const [all, targets] = await Promise.all([getAllExplainerLite(), getLinkableTargets()]);
+  const terms = targets.filter((t) => t.type === 'glossary').map((t) => t.text);
+  const index = buildRelatedIndex(all, terms);
+  if (all.length > 0 && terms.length > 0) _newsRelatedIndex = index;
+  return index;
+}
+
+/**
+ * ニュースの「関連解説」（選び方は news-related-explainers.ts）。
+ * 題名とタグの決まり → 用語での照合 → 都道府県 → category の既定、の順。用語集が取れなくても、決まり・都道府県・既定は効く。
+ */
+async function findNewsRelatedExplainers(
+  ctx: { title: string; lead?: string; tags?: string; category?: string; bodyPlain: string },
+  limit: number
+): Promise<RelatedExplainerItem[]> {
+  if (limit <= 0) return [];
+  const index = await getNewsRelatedIndex();
+  return pickNewsRelatedExplainers(index, {
+    title: ctx.title,
+    tags: ctx.tags,
+    bodyPlain: `${ctx.lead || ''} ${ctx.bodyPlain}`,
+    category: ctx.category,
+    limit,
+  }).map((p) => ({
+    id: p.explainer.id,
+    slug: p.explainer.slug,
+    title: p.explainer.title,
+    lead: p.explainer.lead,
+    category: p.explainer.category,
+  }));
+}
+
 /**
  * 関連 projects の q-search フォールバック（旧 searchRelatedProjects・依頼Y.5）は撤去（2026-06-30）。
  * 旧実装は news/explainer 詳細のレンダリング毎に、linkable 0 件時に projects へ
@@ -488,6 +529,11 @@ export type GetRelatedOptions = {
   baseTitle?: string;
   /** 自身の name（operator の場合の検索クエリに使う等） */
   baseName?: string;
+  /**
+   * ニュースの詳細ページだけが渡す（2026-12-25）。渡されたら、関連解説は news-related-explainers.ts の選び方で選ぶ
+   *（題名とタグの決まり → 用語集の用語での照合 → 都道府県 → category の既定）。ほかのページの選び方は変えない。
+   */
+  newsContext?: { lead?: string; tags?: string; category?: string };
   wantTypes: Array<'operator' | 'project' | 'news' | 'explainer'>;
   limit?: {
     operator?: number;
@@ -553,13 +599,24 @@ export async function getRelatedEntities(
       : [],
   );
 
-  const expP = want.has('explainer')
-    ? findRelatedExplainers(
-        baseText,
-        opts.baseType === 'explainer' ? opts.baseSlug : '',
-        lim.explainer
-      )
-    : Promise.resolve([] as RelatedExplainerItem[]);
+  const expP = !want.has('explainer')
+    ? Promise.resolve([] as RelatedExplainerItem[])
+    : opts.baseType === 'news' && opts.newsContext
+      ? findNewsRelatedExplainers(
+          {
+            title: opts.baseTitle || '',
+            lead: opts.newsContext.lead,
+            tags: opts.newsContext.tags,
+            category: opts.newsContext.category,
+            bodyPlain: htmlToPlain(opts.baseBodyHtml || ''),
+          },
+          lim.explainer
+        )
+      : findRelatedExplainers(
+          baseText,
+          opts.baseType === 'explainer' ? opts.baseSlug : '',
+          lim.explainer
+        );
 
   const [operators, projects, news, explainers] = await Promise.all([
     opsP,

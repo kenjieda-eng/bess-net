@@ -124,6 +124,8 @@ export default async function NewsDetailPage({
     baseType: 'news',
     baseBodyHtml: news.body || '',
     baseTitle: news.title,
+    // ニュースのページの直し便（2026-12-25）: 関連解説は、題名とタグの決まり → 用語集の用語 → 都道府県 → category の既定で選ぶ
+    newsContext: { lead: news.lead, tags: news.tags, category: (news.category && news.category[0]) || '' },
     wantTypes: ['operator', 'project', 'explainer'],
     limit: { operator: 5, project: 5, explainer: 2 },
   });
