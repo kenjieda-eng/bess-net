@@ -25,6 +25,28 @@
 - ローカルの 2 回目: 600 秒の後（22:06:20）に 13 本を 1 回ずつ開いて作り直させ、22:06:43 からもう一度見た＝**13 本とも `<h1>` が新しい題名・監修の行 1**（新しい 2 本も同じ）。
 - ローカルの内部リンク: 新しい 2 本・`/dashboard/market`・`/buyer` の 3 ページ・`/milestones`・`/about/supervisor` の `<main>` の中 167 本＋作り直した 13 本で新しく出た 85 本＝**252 本とも 200**。
 
+- webhook のビルド（書き込み 15 件で `c1dbb08` に 15 本・21:48:07〜21:49:04 に開始）: 最初の 1 本が 21:55:56、最後の 1 本（21:49:04 開始＝最後の書き込み 21:48:57 の後）が 22:03:03 に success・間の 13 本は「Canceled from the Vercel Dashboard」。この間の本番は、新しい記事の中身はあるが、この便のコード（監修・訂正・N20 など）は入る前の形（便の手順どおりの順）。
+- Vercel: `8a73174`（コード）の commit status は **22:15:45 success**（本番に出た日は 12/25＝訂正と N20 の date は直していない）。`/build-info.json` の builtAt 22:11:34。本番は短い間隔で見に行かず、success の後に素の URL で 1 回ずつ（5 秒おき・22:16:12〜22:18:42）:
+
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| `/explainer/bess-permits-checklist` | 200・PRERENDER・0 | `<h1>` が題名・監修の行 1 |
+| `/explainer/bess-offtake-agreement` | 200・PRERENDER・0 | `<h1>` が題名・監修の行 1 |
+| 書き直し 13 本（lcoe-and-power-mix・bess-daily-inspection-checklist・jepx-intraday-spot-operations・balancing-market-practical・bess-revenue-simulation・debt-service-reserve-account・ppa-wholesale-contract・round-trip-efficiency・cycle-vs-calendar-life・battery-degradation-diagnostics・redox-flow-vs-lfp・lithium-cell-module-pack・bms-vs-ems） | 13 本とも 200・PRERENDER・0 | 13 本とも `<h1>` が新しい題名・監修の行 1・訂正履歴 1 |
+| `/dashboard/market` | 200・PRERENDER・0 | 「割合は日本全体の電源構成とは違います」1・「36-38%」は訂正履歴のほかに 0（訂正履歴の中の「直す前」に 1）・訂正履歴 1・LCOE の解説へのリンク 1 |
+| `/buyer/ppa-offtake` | 200・PRERENDER・0 | オフテイク契約の記事へのリンク 1 |
+| `/buyer/landowner` | 200・PRERENDER・0 | 許認可の記事へのリンク 1・「市街化調整区域では、市によって設置できないことがある」1 |
+| `/buyer/new-entry` | 200・PRERENDER・0 | 許認可の記事へのリンク 1 |
+| `/explainer` | 200・PRERENDER・0 | 新しい 2 本が一覧に 1 回ずつ |
+| `/milestones` | 200・PRERENDER・0 | 先頭（年の見出しの次）が「蓄電所の許認可の一覧と、オフテイク契約の解説を公開」 |
+| `/sitemap.xml` | 200・PRERENDER・0 | 新しい 2 本 1 回ずつ |
+| `/corrections` | 200・PRERENDER・0 | いま 696 件（訂正 570 件・表示の停止 125 件・表示の再開 1 件）＝685 → 696 |
+| `/about/supervisor` | 200・PRERENDER・0 | 監修した解説記事 35 本 |
+
+  数え方: `<script>` と `<!-- -->` を除き、タグを剥がした見える文字で数えた。「訂正履歴のほか」は `id="correction-history"` より前。
+  - 足した訂正 11 件は、どれも該当のページの訂正履歴の中に「直した後」の文の頭と「2026年12月25日」が 1 回ずつ出ている（取ったページで照らした）。
+- IndexNow（22:19:10）: 23 URL（新しい 2 本・書き直し 13 本・`/explainer`・`/dashboard/market`・`/buyer/ppa-offtake`・`/buyer/landowner`・`/buyer/new-entry`・`/milestones`・`/corrections`・`/about/supervisor`。`reports/explainer-week2-2027-01.indexnow-urls.txt`）を `--urls … --apply --log=reports/explainer-week2-2027-01.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、`1〜23 件目: HTTP 200（受理）`。鍵は先頭 4 文字だけ（`605d…`）。
+
 ## (2) 訂正の一覧
 
 | id | ページ | 直す前 | 直した後 | 根拠 |
@@ -40,3 +62,10 @@
 | 20261225-09 | `explainer/battery-degradation-diagnostics` | SOHの測定方法は「IEC 61960、UL 1973等で規定されている」と記載<br>「SOC範囲を意図的に60〜80%に絞る」運用が一般化しつつある、損害保険会社が性能劣化保険の商品化を検討、電池メーカーがSOHの保証を10年から15年へ長期化、などと記載 | IEC 61960は携帯機器用のリチウム電池の規格のため、外しました<br>裏づけとなる資料を確認できなかったため、外しました | 国際電気標準会議（IEC）「IEC 61960-3:2017」 https://webstore.iec.ch/publication/29603<br>米国サンディア国立研究所「Energy Storage Handbook 第15章 Energy Storage Management Systems」 https://www.sandia.gov/app/uploads/sites/163/2023/01/ESHB2020_Ch15_ESMS_Nguyen.pdf |
 | 20261225-10 | `explainer/debt-service-reserve-account` | 積立の水準を「高リスク案件：12か月分」「多市場参加：6〜9か月分」「単一市場依存：9〜12か月分」と、根拠を示さずに記載 | 6か月分か12か月分とすることが多く、銀行との契約で決める、に修正しました | 環境省「地域における再生可能エネルギー事業の事業性評価等に関する手引き（金融機関向け）Ver4.1」 https://www.env.go.jp/policy/%EF%BC%88%E5%A4%AA%E9%99%BD%E5%85%89%EF%BC%89ver4.1_%E7%A2%BA%E5%AE%9A%E7%89%88.pdf<br>Forvis Mazars「Debt service reserve account (DSRA)」 https://financialmodelling.forvismazars.com/resources/debt-service-reserve-account-dsra/ |
 | 20261225-11 | `explainer/ppa-wholesale-contract` | 「蓄電所の電力売買は主に2類型」とし、需要家と直接結ぶコーポレートPPAと、卸供給契約を記載 | PPAは発電した電気の契約で、蓄電所では、充電する電気を買う契約と、放電した電気を売る契約が別々に要る、に書き直しました | 環境省・みずほリサーチ＆テクノロジーズ「オフサイトコーポレートPPAについて（2026年3月更新）」 https://www.env.go.jp/content/000392101.pdf<br>一般社団法人 電力需給調整力取引所「揚水発電設備または蓄電池設備を用いて需給調整市場に参入する場合の取扱いガイド（第3版）」 https://www.eprx.or.jp/outline/docs/yousuichikudenchi_guide_260314_261222corrected.pdf |
+
+## (3) 申告・気づき（CC）
+- HOLD は 0（便の見込みどおり）。便に無い変更は無い（JSON の写し 15 個は便の手順 5 のとおり）。
+- ローカルの旧い中身（#116）: PATCH した 13 本。600 秒の後の作り直しで正しくなり、本番は Vercel のビルドで新しい中身。ビルドのログの `getAllNews` の重複・欠落 14 件も同じ根（同じ日の週次ニュース便の 14 件）。
+- **一時物の置き場所の誤り**: JSON の写しの sha256 を比べるとき、比べる一覧 2 つ（`/tmp/a.txt`・`/tmp/b.txt`＝16 桁の値の並びだけ）を scratchpad ではなく Git Bash の `/tmp`（リポジトリの外）に書いた。消していない。
+- ほかの一時物: scratchpad（リポジトリの外）の `wk0102/` に、合格の線・dry run・書き込みのログ・ビルドのログ・確かめの道具（`check_w2.py`）・ローカルと本番の取得物・内部リンクの結果を残した（消していない）。
+- 新しい 2 本の URL は POST の前に開いていない（#127）。本番の確かめは 1 ページ 1 回。30 分後の確かめはユウ。
