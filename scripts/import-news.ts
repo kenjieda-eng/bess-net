@@ -273,6 +273,21 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'glome-toyooka-tanto-primary-2026-12': '連系',                                  // グローム 第1号施設 一次調整力への参入（qenest-sano-primary-reserve-entry-2026-10 に合わせる）
   'jellybeans-jbs-3sites-chushi-2026-12': '技術',                                 // ジェリービーンズグループ 蓄電池の受注の中止（受注・納入の記事は「技術」＝tess-2sites-delivery-2026-12）
   'birdman-sakaiminato-primary-entry-2026-12': '連系',                            // Birdman 境港市 一次調整力への参入
+  // 週次ニュース便 12/25（2026-12-25 起草・12/18〜12/24 の発表）— 各件の _category（ユウ原稿）を正とする
+  'kuradashi-pp7-6sites-tk-2026-12': '投資',                                      // クラダシ PP7号合同会社の匿名組合出資（bluebank-ownersfund-energy-tome-2026-12 に合わせる）
+  'rstech-otawara-spc-henkou-2026-12': '投資',                                    // RS Technologies 大田原 出資先の SPC の変更
+  'fantasista-nagahama-hannyu-2026-12': '開発計画',                               // fantasista 長浜蓄電所 建設中の搬入（nc-omura-kamisuwa-setti-2026-12 の設置開始に合わせる）
+  'remixpoint-osaki-naruko-hikiwatashi-2026-12': '技術',                          // リミックスポイント 大崎市 販売案件の引き渡し（納入の記事 tess-2sites-delivery-2026-12 に合わせる）
+  'tokyo-century-unzen-heisetsu-2026-12': '連系',                                 // 東京センチュリー・オムロン 雲仙市 併設蓄電池の運用開始（tokyo-century-iizuka-solar-bess-start-2026-10 に合わせる）
+  'taoke-murakami-renkei-2026-12': '連系',                                        // TAOKE ENERGY 村上市 系統連系
+  'taoke-sendai-juden-2026-12': '連系',                                           // TAOKE ENERGY 仙台市 受電
+  'digitalgrid-chiba-kashiwai-juden-2026-12': '連系',                             // デジタルグリッド 千葉市 柏井町蓄電所 受電（digitalgrid-morioka-shimoda-juden-2026-12 に合わせる）
+  'nc-miyakonojo-oiwata-setti-2026-12': '開発計画',                               // 日本蓄電池 都城市大岩田町 設置開始
+  'nc-arao-fumoto-juden-2026-12': '連系',                                         // 日本蓄電池 荒尾市府本字打越 受電開始
+  'kamisu-48mw-rsbm-mori-trust-enex-2026-12': '投資',                             // 神栖 48.8MW 森トラスト・GIM のファンド・伊藤忠エネクスの出資（taoke-jalco-otawara-50mw-2026-12 に合わせる）
+  'daigas-izumi-heisetsu-chakou-2026-12': '開発計画',                             // 大阪ガス・DBJ 出水市 併設蓄電池の着工
+  'bluebank-omaezaki-2nd-2026-12': '投資',                                        // BlueBank 御前崎市 2 件目（アセットマネージャーとして参画）
+  'hexa-tokyogas-miyazaki-offtake-2026-12': '開発計画',                           // ヘキサ 宮崎県 東京ガスと長期オフテイク契約（2030年度運転開始予定の案件）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
