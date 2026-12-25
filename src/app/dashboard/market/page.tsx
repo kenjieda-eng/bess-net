@@ -20,6 +20,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import CorrectionHistory from '@/components/CorrectionHistory';
 import MarketDataPanel from '@/components/dashboard/MarketDataPanel';
 import { getIndicatorsByIdPrefix, getSeriesMany } from '@/lib/eic-data';
 import { EIC_DATA_DISCLAIMER } from '@/lib/cite-helpers';
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   // layout titleTemplate が「 | 蓄電所ネット」を自動付与（#88）
   title: '電源構成・燃料価格・金利 — 蓄電池事業のマクロ指標ダッシュボード',
   description:
-    '日本の電源構成（経済産業省 電力調査統計）・国際燃料価格（World Bank Pink Sheet）・金融指標（国債利回り・米国債利回り・為替）を EIC Data 経由で一元可視化。引用可能 (APA/BibTeX/Chicago)。業界レポート2026 の引用基盤、無料公開・登録不要。',
+    '電気事業者の電源別の発電量（経済産業省 電力調査統計）・国際燃料価格（World Bank Pink Sheet）・金融指標（国債利回り・米国債利回り・為替）を EIC Data 経由で一元可視化。引用可能 (APA/BibTeX/Chicago)。業界レポート2026 の引用基盤、無料公開・登録不要。',
   alternates: { canonical: '/dashboard/market' },
   openGraph: {
     title: '電源構成・燃料価格・金利 — 蓄電池事業のマクロ指標ダッシュボード',
@@ -124,7 +125,7 @@ export default async function MarketDashboardPage() {
       digits: 3,
     },
     {
-      label: '再エネ比率（発電ベース）',
+      label: '再エネ比率（電気事業者の報告分）',
       ...lastTwoValid(metiSeries.find((s) => s.id === 'meti-renewables-share'), runDate),
       unit: '%',
       deltaLabel: '前月比',
@@ -139,13 +140,13 @@ export default async function MarketDashboardPage() {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
       name: `日本電源構成データ (月次、${metiSeries.length} 系列)`,
-      description: '経済産業省 電力調査統計に基づく日本の電源構成の月次データセット。発電源別・需要・再エネ比率の系列を収録し、系統用蓄電池事業の市場環境分析に活用できる。',
+      description: '経済産業省 電力調査統計に基づく、電気事業者の電源別の発電量・需要・再エネ比率の月次データセット。家の屋根の太陽光や自家発電などは入らないため、日本全体の電源構成とは数え方が違う。',
       url: 'https://bess-net.jp/dashboard/market#power',
       isBasedOn: {
         '@type': 'Dataset',
         name: `EIC Data METI ${metiSeries.length} 系列`,
         url: 'https://data.eic-jp.org/catalog?domain=power',
-        description: `一般社団法人エネルギー情報センターのデータ基盤「EIC Data」が提供する経済産業省 電力調査統計由来の月次 ${metiSeries.length} 系列（発電源別・需要・再エネ比率）。日本の電源構成の推移を構造化。`,
+        description: `一般社団法人エネルギー情報センターのデータ基盤「EIC Data」が提供する経済産業省 電力調査統計由来の月次 ${metiSeries.length} 系列（発電源別・需要・再エネ比率）。電気事業者の報告分。`,
         creator: { '@type': 'Organization', name: 'EIC Data（一般社団法人エネルギー情報センター）', url: 'https://data.eic-jp.org/' },
         license: 'https://data.eic-jp.org/citation-policy',
       },
@@ -228,7 +229,7 @@ export default async function MarketDashboardPage() {
           <h1 className="section-title">電源構成・燃料価格・金利 — 蓄電池事業のマクロ指標ダッシュボード</h1>
           {/* Tier 1 UI 統一: text-base lg:text-lg */}
           <p className="section-desc text-base lg:text-lg" style={{ marginBottom: 16, lineHeight: 1.7 }}>
-            日本の<strong>電源構成</strong> ({metiSeries.length} 系列) + <strong>国際燃料価格</strong> ({fuelSeries.length} 系列) +{' '}
+            <strong>電源別の発電量と需要</strong> ({metiSeries.length} 系列) + <strong>国際燃料価格</strong> ({fuelSeries.length} 系列) +{' '}
             <strong>金融指標</strong> ({financeSeries.length} 系列) = <span className="tabular-nums" style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700 }}>{totalSeries}</span> 系列を一元可視化。
             蓄電所事業の判断材料に。
             データは <a href="https://data.eic-jp.org/" target="_blank" rel="noopener noreferrer">EIC Data (data.eic-jp.org)</a> 経由で取得、引用可能 (APA / BibTeX / Chicago)。
@@ -297,7 +298,7 @@ export default async function MarketDashboardPage() {
           <MarketDataPanel
             anchorId="power"
             title="電源構成 (METI 電力調査統計)"
-            description="日本国内の電源別発電量・需要・再エネ比率の月次データ。エネルギー基本計画 2030 年再エネ比率 36-38% 目標との比較が可能。"
+            description="電気事業者から報告のあった発電所の、電源別の発電量と需要の月次データです。家の屋根の太陽光や自家発電などは入らないため、割合は日本全体の電源構成とは違います。"
             series={metiSeries}
             defaultUnit="GWh"
             sourceUrl="https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results.html"
@@ -349,6 +350,7 @@ export default async function MarketDashboardPage() {
             <ul style={{ fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
               <li><Link href="/market/jepx">JEPX スポット価格ハブ</Link> — 9 エリアとシステムプライスの日次の値・値差の試算</li>
               <li><Link href="/tools/irr-simulator">蓄電池 IRR シミュレーター</Link> — 割引率の参考に金融指標を活用</li>
+              <li><Link href="/explainer/lcoe-and-power-mix">LCOEと日本の電源構成の解説</Link> — 日本全体の電源の割合と、電源別の発電コスト</li>
               <li><Link href="/reports/2026">業界レポート2026</Link> — 本編公開中（全10章）</li>
               <li><Link href="/industry">業界分析ハブ</Link> — カオスマップ・JEPX・海外 5 市場・トラッカー・Top50 の入口</li>
               <li><a href="https://data.eic-jp.org/" target="_blank" rel="noopener noreferrer">EIC Data (一次データソース)</a></li>
@@ -358,6 +360,8 @@ export default async function MarketDashboardPage() {
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16, lineHeight: 1.7 }}>
             {EIC_DATA_DISCLAIMER}
           </p>
+          {/* 記事末の「訂正履歴」（電源構成の数え方の訂正） */}
+          <CorrectionHistory path="/dashboard/market" />
         </div>
       </main>
       <SiteFooter />

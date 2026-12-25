@@ -25,6 +25,18 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N20",
+    date: "2026-12-25",
+    category: "ページ",
+    title: "蓄電所の許認可の一覧と、オフテイク契約の解説を公開",
+    summary: "系統用蓄電池を建てるときの許可と届出を、土地・建築・消防・電気に分けて一覧にした解説と、使う権利を貸すオフテイク契約のしくみと公表された例の解説を公開しました。",
+    links: [
+      { label: "許認可と届出の一覧", url: "/explainer/bess-permits-checklist" },
+      { label: "オフテイク契約とは", url: "/explainer/bess-offtake-agreement" },
+    ],
+    ref: "解説の便・1月2週（reports/explainer-week2-2027-01.md）",
+  },
+  {
     id: "N19",
     date: "2026-12-24",
     category: "ページ",

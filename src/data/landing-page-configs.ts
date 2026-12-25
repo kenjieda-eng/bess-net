@@ -476,6 +476,11 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
     dataSectionTitle: '長期契約設計に必要なマクロ指標 (data.eic-jp.org 提供)',
     tools: [
       {
+        label: 'オフテイク契約の解説',
+        url: '/explainer/bess-offtake-agreement',
+        description: '使う権利を貸して固定のお金を受け取る契約のしくみと、国内で公表された例。',
+      },
+      {
         label: 'IRR シミュレーター',
         url: '/tools/irr-simulator',
         description:
@@ -593,6 +598,11 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
     ],
     dataSectionTitle: '参入判断に効く市場データ (data.eic-jp.org 提供)',
     tools: [
+      {
+        label: '許認可と届出の一覧',
+        url: '/explainer/bess-permits-checklist',
+        description: '開発許可・農地の転用・消防・電気の手続きと、確かめる順番。市街化調整区域の扱いも。',
+      },
       {
         label: 'IRR シミュレーター',
         url: '/tools/irr-simulator',
@@ -833,6 +843,11 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
     dataSectionTitle: '用地の収益性をつかむ市場データ (data.eic-jp.org 提供)',
     tools: [
       {
+        label: '許認可と届出の一覧',
+        url: '/explainer/bess-permits-checklist',
+        description: '開発許可・農地の転用・消防・電気の手続きと、確かめる順番。市街化調整区域の扱いも。',
+      },
+      {
         label: '系統連系診断',
         url: '/tools/grid-connection-check',
         description: '立地・容量から系統連系の論点と概算期間を診断。',
@@ -853,7 +868,7 @@ export const LANDING_PAGE_CONFIGS: Record<string, LandingPageConfig> = {
       {
         question: '蓄電所に向く土地の条件は?',
         answer:
-          '目安として面積700〜1,000㎡程度、近くに高圧線、大型トレーラーの搬入路(道路幅6〜8m以上)、住居から一定距離、農地なら転用可能であること等です。系統空き容量(/grid)で周辺の系統余力もあわせて確認できます。',
+          '目安として面積700〜1,000㎡程度、近くに高圧線、大型トレーラーの搬入路(道路幅6〜8m以上)、住居から一定距離、農地なら転用可能であること等です。市街化調整区域では、市によって設置できないことがあるため、先に市の窓口で確かめます。系統空き容量(/grid)で周辺の系統余力もあわせて確認できます。',
       },
       {
         question: '賃貸と売却、どちらがよい?',

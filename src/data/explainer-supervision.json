@@ -35,6 +35,21 @@
     { "slug": "grid-capacity-map-reading", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_その2_売買の手引き2本と書き直し10本_ユウ.html" },
     { "slug": "tepco-pg-grid-info-suspension-2026", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_その2_売買の手引き2本と書き直し10本_ユウ.html" },
     { "slug": "global-bess-fire-cases", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_その2_売買の手引き2本と書き直し10本_ユウ.html" },
-    { "slug": "bess-rule-changes-2026", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_その2_売買の手引き2本と書き直し10本_ユウ.html" }
+    { "slug": "bess-rule-changes-2026", "checkedOn": "2026-12-24", "sheet": "監修シート_2026-12-24_その2_売買の手引き2本と書き直し10本_ユウ.html" },
+    { "slug": "bess-permits-checklist", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "bess-offtake-agreement", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "lcoe-and-power-mix", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "bess-daily-inspection-checklist", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "jepx-intraday-spot-operations", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "balancing-market-practical", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "bess-revenue-simulation", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "debt-service-reserve-account", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "ppa-wholesale-contract", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "round-trip-efficiency", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "cycle-vs-calendar-life", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "battery-degradation-diagnostics", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "redox-flow-vs-lfp", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "lithium-cell-module-pack", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "bms-vs-ems", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" }
   ]
 }
