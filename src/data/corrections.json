@@ -15738,6 +15738,126 @@
     }
    ],
    "internalRef": "reports/explainer-week3-2027-01.md (2)"
+  },
+  {
+   "id": "20261226-12",
+   "date": "2026-12-26",
+   "kind": "訂正",
+   "path": "/explainer/balancing-market",
+   "record": "explainer/balancing-market",
+   "targetTitle": "需給調整市場と蓄電池：5つの商品の違い、参加の流れ、いまの値段",
+   "before": "三次調整力②の「取引量と価格は上昇傾向」で「蓄電池事業者にとって重要な収益源」と記載\n海外の一次調整力の「主役は蓄電池に置き換わりつつあります」と、出典なしで記載",
+   "after": "平均の値段は年度ごとに上がり下がりがあり（2025年度は1.15円、2026年4〜9月は2.72円）、募集の量は減らされてきたこと、落札された量のうち蓄電池は0.4%であることに差し替えました\n裏づけとなる資料を確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "取引実績の取りまとめ結果（2021年度〜2025年度、2026年度上期）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/"
+    }
+   ],
+   "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
+  },
+  {
+   "id": "20261226-13",
+   "date": "2026-12-26",
+   "kind": "訂正",
+   "path": "/explainer/tertiary-reserve-2-strategy",
+   "record": "explainer/tertiary-reserve-2-strategy",
+   "targetTitle": "三次調整力②とは？60分以内に応じる商品と、蓄電池の使いどころ",
+   "before": "三次調整力②の主な用途を「再エネ予測誤差対応・需要予測誤差対応」と記載\nJEPXと三次調整力②で「kW価値とkWh価値の双方を確保」と記載",
+   "after": "FITの太陽光・風力などの予測のはずれを埋める商品、に修正しました\n同じ時間の同じ出力は、片方にしか使えないため、分けて使う説明に改めました",
+   "basis": [
+    {
+     "name": "取引規程（需給調整市場）（2026年7月1日実施）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf"
+    },
+    {
+     "name": "取引ガイド（全商品）第10版",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
+  },
+  {
+   "id": "20261226-14",
+   "date": "2026-12-26",
+   "kind": "訂正",
+   "path": "/explainer/response-time-vs-reserves",
+   "record": "explainer/response-time-vs-reserves",
+   "targetTitle": "蓄電池の応答時間とは？市場で求められる速さと、ほかの電源との差",
+   "before": "「OCCTO認定」で応答性能の認証を受ける、合格率は99%以上、と出典なしで記載\n蓄電池は「7市場に同時参加可能」と記載\n「2026年同時市場開始」と記載",
+   "after": "そのような認定は確認できなかったため外し、送配電会社の事前の審査の説明に差し替えました\n同じ時間の同じ出力を2つの市場に売ることはできない、に修正しました\n同時市場は検討中で、始まっていないため、外しました",
+   "basis": [
+    {
+     "name": "取引規程（需給調整市場）（2026年7月1日実施）",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/kitei_ver.18_260701.pdf"
+    },
+    {
+     "name": "取引ガイド（全商品）第10版",
+     "publisher": "一般社団法人 電力需給調整力取引所",
+     "url": "https://www.eprx.or.jp/outline/docs/guide_ver.10_260701.pdf"
+    },
+    {
+     "name": "同時市場の検討・詳細設計",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/gyomusyokai/no4.html"
+    }
+   ],
+   "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
+  },
+  {
+   "id": "20261226-15",
+   "date": "2026-12-26",
+   "kind": "訂正",
+   "path": "/explainer/imbalance-pricing-and-bess",
+   "record": "explainer/imbalance-pricing-and-bess",
+   "targetTitle": "インバランス料金とは？計画とのずれの精算と、蓄電池の備え",
+   "before": "インバランス料金は「需給調整市場約定価格と連動する形で算定される」と記載\nインバランス料金の高い時間をねらって充放電を調整する、と記載",
+   "after": "ずれを埋めるために動かした調整力の、電力量の値段をもとに計算する、に修正しました\n実績を計画に合わせることが制度の前提のため、わざとずらさない、という説明に改めました",
+   "basis": [
+    {
+     "name": "2022年度以降のインバランス料金制度について（中間とりまとめ）（2025年6月27日改定）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/info/public/pdf/20250627001.pdf"
+    },
+    {
+     "name": "インバランス料金単価（2026年10月分・11月分）",
+     "publisher": "インバランス料金情報公表ウェブサイト",
+     "url": "https://www.imbalanceprices-cs.jp/imbalance-price-list"
+    }
+   ],
+   "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
+  },
+  {
+   "id": "20261226-16",
+   "date": "2026-12-26",
+   "kind": "訂正",
+   "path": "/explainer/imbalance-2022-reform",
+   "record": "explainer/imbalance-2022-reform",
+   "targetTitle": "インバランス料金の歴史：2016年から2026年までの変わり方",
+   "before": "2022年の変更を「旧来の固定単価から市場連動単価へ」と記載\n「同時市場（一体市場）2026年度開始」と記載\nインバランス料金の高騰時に「1日で年間収益の数%を獲得する事例も」と、出典なしで記載",
+   "after": "2021年度までも市場の価格をもとに計算していました。「市場の価格をもとにする方法から、調整力の値段をもとにする方法へ」に修正しました\n同時市場は検討中で、始まっていないため、外しました\n裏づけとなる資料を確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "インバランス料金単価（2021年度以前の計算式）",
+     "publisher": "東京電力パワーグリッド",
+     "url": "https://www.tepco.co.jp/pg/consignment/workshop/procedure/fees-terms/imbalance/index-j.html"
+    },
+    {
+     "name": "2022年度以降のインバランス料金制度について（中間とりまとめ）（2025年6月27日改定）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/info/public/pdf/20250627001.pdf"
+    },
+    {
+     "name": "同時市場の検討・詳細設計",
+     "publisher": "電力広域的運営推進機関",
+     "url": "https://www.occto.or.jp/gyomusyokai/no4.html"
+    }
+   ],
+   "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
   }
  ]
 }

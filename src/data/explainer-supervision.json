@@ -65,6 +65,12 @@
     { "slug": "balancing-market-fcr-detail", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
     { "slug": "low-voltage-balancing-market-launch", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
     { "slug": "v2g-vehicle-to-grid", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
-    { "slug": "island-microgrid-bess", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" }
+    { "slug": "island-microgrid-bess", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-grid-code-requirements-2028", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" },
+    { "slug": "balancing-market", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" },
+    { "slug": "tertiary-reserve-2-strategy", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" },
+    { "slug": "response-time-vs-reserves", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" },
+    { "slug": "imbalance-pricing-and-bess", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" },
+    { "slug": "imbalance-2022-reform", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-26_その5_需給調整市場とインバランス料金の記事6本_ユウ.html" }
   ]
 }

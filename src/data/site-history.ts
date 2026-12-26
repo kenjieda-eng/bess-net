@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N21",
+    date: "2026-12-26",
+    category: "ページ",
+    title: "蓄電池の新しい技術の決まり（グリッドコード）の解説を公開",
+    summary: "特別高圧につなぐ2,000kW以上の蓄電池に周波数を支える機能を求める案と、出力を変える速さに上限を設ける案を、電力広域的運営推進機関の検討会の資料をもとにまとめた解説を公開しました。",
+    links: [
+      { label: "蓄電池の新しい技術の決まり", url: "/explainer/bess-grid-code-requirements-2028" },
+    ],
+    ref: "解説の便・需給調整とインバランス（reports/explainer-balancing-imbalance-2026-12.md）",
+  },
+  {
     id: "N20",
     date: "2026-12-25",
     category: "ページ",
