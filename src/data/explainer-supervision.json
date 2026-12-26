@@ -50,6 +50,21 @@
     { "slug": "battery-degradation-diagnostics", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
     { "slug": "redox-flow-vs-lfp", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
     { "slug": "lithium-cell-module-pack", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
-    { "slug": "bms-vs-ems", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" }
+    { "slug": "bms-vs-ems", "checkedOn": "2026-12-25", "sheet": "監修シート_2026-12-24_その3_許認可とオフテイクの新しい記事2本と書き直し13本_ユウ.html" },
+    { "slug": "kwh-vs-mwh", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-safety-and-fire", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-epc-selection", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-stakeholder-map", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "remote-monitoring-selection", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "interconnection-contract-fit-law", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-pf-merchant-vs-multiuse", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-irr-sensitivity", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "bess-depreciation-tax", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "balancing-price-cap-10yen-explainer", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "tertiary-reserve-1-detail", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "balancing-market-fcr-detail", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "low-voltage-balancing-market-launch", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "v2g-vehicle-to-grid", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" },
+    { "slug": "island-microgrid-bess", "checkedOn": "2026-12-26", "sheet": "監修シート_2026-12-24_その4_書き直した記事15本_1月3週の分_ユウ.html" }
   ]
 }
