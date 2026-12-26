@@ -7,7 +7,36 @@
 - sha256 先頭 16 桁（全部一致）: 便 `d23ff2b018044e39`・差分 `34e95ced4d139585`・監修シート `6d49ee6bb09e1cf5`・`ops_アグリゲーターの手数料の答え_1本.json` `43b1bfaec15aec5f`・`直し_kwh-vs-mwh.json` `36c05bb7b08f66b9`・`直し_bess-safety-and-fire.json` `285bdb62c646693a`・`直し_bess-epc-selection.json` `a75cb9fbe00bd6f8`・`直し_bess-stakeholder-map.json` `71374369d22f14b4`・`直し_remote-monitoring-selection.json` `a39911e467e9f057`・`直し_interconnection-contract-fit-law.json` `be884be7cc6c1097`・`直し_bess-pf-merchant-vs-multiuse.json` `a79562eff5fd7f1f`・`直し_bess-irr-sensitivity.json` `2bc5351e6260eb7b`・`直し_bess-depreciation-tax.json` `3a9c4bc72c5a7688`・`直し_balancing-price-cap-10yen-explainer.json` `01e9ac7ee77c49a2`・`直し_tertiary-reserve-1-detail.json` `96a46221b53e4dc1`・`直し_balancing-market-fcr-detail.json` `8be0eb34de731327`・`直し_low-voltage-balancing-market-launch.json` `26ded395f9f53d36`・`直し_v2g-vehicle-to-grid.json` `4ae84fe9563ace88`・`直し_island-microgrid-bess.json` `ec0bfff2d188dcd2`。
 - `git apply --check` ok → 当てた（3 ファイル・corrections.json 223 行足し・explainer-supervision.json 16 行足し 1 行消し・報告の下書き）。監修の 15 本の checkedOn は差分のとおり `2026-12-26`（行の「OK の日」と同じ＝直していない）。訂正 11 件（20261226-01〜11）の date も `2026-12-26`。corrections は 696 → 707 件。
 
-(1) 合格の線・形の検査・dry run・書き込み・再実行・verify・build・push・Vercel・本番の結果:（CC が書く）
+(1) 合格の線・形の検査・dry run・書き込み・再実行・verify・build・push・Vercel・本番の結果:
+- `check-explainer-quality.ts`（直し 15 本）: 15 本とも合格の線 ok（この道具の本文の字数: kwh-vs-mwh 2554・bess-safety-and-fire 2536・bess-epc-selection 2074・bess-stakeholder-map 1806・remote-monitoring-selection 1892・interconnection-contract-fit-law 1987・bess-pf-merchant-vs-multiuse 2513・bess-irr-sensitivity 2055・bess-depreciation-tax 2519・balancing-price-cap-10yen-explainer 2056・tertiary-reserve-1-detail 2663・balancing-market-fcr-detail 1971・low-voltage-balancing-market-launch 1907・v2g-vehicle-to-grid 2507・island-microgrid-bess 2580＝便の表と同じ）。WARN 1 件:「balancing-price-cap-10yen-explainer に EPRX の数字（円/ΔkW・30分）がある: next-step-explainers に入れない記事」＝この記事は `src/data/next-step-explainers.ts` に無い（表にある bess-pf-merchant-vs-multiuse・bess-irr-sensitivity には WARN なし。bess-depreciation-tax は HELD のまま）。`verify:next-step` も ok。
+- `--check-only`: patch-explainer-content 15 件・patch-explainer-ops 1 件（op 2）、どちらも形の検査 ok。
+- dry run（18:53:46〜）: 書き直し 15 は **HOLD 0**（止めた 0）・文の追加 1 も HOLD 0（aggregator-business の body の 2922 字目から・sources の末尾に 1 本）。
+- 書き込み（順は便どおり (a)→(b)）:
+  - (a) PATCH 15（18:54:25〜18:55:30）: 15 件とも読み戻し一致（送った欄は title・lead・body・sources・relatedTerms）。
+  - (b) PATCH 1（18:55:38〜18:55:44）: `aggregator-business` の body 3099 → 3195 字・sources 1036 → 1163 字（読み戻し一致）。
+  - 合計 16 件（PATCH 16）。webhook は ON のまま（20 件まで）。
+- もう一度 dry run: 書き直しは skip 15（もう目標どおり）・文の追加は skip 1（もう直っている）・止めた 0・HOLD 0。
+- 本番に出る日は 12/26（訂正 11 件の date は `2026-12-26` のまま・checkedOn も `2026-12-26` のまま）。JSON 16 個を `scripts/explainers/week3-2027-01/` に写した（写しの sha256 は元と同じ）。
+- `verify-corrections --strict`: 記録 707 件 ok（訂正 581・表示の停止 125・表示の再開 1）。`test-explainer-supervision`: 158 件 ok・監修した記事 50 本。`verify:site-history -- --strict`: 項目 77 件 ok（最新 2026-12-25＝本便は更新履歴を足さない）。`verify:next-step`: ok（拾う 19・拾わない 8・判定 18）。
+- `npm run build`（`.env.local` を読み込み・ダミーの GA の ID・ほかの node のプロセス 0）: 18:56:29〜19:02:00・BUILD EXIT 0・prebuild の verify は全部 ok（verify:corrections 707 件・verify:site-history 77 件）。ログに WARN は 0 行（★ の行は「抽出断片を除外: 579 → 576」の 1 行で、1月2週の便のビルドにも同じ行がある）。
+- `npm run type-check`: EXIT 0。
+- ローカル（`next start`）の 1 回目（19:02:35〜）: 15 本とも監修の行 1・訂正履歴 1、足した訂正 11 件はどれも該当のページの訂正履歴に「直した後」の頭と「2026年12月26日」が 1 回ずつ、`/corrections` 707 件、`/about/supervisor` 50 本は ok。PATCH した 15 本は全部旧い題名、`aggregator-business` の足した文も 0＝PATCH の直後のビルドが前の取得結果（`.next/cache/fetch-cache`）で描いた形（#116・1月1週・1月2週の便と同じ）。
+- ローカルの 2 回目: 600 秒の後（19:12:45）に 16 本を 1 回ずつ開いて作り直させ、19:13:06 からもう一度見た＝**15 本とも `<h1>` が新しい題名・監修の行 1・訂正履歴 1**、`aggregator-business` に「対象の売上の8%と、年間の基本料30万円（税別）」1。
+- ローカルの内部リンク: 1 回目に取った 18 ページの `<main>` の中 225 本＋作り直した後に新しく出た 63 本＝**288 本とも 200**。
+
+- webhook のビルド（書き込み 16 件で `d34d775` に 16 本・18:54:40〜18:55:52 に開始）: 最初の 1 本（GMynUp）が 19:02:23、最後の 1 本（HXG5cg・18:55:52 開始＝最後の書き込み 18:55:44 の後）が 19:09:29 に success・間の 14 本は「Canceled from the Vercel Dashboard」。この間の本番は、新しい本文はあるが、この便のコード（監修・訂正）は入る前の形（便の手順どおりの順）。
+- Vercel: `fdd8880`（コード・push 19:13:46）の commit status は **19:23:55 success**（Uuwa9v・本番に出た日は 12/26＝訂正の date は直していない）。`/build-info.json` の builtAt 19:19:44。本番は短い間隔で見に行かず、success の後に素の URL で 1 回ずつ（5 秒おき・19:24:10〜19:25:55）:
+
+| ページ | HTTP・x-vercel-cache・age | 結果 |
+|---|---|---|
+| 書き直し 15 本（kwh-vs-mwh・bess-safety-and-fire・bess-epc-selection・bess-stakeholder-map・remote-monitoring-selection・interconnection-contract-fit-law・bess-pf-merchant-vs-multiuse・bess-irr-sensitivity・bess-depreciation-tax・balancing-price-cap-10yen-explainer・tertiary-reserve-1-detail・balancing-market-fcr-detail・low-voltage-balancing-market-launch・v2g-vehicle-to-grid・island-microgrid-bess） | 15 本とも 200・PRERENDER・0 | 15 本とも `<h1>` が新しい題名・監修の行 1・訂正履歴 1 |
+| `/explainer/aggregator-business` | 200・PRERENDER・0 | 「対象の売上の8%と、年間の基本料30万円（税別）」1・出典の WATT-TUNE 1 |
+| `/corrections` | 200・PRERENDER・0 | いま 707 件（訂正 581 件・表示の停止 125 件・表示の再開 1 件）＝696 → 707 |
+| `/about/supervisor` | 200・PRERENDER・0 | 監修した解説記事 50 本 |
+
+  数え方: `<script>`・`<style>`・`<!-- -->` を除き、タグを剥がした見える文字で数えた。
+  - 足した訂正 11 件は、どれも該当のページの訂正履歴の中に「直した後」の文の頭と「2026年12月26日」が 1 回ずつ出ている（取ったページで照らした）。
+- IndexNow（19:26:02）: 18 URL（書き直し 15 本・`/explainer/aggregator-business`・`/corrections`・`/about/supervisor`。`reports/explainer-week3-2027-01.indexnow-urls.txt`）を `--urls … --apply --log=reports/explainer-week3-2027-01.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、`1〜18 件目: HTTP 200（受理）`。鍵は先頭 4 文字だけ（`605d…`）。
 
 ## (2) 訂正の一覧
 
@@ -24,3 +53,10 @@
 | 20261226-09 | `explainer/bess-irr-sensitivity` | 「10〜15%がエクイティIRRの一般的目安、6〜10%がプロジェクトIRR水準」と、根拠を示さずに記載 | 国の委託調査の試算の表（建設費と値段の差ごとのIRR）に差し替えました | 三菱総合研究所（資源エネルギー庁の委託）「令和6年度 定置用蓄電システム等電力貯蔵システムの普及拡大に向けた調査 報告書（2025年3月28日）」 https://www.meti.go.jp/meti_lib/report/2024FY/000325.pdf |
 | 20261226-10 | `explainer/remote-monitoring-selection` | 蓄電所の運用には「24時間遠隔監視が必須」と記載 | 国の技術基準の解釈が定める見守り方は3つあり、いつも見る方式はその1つ、に修正しました | 経済産業省「電気設備の技術基準の解釈（第47条の3）」 https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf |
 | 20261226-11 | `explainer/bess-stakeholder-map` | 役割ごとの会社名の例を、出典なしで記載 | 裏づけとなる資料を確認できなかったため外し、国や市場の運営者が公表している一覧の見方に差し替えました | 資源エネルギー庁「特定卸供給事業者一覧」 https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/009/list/aguri-list.html<br>一般社団法人 電力需給調整力取引所「取引会員情報」 https://www.eprx.or.jp/memberinfo/memberinfo.html |
+
+## (3) 申告・気づき（CC）
+- HOLD は 0（便の見込みどおり）。便に無い変更は無い（JSON の写し 16 個は便の手順 5 のとおり）。
+- ローカルの旧い中身（#116）: PATCH した 15 本と aggregator-business。600 秒の後の作り直しで正しくなり、本番は Vercel のビルドで新しい中身。
+- 「解説の便・需給調整とインバランス」（229 行）は READY のまま。便の決まりのとおり、本便の後でユウが `buildx.py bal` で作り直す（corrections.json は 707 件・監修は 50 本になった）。
+- 一時物: scratchpad（リポジトリの外）の `ex0103/` に、合格の線・dry run・書き込み・再実行のログ・ビルドのログ・確かめの道具（`check_w3.py`）・ローカルと本番の取得物・内部リンクの結果・webhook と Vercel の待ちのログを残した（消していない）。
+- 本番の確かめは 1 ページ 1 回。30 分後の確かめはユウ。
