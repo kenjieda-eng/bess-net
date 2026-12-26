@@ -288,6 +288,8 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'daigas-izumi-heisetsu-chakou-2026-12': '開発計画',                             // 大阪ガス・DBJ 出水市 併設蓄電池の着工
   'bluebank-omaezaki-2nd-2026-12': '投資',                                        // BlueBank 御前崎市 2 件目（アセットマネージャーとして参画）
   'hexa-tokyogas-miyazaki-offtake-2026-12': '開発計画',                           // ヘキサ 宮崎県 東京ガスと長期オフテイク契約（2030年度運転開始予定の案件）
+  // 今週のまとめ便 12/26（2026-12-26 起草・12/9〜12/24 の発表から 5 つ・12/25 に載せた記事 18 本の要約）
+  'news-weekly-2026-12-w4': '市場統計',                                          // 週次まとめ（news-weekly-2026-09-w4 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
