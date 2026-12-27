@@ -5658,6 +5658,87 @@
       "checked_on": "2026-12-16",
       "note": "BZ 北海道 本実行便（2026-12-16・_QUEUE.md 199 行）。素の curl で HTTP 200（70,074 bytes・19:08 と 21:52 に取得・同じ内容）。北海道の変電所データ（zip/sys_capa_*.zip 25 本）の取得元のページ。",
       "used_in": "訂正履歴 20261216-02（basis）・/grid/hokkaido の出典（area-meta の landingUrl）"
+    },
+    {
+      "name": "長洲蓄電所、11月1日より本格運用開始",
+      "publisher": "株式会社新出光",
+      "url": "https://www.idex.co.jp/data/news/108/news.pdf",
+      "title_verbatim": "（PDF・本文の見出し）長洲蓄電所、11月1日より本格運用開始",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（848,789 bytes・sha256 先頭 16 桁 44e07538c6f309fd）。発表日 2026年10月28日。",
+      "used_in": "projects/idex-nagasu-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "熊本県の系統用蓄電所にレドックスフロー電池を納入、運転開始へ",
+      "publisher": "住友電気工業株式会社",
+      "url": "https://sumitomoelectric.com/jp/press/2026/10/prs123",
+      "title_verbatim": "熊本県の系統用蓄電所にレドックスフロー電池を納入、運転開始へ ～容量8,000kWh、安全性と長寿命を生かし再生可能エネルギーの有効活用に貢献～ | 住友電工",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（176,533 bytes・sha256 先頭 16 桁 c1e88ccc9179985c）。発表日 2026年10月28日。サイトの出典リンクの文字は「住友電気工業株式会社のプレスリリース（2026年10月28日）」。",
+      "used_in": "projects/idex-nagasu-bess（本文）"
+    },
+    {
+      "name": "（開示事項の変更）成田蓄電所の浸水被害に伴う設備の引渡時期および運転開始時期の変更に関するお知らせ",
+      "publisher": "JALCOホールディングス株式会社",
+      "url": "https://www2.jpx.co.jp/disc/66250/140120261110572066.pdf",
+      "title_verbatim": "（PDF・本文の見出し）（開示事項の変更）成田蓄電所の浸水被害に伴う設備の引渡時期および運転開始時期の変更に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（520,989 bytes・sha256 先頭 16 桁 e3b97a4ff6a66e86・JPX の適時開示の写し）。発表日 2026年11月10日。",
+      "used_in": "projects/jalco-narita-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "（開示事項の経過）「蓄電池事業の開始及び固定資産の取得に関するお知らせ」に係る取得対象案件の変更に関するお知らせ",
+      "publisher": "株式会社海帆",
+      "url": "https://www2.jpx.co.jp/disc/31330/140120261127587744.pdf",
+      "title_verbatim": "（PDF・本文の見出し）（開示事項の経過）「蓄電池事業の開始及び固定資産の取得に関するお知らせ」に係る取得対象案件の変更に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（151,311 bytes・sha256 先頭 16 桁 1e1c8edcb82ad368・JPX の適時開示の写し）。発表日 2026年11月27日。",
+      "used_in": "projects/kaihan-soit31-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "（開示の経過）系統用蓄電所第１号施設の運用開始に関するお知らせ",
+      "publisher": "グローム・ホールディングス株式会社",
+      "url": "https://www2.jpx.co.jp/disc/89380/140120261211595076.pdf",
+      "title_verbatim": "（PDF・本文の見出し）（開示の経過）系統用蓄電所第１号施設の運用開始に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（12,557 bytes・sha256 先頭 16 桁 713169fe71adf020・JPX の適時開示の写し）。発表日 2026年12月11日。",
+      "used_in": "projects/glome-toyooka-tanto-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "系統用蓄電所「豊岡1号」の試運転開始に関するお知らせ",
+      "publisher": "グローム・ホールディングス株式会社",
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000185790.html",
+      "title_verbatim": "系統用蓄電所「豊岡1号」の試運転開始に関するお知らせ | グローム・ホールディングス株式会社のプレスリリース",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（-L で prtimes.com の同じパスへ 301 の後・255,972 bytes・ページの動く部分で取るたびに変わる・dateModified 2026-07-21 19:10:17）。発表日 2026年7月21日。サイトの出典リンクの文字は「グローム・ホールディングス株式会社のプレスリリース（PR TIMES・2026年7月21日）」。",
+      "used_in": "projects/glome-toyooka-tanto-bess（本文）"
+    },
+    {
+      "name": "（開示事項の経過）系統用蓄電池設備の一次調整力市場への参入及び本格稼働開始に関するお知らせ",
+      "publisher": "株式会社Birdman",
+      "url": "https://www2.jpx.co.jp/disc/70630/140120261217598569.pdf",
+      "title_verbatim": "（PDF・本文の見出し）（開示事項の経過）系統用蓄電池設備の一次調整力市場への参入及び本格稼働開始に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（174,614 bytes・sha256 先頭 16 桁 d119d5a277b6b0d0・JPX の適時開示の写し）。発表日 2026年12月17日。",
+      "used_in": "projects/birdman-sakaiminato-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "系統用蓄電池設備の完工及び運用開始に関するお知らせ",
+      "publisher": "株式会社Birdman",
+      "url": "https://www2.jpx.co.jp/disc/70630/140120260702586749.pdf",
+      "title_verbatim": "（PDF・本文の見出し）系統用蓄電池設備の完工及び運用開始に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（668,114 bytes・sha256 先頭 16 桁 aee69d4881975ea4・JPX の適時開示の写し）。発表日 2026年7月2日。サイトの出典リンクの文字は「株式会社Birdmanの適時開示（2026年7月2日）」。",
+      "used_in": "projects/birdman-sakaiminato-bess（本文）"
+    },
+    {
+      "name": "＜経過開示＞系統用蓄電所（SCE 長州周南蓄電所）の完工及び運用開始に関するお知らせ",
+      "publisher": "エスクリプトエナジー株式会社",
+      "url": "https://s-cryptoenergy.jp/wp/wp-content/uploads/2026/12/ba7a5e8fbbdc696dffc4b82fe6ba759b.pdf",
+      "title_verbatim": "（PDF・本文の見出し）＜経過開示＞系統用蓄電所（SCE 長州周南蓄電所）の完工及び運用開始に関するお知らせ",
+      "checked_on": "2026-12-27",
+      "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（590,282 bytes・sha256 先頭 16 桁 b7dbf879df0cb42d・同社のサイトの PDF）。発表日 2026年12月9日。",
+      "used_in": "projects/sce-choshu-shunan-bess（本文・sourceUrl）"
     }
 ]
 }
