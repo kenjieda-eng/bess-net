@@ -1,0 +1,6 @@
+{
+  "note": "解説の統合（恒久転送）の表。左＝古い slug、右＝統合先の slug。next.config.js の redirects と src/lib/explainer-excluded.ts が、この 1 つのファイルを読む（定義は 1 か所）。microCMS の古い記事は消さない。",
+  "map": {
+    "balancing-market-cap-cut-2026": "balancing-price-cap-10yen-explainer"
+  }
+}

@@ -324,10 +324,6 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
     "related": {
       "explainer": [
         {
-          "slug": "balancing-market-cap-cut-2026",
-          "title": "2026年3月 需給調整市場 上限価格引下げ ── 一次・二次調整力①の19.51→15円が業界に与える影響"
-        },
-        {
           "slug": "balancing-price-cap-10yen-explainer",
           "title": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味"
         }

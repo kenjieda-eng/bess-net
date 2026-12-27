@@ -1,5 +1,7 @@
 // 凍結の変電所（転送にしたものだけ redirects で使う）。TS・Python と同じ 1 つの JSON を読む
 const FROZEN_SUBSTATIONS = require('./src/data/substations-frozen.json').frozen;
+// 解説の統合（古い記事 → 統合先へ恒久の転送）。src/lib/explainer-excluded.ts と同じ 1 つの JSON を読む
+const EXPLAINER_301 = require('./src/data/explainer-301.json').map;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -39,6 +41,9 @@ const nextConfig = {
       ...Object.entries(FROZEN_SUBSTATIONS)
         .filter(([, v]) => typeof v.redirectTo === 'string')
         .map(([slug, v]) => ({ source: `/grid/${slug}`, destination: v.redirectTo, permanent: true })),
+      // 解説の統合（2026-12-27 起草）: 同じ主題の 2 本を 1 本にまとめたとき、古い記事の URL を統合先へ恒久の転送。
+      // 一覧・カテゴリ・関連・sitemap からは explainer-excluded.ts が同じ表で外す（転送と一覧の外しが同時にそろう）
+      ...Object.entries(EXPLAINER_301).map(([from, to]) => ({ source: `/explainer/${from}`, destination: `/explainer/${to}`, permanent: true })),
     ];
   },
 

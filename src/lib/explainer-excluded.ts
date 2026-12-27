@@ -15,6 +15,8 @@
  *
  * ★prebuild が読むモジュールなので、生成 JSON（src/lib/generated/*）を import しないこと。
  */
+import explainer301 from '../data/explainer-301.json';
+
 export type ExcludedExplainer = { slug: string; row: string; reason: string };
 
 export const EXPLAINER_EXCLUDED: readonly ExcludedExplainer[] = [
@@ -59,7 +61,16 @@ export const EXPLAINER_EXCLUDED: readonly ExcludedExplainer[] = [
   },
 ];
 
-export const EXPLAINER_EXCLUDED_SLUGS: ReadonlySet<string> = new Set(EXPLAINER_EXCLUDED.map((e) => e.slug));
+/**
+ * 解説の統合（恒久転送・2026-12-27）。同じ主題の 2 本を 1 本にまとめたときの「古い slug → 統合先の slug」。
+ * 表は src/data/explainer-301.json の 1 か所（next.config.js の redirects も同じファイルを読む）。
+ * 古い slug は、下の EXPLAINER_EXCLUDED_SLUGS に自動で入る＝ここに 1 行足せば「転送＋一覧・カテゴリ・関連・sitemap からの外し」が同時にそろう
+ *（projects-301.ts と同じ考え方）。microCMS の古い記事は消さない。
+ */
+export const EXPLAINER_301: Readonly<Record<string, string>> = (explainer301 as { map: Record<string, string> }).map;
+export const EXPLAINER_301_SOURCE_SLUGS: ReadonlySet<string> = new Set(Object.keys(EXPLAINER_301));
+
+export const EXPLAINER_EXCLUDED_SLUGS: ReadonlySet<string> = new Set([...EXPLAINER_EXCLUDED.map((e) => e.slug), ...EXPLAINER_301_SOURCE_SLUGS]);
 
 /** explainer を表示から外すか（slug 完全一致） */
 export function isExcludedExplainer(slug: string | undefined | null): boolean {

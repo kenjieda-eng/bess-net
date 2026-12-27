@@ -15858,6 +15858,24 @@
     }
    ],
    "internalRef": "reports/explainer-balancing-imbalance-2026-12.md (2)"
+  },
+  {
+   "id": "20261227-01",
+   "date": "2026-12-27",
+   "kind": "表示の停止",
+   "path": "/explainer/balancing-market-cap-cut-2026",
+   "record": "explainer/balancing-market-cap-cut-2026",
+   "targetTitle": "2026年3月 需給調整市場 上限価格引下げ ── 一次・二次調整力①の19.51→15円が業界に与える影響",
+   "before": "2026年3月の上限価格の引き下げ（19.51円→15円）の解説を、同じ主題の「需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入」とは別のページで掲載。引き下げの理由を「系統用蓄電池の急増により応札量が増え、価格適正化のフェーズに入ったとされる」と記載",
+   "after": "同じ主題のページ /explainer/balancing-price-cap-10yen-explainer（需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入）へ統合（恒久転送）し、一覧・サイトマップから外した。2026年1月に決まった引き下げについての国の説明は、調整力を集める費用の高騰を防ぐため、というもので、統合先に書いています",
+   "basis": [
+    {
+     "name": "需給調整市場について（第110回 制度検討作業部会 資料4）",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.meti.go.jp/shingikai/enecho/denryoku_gas/jisedai_kiban/system_review/pdf/110_04_00.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-merge-cap-cut-2026-12.md"
   }
  ]
 }
