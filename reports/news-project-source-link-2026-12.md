@@ -4,9 +4,9 @@
 - 開始 2026-12-27 16:04:48 JST・`C:/Users/kenji/Documents/GitHub/bess-net`・HEAD＝origin/main `0a11a29`（233 行の projects 便の報告の commit。その push の Vercel は 15:12:52 success）・ほかの node・tsc のプロセス 0。
 - 便: `C:\Users\kenji\OneDrive\デスクトップ\AI2026\蓄電所ネット\03_5月13日朝_実行\ニュースと蓄電所一覧を出典でつなぐ便_コードだけ_Claude_Code投入_2026-12-27起草_ユウ.md`（7,448 バイト・最終更新 12/27 15:40）。`_QUEUE.md` 234 行目（GO: ユウ 12/27 15:59・EDAさん 15:59「GOしてください」）。
 - sha256 先頭 16 桁（どちらも一致）: 便 `ef897f4c04481ea8`・差分 `ab04643dc6032c5d`。`git apply --check` ok → 当てた（5 ファイル・128 行足し・4 行消し）。
-- commit:
-- Vercel success（JST）:
-- IndexNow:（新しいページは無いので送らない）
+- commit: `9dc8980`（push 16:20:45・コードと本報告の (0)(4) の前半）＋本報告の本番の分の commit。
+- Vercel success（JST）: **16:28:24**（BtEjnV・`/build-info.json` の builtAt 16:23:48）。待つ間は本番を見に行っていない。
+- IndexNow:（新しいページは無いので送らない）＝送っていない。
 
 ## (1) 何を直したか（下書き・ユウ）
 - ニュースの記事の下の「蓄電所一覧で見る」に、**記事と同じ発表を出典にしている蓄電所の行**を先頭に出すようにした。
@@ -43,3 +43,10 @@
 
   - 前と後で枠の中の蓄電所の行が変わったページは 59: 行が 0 → 1 以上が 51・前の行は全部残って足された（または並びが変わった）ものが 7・**前の行の 1 つが外れたものが 1**（`/news/bluesky-energy-4sites-unten-2026-08`: 姫路・大崎・みやき町 → 姫路・大崎・**中津**。4 か所が同じ出典で、枠は 3 件まで。市町村の欄が記事に出てくる順に並べるが、みやき町の行の市町村の欄は「三養基郡みやき町」で、記事の文は「佐賀県みやき町蓄電所」＝欄の文字のままは出てこないので 4 番目になる。みやき町は検索の行から行ける）。枠が消えたページは 0。
 - 蓄電所の行のリンク先（`/projects/…`）で、build の出力に無いもの: リンク先は 221 種類で、**221 種類とも microCMS に在り、301 元は 0**。そのうち **71 種類（延べ 86）は build の出力に HTML が無い**（前の build でも 42 種類・延べ 53）。12/25 の報告と同じ理由で、リンク切れではない: ローカルの build の出力の `/projects/*.html` は 367 件で、microCMS の新しい行が入っていない（ローカルの fetch のキャッシュに古い slug の一覧が残る形・#116）。**71 種類を `next start` で 1 本ずつ（1 秒おき）開いて、71 本とも 200・`<h1>` が行の名前どおり**。便の 5 の 3 の「無いリンク 0」は、build の出力のファイルの有る無しでは満たさず、ページの 200 で確かめた（申告）。
+- 本番（16:29:04〜・素の URL・1 回ずつ・5 秒おき）: 4 本とも **200・PRERENDER・age 0**。「蓄電所一覧で見る」の枠は、4 本とも build の出力と同じ行・同じ順:
+  - `/news/hexa-bibai-kumamoto-pf-aurora-2026-12`: `hexa-bibai-bess`・`hexa-kumamoto-bess`。
+  - `/news/gritz-3sites-juden-2026-10`: `gritz-kitaibaraki-bess`・`gritz-tochigi-bess`・`gritz-oshu-bess`＋検索の行 2。
+  - `/news/mikimori-hd-bess-10sites-81mwh-2026-07`: `mikimori-kuma-bess`・`mikimori-tamana-gun-bess`・`mikimori-kamimashiki-bess`＋検索の行「三木森ホールディングス」10 件。
+  - `/news/orix-maibara-koto-134mw-unten-2026-11`: 先頭が `orix-maibara`・続いて `kepco-orix-kinokawa`・`mufg-trust-yufu-bess`＋検索の行「オリックス」2 件。
+  - 数え方: `<!-- -->` を除き、`news-projects-section` の中の `<a>` の行き先と見える文字を読んだ。
+- 申告: 一時物は scratchpad（`ns1227\`: 数えた道具 `count_box.py`・`box4.py`、前と後の数 `before.json`・`after.json`・`diff.txt`、HTML の無い 71 種類の確かめ `missing-status.txt`、ビルドのログ、本番の取得物）にだけ作った。消していない。30 分後の確かめはユウ。
