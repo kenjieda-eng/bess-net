@@ -71,10 +71,44 @@ microCMS `projects` の **POST 6**。PATCH・DELETE・PUT・301・除外・訂�
 
 - **資料名の台帳** `src/data/source-documents.json` に **9 件**（628 → 637・一次 9 本は全部未登録だった）。PDF 7 本の `title_verbatim` は「（PDF・本文の見出し）」＋見出しの逐語（控えの `.txt` と手元の pdfplumber の両方で見出しを確かめた）。web 2 本は 14:34 に取った `<title>` の逐語。配列の末尾に足しただけ（既存 628 件は 1 字も変えていない）。`npm run verify:source-names`: src は「台帳に無い資料名 0 種」。microCMS も見ると「台帳に無い 216 種」と WARN が出るが、この道具が見るのは explainer・glossary・faq・policy-events だけで、projects は見ない（＝本便とは関係しない既存の分）。
 - `npm run type-check` ok（EXIT 0）。`npm run build`（14:40:10〜14:46:22・**BUILD EXIT 0**）の prebuild の verify は全部 ok。ログに WARN は 0 行（★ の行は「抽出断片を除外: 579 → 576」の 1 行で、ほかの便のビルドにも同じ行がある）。`--html .next/server/app` で `verify:projects-labels`（HTML 367 件・状態のバッジ無し 0）・`verify:projects-list`（軸 3: 行 322・`data-list-total` 322・見出し **稼働中 172／建設中 54／計画中 89／その他 7**）とも ok。
-- ビルドの `/projects`: **322 掲載件数・3,524.8 合計出力 MW（299 件分）・11,893.9 合計容量 MWh（283 件分）**＝見込みと同じ。新しい 6 つの詳細ページは事前の生成に入っておらず（HTML 367 件のまま）、初めて開いたときに作られる。
+- ビルドの `/projects`: **322 掲載件数・3,524.8 合計出力 MW（299 件分）・11,893.9 合計容量 MWh（283 件分）**＝見込みと同じ。ローカルのビルドでは、新しい 6 つの詳細ページの HTML は作られていなかった（`projects` の HTML は 367 件で、12/8 と同じ数。手元の fetch のキャッシュの slug の一覧で作った形と見られる・#116）。`next start` で開くと 6 ページとも 200 で描かれた。本番は 6 ページとも PRERENDER（(4)）。
 - `projects-pref-count.json`: 変わったのは **熊本 17 → 18・千葉 8 → 9・鹿児島 5 → 6・兵庫 9 → 10・鳥取 3 → 4・山口 4 → 5** だけ＝見込みと同じ。
 - **事業者の判定の前後**（ビルドの生成物 `operators-detail-index.json` を、書込の前〔229 行のビルド・12/26 19:46〕と後で比べた・576 社）: 変わったのは 6 社だけ＝見込みと同じ。
   - 保有（`relatedProjects`）: グローム・ホールディングス（`glome-hd`）1 → 2（`glome-toyooka-tanto-bess`）。
   - 関与（`involvedProjects`）: 住友電気工業（`sumitomo-electric`）0 → 1「機器供給」・電源開発（`agg-01050764`）0 → 1「運用・最適化」・電源開発〔J-POWER〕（`jpower`）0 → 1「運用・最適化」（3 つとも長洲）・東京ガス（`tokyo-gas`）4 → 5「運用・最適化」・エネフォワード（`agg-03010421`）0 → 1「EPC・施工」（2 つとも SCE長州周南）。
 - **月報**（`market-monthly-site.json` の 2026-11）: 「運転開始」が **8 → 9 件・15.9 → 17.9 MW**（長洲 2026-11-01 が入る）＝見込みと同じ。
 - **ローカル（`next start`・14:51）**: `/projects` 322・3,524.8・11,893.9。新しい 6 ページは 200・`<h1>` が名前・title が名前で始まる・事業者・市区町村・運転開始・EPC（A1・A6）が見える・本文の段落が全部ある（空白を除いて比べた。用語のリンクが入るので、空白込みでは一部の段落が合わない）。県のページ 6 つは「この県の蓄電所案件」が 18・9・6・10・4・5。title・description・h1 は変電所の件数だけで、案件の数を含まない。事業者ページ 6 つに新しい行へのリンク 1 つずつ。月報は「9 件」「17.9 MW」・長洲の行 1。新しい 6 ページの `<main>` の中の内部リンク 38 本は全部 200。
+
+## (4) 本番の確認
+
+- push 14:53:55（`480786e`）→ Vercel **success 15:01:41**（C4F1ao・GitHub の commit の状態を 1 分ごとに見た・待つ間は本番を見に行っていない）。`/build-info.json` の builtAt **14:57:28**。
+- 照合（15:02:29〜15:04:27・1 本ずつ 5 秒あけ・素の URL・1 回だけ）。数え方: `<script>`・`<style>`・`<!-- -->` を除き、タグを剥がした見える文字で数えた。本文の段落は空白を除いて比べた。
+
+| ページ | HTTP・x-vercel-cache・age | 確かめたこと |
+|---|---|---|
+| `/projects` | 200・PRERENDER・0 | **322 掲載件数・3,524.8 MW（299 件分）・11,893.9 MWh（283 件分）**・`data-list-total` 322・見出し **稼働中 172／建設中 54／計画中 89／その他 7**＝見込みどおり |
+| `/projects/idex-nagasu-bess` | 200・PRERENDER・0 | `<h1>`・title が名前・本文の段落 5/5・事業者・市区町村・運転開始・EPC・description「…出力1.99MW・容量8MWh。」 |
+| `/projects/jalco-narita-bess` | 200・PRERENDER・0 | 同上・段落 4/4・「2027年1月末」・description「…出力1.97MW・容量8.14MWh。」 |
+| `/projects/kaihan-soit31-bess` | 200・PRERENDER・0 | 同上・段落 4/4・「2028年6月」・description「…出力1.9599MW。」（容量なし） |
+| `/projects/glome-toyooka-tanto-bess` | 200・PRERENDER・0 | 同上・段落 4/4・事業者「福山医療器株式会社（グローム・ホールディングス株式会社の連結子会社）」・description「…出力1.988MW。」 |
+| `/projects/birdman-sakaiminato-bess` | 200・PRERENDER・0 | 同上・段落 4/4・description「…出力1.9999MW・容量8.128MWh。」 |
+| `/projects/sce-choshu-shunan-bess` | 200・PRERENDER・0 | 同上・段落 4/4・EPC「株式会社エネフォワード」・description「…出力2MW・容量8MWh。」 |
+| `/grid/prefecture/{熊本県・千葉県・鹿児島県・兵庫県・鳥取県・山口県}` | 6 つとも 200・PRERENDER・0 | 「この県の蓄電所案件」が **18・9・6・10・4・5 件**（各 2 か所）。title・description・h1 は変電所の件数だけで、案件の数を含まない（ローカルのビルドと同じ文字） |
+| `/operators/glome-hd` | 200・PRERENDER・0 | 案件のリンク 2（第2号と、新しい但東町） |
+| `/operators/sumitomo-electric` | 200・PRERENDER・0 | 長洲へのリンク 1・「機器供給」 |
+| `/operators/agg-01050764`・`/operators/jpower` | どちらも 200・PRERENDER・0 | 長洲へのリンク 1・「運用・最適化」 |
+| `/operators/tokyo-gas` | 200・PRERENDER・0 | SCE長州周南へのリンク 1・「運用・最適化」 |
+| `/operators/agg-03010421` | 200・PRERENDER・0 | SCE長州周南へのリンク 1・「EPC・施工」 |
+| `/market/monthly/2026-11` | 200・PRERENDER・0 | 「運転開始が2026年11月の蓄電所（状態が稼働中のもの）は **9 件**です（出力が分かる 9 件の合計 **17.9 MW**）」・長洲の行 1 |
+
+- **IndexNow**（15:04:47）: `reports/projects-torikoboshi6-2026-12-27.indexnow-urls.txt` の 14 URL（新しい 6 ページ・`/projects`・事業者 6 ページ・`/market/monthly/2026-11`＝便のとおり）を `--urls … --apply --log=reports/projects-torikoboshi6-2026-12-27.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、**1〜14 件目 HTTP 200（受理）**。鍵は先頭 4 文字だけ（`605d…`）。
+
+## (5) 申告・気づき
+
+1. **便の一覧に無い近い行が 2 つ**（(1) の書く前の確かめ）: `mikimori-tamana-gun-bess`（三木森HD の玉名郡・計画中・町名なし）と `pr-energy-bess-2`（TAOKE ENERGY の小山市・1.97 MW／8.14 MWh＝成田と同じ規格の値）。どちらも事業者・出典・所在地（市）が違い、同じ設備だと示すものは無いので、書いた。三木森HD の玉名郡の行は、町名が分かれば長洲町か別の町か確かめられる（ユウへ）。
+2. **長洲の状態「稼働中」**は、便のとおり新出光と住友電気工業の 2026-10-28 の発表（設備概要の「商業運転開始日 2026年11月1日」）による。11/1 より後の日付で「始めた」と書いた一次は、CC も読んでいない。
+3. **手元の `pdftotext` で照らせない PDF がある**: 表の行が 1 行ずれる（長洲の設備概要・Birdman の表）・GLOME12 は日本語の CMap が無く 0 字。便の決まり（同じ sha256 なら控えの `.txt`）に加え、手元の pdfplumber で全部を取り出し直して照らした（(1) の D）。
+4. **`projects` の API にも webhook がある**: POST 6 件で 6 本のビルドが走った（最後の 1 本 14:49:30 success）。CLAUDE.md #125 の「webhook のある API」の例に projects は書かれていない。
+5. 月報の 11 月号は 8 → 9 件・15.9 → 17.9 MW（便の見込みどおり）。7 月号・12 月号はまだ無い。
+6. 一時物は scratchpad（`C:\Users\kenji\AppData\Local\Temp\claude\76d4d28da6870112\c7db94e8-ce59-46b9-aa85-de5390184ac4\scratchpad\pj1227\`: `pr\`〔一次 9 本〕・`txtA\`・`txtB\`・`txtC\`・`txtD\`〔照らした文字 4 通り〕・`neg\`〔否定テストの写し 5 つ〕・`check_pj.py`・`neg.py`・`html2txt.py`・`pdf2txt.py`・`ledger_add.py`・`check_site.py`・`linkcheck.py`・`projects_before.json`・`p301.txt`・`overlap.txt`・`get_after.json`・`gen_before\`〔書込前の生成物 17 本〕・`local\`・`prod\`〔取得物〕・各ログ）にだけ作った。消していない。
+7. `_QUEUE.md` の 233 行を DONE にした。30 分後の確かめはユウ。CC は 1 回見て終えた。
