@@ -4,9 +4,9 @@
 - 開始 2026-12-27 16:29:55 JST（今日の日付は JST で 2026-12-27＝便の前提どおり）・`C:/Users/kenji/Documents/GitHub/bess-net`・HEAD＝origin/main `69d9144`（234 行の報告の commit）・ほかの node・tsc のプロセス 0。`src/data/corrections.json` に `20261227-01`（と 20261227 の id）は無かった。
 - 便: `C:\Users\kenji\OneDrive\デスクトップ\AI2026\蓄電所ネット\03_5月13日朝_実行\解説の統合便_上限価格の古い解説を転送_Claude_Code投入_2026-12-27起草_ユウ.md`（9,353 バイト・最終更新 12/27 15:40）。`_QUEUE.md` 235 行目（GO: ユウ 12/27 15:59・EDAさん 15:59「GOしてください」）。
 - sha256 先頭 16 桁（どちらも一致）: 便 `b1042c83eaf5b595`・差分 `dc7a063c804f2f10`。`git apply --check` ok（234 行の commit の上でも当たる）→ 当てた（6 ファイル・77 行足し・5 行消し）。
-- commit:
-- Vercel success（JST）:
-- IndexNow（統合先の 1 URL と /explainer・/corrections・/tracker/balancing-rules）:
+- commit: `c97ba23`（push 21:51:59・コードと本報告の (0)(4) の前半）＋本報告の本番の分の commit。
+- Vercel success（JST）: **21:59:24**（EeUQca・`/build-info.json` の builtAt 21:55:07＝本番に出た日は 2026-12-27・訂正の日付と同じ）。待つ間は本番を見に行っていない。
+- IndexNow（統合先の 1 URL と /explainer・/corrections・/tracker/balancing-rules）: 22:01:14 に 4 URL（`reports/explainer-merge-cap-cut-2026-12.indexnow-urls.txt`）を `--urls … --apply --log=reports/explainer-merge-cap-cut-2026-12.indexnow.json` で 1 回。本番の鍵のファイル HTTP 200・中身一致、1〜4 件目 HTTP 200（受理）。鍵は先頭 4 文字だけ（`605d…`）。
 
 ## (1) 何をしたか（下書き・ユウ）
 - `/explainer/balancing-market-cap-cut-2026`（2026年3月 需給調整市場 上限価格引下げ ── 一次・二次調整力①の19.51→15円が業界に与える影響）を、同じ主題の
@@ -39,3 +39,15 @@
 - sitemap に古い URL が無い: **無い**（古い slug 0・統合先 1・解説の URL 185）。
 - /explainer の一覧の本数（前と後。1 本減る）: `/explainer` は入口のページで、古い解説はもともと載っていない（前も後も題名 0・リンク 0）。古い解説が載っていたのはカテゴリの一覧 `/explainer/category/制度・市場`＝「制度・市場の解説記事（**58本**）」→「（**57本**）」・題名 0・リンク 0。トップの「解説記事 **180本**」→「**179本**」。
 - そのほか: `/tracker/balancing-rules` に古い slug へのリンク 0（統合先へのリンク 4）。`/corrections` は「いま 713 件（訂正 586 件・表示の停止 126 件・表示の再開 1 件）」。`20261227-01` は古い題名が出るが、古い slug へのリンクはページ全体で 0（題名だけ）。
+- 本番（22:00:36〜・素の URL・1 回ずつ・5 秒おき）:
+  - `/explainer/balancing-market-cap-cut-2026`: **`HTTP/1.1 308 Permanent Redirect`・`Location: /explainer/balancing-price-cap-10yen-explainer`**。
+  - `/explainer/balancing-price-cap-10yen-explainer`: 200・PRERENDER・age 0・`<h1>`「需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入」・古い slug へのリンク 0。
+  - `/explainer`: 200・HIT・age 46（本 deploy の公開の後に作られたもの）・古い題名 0・リンク 0。
+  - `/corrections`: 200・PRERENDER・age 0・「いま 713 件（訂正 586 件・表示の停止 126 件・表示の再開 1 件）」・`20261227-01` の古い題名は出るが、古い slug へのリンクはページ全体で 0。
+  - `/tracker/balancing-rules`: 200・PRERENDER・age 0・古い slug へのリンク 0・統合先へのリンク 4。
+  - 数え方: `<script>` と `<!-- -->` を除き、タグを剥がした見える文字で数えた。
+- 申告:
+  - 1 回目の build の途中で PC が止まったとみられ（16:30 開始 → 21:35 終了・fetch failed 1,823 回）、2 回目の build をやり直してから確かめた（上の (4)）。この間、本番・microCMS には何もしていない（commit も push もしていない）。
+  - 本番の確かめの記録の 1 行目のラベルは、Git Bash がパスに書き換えた（`C:/Program Files/Git/explainer…`）が、取った URL は `https://bess-net.jp/…` のまま（取った中身で確かめた）。
+  - 一時物は scratchpad（`em1227\`: 1 回目と 2 回目の build のログ・前と後のリンク元の一覧・ローカルと本番の取得物）にだけ作った。消していない。30 分後の確かめはユウ。
+  - 古い slug へのリンクが本文に残るニュースの 2 本（上の (4)）は、転送で統合先に届く。直すなら別の便（news の PATCH）。
