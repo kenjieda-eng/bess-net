@@ -142,6 +142,8 @@ export default async function NewsDetailPage({
       lead: news.lead,
       bodyPlain: htmlToPlain(news.body || ''),
       sourceName: news.sourceName,
+      // 2026-12-27: 記事と同じ発表を出典にしている蓄電所の行を先頭に出す（名前が説明の形の行は、名前では当てられないため）
+      sourceUrl: news.sourceUrl,
       operatorNames: related.operators.map((o) => o.name),
       linkedSlugs: related.projects.map((p) => p.slug),
     },

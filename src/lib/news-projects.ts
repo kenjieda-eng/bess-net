@@ -13,6 +13,10 @@
  *  2. 検索の件数: 記事を出した会社（出典の名前）と、本文に出てくる事業者の名前で蓄電所一覧を検索したときの件数と、出力の合計。
  *     数え方は蓄電所一覧の検索（projects-list.ts の matchKeyword）と同じ＝リンク先の一覧に出る行の数と同じになる。
  *
+ *  3. 出典での照合（2026-12-27）: 記事の出典の URL が、蓄電所の行の出典の URL と同じなら、その蓄電所を先頭に出す。
+ *     発表に蓄電所の固有の名前が無く、一覧の名前が説明の形（「岩手県遠野市の系統用蓄電所」など）の行は、名前では当てられない。
+ *     同じ発表をもとにした記事と行をつなぐ（名前は発表のままにして、作らない）。同じ出典の行が多いときは、市町村が記事に出てくる行を先にする。
+ *
  * React も microCMS も読まない 1 つのファイル。検査: scripts/verify-news-projects.ts（npm run verify:news-projects）。
  */
 import { matchKeyword, tokens, sumReliable, reliableCount, toListRow, type ListRow, type ProjectLike } from './projects-list';
@@ -114,6 +118,42 @@ export function isCorroborated(p: ProjectLike, text: string): boolean {
   return false;
 }
 
+/**
+ * 出典の URL を比べられる形にそろえる。そろえるのは、http → https・ホストの大文字と小文字・PR TIMES の 2 つのドメイン
+ *（prtimes.com → prtimes.jp。2026-12 に記事のページが .com へ移った）・# より後ろ・末尾の / だけ。
+ * ? より後ろは落とさない（?id=12 のように、そこでページが決まるサイトがある）。
+ * サイトのトップ（パスが空か / だけ）は、どの記事にも当たりうるので、空の文字を返す＝照合に使わない。
+ */
+export function normalizeSourceUrl(raw: string | null | undefined): string {
+  const u = (raw || '').trim().replace(/#.*$/, '');
+  const m = /^https?:\/\/([^/?]+)([^?]*)(\?.*)?$/i.exec(u);
+  if (!m) return '';
+  const host = m[1].toLowerCase().replace(/^prtimes\.com$/, 'prtimes.jp');
+  const path = m[2].replace(/\/+$/, '');
+  const query = m[3] || '';
+  if (!path && !query) return '';
+  return `https://${host}${path}${query}`;
+}
+
+/**
+ * 記事の出典の URL と、出典の URL が同じ蓄電所（limit 件まで）。
+ * 並び: 市町村が記事に出てくる行（出てくる順）→ そのほか（一覧の順）。
+ */
+export function findProjectsBySource(sourceUrl: string | null | undefined, text: string, projects: readonly ProjectLike[], limit: number): ProjectLike[] {
+  const key = normalizeSourceUrl(sourceUrl);
+  if (!key || limit <= 0) return [];
+  const same = projects.filter((p) => normalizeSourceUrl(p.sourceUrl) === key);
+  if (same.length === 0) return [];
+  const t = (text || '').normalize('NFKC');
+  const withPos = same.map((p, order) => {
+    const city = (p.city || '').normalize('NFKC').trim();
+    const at = city.length >= 2 ? t.indexOf(city) : -1;
+    return { p, order, at: at < 0 ? Number.MAX_SAFE_INTEGER : at };
+  });
+  withPos.sort((x, y) => x.at - y.at || x.order - y.order);
+  return withPos.slice(0, limit).map((x) => x.p);
+}
+
 /** 記事の文字に名前（芯）が出てくる蓄電所（出てくる順・limit 件まで） */
 export function findProjectsByName(text: string, projects: readonly ProjectLike[], limit: number): ProjectLike[] {
   if (!text || limit <= 0) return [];
@@ -186,6 +226,8 @@ export function buildNewsProjectSection(
     lead?: string;
     bodyPlain: string;
     sourceName?: string;
+    /** 記事の出典の URL（同じ出典の蓄電所の行を先頭に出す） */
+    sourceUrl?: string | null;
     operatorNames?: readonly string[];
     linkedSlugs?: readonly string[];
   },
@@ -212,11 +254,14 @@ export function buildNewsProjectSection(
     seen.add(p.slug);
     found.push({ p, at: positionOf(p), order: found.length });
   };
+  // 出典での照合（2026-12-27）: 記事と同じ発表を出典にしている行は、記事の主題なので先頭（名前が記事に出てこなくてもよい）。
+  const bySource = findProjectsBySource(input.sourceUrl, text, projects, MAX_PROJECT_CARDS);
+  const sourceSlugs = new Set(bySource.map((p) => p.slug));
   const linked = input.linkedSlugs || [];
-  for (const slug of linked) note(bySlug.get(slug));
-  for (const p of findProjectsByName(text, projects, MAX_PROJECT_CARDS + linked.length)) note(p);
+  for (const slug of linked) if (!sourceSlugs.has(slug)) note(bySlug.get(slug));
+  for (const p of findProjectsByName(text, projects, MAX_PROJECT_CARDS + linked.length + bySource.length)) if (!sourceSlugs.has(p.slug)) note(p);
   found.sort((x, y) => x.at - y.at || x.order - y.order);
-  const cards: NewsProjectCard[] = found.slice(0, MAX_PROJECT_CARDS).map((f) => toCard(f.p));
+  const cards: NewsProjectCard[] = [...bySource, ...found.map((f) => f.p)].slice(0, MAX_PROJECT_CARDS).map((p) => toCard(p));
 
   const rows = projects.map((p) => toListRow(p, day0));
   const searches: NewsProjectSearch[] = [];

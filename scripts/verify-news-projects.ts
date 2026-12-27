@@ -9,6 +9,8 @@
 import {
   buildNewsProjectSection,
   findProjectsByName,
+  findProjectsBySource,
+  normalizeSourceUrl,
   indexOfCore,
   isCorroborated,
   isMatchableCore,
@@ -158,6 +160,44 @@ check('枠: 当たらない会社の検索は出さない', sec2.searches, []);
 check('枠: 2 文字の会社の名前では検索しない', buildNewsProjectSection({ title: 'x', bodyPlain: '', sourceName: '株式会社丸紅' }, projects).searches, []);
 check('枠: 蓄電所の一覧が空なら空', buildNewsProjectSection({ title: '米原湖東蓄電所', bodyPlain: '', sourceName: 'オリックス株式会社' }, []), { cards: [], searches: [] });
 check('枠の上限', [MAX_PROJECT_CARDS, MAX_PROJECT_SEARCHES], [3, 2]);
+
+// ---- 出典での照合（2026-12-27）: 名前が説明の形の行を、同じ発表の記事とつなぐ ----
+// 行は 2026-12-27 の本番の /projects のもの（ヘキサの 2 行・三木森HD の 4 行・サイトのトップが出典の行は作ったもの）
+const S = (slug: string, name: string, prefecture: string, city: string, sourceUrl: string): ProjectLike => ({
+  slug, name, prefecture, city, outputMw: null, capacityMwh: null, operator: '', status: ['計画中'], sourceUrl,
+});
+const HEXA_PR = 'https://prtimes.jp/main/html/rd/p/000000011.000167879.html';
+const MIKI_PR = 'https://prtimes.jp/main/html/rd/p/000000032.000099599.html';
+const srcRows: ProjectLike[] = [
+  S('hexa-bibai-bess', '北海道美唄市の系統用蓄電所（ヘキサ・エネルギーサービス）', '北海道', '美唄市', HEXA_PR),
+  S('hexa-kumamoto-bess', '熊本県熊本市の系統用蓄電所（ヘキサ・エネルギーサービス）', '熊本県', '熊本市', HEXA_PR),
+  S('hexa-iga-bess', '三重県伊賀市の系統用蓄電所（ヘキサ・エネルギーサービス）', '三重県', '伊賀市', 'https://www.hexa-es.com/ja/projects'),
+  S('mikimori-ise', '三重県伊勢市蓄電所（三木森HD）', '三重県', '伊勢市', MIKI_PR),
+  S('mikimori-yame', '福岡県八女市蓄電所（三木森HD）', '福岡県', '八女市', MIKI_PR),
+  S('mikimori-otawara', '栃木県大田原市蓄電所（三木森HD）', '栃木県', '大田原市', MIKI_PR),
+  S('mikimori-hachioji', '東京都八王子市蓄電所（三木森HD）', '東京都', '八王子市', MIKI_PR),
+  S('top-only', 'サイトのトップが出典の行', '東京都', '千代田区', 'https://www.example.co.jp/'),
+  S('query-12', '? でページが決まるサイトの行', '東京都', '港区', 'https://www.example.co.jp/news/detail.php?id=12'),
+];
+check('出典: http・prtimes.com・# と末尾の / をそろえる', normalizeSourceUrl('http://PRTIMES.com/main/html/rd/p/000000011.000167879.html/#top'), HEXA_PR);
+check('出典: ? より後ろは落とさない', normalizeSourceUrl('https://www.example.co.jp/news/detail.php?id=12'), 'https://www.example.co.jp/news/detail.php?id=12');
+check('出典: サイトのトップは使わない', [normalizeSourceUrl('https://www.example.co.jp/'), normalizeSourceUrl('https://www.example.co.jp'), normalizeSourceUrl(''), normalizeSourceUrl('prtimes.jp/x')], ['', '', '', '']);
+const hexaText = 'オーロラ・エナジー・リサーチ、ヘキサ・エネルギーサービスの熊本県熊本市・北海道美唄市の系統用蓄電池事業2案件（合計90MW）の経済性評価を支援';
+check('出典: 同じ発表の 2 行（市町村が記事に出てくる順）', findProjectsBySource(HEXA_PR, hexaText, srcRows, 3).map((p) => p.slug), ['hexa-kumamoto-bess', 'hexa-bibai-bess']);
+check('出典: .com の URL の記事でも当たる', findProjectsBySource('https://prtimes.com/main/html/rd/p/000000011.000167879.html', '', srcRows, 3).map((p) => p.slug), ['hexa-bibai-bess', 'hexa-kumamoto-bess']);
+check('出典: 行が多いときは、市町村が記事に出てくる行を先に・3 件まで', findProjectsBySource(MIKI_PR, '三木森HD、東京都八王子市ほか10案件の系統用蓄電所を順次運転開始へ', srcRows, 3).map((p) => p.slug), ['mikimori-hachioji', 'mikimori-ise', 'mikimori-yame']);
+check('出典: 別の出典の記事には当てない', findProjectsBySource('https://prtimes.jp/main/html/rd/p/000000010.000167879.html', hexaText, srcRows, 3), []);
+check('出典: サイトのトップが出典の行は当てない', findProjectsBySource('https://www.example.co.jp/', '', srcRows, 3), []);
+check('出典: ? の違うページには当てない', findProjectsBySource('https://www.example.co.jp/news/detail.php?id=13', '', srcRows, 3), []);
+check('出典: 出典の無い記事は空', [findProjectsBySource('', hexaText, srcRows, 3), findProjectsBySource(undefined, hexaText, srcRows, 3)], [[], []]);
+const secSrc = buildNewsProjectSection({ title: hexaText, bodyPlain: '', sourceName: 'Aurora Energy Research', sourceUrl: HEXA_PR }, srcRows);
+check('枠: 名前が説明の形の行も、同じ出典なら出る', secSrc.cards.map((c) => c.slug), ['hexa-kumamoto-bess', 'hexa-bibai-bess']);
+check('枠: 出典の無い記事では、名前が説明の形の行は出ない（これまでどおり）', buildNewsProjectSection({ title: hexaText, bodyPlain: '' }, srcRows).cards, []);
+// 出典で当たった行が先頭・名前で当たった行はその後ろ・同じ行は 1 回だけ
+const MIX_URL = 'https://www.example.co.jp/news/maibara-koto.html';
+const mixRows: ProjectLike[] = projects.map((p) => (p.slug === 'orix-maibara' ? { ...p, sourceUrl: MIX_URL } : p));
+const secMix = buildNewsProjectSection({ title: '霧島蓄電所に続き、「米原湖東蓄電所」の商業運転を開始', bodyPlain: '', sourceUrl: MIX_URL }, mixRows);
+check('枠: 出典で当たった行が先頭（記事では後ろに出てくる名前でも）・名前で当たった行はその後ろ・同じ行は 1 回だけ', secMix.cards.map((c) => c.slug), ['orix-maibara', 'kirishima-bess']);
 
 if (ng > 0) {
   console.log(`${TAG} 失敗 ${ng} 件（${n} 件中）`);

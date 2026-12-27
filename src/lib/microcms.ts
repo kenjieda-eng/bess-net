@@ -816,6 +816,8 @@ export type ProjectLite = Pick<Project, 'slug' | 'name'> & {
   operator?: string | null;
   epc?: string | null;
   cod?: string | null;
+  /** 出典の URL（ニュースの記事と同じ出典の行をつなぐ・2026-12-27） */
+  sourceUrl?: string | null;
 };
 let _projectLiteCache: ProjectLite[] | null = null;
 export const getAllProjectsLite = async (): Promise<ProjectLite[]> => {
@@ -830,7 +832,7 @@ export const getAllProjectsLite = async (): Promise<ProjectLite[]> => {
           limit,
           offset,
           orders: '-publishedAt',
-          fields: 'slug,name,status,prefecture,city,outputMw,capacityMwh,operator,epc,cod',
+          fields: 'slug,name,status,prefecture,city,outputMw,capacityMwh,operator,epc,cod,sourceUrl',
         },
       });
       for (const p of data.contents) {
@@ -846,6 +848,7 @@ export const getAllProjectsLite = async (): Promise<ProjectLite[]> => {
           operator: p.operator ?? null,
           epc: p.epc ?? null,
           cod: p.cod ?? null,
+          sourceUrl: p.sourceUrl ?? null,
         });
       }
       if (data.contents.length < limit) break;
