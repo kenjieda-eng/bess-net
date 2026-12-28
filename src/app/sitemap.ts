@@ -87,6 +87,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 10/14 セミナー案内（静的1枚ページ・An-1 2026-09-21）。依頼により掲載（前例 SEETEL の案内ページは sitemap 未掲載のまま）。
     // ページは開催後も記録として残す（SEETEL と同じ）
     { url: `${siteConfig.url}/info/seminar-bess-investment-2026-10-14`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    // 1/20 セミナー案内（静的1枚ページ・An-2 2026-12-28）。ページは開催後も記録として残す
+    { url: `${siteConfig.url}/info/seminar-ai-datacenter-power-2027-01-20`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // 入口再設計 3分岐LP（2026-07-15）
     { url: `${siteConfig.url}/start/buy`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteConfig.url}/start/sell`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

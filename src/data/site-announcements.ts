@@ -76,4 +76,22 @@ export const SITE_ANNOUNCEMENTS: SiteAnnouncement[] = [
     dismissible: true,
     priority: 10,
   },
+  {
+    // An-2（2026-12-28）: 1/20 セミナー。主催は NRTエナジーブリッジ・RAUL、当サイト運営団体（EIC）は「協力」。
+    // 一次 https://pps-net.org/seminar/183704（2026-12-28 取得）。運営者の側の告知であることを文言に出す。
+    // 期間: 公開日〜開催当日（endAt は日付単位＝1/20 を含む）。priority 10 > 稼働中紹介 5 のため期間中は
+    // こちらだけが出て、1/21 から稼働中紹介に戻る（An-1 と同じ動き）。判定: src/lib/announcement-schedule.ts
+    id: 'seminar-ai-datacenter-power-2027-01-20',
+    enabled: true,
+    type: 'seminar',
+    title: '1/20(水)12:00 無料オンライン｜AIデータセンターの電力・調達セミナー（運営団体協力）',
+    titleShort: '1/20 無料｜AIデータセンターの電力セミナー',
+    href: '/info/seminar-ai-datacenter-power-2027-01-20',
+    ctaText: '',
+    startAt: '2026-12-28',
+    endAt: '2027-01-20',
+    variant: 'bar',
+    dismissible: true,
+    priority: 10,
+  },
 ];
