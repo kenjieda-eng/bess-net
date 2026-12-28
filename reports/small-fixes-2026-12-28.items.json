@@ -1,0 +1,37 @@
+{
+ "note": "小さな直し便（2026-12-28）: ①恒久の転送にした古い解説へのリンクが本文に残っているニュース 2 本を、転送先の URL に ②蓄電所一覧の千歳の行の名前を、発表（2025年6月16日）の中の呼び名「上長都蓄電所」に。どれも、欄の中の 1 か所だけを置き換える。",
+ "items": [
+  {
+   "api": "news",
+   "slug": "hirasol-izumizaki-negaposi-3800kw-2026-09",
+   "field": "body",
+   "from": "/explainer/balancing-market-cap-cut-2026",
+   "to": "/explainer/balancing-price-cap-10yen-explainer",
+   "count": 1
+  },
+  {
+   "api": "news",
+   "slug": "news-weekly-2026-09-w4",
+   "field": "body",
+   "from": "/explainer/balancing-market-cap-cut-2026",
+   "to": "/explainer/balancing-price-cap-10yen-explainer",
+   "count": 1
+  },
+  {
+   "api": "projects",
+   "slug": "pr-daigas-hokkaido",
+   "field": "name",
+   "from": "千歳市の系統用蓄電池（上長都ひかり蓄電）",
+   "to": "上長都蓄電所（上長都ひかり蓄電）",
+   "count": 1
+  },
+  {
+   "api": "projects",
+   "slug": "pr-daigas-hokkaido",
+   "field": "body",
+   "from": "千歳市の系統用蓄電池（上長都ひかり蓄電）",
+   "to": "上長都蓄電所（上長都ひかり蓄電）",
+   "count": 1
+  }
+ ]
+}

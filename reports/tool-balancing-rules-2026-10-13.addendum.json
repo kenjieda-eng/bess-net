@@ -1883,17 +1883,17 @@
  },
  "relatedTitles": {
   "explainer": {
-   "balancing-price-cap-10yen-explainer": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味",
-   "response-time-vs-reserves": "蓄電池の応答時間と一次・二次・三次調整力 ── 応答性能による収益機会の差",
+   "balancing-price-cap-10yen-explainer": "需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入",
+   "response-time-vs-reserves": "蓄電池の応答時間とは？市場で求められる速さと、ほかの電源との差",
    "integrated-market-2026": "同時市場（一体市場）2026年度開始 ── kWhと調整力の同時最適化への移行",
-   "tertiary-reserve-2-strategy": "需給調整市場 三次調整力②応札戦略 ── 60分応動の商品",
-   "balancing-market-fcr-detail": "需給調整市場 一次調整力（FCR）詳解 ── 高速応答が要求される最高峰市場",
+   "tertiary-reserve-2-strategy": "三次調整力②とは？60分以内に応じる商品と、蓄電池の使いどころ",
+   "balancing-market-fcr-detail": "一次調整力（FCR）とは？10秒以内に応じるしくみと条件",
    "multi-use-operation-strategy": "容量市場×需給調整市場×JEPXのマルチユース運用 ── 蓄電所収益最大化の実務",
-   "low-voltage-balancing-market-launch": "低圧系統用蓄電池の需給調整市場参入 ── 4月実装開始とアグリ事業の本格化",
+   "low-voltage-balancing-market-launch": "低圧の蓄電所は需給調整市場に出せる？2026年4月からの参加方法",
    "balancing-market-cap-cut-2026": "2026年3月 需給調整市場 上限価格引下げ ── 一次・二次調整力①の19.51→15円が業界に与える影響",
-   "tertiary-reserve-1-detail": "需給調整市場 三次調整力①── 蓄電池の主要収益源を徹底解説",
-   "balancing-market-practical": "需給調整市場の実務：応札から精算までのプロセス",
-   "balancing-market": "需給調整市場と蓄電池：応答速度の優位性と収益機会"
+   "tertiary-reserve-1-detail": "三次調整力①とは？15分以内に応じ、30分続ける商品のしくみ",
+   "balancing-market-practical": "需給調整市場に蓄電池で参加する手順：申込みから精算まで",
+   "balancing-market": "需給調整市場と蓄電池：5つの商品の違い、参加の流れ、いまの値段"
   },
   "policyEvent": {
    "egc-seido-kanshi-24-2026-09": {

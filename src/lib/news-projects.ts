@@ -136,6 +136,22 @@ export function normalizeSourceUrl(raw: string | null | undefined): string {
 }
 
 /**
+ * 市町村の名前の、記事での出方。そのままの形と、「○○郡△△町（村）」なら郡を外した「△△町（村）」。
+ * 郡を外すのは、残りが 2 文字以上で「町」か「村」で終わるときだけ（「大和郡山市」「小郡市」「蒲郡市」は外さない）。
+ */
+export function cityForms(city: string | null | undefined): string[] {
+  const c = (city || '').normalize('NFKC').trim();
+  if (c.length < 2) return [];
+  const forms = [c];
+  const i = c.indexOf('郡');
+  if (i >= 1) {
+    const rest = c.slice(i + 1);
+    if (rest.length >= 2 && /[町村]$/.test(rest)) forms.push(rest);
+  }
+  return forms;
+}
+
+/**
  * 記事の出典の URL と、出典の URL が同じ蓄電所（limit 件まで）。
  * 並び: 市町村が記事に出てくる行（出てくる順）→ そのほか（一覧の順）。
  */
@@ -146,9 +162,9 @@ export function findProjectsBySource(sourceUrl: string | null | undefined, text:
   if (same.length === 0) return [];
   const t = (text || '').normalize('NFKC');
   const withPos = same.map((p, order) => {
-    const city = (p.city || '').normalize('NFKC').trim();
-    const at = city.length >= 2 ? t.indexOf(city) : -1;
-    return { p, order, at: at < 0 ? Number.MAX_SAFE_INTEGER : at };
+    // 「○○郡△△町」の行は、記事に「△△町」だけで出てくることがある（2026-12-28）
+    const found = cityForms(p.city).map((c) => t.indexOf(c)).filter((i) => i >= 0);
+    return { p, order, at: found.length ? Math.min(...found) : Number.MAX_SAFE_INTEGER };
   });
   withPos.sort((x, y) => x.at - y.at || x.order - y.order);
   return withPos.slice(0, limit).map((x) => x.p);

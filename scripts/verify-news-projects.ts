@@ -9,6 +9,7 @@
 import {
   buildNewsProjectSection,
   findProjectsByName,
+  cityForms,
   findProjectsBySource,
   normalizeSourceUrl,
   indexOfCore,
@@ -198,6 +199,21 @@ const MIX_URL = 'https://www.example.co.jp/news/maibara-koto.html';
 const mixRows: ProjectLike[] = projects.map((p) => (p.slug === 'orix-maibara' ? { ...p, sourceUrl: MIX_URL } : p));
 const secMix = buildNewsProjectSection({ title: '霧島蓄電所に続き、「米原湖東蓄電所」の商業運転を開始', bodyPlain: '', sourceUrl: MIX_URL }, mixRows);
 check('枠: 出典で当たった行が先頭（記事では後ろに出てくる名前でも）・名前で当たった行はその後ろ・同じ行は 1 回だけ', secMix.cards.map((c) => c.slug), ['orix-maibara', 'kirishima-bess']);
+
+// ---- 「○○郡△△町」の行（2026-12-28）: 記事に「△△町」だけで出てくる行も、出てくる順に入れる ----
+check('市町村の形: 郡を外した形も返す', [cityForms('三養基郡みやき町'), cityForms('高市郡高取町'), cityForms('球磨郡球磨村')], [['三養基郡みやき町', 'みやき町'], ['高市郡高取町', '高取町'], ['球磨郡球磨村', '球磨村']]);
+check('市町村の形: 市の名前の中の「郡」は外さない', [cityForms('大和郡山市'), cityForms('郡山市'), cityForms('小郡市'), cityForms('蒲郡市'), cityForms('郡上市')], [['大和郡山市'], ['郡山市'], ['小郡市'], ['蒲郡市'], ['郡上市']]);
+check('市町村の形: 空・1 文字は使わない', [cityForms(''), cityForms(undefined), cityForms('市')], [[], [], []]);
+const BLUE_PR = 'https://prtimes.jp/main/html/rd/p/000000001.000000001.html';
+const gunRows: ProjectLike[] = [
+  S('bluesky-himeji', '兵庫県姫路市蓄電所', '兵庫県', '姫路市', BLUE_PR),
+  S('bluesky-osaki', '宮城県大崎市蓄電所', '宮城県', '大崎市', BLUE_PR),
+  S('bluesky-nakatsu', '大分県中津市蓄電所', '大分県', '中津市', BLUE_PR),
+  S('bluesky-miyaki', '佐賀県みやき町蓄電所', '佐賀県', '三養基郡みやき町', BLUE_PR),
+];
+check('出典: 郡を外した町の名前でも、記事に出てくる順に入る', findProjectsBySource(BLUE_PR, '佐賀県みやき町、兵庫県姫路市、宮城県大崎市、大分県中津市の4カ所', gunRows, 3).map((p) => p.slug), ['bluesky-miyaki', 'bluesky-himeji', 'bluesky-osaki']);
+check('出典: 郡つきで出てくる記事でも同じ', findProjectsBySource(BLUE_PR, '佐賀県三養基郡みやき町と兵庫県姫路市', gunRows, 2).map((p) => p.slug), ['bluesky-miyaki', 'bluesky-himeji']);
+check('出典: 町の名前が記事に無ければ、これまでどおり後ろ', findProjectsBySource(BLUE_PR, '兵庫県姫路市ほか', gunRows, 4).map((p) => p.slug), ['bluesky-himeji', 'bluesky-osaki', 'bluesky-nakatsu', 'bluesky-miyaki']);
 
 if (ng > 0) {
   console.log(`${TAG} 失敗 ${ng} 件（${n} 件中）`);

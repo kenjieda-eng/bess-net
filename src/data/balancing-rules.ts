@@ -116,7 +116,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-price-cap-10yen-explainer",
-          "title": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味"
+          "title": "需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入"
         }
       ],
       "policyEvent": [],
@@ -222,7 +222,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-price-cap-10yen-explainer",
-          "title": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味"
+          "title": "需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入"
         }
       ],
       "policyEvent": [],
@@ -325,7 +325,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-price-cap-10yen-explainer",
-          "title": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味"
+          "title": "需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入"
         }
       ],
       "policyEvent": [
@@ -429,7 +429,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-price-cap-10yen-explainer",
-          "title": "需給調整市場の上限価格が10円に ── 「19.51円→15円→10円」の3年間と、蓄電池収益への意味"
+          "title": "需給調整市場の上限価格は10円に：下がった理由と蓄電所の収入"
         }
       ],
       "policyEvent": [
@@ -570,7 +570,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "tertiary-reserve-1-detail",
-          "title": "需給調整市場 三次調整力①── 蓄電池の主要収益源を徹底解説"
+          "title": "三次調整力①とは？15分以内に応じ、30分続ける商品のしくみ"
         }
       ],
       "policyEvent": [],
@@ -2652,7 +2652,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "tertiary-reserve-2-strategy",
-          "title": "需給調整市場 三次調整力②応札戦略 ── 60分応動の商品"
+          "title": "三次調整力②とは？60分以内に応じる商品と、蓄電池の使いどころ"
         }
       ],
       "policyEvent": [],
@@ -2743,7 +2743,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "tertiary-reserve-1-detail",
-          "title": "需給調整市場 三次調整力①── 蓄電池の主要収益源を徹底解説"
+          "title": "三次調整力①とは？15分以内に応じ、30分続ける商品のしくみ"
         }
       ],
       "policyEvent": [],
@@ -2846,7 +2846,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-market",
-          "title": "需給調整市場と蓄電池：応答速度の優位性と収益機会"
+          "title": "需給調整市場と蓄電池：5つの商品の違い、参加の流れ、いまの値段"
         }
       ],
       "policyEvent": [],
@@ -3051,7 +3051,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "tertiary-reserve-2-strategy",
-          "title": "需給調整市場 三次調整力②応札戦略 ── 60分応動の商品"
+          "title": "三次調整力②とは？60分以内に応じる商品と、蓄電池の使いどころ"
         }
       ],
       "policyEvent": [],
@@ -3169,7 +3169,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-market-fcr-detail",
-          "title": "需給調整市場 一次調整力（FCR）詳解 ── 高速応答が要求される最高峰市場"
+          "title": "一次調整力（FCR）とは？10秒以内に応じるしくみと条件"
         }
       ],
       "policyEvent": [],
@@ -3292,7 +3292,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-market-practical",
-          "title": "需給調整市場の実務：応札から精算までのプロセス"
+          "title": "需給調整市場に蓄電池で参加する手順：申込みから精算まで"
         }
       ],
       "policyEvent": [
@@ -3469,7 +3469,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "response-time-vs-reserves",
-          "title": "蓄電池の応答時間と一次・二次・三次調整力 ── 応答性能による収益機会の差"
+          "title": "蓄電池の応答時間とは？市場で求められる速さと、ほかの電源との差"
         }
       ],
       "policyEvent": [
@@ -4013,7 +4013,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "low-voltage-balancing-market-launch",
-          "title": "低圧系統用蓄電池の需給調整市場参入 ── 4月実装開始とアグリ事業の本格化"
+          "title": "低圧の蓄電所は需給調整市場に出せる？2026年4月からの参加方法"
         }
       ],
       "policyEvent": [
@@ -4217,7 +4217,7 @@ export const BALANCING_RULES: readonly BalancingRule[] = [
       "explainer": [
         {
           "slug": "balancing-market-practical",
-          "title": "需給調整市場の実務：応札から精算までのプロセス"
+          "title": "需給調整市場に蓄電池で参加する手順：申込みから精算まで"
         }
       ],
       "policyEvent": [

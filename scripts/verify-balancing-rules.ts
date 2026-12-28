@@ -21,8 +21,10 @@
  *   7. --html <path>: 初期 DOM（冒頭 1 行・全行の title・公表日／適用日の列名・一次の資料名・「予定・検討中・注視」の欄・評価語 0（一次の逐語の中は数えて別に出す）・
  *      非表示の解説・政策イベントへのリンク 0・範囲外の月のベンチマークリンク 0）
  *   8. --urls: 出典の URL を取り直して HTTP を見る（手で回す。meti・egc の 202／403 は bot 判定＝「不明」で失敗にしない）
+ *   9. --titles: 関連の解説の題名が、いまの microCMS の題名と同じか（手で回す。.env.local をシェルに読み込んでから。
+ *      解説を書き直して題名が変わると、ここに焼いた題名が古くなる＝2026-12-28 に 8 本が古くなっていた）
  *
- * 実行: npx tsx scripts/verify-balancing-rules.ts [--html .next/server/app/tracker/balancing-rules.html] [--urls] [--strict]
+ * 実行: npx tsx scripts/verify-balancing-rules.ts [--html .next/server/app/tracker/balancing-rules.html] [--urls] [--titles] [--strict]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,6 +44,7 @@ const ROOT = process.cwd();
 const args = process.argv.slice(2);
 const STRICT = args.includes('--strict');
 const URLS = args.includes('--urls');
+const TITLES = args.includes('--titles');
 const htmlIdx = args.indexOf('--html');
 const HTML = htmlIdx >= 0 ? args[htmlIdx + 1] : null;
 /** 故障注入用: 検査する定義を差し替える（--rules <path.json>＝BALANCING_RULES と PENDING の写しを JSON で） */
@@ -380,8 +383,37 @@ async function urlChecks() {
   notes.push(`--urls: ${urls.length} 本 ${Object.entries(res).map(([k, v]) => `${k}=${v}`).join('・')}${unknown.length ? `・不明（bot 判定）${unknown.length}` : ''}`);
 }
 
+// 9. 関連の解説の題名（手で回す。microCMS を読むだけ。値は表示しない）
+async function titleChecks() {
+  const domain = process.env.MICROCMS_SERVICE_DOMAIN;
+  const apiKey = process.env.MICROCMS_API_KEY;
+  if (!domain || !apiKey) {
+    ok(false, '--titles: MICROCMS_SERVICE_DOMAIN と MICROCMS_API_KEY が要る（.env.local をシェルに読み込む）');
+    return;
+  }
+  const want = new Map<string, string>();
+  for (const r of ALL) for (const e of r.related.explainer) want.set(e.slug, e.title);
+  let same = 0;
+  for (const [slug, title] of want) {
+    const r = await fetch(`https://${domain}.microcms.io/api/v1/explainer?filters=${encodeURIComponent(`slug[equals]${slug}`)}&fields=slug,title&limit=2`, { headers: { 'X-MICROCMS-API-KEY': apiKey } });
+    if (!r.ok) {
+      ok(false, `--titles: ${slug} の GET が HTTP ${r.status}`);
+      continue;
+    }
+    const found = ((await r.json()) as { contents: { slug: string; title: string }[] }).contents;
+    if (found.length !== 1) {
+      ok(false, `--titles: ${slug} が ${found.length} 件（1 件のはず）`);
+      continue;
+    }
+    if (found[0].title === title) same++;
+    ok(found[0].title === title, `--titles: 関連の解説 ${slug} の題名が、いまの題名と違う（ここ「${title}」・いま「${found[0].title}」）→ 追補の relatedTitles を直して npm run gen:balancing-rules`);
+  }
+  notes.push(`--titles: ${want.size} 本のうち、いまの題名と同じ ${same}`);
+}
+
 (async () => {
   if (URLS) await urlChecks();
+  if (TITLES) await titleChecks();
   console.log(`[verify:balancing-rules] 検査 ${checks} 件${notes.length ? '・' + notes.join('・') : ''}`);
   if (problems.length) {
     console.warn(`[verify:balancing-rules] WARN 問題 ${problems.length} 件`);
