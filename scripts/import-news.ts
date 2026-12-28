@@ -290,6 +290,13 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'hexa-tokyogas-miyazaki-offtake-2026-12': '開発計画',                           // ヘキサ 宮崎県 東京ガスと長期オフテイク契約（2030年度運転開始予定の案件）
   // 今週のまとめ便 12/26（2026-12-26 起草・12/9〜12/24 の発表から 5 つ・12/25 に載せた記事 18 本の要約）
   'news-weekly-2026-12-w4': '市場統計',                                          // 週次まとめ（news-weekly-2026-09-w4 に合わせる）
+  // 週次ニュース便 12/28（2026-12-28 起草・12/25〜12/28 正午の発表）— 各件の _category（ユウ原稿）を正とする
+  'nc-takatori-shimizudani-setti-2026-12': '開発計画',                            // 日本蓄電池 高取町清水谷 蓄電池の設置開始（nc-miyakonojo-oiwata-setti-2026-12 に合わせる）
+  'nakatsugawa-city-bess-guideline-2026-12': '地域自治体',                        // 中津川市 系統用蓄電池設備のガイドラインの施行（categorySuggestion「地域自治体」は CATEGORY_MAP に無いのでここで決める）
+  'sce-satsuma-isa-hikiwatashi-henkou-2026-12': '開発計画',                       // エスクリプトエナジー 薩摩伊佐 引渡日の変更・まだ運用していない（jalco-narita-shinsui-enki-2026-11 に合わせる）
+  'nomuraya-6sites-mirait-one-powerx-epc-2026-12': '技術',                        // ミライト・ワン／パワーエックス 野村屋HD の 6 拠点 EPC の完了と納入（powerx-banpu-aizuwakamatsu-delivery-2026-12 に合わせる）
+  'mitsuboshi-shiga-primary-entry-2026-12': '連系',                               // 三ッ星 滋賀県内の蓄電所 一次調整力への参入（glome-toyooka-tanto-primary-2026-12 に合わせる）
+  'tensor-lv-aggregation-2gwh-2026-12': '市場統計',                               // Tensor Energy 低圧の申込容量の累計 2GWh（bluefield-aggregation-200mw-2026-12・digitalgrid-bess-300mw-2026-12 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
