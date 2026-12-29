@@ -1,0 +1,40 @@
+{
+ "_note": "scripts/patch-explainer-ops.ts で流す。from は本番の文",
+ "items": [
+  {
+   "slug": "wheeling-supply-contract",
+   "baseRevisedAt": "2026-10-22T03:46:51.173Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "(5)<strong>2027年度改定</strong>：発電側課金導入の議論",
+     "to": "(5)<strong>発電側課金</strong>：2024年4月に導入ずみ（蓄電池と揚水発電は、流した電気の量にかかる分が免除）"
+    },
+    {
+     "field": "body",
+     "from": "(4)発電側課金懸念への対応",
+     "to": "(4)発電側課金（2024年4月に導入ずみ）の扱いの確認"
+    },
+    {
+     "field": "sources",
+     "append": "電力・ガス取引監視等委員会 第6回 制度設計・監視専門会合 資料7-1「発電側課金の状況について」（2025年2月28日） https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/006_07_01.pdf"
+    }
+   ]
+  },
+  {
+   "slug": "grid-reinforcement-cost-share",
+   "baseRevisedAt": "2026-10-22T03:46:57.229Z",
+   "ops": [
+    {
+     "field": "body",
+     "from": "<strong>(B) 発電側課金導入</strong>",
+     "to": "<strong>(B) 発電側課金（2024年4月に導入ずみ）</strong>"
+    },
+    {
+     "field": "sources",
+     "append": "電力・ガス取引監視等委員会 第6回 制度設計・監視専門会合 資料7-1「発電側課金の状況について」（2025年2月28日） https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/006_07_01.pdf"
+    }
+   ]
+  }
+ ]
+}

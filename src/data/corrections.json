@@ -15876,6 +15876,244 @@
     }
    ],
    "internalRef": "reports/explainer-merge-cap-cut-2026-12.md"
+  },
+  {
+   "id": "20261229-01",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/wheeling-charge-2027",
+   "record": "explainer/wheeling-charge-2027",
+   "targetTitle": "発電側課金と蓄電池：託送料金のしくみと、2028年度からの次の期間",
+   "before": "「2027年度予定の託送料金制度改定」が「発電側課金の導入」を含む、と記載\n「発電側課金が導入される場合」、蓄電池は放電のときに課金される可能性があり「二重課金のリスク」がある、と記載",
+   "after": "発電側課金は2024年4月に始まっています。「これから導入される」という書き方を直しました\n蓄電池と揚水発電は、流した電気の量にかかる分（kWh課金）が免除されています。いまの決まりの説明に改めました",
+   "basis": [
+    {
+     "name": "第6回 制度設計・監視専門会合 資料7-1「発電側課金の状況について」（2025年2月28日）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/006_07_01.pdf"
+    },
+    {
+     "name": "発電側課金の導入について 中間とりまとめ 概要（2023年4月・2025年4月改定）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/info/public/pdf/20241210001.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-02",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/environmental-assessment-bess",
+   "record": "explainer/environmental-assessment-bess",
+   "targetTitle": "環境アセスメントと蓄電所：法の対象か、自治体の決まりは",
+   "before": "風力発電を併設する場合は「風力1万kW以上で法定対象」と記載",
+   "after": "風力発電所は、出力5万kW以上が必ず手続きの対象（第一種）、3万7,500kW以上5万kW未満が個別に判断する対象（第二種）です（2021年10月31日から）。1万kWは、それより前の線でした",
+   "basis": [
+    {
+     "name": "環境影響評価法施行令の一部を改正する政令（風力発電所の規模要件・令和3年10月31日施行）",
+     "publisher": "環境省",
+     "url": "https://www.env.go.jp/press/110033.html"
+    },
+    {
+     "name": "環境影響評価法施行令（別表第一）",
+     "publisher": "e-Gov 法令検索",
+     "url": "https://laws.e-gov.go.jp/law/409CO0000000346"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-03",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/interconnection-cost-3-types",
+   "record": "explainer/interconnection-cost-3-types",
+   "targetTitle": "工事費負担金のしくみ：特定負担と一般負担、蓄電池の放電側と充電側",
+   "before": "工事費負担金は「特定負担方式・一般負担方式・社会的負担方式の3類型」と記載",
+   "after": "国の指針の区分は、特定負担と一般負担の2つです。「社会的負担方式」という区分は指針に無いため、外しました",
+   "basis": [
+    {
+     "name": "発電等設備の設置に伴う電力系統の増強及び事業者の費用負担等の在り方に関する指針（平成27年11月6日・令和6年5月15日改定）",
+     "publisher": "資源エネルギー庁",
+     "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electric/summary/regulations/pdf/hiyoufutangl_20240515.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-04",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/bess-annual-inspection-procedures",
+   "record": "explainer/bess-annual-inspection-procedures",
+   "targetTitle": "蓄電池の点検は義務？蓄電所の年次点検の中身と法律の決まり",
+   "before": "「電気事業法および電気設備技術基準で年1回以上の法定点検が義務付けられています」と記載\n絶縁抵抗の試験の基準を「1MΩ以上」と記載\n使い始める前の検査を「国検査（産業保安監督部立会）」と記載\n「すべての年次点検記録は最低5年保存（電気事業法）」と記載",
+   "after": "法律に一律の回数の決まりは無く、点検の回数は持ち主が保安規程で決めます。外部に委託する場合の国の基準は、蓄電所の設備の点検が6か月に1回以上、年次点検が1年に1回以上です\n省令（第58条）の値は、電圧の区分ごとに0.1・0.2・0.4MΩ以上で、「1MΩ」は条文にありません。数字を外しました\n出力1万kW以上か容量8万kWh以上の蓄電所では、持ち主が自分で検査をし（使用前自主検査）、その体制の審査（使用前安全管理審査）を受けます\n記録の扱いは保安規程で決める事項で、電気事業法に「5年」の決まりは確認できませんでした。外しました",
+   "basis": [
+    {
+     "name": "電気事業法（第42条・第51条）",
+     "publisher": "e-Gov 法令検索",
+     "url": "https://laws.e-gov.go.jp/law/339AC0000000170"
+    },
+    {
+     "name": "電気事業法施行規則（第50条・第52条）",
+     "publisher": "e-Gov 法令検索",
+     "url": "https://laws.e-gov.go.jp/law/407M50000400077"
+    },
+    {
+     "name": "電気設備に関する技術基準を定める省令（第58条）",
+     "publisher": "e-Gov 法令検索",
+     "url": "https://laws.e-gov.go.jp/law/409M50000400052"
+    },
+    {
+     "name": "平成15年経済産業省告示第249号（第4条 点検の頻度。関東東北産業保安監督部の掲載）",
+     "publisher": "経済産業省",
+     "url": "https://www.safety-kanto.meti.go.jp/electric/data/seminar/r6fy_01.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-05",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/kyocera-enerezza-clay",
+   "record": "explainer/kyocera-enerezza-clay",
+   "targetTitle": "クレイ型リチウムイオン電池とは：京セラEnerezzaのしくみ",
+   "before": "「Enerezza Plus（2022年）」と記載\n2020年の最初の製品を「2万サイクルの長寿命」と記載\n「産業用展開（2025年）」と記載",
+   "after": "Enerezza Plus は、2024年2月19日の発表で、2024年春からの販売です\n2万サイクルは、2024年の Enerezza Plus からの値です（それまでの製品の約1.6倍）\n公共・産業用の高圧の受電設備への対応は、2026年3月24日に発表された Enerezza Plus Ⅱ からです",
+   "basis": [
+    {
+     "name": "マルチ入力型ハイブリッド蓄電システム「Enerezza Plus」（エネレッツァプラス）を今春より販売開始（2024年2月19日）",
+     "publisher": "京セラ株式会社",
+     "url": "https://www.atpress.ne.jp/news/385456"
+    },
+    {
+     "name": "京セラ、公共・産業用途にも対応した蓄電システム「Enerezza Plus Ⅱ」を今春より販売開始（2026年3月24日）",
+     "publisher": "京セラ株式会社",
+     "url": "https://kyodonewsprwire.jp/release/202603195974"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-06",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/bess-lease-contract",
+   "record": "explainer/bess-lease-contract",
+   "targetTitle": "蓄電池のリース：しくみ、補助金の条件、2027年度からの会計",
+   "before": "ファイナンスリースを「実質的所有移転」と説明",
+   "after": "ファイナンス・リースは、「全額回収」と「中途解約禁止」の要件を満たすリースです。所有権が移るかどうかは、この定義に入っていません",
+   "basis": [
+    {
+     "name": "リース事業協会50年史（第1章・用語の意味）",
+     "publisher": "公益社団法人リース事業協会",
+     "url": "https://www.leasing.or.jp/50th/docs/50thhistory01.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-07",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/bess-investment-funds",
+   "record": "explainer/bess-investment-funds",
+   "targetTitle": "蓄電池の投資ファンド：公表された事例と、3つの契約の形",
+   "before": "会社の名前を「合同会社Libra」と記載",
+   "after": "発表のとおり「合同会社リブラ」に直しました",
+   "basis": [
+    {
+     "name": "系統用蓄電池コンソーシアム「合同会社リブラ」へ参画（2026年4月3日）",
+     "publisher": "日鉄興和不動産株式会社",
+     "url": "https://prtimes.jp/main/html/rd/p/000000570.000001379.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-08",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/national-battery-supply-plan",
+   "record": "explainer/national-battery-supply-plan",
+   "targetTitle": "蓄電池の供給確保計画：経済安全保障推進法の認定と支援",
+   "before": "「2022年5月成立の経済安全保障推進法で、蓄電池が「特定重要物資」に指定された」と記載",
+   "after": "特定重要物資は、法律ではなく政令で指定します（法 第7条）。蓄電池の指定は2022年12月で、施行令の第1条に書かれています",
+   "basis": [
+    {
+     "name": "経済施策を一体的に講ずることによる安全保障の確保の推進に関する法律施行令（令和4年政令第394号。第1条）",
+     "publisher": "e-Gov 法令検索",
+     "url": "https://laws.e-gov.go.jp/law/504CO0000000394"
+    },
+    {
+     "name": "サプライチェーン強靱化の取組（重要物資の安定的な供給の確保に関する制度）",
+     "publisher": "内閣府",
+     "url": "https://www.cao.go.jp/keizai_anzen_hosho/suishinhou/supply_chain/supply_chain.html"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-09",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/bess-net-launch-2026",
+   "record": "explainer/bess-net-launch-2026",
+   "targetTitle": "蓄電所ネットとは：運営、編集方針、訂正と監修のしくみ",
+   "before": "蓄電所の一覧を「国内蓄電所案件 500件超」、用語集を「503 語」と、手で書いた件数で記載\n当サイトを「日本初の蓄電所（系統用蓄電池）業界専門ポータルサイト」と記載",
+   "after": "いまの件数と合わないため、記事から件数を外しました（蓄電所一覧は2026年12月29日の時点で322件）。件数は、それぞれのページに出ている数が正しい値です\n「日本初」は確かめられなかったため、外しました",
+   "basis": [
+    {
+     "name": "蓄電所一覧",
+     "publisher": "蓄電所ネット",
+     "url": "https://bess-net.jp/projects"
+    },
+    {
+     "name": "蓄電所ネットについて",
+     "publisher": "蓄電所ネット",
+     "url": "https://bess-net.jp/about"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-10",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/wheeling-supply-contract",
+   "record": "explainer/wheeling-supply-contract",
+   "targetTitle": "託送供給契約と蓄電池 ── 系統利用の法的枠組み",
+   "before": "託送料金の項目に「2027年度改定：発電側課金導入の議論」と記載",
+   "after": "発電側課金は2024年4月に導入ずみです（蓄電池と揚水発電は、流した電気の量にかかる分が免除）。直しました",
+   "basis": [
+    {
+     "name": "第6回 制度設計・監視専門会合 資料7-1「発電側課金の状況について」（2025年2月28日）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/006_07_01.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20261229-11",
+   "date": "2026-12-29",
+   "kind": "訂正",
+   "path": "/explainer/grid-reinforcement-cost-share",
+   "record": "explainer/grid-reinforcement-cost-share",
+   "targetTitle": "系統増強費用の社会化議論 ── 再エネ大量導入時代の負担分担",
+   "before": "費用の負担の選択肢の1つを「発電側課金導入」と、これから導入するものとして記載",
+   "after": "発電側課金は2024年4月に導入ずみです。直しました",
+   "basis": [
+    {
+     "name": "第6回 制度設計・監視専門会合 資料7-1「発電側課金の状況について」（2025年2月28日）",
+     "publisher": "電力・ガス取引監視等委員会",
+     "url": "https://www.egc.meti.go.jp/activity/emsc_systemsurveillance/pdf/006_07_01.pdf"
+    }
+   ],
+   "internalRef": "reports/explainer-week4-2027-01.md (2)"
   }
  ]
 }
