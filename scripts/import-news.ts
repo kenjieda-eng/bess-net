@@ -297,6 +297,10 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'nomuraya-6sites-mirait-one-powerx-epc-2026-12': '技術',                        // ミライト・ワン／パワーエックス 野村屋HD の 6 拠点 EPC の完了と納入（powerx-banpu-aizuwakamatsu-delivery-2026-12 に合わせる）
   'mitsuboshi-shiga-primary-entry-2026-12': '連系',                               // 三ッ星 滋賀県内の蓄電所 一次調整力への参入（glome-toyooka-tanto-primary-2026-12 に合わせる）
   'tensor-lv-aggregation-2gwh-2026-12': '市場統計',                               // Tensor Energy 低圧の申込容量の累計 2GWh（bluefield-aggregation-200mw-2026-12・digitalgrid-bess-300mw-2026-12 に合わせる）
+  // 週次ニュース便 12/30（2026-12-30 起草・12/28 正午〜12/30 正午の発表）— 各件の _category（ユウ原稿）を正とする
+  'ecokaku-ranzan-finance-lease-2026-12': '投資',                                 // エコ革 嵐山町の蓄電所 設備の売却とファイナンスリース（SOP の表の「ファイナンス → 投資」）
+  'birdman-nagato-2gouki-jouto-houshin-2026-12': '投資',                          // Birdman 長門市の 2 号基を第三者へ譲渡する方針（green-energy-togo-baibai-2026-11 に合わせる。categorySuggestion「事業者動向」のままだと「開発計画」になる）
+  'nc-aira-kajiki-juden-2026-12': '連系',                                         // 日本蓄電池 姶良市加治木町 受電開始（nc-arao-fumoto-juden-2026-12 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
