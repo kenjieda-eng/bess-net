@@ -5739,6 +5739,24 @@
       "checked_on": "2026-12-27",
       "note": "projects 便 取りこぼし6か所の追加（2026-12-27・_QUEUE.md 233 行）。素の curl で HTTP 200（590,282 bytes・sha256 先頭 16 桁 b7dbf879df0cb42d・同社のサイトの PDF）。発表日 2026年12月9日。",
       "used_in": "projects/sce-choshu-shunan-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "＜経過開示＞系統用蓄電所（SCE 薩摩伊佐蓄電所）の工事完了引渡日の変更に関するお知らせ",
+      "publisher": "エスクリプトエナジー株式会社",
+      "url": "https://s-cryptoenergy.jp/wp/wp-content/uploads/2026/12/0f57b462ef24e8b1d85077549f2f032a.pdf",
+      "title_verbatim": "（PDF・本文の見出し）＜経過開示＞系統用蓄電所（SCE 薩摩伊佐蓄電所）の工事完了引渡日の変更に関するお知らせ",
+      "checked_on": "2026-12-30",
+      "note": "projects 便 薩摩伊佐と高取町清水谷の追加（2026-12-30・_QUEUE.md 240 行）。素の curl で HTTP 200（518,614 bytes・sha256 先頭 16 桁 d096c6569f6a7056・同社のサイトの PDF）。発表日 2026年12月25日。見出しの「SCE」と「薩摩伊佐蓄電所」の間に PDF の文字としての空白は無い（pdfplumber の文字で確認・字間は約 2.6pt）。pdftotext の取り出しとサイトの出典リンクの文字は空白を入れた形。",
+      "used_in": "projects/sce-satsuma-isa-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "【日本蓄電池株式会社】奈良県高市郡にて系統用蓄電施設「NC高取町清水谷蓄電所」蓄電池設置開始",
+      "publisher": "日本蓄電池株式会社（PR TIMES 掲載）",
+      "url": "https://prtimes.jp/main/html/rd/p/000000138.000161802.html",
+      "title_verbatim": "【日本蓄電池株式会社】奈良県高市郡にて系統用蓄電施設「NC高取町清水谷蓄電所」蓄電池設置開始 | 日本蓄電池株式会社のプレスリリース",
+      "checked_on": "2026-12-30",
+      "note": "projects 便 薩摩伊佐と高取町清水谷の追加（2026-12-30・_QUEUE.md 240 行）。素の curl で HTTP 200（-L で prtimes.com の同じパスへ 301 の後・249,303 bytes・ページの動く部分で取るたびに変わる）。配信 2026-12-25 10:00:03・更新 2026-12-25 11:20:36。",
+      "used_in": "projects/nc-takatori-shimizudani-bess（本文・sourceUrl）"
     }
 ]
 }

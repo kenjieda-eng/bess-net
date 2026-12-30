@@ -1,0 +1,31 @@
+{
+ "mode": "dry",
+ "calls": {
+  "GET": 2
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 0,
+  "skipped": 2,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/sce-satsuma-isa-bess",
+   "row_id": "B1",
+   "result": "skip_exists",
+   "id": "tm-8umvfd"
+  },
+  {
+   "kind": "post",
+   "target": "projects/nc-takatori-shimizudani-bess",
+   "row_id": "B2",
+   "result": "skip_exists",
+   "id": "caq2511dgss1"
+  }
+ ]
+}
