@@ -1,0 +1,74 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 14,
+  "POST": 7
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 7,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-ueda-kokubu-bess",
+   "row_id": "C1",
+   "id": "y3iii8dvly",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-nikko-tokorono-bess",
+   "row_id": "C2",
+   "id": "wnsmg2qnpe0",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-saku-bess",
+   "row_id": "C3",
+   "id": "xzprw9oqnkc",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-nagawa-bess",
+   "row_id": "C4",
+   "id": "ejhkjpf7hp9",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-fuji-bess",
+   "row_id": "C5",
+   "id": "9i88dx-ho6",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/nomuraya-nishiizu-bess",
+   "row_id": "C6",
+   "id": "yhad6w26ppg",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "projects/ecokaku-ranzan-bess",
+   "row_id": "C7",
+   "id": "b4u6_z1zr35r",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}

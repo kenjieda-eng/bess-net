@@ -1,0 +1,282 @@
+{
+ "note": "野村屋6行とエコ革嵐山の追加とNC姶良と荒尾の更新の便の PATCH 2（_QUEUE.md 242 行）。ユウの計画（reports/projects-plan-2026-12-31-W_ユウ.json）の patches を、書込直前の GET で確かめて applier の形にしたもの。scripts/apply-projects-2026-12-03.ts（runApplier）が読む。既定 dry run・本実行は --apply。",
+ "generated": "2026-12-31T07:48:12.797Z",
+ "part": "W",
+ "checks": {
+  "problems": [],
+  "old": [
+   {
+    "key": "P1",
+    "field": "outputMw",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "capacityMwh",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "sourceUrl",
+    "plan_old": "https://prtimes.jp/main/html/rd/p/000000130.000161802.html",
+    "get": "https://prtimes.jp/main/html/rd/p/000000130.000161802.html",
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 527,
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "status",
+    "plan_old": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "outputMw",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "capacityMwh",
+    "plan_old": null,
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "cod",
+    "plan_old": "",
+    "get": null,
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "sourceUrl",
+    "plan_old": "https://prtimes.jp/main/html/rd/p/000000121.000161802.html",
+    "get": "https://prtimes.jp/main/html/rd/p/000000121.000161802.html",
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "body",
+    "check": "GET の値を old に使う",
+    "len": 584,
+    "ok": true
+   }
+  ],
+  "keep": [
+   {
+    "key": "P1",
+    "field": "name",
+    "keep": "NC姶良市加治木町蓄電所",
+    "get": "NC姶良市加治木町蓄電所",
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "prefecture",
+    "keep": "鹿児島県",
+    "get": "鹿児島県",
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "city",
+    "keep": "姶良市",
+    "get": "姶良市",
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "epc",
+    "keep": "株式会社鹿栄電設",
+    "get": "株式会社鹿栄電設",
+    "ok": true
+   },
+   {
+    "key": "P1",
+    "field": "status",
+    "keep": [
+     "建設中"
+    ],
+    "get": [
+     "建設中"
+    ],
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "name",
+    "keep": "NC荒尾市府本字打越蓄電所",
+    "get": "NC荒尾市府本字打越蓄電所",
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "prefecture",
+    "keep": "熊本県",
+    "get": "熊本県",
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "city",
+    "keep": "荒尾市",
+    "get": "荒尾市",
+    "ok": true
+   },
+   {
+    "key": "P2",
+    "field": "epc",
+    "keep": "株式会社クラフティア",
+    "get": "株式会社クラフティア",
+    "ok": true
+   }
+  ]
+ },
+ "plan": {
+  "posts": [],
+  "patches": [
+   {
+    "ep": "projects",
+    "slug": "nc-aira-kajiki-bess",
+    "row_id": "P1",
+    "order": 1,
+    "id": "4ufmf7w9koh",
+    "updatedAt": "2026-12-04T06:48:28.875Z",
+    "ops": [
+     {
+      "field": "outputMw",
+      "old": "null",
+      "new": "1.998",
+      "row_ids": [
+       "P1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "capacityMwh",
+      "old": "null",
+      "new": "8.146",
+      "row_ids": [
+       "P1"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://prtimes.jp/main/html/rd/p/000000130.000161802.html",
+      "new": "https://prtimes.jp/main/html/rd/p/000000140.000161802.html",
+      "row_ids": [
+       "P1"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>NC姶良市加治木町蓄電所</strong>は、日本蓄電池株式会社が開発を進める系統用蓄電所。2026年12月1日のリリースは、「開発を進めているNC姶良市加治木町蓄電所（所在地：鹿児島県姶良市）において系統用蓄電池を設置したことをお知らせいたします」と述べ、施設概要を、所在地「鹿児島県姶良市」、施工会社「株式会社 鹿栄電設【クラフティアグループ】」、設置開始日「2026年11月25日」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000130.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」蓄電池設置開始（日本蓄電池株式会社、2026年12月1日）</a>）。出力・容量・運転開始の記載はない。</p><p>一次は日本蓄電池が「開発を進めている」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "new": "<p><strong>NC姶良市加治木町蓄電所</strong>は、日本蓄電池株式会社の系統用蓄電所。2026年12月29日のリリースは、「鹿児島県姶良市に建設した系統用蓄電施設「NC姶良市加治木町蓄電所」が、2026年12月25日に受電を開始したことをお知らせいたします」と述べ、施設概要を、所在地「鹿児島県姶良市」、定格出力・容量「1,998kW・8,146kWh」、蓄電池システム「TMEIC（蓄電池：CATL）」、設計・施工会社「株式会社 鹿栄電設」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000140.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」受電開始（日本蓄電池株式会社、2026年12月29日）</a>）。運転開始の日の記載はない。</p><p>同社は2026年12月1日のリリースで、「開発を進めているNC姶良市加治木町蓄電所（所在地：鹿児島県姶良市）において系統用蓄電池を設置したことをお知らせいたします」とし、設置開始日を「2026年11月25日」としていた（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000130.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】鹿児島県姶良市にて系統用蓄電施設「NC姶良市加治木町蓄電所」蓄電池設置開始（日本蓄電池株式会社、2026年12月1日）</a>）。</p><p>一次は日本蓄電池が「建設した」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。運転開始の日の記載が無いため、状態の欄は建設中のままにしてある。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "P1"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "outputMw": "48fd731abaac3c08",
+     "capacityMwh": "25463f278c417596",
+     "sourceUrl": "8e16925fffce1795",
+     "body": "de30ee89ad47da4f"
+    }
+   },
+   {
+    "ep": "projects",
+    "slug": "nc-arao-bess",
+    "row_id": "P2",
+    "order": 2,
+    "id": "12s9l02dsvf7",
+    "updatedAt": "2026-11-15T12:18:59.790Z",
+    "ops": [
+     {
+      "field": "status",
+      "old": "[\"建設中\"]",
+      "new": "[\"稼働中\"]",
+      "row_ids": [
+       "P2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "outputMw",
+      "old": "null",
+      "new": "1.999",
+      "row_ids": [
+       "P2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "capacityMwh",
+      "old": "null",
+      "new": "8.146",
+      "row_ids": [
+       "P2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "cod",
+      "old": "null",
+      "new": "\"2026-12-21\"",
+      "row_ids": [
+       "P2"
+      ],
+      "note": "配列・JSON 値モード。"
+     },
+     {
+      "field": "sourceUrl",
+      "old": "https://prtimes.jp/main/html/rd/p/000000121.000161802.html",
+      "new": "https://prtimes.jp/main/html/rd/p/000000137.000161802.html",
+      "row_ids": [
+       "P2"
+      ],
+      "note": ""
+     },
+     {
+      "field": "body",
+      "old": "<p><strong>NC荒尾市府本字打越蓄電所</strong>は、日本蓄電池株式会社が開発を進める熊本県荒尾市の系統用蓄電所。2026年11月9日のリリースは、同社が「開発を進めているNC荒尾市府本字打越蓄電所（所在地：熊本県荒尾市）において系統用蓄電池を設置した」と述べている（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000121.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】熊本県荒尾市にて系統用蓄電施設「NC荒尾市府本字打越蓄電所」蓄電池設置開始（日本蓄電池株式会社、2026年11月9日）</a>）。</p><p>施設概要の表は設置開始日を2026年10月28日、施工会社を株式会社クラフティアとする。定格出力・容量と運転開始の時期の記載はない。表の主用途は「需給調整市場・JEPX（卸売市場）・容量市場対応、再エネ出力平準化」で、参入の実績や予定の記載ではないため、市場の欄は空にした。</p><p>一次は日本蓄電池が「開発を進めている」までで、事業主体・所有者の記載が無いため、事業者の欄は空にした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "new": "<p><strong>NC荒尾市府本字打越蓄電所</strong>は、日本蓄電池株式会社の系統用蓄電所。2026年12月24日のリリースは、「熊本県荒尾市に建設した系統用蓄電施設「NC荒尾市府本字打越蓄電所」が、2026年12月21日に受電を開始したことをお知らせいたします」と述べ、施設概要を、所在地「熊本県荒尾市」、定格出力・容量「1,999kW・8,146kWh」、蓄電池システム「TMEIC製（蓄電池：CATL）」、運転開始日「2026年12月21日」、設計・施工会社「株式会社クラフティア」とする（出典: <a href=\"https://prtimes.jp/main/html/rd/p/000000137.000161802.html\" target=\"_blank\" rel=\"noopener noreferrer\">【日本蓄電池株式会社】熊本県荒尾市にて系統用蓄電施設「NC荒尾市府本字打越蓄電所」受電開始（日本蓄電池株式会社、2026年12月24日）</a>）。当サイトの運転開始の欄は、この「運転開始日」による。</p><p>一次は日本蓄電池が「建設した」とするまでで、事業主体・所有者の記載が無いため、事業者の欄は空にした。</p><p><em>※本項目は一次情報（出典リンク）に基づく編集部の整理です。</em></p>",
+      "row_ids": [
+       "P2"
+      ],
+      "note": "全文の置換（old は GET の値）"
+     }
+    ],
+    "expect_final": {
+     "status": "e37693682efbcfc4",
+     "outputMw": "4754a83110b62083",
+     "capacityMwh": "25463f278c417596",
+     "cod": "cee6bc9e5aa64c5b",
+     "sourceUrl": "414c9d8db2a3b58c",
+     "body": "e5d7f73e09d53464"
+    }
+   }
+  ]
+ }
+}
