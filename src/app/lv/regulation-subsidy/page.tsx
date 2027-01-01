@@ -106,7 +106,7 @@ export default function LvRegulationSubsidyPage() {
                 2026年4月に低圧リソースへ開放済み（→ 当サイト解説: <Link href="/explainer/low-voltage-balancing-market-launch">低圧系統用蓄電池の需給調整市場参入</Link>）。
               </li>
               <li>
-                価格面では、一次調整力・二次調整力①・複合商品のΔkW上限価格が、<strong>2026年8月31日実需給分まで15.00円/ΔkW・30分、2026年9月1日実需給分から10.00円/ΔkW・30分</strong>に引き下げられます（適用終了は「当面の間」。二次調整力②・三次調整力①は7.21円/ΔkW・30分を当面継続、三次調整力②は上限なし。出典: 一般社団法人 電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年7月30日更新、https://www.eprx.or.jp/ ）・→ <Link href="/policy-calendar/meti-stable-supply-wg4-balancing-cap-2026-07">第4回 電力安定供給WG ── 上限価格15円→10円引下げ</Link>）。
+                価格面では、一次調整力・二次調整力①・複合商品のΔkW上限価格が、<strong>2026年8月31日実需給分まで15.00円/ΔkW・30分、2026年9月1日実需給分から10.00円/ΔkW・30分</strong>に引き下げられました（適用終了は「当面の間」。二次調整力②・三次調整力①は7.21円/ΔkW・30分を当面継続、三次調整力②は上限なし。出典: 一般社団法人 電力需給調整力取引所「需給調整市場のΔkW上限価格について」（2026年7月30日更新、https://www.eprx.or.jp/ ）・→ <Link href="/policy-calendar/meti-stable-supply-wg4-balancing-cap-2026-07">第4回 電力安定供給WG ── 上限価格15円→10円引下げ</Link>）。
               </li>
             </ul>
 

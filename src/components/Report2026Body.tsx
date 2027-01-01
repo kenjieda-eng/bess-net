@@ -44,7 +44,7 @@ export default function Report2026Body(props: Report2026BodyProps) {
   const pref = (i: number) => (topPrefs[i] ? `${topPrefs[i][0]}${topPrefs[i][1]}` : '');
 
   return (
-    <div className="report-body" style={{ marginTop: 40 }}>
+    <div className="report-body" style={{ marginTop: 40, overflowWrap: 'anywhere' }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 4 }}>本編</h2>
       <p style={{ fontSize: 16, color: 'var(--color-muted)', marginBottom: 8 }}>
         以下は編集部が当サイトの一次データ機能で蓄積した情報を統合した本編（全10章）です。数値は当サイトDB登録分（公開情報ベース、国内全体の実数とは異なる）と、公的一次情報を出所明示のうえ用いています。

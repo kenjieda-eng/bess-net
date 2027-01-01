@@ -5860,9 +5860,9 @@
     {
       "name": "FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition",
       "publisher": "FlexGen",
-      "url": "https://www.flexgen.com/resources/blog/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets",
+      "url": "https://www.flexgen.com/resource/press-release/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets-acquisition",
       "title_verbatim": "FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
       "used_in": "src/data/global-markets.ts（sources）"
     },

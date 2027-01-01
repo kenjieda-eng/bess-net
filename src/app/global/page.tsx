@@ -113,7 +113,7 @@ export default async function GlobalHubPage() {
                           <div style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.6 }}>{m.outlook.note}</div>
                         </td>
                         <td style={{ padding: 12, border: '1px solid var(--color-border)' }}>
-                          <Link href={`/global/${key}`} style={{ color: 'var(--color-accent)' }}>詳細を見る →</Link>
+                          <Link href={`/global/${key}`} style={{ color: 'var(--color-accent)', whiteSpace: 'nowrap' }}>詳細を見る →</Link>
                         </td>
                       </tr>
                     );

@@ -22,7 +22,7 @@ export const revalidate = 3600; // 1 時間
 
 export const metadata: Metadata = {
   title: '運用鮮度ダッシュボード（運用者向け・非公開）',
-  description: '13 SOP の次回更新予定日＋catalog SLA 違反集計。noindex。',
+  description: '更新の予定（いまの運用）の次回の予定日＋catalog SLA 違反集計。noindex。',
   robots: { index: false, follow: false },
   alternates: { canonical: '/ops/freshness' },
 };
@@ -82,13 +82,13 @@ export default function OpsFreshnessPage() {
           <div className="section-label">運用者向け（非公開・noindex）</div>
           <h1 className="section-title">運用鮮度ダッシュボード</h1>
           <p className="section-desc" style={{ marginBottom: 24, lineHeight: 1.7 }}>
-            13 SOP の次回更新予定日と catalog SLA 違反を一覧化。週次・月次・四半期・半期の更新タイミングを scheduled task 6 本が自動リマインドします（SOP 設計 v1 / D-018 半自動化）。
+            更新の予定（いまの運用）の次回の予定日と、catalog SLA 違反を一覧にしています。予定の表は 2027-01-01 に、いまの運用（毎日の自動の更新・週 3 回のニュース・毎月 15 日の系統の点検など）に合わせて書き直しました。
           </p>
 
           {/* ─── SOP 次回更新予定 ─── */}
           <section style={{ marginBottom: 32 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-navy,#0F2D4F)', marginBottom: 12 }}>
-              13 SOP 次回更新予定日（{sopRows.length} 件）
+              更新の予定と次回の予定日（{sopRows.length} 件）
             </h2>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
@@ -208,7 +208,7 @@ export default function OpsFreshnessPage() {
             <br />
             ・SOP 詳細は <code>02_計画・運営/既存コンテンツSOP設計v1_全13本+運用実装_2026-05-30.md</code>。
             <br />
-            ・scheduled task 6 本（Cowork）が自動でリマインダーを送る（D-018 半自動化）。
+            ・定例（定時の作業）が下書きを作り、EDAさんの GO のあとに本番へ出す。「自動」の行は毎朝の再ビルドで更新される。
             <br />
             ・revalidate = 3600（1時間キャッシュ）。
           </section>

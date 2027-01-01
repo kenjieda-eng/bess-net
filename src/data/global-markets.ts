@@ -84,7 +84,7 @@ export const GLOBAL_MARKETS: Record<CountryKey, CountryMarket> = {
       { publisher: '米国下院 法令集', name: '26 U.S.C. § 7701(a)(52)（資材コスト比率の下限）', date: '2026年12月に確認', url: 'https://uscode.house.gov/us/usc/119-124/t26/s7701/' },
       { publisher: '米国下院 法令集', name: '26 U.S.C. § 48E（投資税額控除）', date: '2026年12月に確認', url: 'https://uscode.house.gov/us/usc/119-134/t26/s48E/' },
       { publisher: '米国議会調査局（CRS）', name: 'R48611（OBBBA の税制の解説。蓄電池の税額控除の期限）', date: '2026年12月に確認', url: 'https://www.congress.gov/crs_external_products/R/HTML/R48611.web.html' },
-      { publisher: 'FlexGen', name: 'FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition', date: '2025年8月6日', url: 'https://www.flexgen.com/resources/blog/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets' },
+      { publisher: 'FlexGen', name: 'FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition', date: '2025年8月6日', url: 'https://www.flexgen.com/resource/press-release/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets-acquisition' },
     ],
   },
   eu: {
