@@ -1,0 +1,50 @@
+{
+ "mode": "apply",
+ "calls": {
+  "GET": 8,
+  "POST": 4
+ },
+ "counts": {
+  "patched": 0,
+  "posted": 4,
+  "skipped": 0,
+  "aborted": 0,
+  "failed": 0,
+  "raw_mismatch": 0
+ },
+ "raw_mismatch": [],
+ "log": [
+  {
+   "kind": "post",
+   "target": "faq/faq-seido-14",
+   "row_id": "半期-1",
+   "id": "fyjhct0tv",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "faq/faq-seido-15",
+   "row_id": "半期-2",
+   "id": "t1uxhosip",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "faq/faq-seido-16",
+   "row_id": "半期-3",
+   "id": "saoc8_16mkp6",
+   "result": "posted",
+   "check": []
+  },
+  {
+   "kind": "post",
+   "target": "faq/faq-seido-17",
+   "row_id": "半期-4",
+   "id": "2x98rl5ibxa",
+   "result": "posted",
+   "check": []
+  }
+ ]
+}
