@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "post",
+    "slug": "occto-keitou-access-gyoumu-jouhou-kouhyou-2026q2-2026-12",
+    "result": "skip_exists",
+    "id": "qres52yxs"
+  },
+  {
+    "kind": "post",
+    "slug": "occto-capacity-hikouritsu-sekitan-kadou-yokusei-fy2027-2026-12",
+    "result": "skip_exists",
+    "id": "5jbd_jd0e"
+  },
+  {
+    "kind": "patch",
+    "key": "A",
+    "id": "xr9b7urq09",
+    "result": "skip_idempotent"
+  },
+  {
+    "kind": "patch",
+    "key": "B",
+    "id": "6116jbfly",
+    "result": "skip_idempotent"
+  }
+]
