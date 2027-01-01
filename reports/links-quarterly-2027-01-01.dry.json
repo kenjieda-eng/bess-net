@@ -1,0 +1,54 @@
+[
+  {
+    "id": "re100-org",
+    "result": "dry",
+    "before": {
+      "url": "https://www.there100.org/",
+      "description": "【RE100 とは】\n\nRE100は、RE100 の公式サイト。事業活動電力100%再エネ調達の国際イニシアティブ。Apple・Google等が加盟。公式URL：https://www.there100.org/",
+      "updatedAt": "2026-06-30T14:35:45.290Z"
+    },
+    "payload": {
+      "url": "https://www.theclimategroup.org/re100",
+      "description": "【RE100 とは】\n\nRE100は、RE100 の公式サイト。事業活動電力100%再エネ調達の国際イニシアティブ。Apple・Google等が加盟。公式URL：https://www.theclimategroup.org/re100"
+    }
+  },
+  {
+    "id": "jpea-japan",
+    "result": "dry",
+    "before": {
+      "url": "https://www.jpea.gr.jp/",
+      "description": "【JPEA 太陽光発電協会 とは】\n\nJPEA 太陽光発電協会は、太陽光発電協会の公式サイト。日本最大の太陽光業界団体で、蓄電池併設・卒FIT等の政策提言。公式URL：https://www.jpea.gr.jp/",
+      "updatedAt": "2026-06-30T14:35:46.599Z"
+    },
+    "payload": {
+      "url": "https://www.jpea.or.jp/",
+      "description": "【JPEA 太陽光発電協会 とは】\n\nJPEA 太陽光発電協会は、太陽光発電協会の公式サイト。日本最大の太陽光業界団体で、蓄電池併設・卒FIT等の政策提言。公式URL：https://www.jpea.or.jp/"
+    }
+  },
+  {
+    "id": "egov-laws",
+    "result": "dry",
+    "before": {
+      "url": "https://elaws.e-gov.go.jp/",
+      "description": "【e-Gov 法令検索 とは】\n\ne-Gov 法令検索は、日本の法令データベース。電気事業法・再エネ特措法・建築基準法・消防法等の蓄電池関連法令を検索可能。公式URL：https://elaws.e-gov.go.jp/",
+      "updatedAt": "2026-06-30T14:36:27.695Z"
+    },
+    "payload": {
+      "url": "https://laws.e-gov.go.jp/",
+      "description": "【e-Gov 法令検索 とは】\n\ne-Gov 法令検索は、日本の法令データベース。電気事業法・再エネ特措法・建築基準法・消防法等の蓄電池関連法令を検索可能。公式URL：https://laws.e-gov.go.jp/"
+    }
+  },
+  {
+    "id": "eu-taxonomy",
+    "result": "dry",
+    "before": {
+      "url": "https://ec.europa.eu/info/business-economy-euro/banking-and-finance/sustainable-finance/eu-taxonomy-sustainable-activities_en",
+      "description": "【EU Taxonomy とは】\n\nEU Taxonomyは、EU Taxonomy の公式ページ。EUのサステナブル経済活動分類で、グリーンファイナンスの基準。公式URL：https://ec.europa.eu/info/business-economy-euro/banking-and-finance/sustainable-finance/eu-taxonomy-sustainable-activities_en",
+      "updatedAt": "2026-06-30T14:36:24.128Z"
+    },
+    "payload": {
+      "url": "https://finance.ec.europa.eu/sustainable-finance/tools-and-standards/eu-taxonomy-sustainable-activities_en",
+      "description": "【EU Taxonomy とは】\n\nEU Taxonomyは、EU Taxonomy の公式ページ。EUのサステナブル経済活動分類で、グリーンファイナンスの基準。公式URL：https://finance.ec.europa.eu/sustainable-finance/tools-and-standards/eu-taxonomy-sustainable-activities_en"
+    }
+  }
+]

@@ -51,6 +51,7 @@ export const HIDDEN_LINKS: readonly { slug: string; row: string; reason: string 
   //   "" の PATCH は HTTP 400（変更なし）。404 のリンクを出し続けないよう、他の同定できないカードと同じく非表示にする。
   //   description の需給調整市場の帰属（A11-2-07-b）は是正済み。作り直しは Ck-2。
   { slug: 'occto-data', row: 'A11-2-07', reason: 'url が 404 で同一内容の現行ページを同定できず（url は必須項目のため空にできない）' },
+  { slug: 'greentech-media', row: '四半期 2027-01-01 /links 全件点検', reason: 'https://www.greentechmedia.com/ は Wood Mackenzie の案内ページへ転送され、Greentech Media の記事のサイトとしては読めない（2027-01-01 に素の curl で確認）' },
 ];
 
 const HIDDEN_LINK_SLUGS: ReadonlySet<string> = new Set(HIDDEN_LINKS.map((l) => l.slug));

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "re100-org",
+    "result": "skip_idempotent"
+  },
+  {
+    "id": "jpea-japan",
+    "result": "skip_idempotent"
+  },
+  {
+    "id": "egov-laws",
+    "result": "skip_idempotent"
+  },
+  {
+    "id": "eu-taxonomy",
+    "result": "skip_idempotent"
+  }
+]
