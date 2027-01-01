@@ -16114,6 +16114,218 @@
     }
    ],
    "internalRef": "reports/explainer-week4-2027-01.md (2)"
+  },
+  {
+   "id": "20270101-01",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global",
+   "targetTitle": "海外5市場ハブ (米国/EU/中国/インド/豪州 蓄電池市場比較)",
+   "before": "比較の表に「2025累積 (GWh)」を米国80・EU 100・中国200・インド5・豪州15、「2030予測 (GWh)」を350・470・800・50・60と、出典なしで記載\n「米国は日本の約20倍、中国は約50倍の規模」と記載",
+   "after": "中国の2025年末の累積は351GWh、EU27か国は77.3GWh（100GWhは英国などを含む欧州全体の値）でした。国ごとに一次資料で確かめた値だけを、時点と範囲をつけて載せる形に直しました\n裏づけとなる一次資料を確認できなかった予測・年率・日本との倍率は外しました",
+   "basis": [
+    {
+     "name": "国家能源局举行新闻发布会介绍2025年新型储能发展情况（2026年1月30日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20260130/50f657ce87f848e1a9a1861d1fd9aa23/c.html"
+    },
+    {
+     "name": "New report: EU installs 27.1 GWh of new batteries in 2025 as utility-scale storage drives record growth（2026年1月28日）",
+     "publisher": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-installs-27-1-g-wh-of-new-batteries-in-2025-as-utility-scale-storage-drives-record-growth"
+    },
+    {
+     "name": "New report: European battery storage surges in 2025 as utility-scale drives next growth phase（2026年6月23日）",
+     "publisher": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-european-battery-storage-surges-in-2025-as-utility-scale-drives-next-growth-phase"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-02",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global/us",
+   "targetTitle": "米国 蓄電池市場概況 (United States)",
+   "before": "「米国は世界最大の BESS 市場」と記載\n主要プレイヤーに Powin を記載\n税額控除（48E）を「2033年着工分まで30%+控除を存続」と記載\n2025年の累積を80GWh、2030年を350GWhと記載",
+   "after": "中国の累積（2026年9月末で435GWh）の方が大きいため、「世界最大」を外しました\nPowin は2025年に破産手続に入り、主な事業と知的財産を FlexGen が取得したため、FlexGen に直しました\n控除率は基本6%で、賃金などの要件を満たすと30%、に直しました\n累積は200GWh超（2026年11月の公表）、2030年の予測は708GWhに差し替えました",
+   "basis": [
+    {
+     "name": "REPORT: U.S. Exceeds 200 GWh of Energy Storage Capacity Installed to Date（2026年11月17日）",
+     "publisher": "SEIA（米国太陽エネルギー産業協会）",
+     "url": "https://seia.org/news/u-s-exceeds-200-gwh-of-energy-storage-capacity/"
+    },
+    {
+     "name": "国家能源局新闻发布会文字实录（2026年10月30日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20261030/dd2b15f04b92441aa59f839a1a3413ba/c.html"
+    },
+    {
+     "name": "FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition（2025年8月6日）",
+     "publisher": "FlexGen",
+     "url": "https://www.flexgen.com/resources/blog/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets"
+    },
+    {
+     "name": "26 U.S.C. § 48E（投資税額控除）（2026年12月に確認）",
+     "publisher": "米国下院 法令集",
+     "url": "https://uscode.house.gov/us/usc/119-134/t26/s48E/"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-03",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global/eu",
+   "targetTitle": "EU 蓄電池市場概況 (European Union)",
+   "before": "イタリアMACSEの第1回の入札を「2025/10」と記載\n域内の製造40%の目標を「域内BESS製造40%目標」と記載\n「ドイツ・英国・イタリア・スペインが4大市場」と記載\n2025年の累積を100GWhと記載",
+   "after": "第1回の入札の日は2025年9月30日でした\n40%は、蓄電池だけでなくネットゼロ技術の全体についての目安でした\n2025年の導入の上位5か国は、ドイツ・英国・イタリア・ウクライナ・ブルガリアでした\nEU27か国の2025年末の累積は77.3GWhで、100GWh超は英国などを含む欧州全体の値でした",
+   "basis": [
+    {
+     "name": "Rendiconto degli esiti – Asta MACSE 2028",
+     "publisher": "Terna（イタリアの送電会社）",
+     "url": "https://download.terna.it/terna/Rendiconto_EsitiMacse2028_aggiornati_8de05c1e38635fd.pdf"
+    },
+    {
+     "name": "Regulation (EU) 2024/1735（ネットゼロ産業法）（2024年6月13日）",
+     "publisher": "EUR-Lex",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1735"
+    },
+    {
+     "name": "New report: European battery storage surges in 2025 as utility-scale drives next growth phase（2026年6月23日）",
+     "publisher": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-european-battery-storage-surges-in-2025-as-utility-scale-drives-next-growth-phase"
+    },
+    {
+     "name": "New report: EU installs 27.1 GWh of new batteries in 2025 as utility-scale storage drives record growth（2026年1月28日）",
+     "publisher": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-installs-27-1-g-wh-of-new-batteries-in-2025-as-utility-scale-storage-drives-record-growth"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-04",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global/cn",
+   "targetTitle": "中国 蓄電池市場概況 (China)",
+   "before": "政府の「三年行動計画」が2030年に370GW超を目標にしている、と記載\n「2026年は新規が一服見通し」と記載\n2025年の累積を200GWhと記載",
+   "after": "政府の2030年の目標は300GWです（2026年11月公表の実施方案）。370GW超は政府の目標ではありませんでした\n2026年9月末の累積は167GW・435GWhで、前年の同じ時期より63%増えているため、外しました\n2025年末の累積は136GW・351GWhでした",
+   "basis": [
+    {
+     "name": "国家能源局有关负责同志就《“十五五”新型储能实施方案》答记者问（2026年11月13日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20261113/6a2b2141529448ddb8650df1784abe73/c.html"
+    },
+    {
+     "name": "国家能源局新闻发布会文字实录（2026年10月30日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20261030/dd2b15f04b92441aa59f839a1a3413ba/c.html"
+    },
+    {
+     "name": "国家能源局举行新闻发布会介绍2025年新型储能发展情况（2026年1月30日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20260130/50f657ce87f848e1a9a1861d1fd9aa23/c.html"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-05",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global/in",
+   "targetTitle": "インド 蓄電池市場概況 (India)",
+   "before": "VGFの第1弾を「2024年3月承認」と記載\n2025年の累積を5GWhと記載",
+   "after": "VGFの第1弾の承認は2023年9月でした\n国全体の公表値は2026年3月の798MWhで、5GWhの裏づけとなる一次資料は確認できなかったため、外しました",
+   "basis": [
+    {
+     "name": "India’s Clean Energy Manufacturing: Strengthening the Domestic Supply Chain（2026年12月4日）",
+     "publisher": "インド政府 Press Information Bureau",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345540&reg=48&lang=2"
+    },
+    {
+     "name": "DEVELOPMENT OF BATTERY ENERGY STORAGE SYSTEMS（2026年3月30日）",
+     "publisher": "インド政府 Press Information Bureau（電力省）",
+     "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2246898&reg=48&lang=2"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-06",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/global/au",
+   "targetTitle": "豪州 蓄電池市場概況 (Australia)",
+   "before": "AEMO の2026年版ISPを、CIS第8回の結果と同じ2026年6月24日の公表と記載\n「FCAS市場で世界トップ級収益 (継続)」と記載\nCIS第8回の応札を76GWと記載",
+   "after": "ISPの公表は2026年6月25日でした\n2026年7〜9月期の調整力（FCAS）の収入は前年の同じ期より96%減り、蓄電池の収入の2.3%だったため、直しました\n76GWは、裏づけとなる一次資料を確認できなかったため外しました",
+   "basis": [
+    {
+     "name": "2026 Integrated System Plan（2026年6月25日）",
+     "publisher": "AEMO（豪州の電力市場の運営者）",
+     "url": "https://www.aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp"
+    },
+    {
+     "name": "Quarterly Energy Dynamics Q3 2026（2026年7〜9月期の報告）",
+     "publisher": "AEMO（豪州の電力市場の運営者）",
+     "url": "https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf?rev=921852e545444c2aa215f847859bc8e0&sc_lang=en"
+    },
+    {
+     "name": "CIS Tender 8 – NEM Dispatchable Capacity（2026年6月24日）",
+     "publisher": "ASL（CIS の入札の運営者）",
+     "url": "https://asl.org.au/tenders/cis-tender-8-nem-dispatchable"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-07",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/reports/2026",
+   "targetTitle": "業界レポート2026（蓄電所事業 年次レポート）",
+   "before": "海外比較で、5市場の合計を「2025年累積 400GWh」「2030予測 1,730GWh」と記載",
+   "after": "合計のもとにした市場ごとの値に、一次資料と違うもの・裏づけを確認できないものがあったため、合計を外しました。表は、時点と範囲をつけた市場ごとの値に差し替えました",
+   "basis": [
+    {
+     "name": "国家能源局举行新闻发布会介绍2025年新型储能发展情况（2026年1月30日）",
+     "publisher": "国家能源局",
+     "url": "https://www.nea.gov.cn/20260130/50f657ce87f848e1a9a1861d1fd9aa23/c.html"
+    },
+    {
+     "name": "New report: EU installs 27.1 GWh of new batteries in 2025 as utility-scale storage drives record growth（2026年1月28日）",
+     "publisher": "SolarPower Europe",
+     "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-installs-27-1-g-wh-of-new-batteries-in-2025-as-utility-scale-storage-drives-record-growth"
+    },
+    {
+     "name": "REPORT: U.S. Exceeds 200 GWh of Energy Storage Capacity Installed to Date（2026年11月17日）",
+     "publisher": "SEIA（米国太陽エネルギー産業協会）",
+     "url": "https://seia.org/news/u-s-exceeds-200-gwh-of-energy-storage-capacity/"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
+  },
+  {
+   "id": "20270101-08",
+   "date": "2027-01-01",
+   "kind": "訂正",
+   "path": "/faq",
+   "record": "faq/faq-hojokin-12",
+   "targetTitle": "GXフューチャー・リーグとは？補助金の応募要件になるって本当ですか？",
+   "before": "令和7年度補正の大規模業務産業用蓄電システム導入支援などで、GXフューチャー・リーグの「会員であることが応募要件として求められます」と記載",
+   "after": "系統用蓄電システム等導入支援事業の公募要領が求めているのは、2021年度のCO2排出量が20万t以上の民間企業の参加と排出量実績の報告で、同様の取組に対応していれば実施するものとみなす、とされています。この内容に直しました",
+   "basis": [
+    {
+     "name": "令和７年度補正 系統用蓄電システム等導入支援事業 公募要領",
+     "publisher": "一般社団法人 環境共創イニシアチブ（SII）",
+     "url": "https://sii.or.jp/chikudenchi07r/uploads/R7r_kess_kouboyouryou.pdf"
+    }
+   ],
+   "internalRef": "reports/semiannual-global-faq-2026-12.md (2)"
   }
  ]
 }

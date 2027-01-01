@@ -5811,6 +5811,240 @@
       "checked_on": "2026-12-31",
       "note": "projects 便 野村屋6行とエコ革嵐山の追加とNC姶良と荒尾の更新（2026-12-31・_QUEUE.md 242 行）。素の curl で HTTP 200（-L で prtimes.com の同じパスへ 301 の後・253,872 bytes）。配信 2026-12-24 12:00:02・更新 2026-12-28 11:01:30。",
       "used_in": "projects/nc-arao-bess（本文・sourceUrl）"
+    },
+    {
+      "name": "REPORT: U.S. Exceeds 200 GWh of Energy Storage Capacity Installed to Date",
+      "publisher": "SEIA（米国太陽エネルギー産業協会）",
+      "url": "https://seia.org/news/u-s-exceeds-200-gwh-of-energy-storage-capacity/",
+      "title_verbatim": "REPORT: U.S. Exceeds 200 GWh of Energy Storage Capacity Installed to Date",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Battery storage capacity averaged 70% growth over the last three years",
+      "publisher": "米国エネルギー情報局（EIA）",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67925",
+      "title_verbatim": "Battery storage capacity averaged 70% growth over the last three years",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "26 U.S.C. § 7701(a)(52)（資材コスト比率の下限）",
+      "publisher": "米国下院 法令集",
+      "url": "https://uscode.house.gov/us/usc/119-124/t26/s7701/",
+      "title_verbatim": "26 U.S.C. § 7701(a)(52)（資材コスト比率の下限）",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "26 U.S.C. § 48E（投資税額控除）",
+      "publisher": "米国下院 法令集",
+      "url": "https://uscode.house.gov/us/usc/119-134/t26/s48E/",
+      "title_verbatim": "26 U.S.C. § 48E（投資税額控除）",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "R48611（OBBBA の税制の解説。蓄電池の税額控除の期限）",
+      "publisher": "米国議会調査局（CRS）",
+      "url": "https://www.congress.gov/crs_external_products/R/HTML/R48611.web.html",
+      "title_verbatim": "R48611（OBBBA の税制の解説。蓄電池の税額控除の期限）",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition",
+      "publisher": "FlexGen",
+      "url": "https://www.flexgen.com/resources/blog/flexgen-expands-global-battery-energy-storage-leadership-court-approval-powin-assets",
+      "title_verbatim": "FlexGen Expands Global Battery Energy Storage Leadership with Court Approval of Powin Assets Acquisition",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "New report: EU installs 27.1 GWh of new batteries in 2025 as utility-scale storage drives record growth",
+      "publisher": "SolarPower Europe",
+      "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-installs-27-1-g-wh-of-new-batteries-in-2025-as-utility-scale-storage-drives-record-growth",
+      "title_verbatim": "New report: EU installs 27.1 GWh of new batteries in 2025 as utility-scale storage drives record growth",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "New report: European battery storage surges in 2025 as utility-scale drives next growth phase",
+      "publisher": "SolarPower Europe",
+      "url": "https://www.solarpowereurope.org/press-releases/new-report-european-battery-storage-surges-in-2025-as-utility-scale-drives-next-growth-phase",
+      "title_verbatim": "New report: European battery storage surges in 2025 as utility-scale drives next growth phase",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Terna completes second MACSE auction: 16 GWh of energy storage capacity awarded",
+      "publisher": "Terna（イタリアの送電会社）",
+      "url": "https://www.terna.it/en/media/press-releases/detail/completed-second-macse-auction",
+      "title_verbatim": "Terna completes second MACSE auction: 16 GWh of energy storage capacity awarded",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Terna, conclusa la prima asta MACSE: assegnati 10 GWh di capacità di accumulo di energia",
+      "publisher": "Terna（イタリアの送電会社）",
+      "url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/conclusa-prima-asta-macse",
+      "title_verbatim": "Terna, conclusa la prima asta MACSE: assegnati 10 GWh di capacità di accumulo di energia",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Terna: assegnati 44 GW nell’asta del Capacity Market per il 2028",
+      "publisher": "Terna（イタリアの送電会社）",
+      "url": "https://www.terna.it/it/media/comunicati-stampa/dettaglio/esiti-asta-2028-capacity-market",
+      "title_verbatim": "Terna: assegnati 44 GW nell’asta del Capacity Market per il 2028",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Bundesnetzagentur legt die Allgemeine Netzentgeltsystematik Strom („AgNes“) fest",
+      "publisher": "ドイツ連邦ネットワーク庁（Bundesnetzagentur）",
+      "url": "https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html",
+      "title_verbatim": "Bundesnetzagentur legt die Allgemeine Netzentgeltsystematik Strom („AgNes“) fest",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Ofgem gives green light to first wave of long duration electricity storage projects",
+      "publisher": "Ofgem（英国のガス・電力市場の規制機関）",
+      "url": "https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects",
+      "title_verbatim": "Ofgem gives green light to first wave of long duration electricity storage projects",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Ofgem moves to free up grid capacity by tackling excess battery projects",
+      "publisher": "Ofgem（英国のガス・電力市場の規制機関）",
+      "url": "https://www.ofgem.gov.uk/press-release/ofgem-moves-free-grid-capacity-tackling-excess-battery-projects",
+      "title_verbatim": "Ofgem moves to free up grid capacity by tackling excess battery projects",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Regulation (EU) 2024/1735（ネットゼロ産業法）",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1735",
+      "title_verbatim": "Regulation (EU) 2024/1735（ネットゼロ産業法）",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "国家能源局新闻发布会文字实录",
+      "publisher": "国家能源局",
+      "url": "https://www.nea.gov.cn/20261030/dd2b15f04b92441aa59f839a1a3413ba/c.html",
+      "title_verbatim": "国家能源局新闻发布会文字实录",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "国家能源局有关负责同志就《“十五五”新型储能实施方案》答记者问",
+      "publisher": "国家能源局",
+      "url": "https://www.nea.gov.cn/20261113/6a2b2141529448ddb8650df1784abe73/c.html",
+      "title_verbatim": "国家能源局有关负责同志就《“十五五”新型储能实施方案》答记者问",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "关于完善发电侧容量电价机制的通知（发改价格〔2026〕114号）",
+      "publisher": "国家発展改革委員会・国家能源局",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202601/content_7056676.htm",
+      "title_verbatim": "关于完善发电侧容量电价机制的通知（发改价格〔2026〕114号）",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Cabinet approves Rs.14,500 crore Viability Gap Funding Scheme for development of 92 GWh Grid-Scale Energy Storage Systems",
+      "publisher": "インド政府 Press Information Bureau（電力省）",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2332486&lang=1&reg=3",
+      "title_verbatim": "Cabinet approves Rs.14,500 crore Viability Gap Funding Scheme for development of 92 GWh Grid-Scale Energy Storage Systems",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "YEAR END REVIEW, 2026- Ministry of Power",
+      "publisher": "インド政府 Press Information Bureau（電力省）",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&reg=3&lang=1",
+      "title_verbatim": "YEAR END REVIEW, 2026- Ministry of Power",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "India’s Clean Energy Manufacturing: Strengthening the Domestic Supply Chain",
+      "publisher": "インド政府 Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345540&reg=48&lang=2",
+      "title_verbatim": "India’s Clean Energy Manufacturing: Strengthening the Domestic Supply Chain",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "DEVELOPMENT OF BATTERY ENERGY STORAGE SYSTEMS",
+      "publisher": "インド政府 Press Information Bureau（電力省）",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2246898&reg=48&lang=2",
+      "title_verbatim": "DEVELOPMENT OF BATTERY ENERGY STORAGE SYSTEMS",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Adani Green Energy Crosses 10 GWh Battery Storage at Khavda, a Global First",
+      "publisher": "Adani Green Energy",
+      "url": "https://www.adanigreenenergy.com/newsroom/media-releases/adani-green-energy-crosses-10-gwh-battery-storage-at-khavda-a-global-first",
+      "title_verbatim": "Adani Green Energy Crosses 10 GWh Battery Storage at Khavda, a Global First",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "Quarterly Energy Dynamics Q3 2026",
+      "publisher": "AEMO（豪州の電力市場の運営者）",
+      "url": "https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf?rev=921852e545444c2aa215f847859bc8e0&sc_lang=en",
+      "title_verbatim": "Quarterly Energy Dynamics Q3 2026",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "2026 Integrated System Plan",
+      "publisher": "AEMO（豪州の電力市場の運営者）",
+      "url": "https://www.aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp",
+      "title_verbatim": "2026 Integrated System Plan",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
+    },
+    {
+      "name": "CIS Tender 8 – NEM Dispatchable Capacity",
+      "publisher": "ASL（CIS の入札の運営者）",
+      "url": "https://asl.org.au/tenders/cis-tender-8-nem-dispatchable",
+      "title_verbatim": "CIS Tender 8 – NEM Dispatchable Capacity",
+      "checked_on": "2026-12-31",
+      "note": "半期更新（海外5市場）。題名は WebSearch・WebFetch か素の curl で読んだページの題名。法令・規則は条の番号を添えた書き方",
+      "used_in": "src/data/global-markets.ts（sources）"
     }
 ]
 }

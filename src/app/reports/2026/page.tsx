@@ -21,7 +21,7 @@ import {
 } from '@/lib/microcms';
 import substationsIndex from '@/data/substations/index.json';
 import { isListExcludedProject } from '@/lib/projects-excluded';
-import { GLOBAL_MARKETS, COUNTRY_ORDER } from '@/data/global-markets';
+import { GLOBAL_MARKETS, GLOBAL_MARKETS_AS_OF, COUNTRY_ORDER } from '@/data/global-markets';
 import { PLAYERS, RELATIONS, CATEGORY_LABELS } from '@/data/industry-map';
 import Report2026Body from '@/components/Report2026Body';
 
@@ -85,10 +85,6 @@ export default async function Report2026Page() {
     if (p.prefecture) projectsByPref[p.prefecture] = (projectsByPref[p.prefecture] || 0) + 1;
   }
   const topPrefs = Object.entries(projectsByPref).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
-  // 海外比較
-  const globalTotal2025 = COUNTRY_ORDER.reduce((s, k) => s + GLOBAL_MARKETS[k].marketSizeGWh2025, 0);
-  const globalTotal2030 = COUNTRY_ORDER.reduce((s, k) => s + GLOBAL_MARKETS[k].marketSizeGWh2030, 0);
 
   // JSON-LD Article
   const articleJsonLd = {
@@ -238,16 +234,15 @@ export default async function Report2026Page() {
           <section style={{ marginBottom: 32 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>🌐 海外比較 (主要 5 市場)</h2>
             <p style={{ fontSize: 16, lineHeight: 1.7 }}>
-              米国/EU/中国/インド/豪州 の 5 大市場で、2025年累積 <strong>{globalTotal2025} GWh</strong>、2030予測 <strong>{globalTotal2030} GWh</strong>。
+              米国/EU/中国/インド/豪州 の蓄電池の導入量と見通しです（{GLOBAL_MARKETS_AS_OF} 時点）。国ごとに時点・範囲・単位が違うため、合計や倍率は出していません。
               詳細は <Link href="/global">海外5市場ハブ</Link> 参照。
             </p>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 16, marginTop: 8 }}>
               <thead>
                 <tr style={{ background: 'var(--color-bg)' }}>
                   <th style={{ padding: 8, textAlign: 'left', border: '1px solid var(--color-border)' }}>市場</th>
-                  <th style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>2025 (GWh)</th>
-                  <th style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>2030 (GWh)</th>
-                  <th style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>CAGR</th>
+                  <th style={{ padding: 8, textAlign: 'left', border: '1px solid var(--color-border)' }}>いまの累積（時点・範囲）</th>
+                  <th style={{ padding: 8, textAlign: 'left', border: '1px solid var(--color-border)' }}>先の見通し・目標</th>
                 </tr>
               </thead>
               <tbody>
@@ -258,9 +253,8 @@ export default async function Report2026Page() {
                       <td style={{ padding: 8, border: '1px solid var(--color-border)' }}>
                         {m.flag} <Link href={`/global/${k}`}>{m.name}</Link>
                       </td>
-                      <td style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>{m.marketSizeGWh2025}</td>
-                      <td style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>{m.marketSizeGWh2030}</td>
-                      <td style={{ padding: 8, textAlign: 'right', border: '1px solid var(--color-border)' }}>{m.cagr}</td>
+                      <td style={{ padding: 8, border: '1px solid var(--color-border)' }}><strong>{m.cumulative.value}</strong><div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{m.cumulative.note}</div></td>
+                      <td style={{ padding: 8, border: '1px solid var(--color-border)' }}><strong>{m.outlook.value}</strong><div style={{ fontSize: 13, color: 'var(--color-muted)' }}>{m.outlook.note}</div></td>
                     </tr>
                   );
                 })}
@@ -282,8 +276,6 @@ export default async function Report2026Page() {
             playersCount={PLAYERS.length}
             relationsCount={RELATIONS.length}
             categoryCount={Object.keys(CATEGORY_LABELS).length}
-            globalTotal2025={globalTotal2025}
-            globalTotal2030={globalTotal2030}
           />
 
           {/* 注意書き */}

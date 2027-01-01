@@ -15,7 +15,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import CorrectionHistory from '@/components/CorrectionHistory';
 import { siteConfig } from '@/lib/site-config';
-import { GLOBAL_MARKETS, COUNTRY_ORDER } from '@/data/global-markets';
+import { GLOBAL_MARKETS, GLOBAL_MARKETS_AS_OF, COUNTRY_ORDER } from '@/data/global-markets';
 
 export const revalidate = 86400;
 
@@ -80,8 +80,8 @@ export default async function GlobalHubPage() {
             当サイト独自の海外市場ハブ、無料公開・登録不要。
           </p>
           <p className="page-meta" style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 0, marginBottom: 24 }}>
-            ※ 編集部が IEA / BloombergNEF / SolarPower Europe / 各国政府発表 等の公開情報に基づき作成 (2026年上半期 時点)。
-            最新は各種一次情報を参照。
+            ※ 編集部が、各国の政府機関・系統運用者・業界団体・事業者の公表資料に基づき作成 ({GLOBAL_MARKETS_AS_OF} 時点)。
+            出典は各市場のページに載せています。
           </p>
 
           {/* 比較マトリクス */}
@@ -93,9 +93,8 @@ export default async function GlobalHubPage() {
                 <thead>
                   <tr style={{ background: 'var(--color-bg)' }}>
                     <th style={{ padding: 12, textAlign: 'left', border: '1px solid var(--color-border)', fontWeight: 600 }}>市場</th>
-                    <th style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontWeight: 600 }}>2025累積 (GWh)</th>
-                    <th style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontWeight: 600 }}>2030予測 (GWh)</th>
-                    <th style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontWeight: 600 }}>CAGR</th>
+                    <th style={{ padding: 12, textAlign: 'left', border: '1px solid var(--color-border)', fontWeight: 600 }}>いまの累積（時点・範囲）</th>
+                    <th style={{ padding: 12, textAlign: 'left', border: '1px solid var(--color-border)', fontWeight: 600 }}>先の見通し・目標</th>
                     <th style={{ padding: 12, textAlign: 'left', border: '1px solid var(--color-border)', fontWeight: 600 }}>詳細</th>
                   </tr>
                 </thead>
@@ -105,9 +104,14 @@ export default async function GlobalHubPage() {
                     return (
                       <tr key={key}>
                         <td style={{ padding: 12, border: '1px solid var(--color-border)' }}>{m.flag} {m.name}</td>
-                        <td className="tabular-nums" style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>{m.marketSizeGWh2025}</td>
-                        <td className="tabular-nums" style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>{m.marketSizeGWh2030}</td>
-                        <td className="tabular-nums" style={{ padding: 12, textAlign: 'right', border: '1px solid var(--color-border)', fontVariantNumeric: 'tabular-nums' }}>{m.cagr}</td>
+                        <td style={{ padding: 12, border: '1px solid var(--color-border)' }}>
+                          <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{m.cumulative.value}</strong>
+                          <div style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.6 }}>{m.cumulative.note}</div>
+                        </td>
+                        <td style={{ padding: 12, border: '1px solid var(--color-border)' }}>
+                          <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{m.outlook.value}</strong>
+                          <div style={{ fontSize: 14, color: 'var(--color-muted)', lineHeight: 1.6 }}>{m.outlook.note}</div>
+                        </td>
                         <td style={{ padding: 12, border: '1px solid var(--color-border)' }}>
                           <Link href={`/global/${key}`} style={{ color: 'var(--color-accent)' }}>詳細を見る →</Link>
                         </td>
@@ -118,8 +122,8 @@ export default async function GlobalHubPage() {
               </table>
             </div>
             <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 8 }}>
-              ※ 日本は2025累積 4GWh、2030予測 14GWh (経産省 第7次エネ基本計画ベース)。
-              米国は日本の約20倍、中国は約50倍の規模。
+              ※ 国ごとに、時点・範囲（家庭用を含むか）・単位（電力量の GWh と出力の GW）が違うため、足し算や倍率での比べ方はしていません。
+              日本の系統用蓄電池は、2026年6月末の時点で連系済みが128万kW（1.28GW）です（資源エネルギー庁、2026年10月6日の資料）。
             </p>
           </section>
 

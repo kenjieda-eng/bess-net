@@ -1,0 +1,78 @@
+{
+ "_note": "scripts/apply-faq-semiannual-2026-12.ts で流す（半期更新・2026-12。POST だけ）",
+ "plan": {
+  "patches": [],
+  "posts": [
+   {
+    "ep": "faq",
+    "slug": "faq-seido-14",
+    "row_id": "半期-1",
+    "order": 1,
+    "payload": {
+     "slug": "faq-seido-14",
+     "question": "系統用蓄電池を系統につなぐルールは、2026年に何が変わりましたか？",
+     "answer": "主な変更は4つです。(1) 保証金：2026年4月以降に受領された契約申込みから、系統用蓄電池の保証金は、接続検討で示された工事費負担金の概算の10%になりました（それまでは5%）。(2) 分割払い：工事費負担金を分けて払う場合、初回に総額の50%以上を払います。(3) 件数の上限：8月1日から、一事業者が同時に進められる接続検討の件数に、一般送配電事業者ごとの上限ができました。上限を超えた申込みは受領されません。(4) 土地の書類：10月1日以降に受け付ける契約申込みでは、原則として連系承諾から2か月以内に、事業用地の使用権原を示す書類を出します。候補地を多く並べて申し込む進め方は難しくなり、土地と資金のめどを先に付けることが大切です。",
+     "category": [
+      "制度"
+     ],
+     "displayOrder": 14,
+     "sourceUrl": "https://www.occto.or.jp/assets/access_nagare_20260928.pdf",
+     "relatedGlossary": "grid-interconnection\nconnection-study",
+     "relatedExplainer": "bess-rule-changes-2026\ngrid-connection-process"
+    }
+   },
+   {
+    "ep": "faq",
+    "slug": "faq-seido-15",
+    "row_id": "半期-2",
+    "order": 2,
+    "payload": {
+     "slug": "faq-seido-15",
+     "question": "需給調整市場は、2026年3月から何が変わりましたか？",
+     "answer": "2026年3月14日の実需給分から、全商品が前日の取引になりました。それまで一次調整力〜三次調整力①は、前の週に取引する週間の商品でした。いまは、実需給の前日11時30分から14時までに入札を受け付け、15時までに約定の処理をします。入札の時間の単位は、どの商品も30分です。蓄電池にとっては、翌日の充電と放電の計画を見ながら、30分ごとに量を決めて入札できるようになりました。一次調整力・二次調整力①・複合商品の上限価格は、3月14日と9月1日の2回、引き下げられています。改定の一覧と一次資料は「需給調整市場 制度変更トラッカー（/tracker/balancing-rules）」に載せています。",
+     "category": [
+      "制度"
+     ],
+     "displayOrder": 15,
+     "sourceUrl": "https://www.eprx.or.jp/outline/docs/shouhin_ver.6_20260313.pdf",
+     "relatedGlossary": "balancing-market",
+     "relatedExplainer": "bess-rule-changes-2026\nbalancing-price-cap-10yen-explainer"
+    }
+   },
+   {
+    "ep": "faq",
+    "slug": "faq-seido-16",
+    "row_id": "半期-3",
+    "order": 3,
+    "payload": {
+     "slug": "faq-seido-16",
+     "question": "2026年10月から、インバランス料金はどう変わりましたか？",
+     "answer": "電気が足りないときに料金を引き上げる補正の上限が、2026年10月1日から、1kWhあたり200円から300円に上がりました。計画と実績のずれを精算する単価なので、ひっ迫した時間帯に計画どおり放電できないと、負担が大きくなります。10月21日の15時30分から17時30分には、中部・北陸・関西エリアで実際に300円になりました。高い価格が続いたときに上限を1kWhあたり100円に下げるしくみ（累積価格閾値制度）も、同時に入っています。アグリゲーターとの契約では、ずれの負担をどちらが持つかを確かめてください。推移は「インバランス料金のトラッカー（/tracker/imbalance）」で見られます。",
+     "category": [
+      "制度"
+     ],
+     "displayOrder": 16,
+     "sourceUrl": "https://www.imbalanceprices-cs.jp/imbalance-price-list",
+     "relatedExplainer": "bess-rule-changes-2026"
+    }
+   },
+   {
+    "ep": "faq",
+    "slug": "faq-seido-17",
+    "row_id": "半期-4",
+    "order": 4,
+    "payload": {
+     "slug": "faq-seido-17",
+     "question": "2027年に予定されている、系統用蓄電池の制度の変更は何ですか？",
+     "answer": "2026年12月末の時点で、決まっているものと、案の段階のものがあります。決まっているもの：(1) 長期脱炭素電源オークション（応札年度：2026年度）の応札は、1月19日から26日まで。(2) 廃棄物であるリチウム蓄電池の収集・運搬・処分の基準を定める政令が、4月1日に施行されます。案の段階のもの：(3) 契約申込みの受付に、放電側と充電側の両方の受付がそろうことを求める、送配電等業務指針の変更案（意見募集は1月5日まで）。(4) 蓄電設備の通信機器に、セキュリティのラベル（JC-STAR）の付いた製品を使うことを求める案。このほか、容量市場（対象実需給年度：2030年度）の約定結果は、1月中に公表の予定です。日程は変わることがあるので、「政策・法制度カレンダー（/policy-calendar）」で確かめてください。",
+     "category": [
+      "制度"
+     ],
+     "displayOrder": 17,
+     "sourceUrl": "https://www.occto.or.jp/iken/2026_261209_ikenboshu_1.html",
+     "relatedExplainer": "bess-rule-changes-2026"
+    }
+   }
+  ]
+ }
+}

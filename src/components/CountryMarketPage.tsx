@@ -9,7 +9,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import CorrectionHistory from '@/components/CorrectionHistory';
-import { GLOBAL_MARKETS, type CountryKey } from '@/data/global-markets';
+import { GLOBAL_MARKETS, GLOBAL_MARKETS_AS_OF, GLOBAL_MARKETS_UPDATED_ON, type CountryKey } from '@/data/global-markets';
 import { siteConfig } from '@/lib/site-config';
 
 export default function CountryMarketPage({ countryKey }: { countryKey: CountryKey }) {
@@ -24,7 +24,7 @@ export default function CountryMarketPage({ countryKey }: { countryKey: CountryK
     author: { '@type': 'Organization', name: siteConfig.organization.name, url: siteConfig.organization.url },
     publisher: { '@type': 'Organization', name: siteConfig.organization.name, url: siteConfig.organization.url },
     datePublished: '2026-05-15',
-    dateModified: '2026-06-30',
+    dateModified: GLOBAL_MARKETS_UPDATED_ON,
     mainEntityOfPage: `https://bess-net.jp/global/${countryKey}`,
   };
 
@@ -54,11 +54,9 @@ export default function CountryMarketPage({ countryKey }: { countryKey: CountryK
           <p className="section-desc text-base lg:text-lg" style={{ marginBottom: 24, lineHeight: 1.7 }}>{m.overview}</p>
 
           {/* 主要指標カード */}
-          <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginBottom: 24 }}>
-            <Card label="2025 累積導入" value={`${m.marketSizeGWh2025} GWh`} accent />
-            <Card label="2030 予測" value={`${m.marketSizeGWh2030} GWh`} accent />
-            <Card label="CAGR" value={m.cagr} />
-            <Card label="主要プレイヤー数" value={`${m.keyPlayers.length}社`} />
+          <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12, marginBottom: 24 }}>
+            <Card label="いまの累積" value={m.cumulative.value} note={m.cumulative.note} accent />
+            <Card label="先の見通し・目標" value={m.outlook.value} note={m.outlook.note} accent />
           </section>
 
           {/* EDA #3 (依頼36): CountryMarketPage depth 2/3 + レイアウト充実化 — 5 国共通 1 ファイル */}
@@ -107,6 +105,18 @@ export default function CountryMarketPage({ countryKey }: { countryKey: CountryK
             </section>
           )}
 
+          {/* 出典（2026-12-31 の半期更新から、リンクで出す） */}
+          <section style={{ marginBottom: 32 }}>
+            <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 10 }}>出典</h2>
+            <ul style={{ fontSize: 15, lineHeight: 1.7, paddingLeft: 22, margin: 0 }}>
+              {m.sources.map((s) => (
+                <li key={s.url} style={{ marginBottom: 6, overflowWrap: 'anywhere' }}>
+                  {s.publisher}: <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>（{s.date}）
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {/* 他国へのナビ */}
           <section style={{ marginTop: 40, padding: 20, background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 8 }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginTop: 0, marginBottom: 10 }}>他の海外市場</h2>
@@ -121,8 +131,7 @@ export default function CountryMarketPage({ countryKey }: { countryKey: CountryK
           </section>
 
           <p style={{ fontSize: 15, color: 'var(--color-muted)', marginTop: 16, lineHeight: 1.7 }}>
-            ※ 編集部が IEA / BloombergNEF / SolarPower Europe / 各国政府発表 等の公開情報に基づき作成 (2026年上半期 時点)。
-            最新は各種一次情報を参照。
+            ※ 編集部が、上の出典などの公表資料に基づき作成 ({GLOBAL_MARKETS_AS_OF} 時点)。最新の値は出典で確かめてください。
           </p>
 
           {/* 訂正履歴便（2026-10-16）: 記事末の「訂正履歴」。記録が無いときは何も出さない */}
@@ -134,7 +143,7 @@ export default function CountryMarketPage({ countryKey }: { countryKey: CountryK
   );
 }
 
-function Card({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+function Card({ label, value, note, accent }: { label: string; value: string; note?: string; accent?: boolean }) {
   return (
     // EDA #3 (依頼36): カード depth 2/3 — label 11→14、value 18→24 + tabular-nums
     <div style={{
@@ -143,6 +152,7 @@ function Card({ label, value, accent }: { label: string; value: string; accent?:
     }}>
       <div style={{ fontSize: 15, color: 'var(--color-muted)', marginBottom: 6 }}>{label}</div>
       <div className="tabular-nums" style={{ fontSize: 24, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{value}</div>
+      {note && <div style={{ fontSize: 14, color: 'var(--color-muted)', marginTop: 6, lineHeight: 1.6 }}>{note}</div>}
     </div>
   );
 }
