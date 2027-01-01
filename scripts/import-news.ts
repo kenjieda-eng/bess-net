@@ -301,6 +301,8 @@ const CATEGORY_OVERRIDE: Record<string, string> = {
   'ecokaku-ranzan-finance-lease-2026-12': '投資',                                 // エコ革 嵐山町の蓄電所 設備の売却とファイナンスリース（SOP の表の「ファイナンス → 投資」）
   'birdman-nagato-2gouki-jouto-houshin-2026-12': '投資',                          // Birdman 長門市の 2 号基を第三者へ譲渡する方針（green-energy-togo-baibai-2026-11 に合わせる。categorySuggestion「事業者動向」のままだと「開発計画」になる）
   'nc-aira-kajiki-juden-2026-12': '連系',                                         // 日本蓄電池 姶良市加治木町 受電開始（nc-arao-fumoto-juden-2026-12 に合わせる）
+  // 今週のまとめ便 1/1（2027-01-01 起草・12/25〜12/29 の発表から 4 つ・12/28 と 12/30 に載せた記事 9 本の要約）
+  'news-weekly-2027-01-w1': '市場統計',                                          // 週次まとめ（news-weekly-2026-12-w4 に合わせる）
 };
 
 function mapCategory(slug: string, suggestion?: string): string[] | undefined {
