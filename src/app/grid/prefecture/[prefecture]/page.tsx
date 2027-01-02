@@ -31,9 +31,10 @@ import projectsPrefCount from '@/lib/generated/projects-pref-count.json';
 import { n1StatusFromRow } from '@/lib/n1-status-label';
 // 名称非公開の 23 件は「名称非公開の変電所（事業者・No.）」で出す（小さな直し便・2026-11-05）
 import { substationShownName } from '@/lib/substation-undisclosed';
-// アクセス議論 §11 案 A・B（2026-12）: 変電所名で探す（一覧の li を読むだけ）・この県の蓄電所案件は県で絞った一覧へ
+// アクセス議論 §11 案 A・B（2026-12）: 変電所名で探す（一覧の li を読むだけ）・この県の蓄電所案件は県の蓄電所一覧のページへ
+//   （県別の蓄電所一覧便 2027-01: 行き先を /projects?pref=… から /projects/prefecture/<県> に替えた。件数が 1 件以上の県にだけ出す）
 import SubstationNameSearch from '@/components/SubstationNameSearch';
-import { projectsPrefHref } from '@/lib/projects-list';
+import { projectsPrefPagePath } from '@/lib/projects-list';
 import { KYUSHU_PREFECTURES, KYUSHU_PREFECTURE_NOTE } from '@/lib/kyushu-prefecture';
 // 関西の算出値が負の空容量は 0 と表示・合計（小さな直し便・2026-11-07・導出は grid-avail.ts の 1 か所）
 import { shownAvailMw, negativeAvailCalc, formatStatNumber, NEGATIVE_AVAIL_MARK, NEGATIVE_AVAIL_LIST_NOTE } from '@/lib/grid-avail';
@@ -168,7 +169,7 @@ export default async function PrefecturePage({ params }: PageParams) {
                 <div>
                   <dt>この県の蓄電所案件</dt>
                   <dd>
-                    <Link href={projectsPrefHref(decoded)}>{PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
+                    <Link href={projectsPrefPagePath(decoded)}>{PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
                   </dd>
                 </div>
               ) : null}
@@ -213,7 +214,7 @@ export default async function PrefecturePage({ params }: PageParams) {
               <li><Link href="/glossary/grid-available-capacity">用語: 系統空き容量とは</Link></li>
               {PREF_PROJECT_COUNT[decoded] ? (
                 <li>
-                  <Link href={projectsPrefHref(decoded)}>この県の蓄電所案件 {PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
+                  <Link href={projectsPrefPagePath(decoded)}>この県の蓄電所案件 {PREF_PROJECT_COUNT[decoded]}件 → プロジェクトDB</Link>
                 </li>
               ) : null}
               {/* Gr8(2026-08-09): この県で使える補助金（applicable_prefs 由来・0件は非表示） */}

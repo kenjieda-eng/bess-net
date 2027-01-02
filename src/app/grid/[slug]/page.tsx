@@ -51,7 +51,7 @@ import { n1StatusOf, n1StatusLabel, n1StatusBadgeClass } from '@/lib/n1-status';
 import { contactUrl } from '@/lib/contact-link';
 import NextStepBox from '@/components/NextStepBox';
 // アクセス議論 §11 案 B（2026-12）: この県の蓄電所案件は県で絞った一覧へ
-import { projectsPrefHref } from '@/lib/projects-list';
+import { projectsPrefPagePath } from '@/lib/projects-list';
 
 // Gr6(2026-08-09): エリア別の変電所件数（precompute の area_dates から・runtime fetch 0）
 const AREA_SUBSTATION_COUNT: Record<string, number> = Object.fromEntries(
@@ -612,7 +612,7 @@ export default async function GridSlugPage({
               <h2 className="news-shelf-title" style={{ fontSize: 16 }}>この県の蓄電所案件</h2>
               <ul className="lv-invest-rows">
                 <li>
-                  <Link href={projectsPrefHref(place.prefecture)}>
+                  <Link href={projectsPrefPagePath(place.prefecture)}>
                     {place.prefecture}の蓄電所案件 {PREF_PROJECT_COUNT[place.prefecture]}件 → プロジェクトDB
                   </Link>
                 </li>

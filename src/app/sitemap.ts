@@ -11,6 +11,7 @@ import {
 } from '@/lib/explainer-utils';
 import { GLOSSARY_301_SOURCE_SLUGS, GLOSSARY_DISPLAY_EXCLUDED_SLUGS } from '@/lib/glossary-301';
 import { isListExcludedProject } from '@/lib/projects-excluded';
+import { prefOf, projectsPrefPagePath } from '@/lib/projects-list';
 import { REAL_PREFECTURES } from '@/lib/grid-prefecture';
 // noindex の詳細（名称非公開・凍結）はサイトマップに入れない。判定は page.tsx の robots と同じ関数（小さな直し便・2026-11-07）
 import { isNoindexSubstation } from '@/lib/substation-noindex';
@@ -50,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/glossary`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteConfig.url}/subsidies`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteConfig.url}/projects`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteConfig.url}/projects/prefecture`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${siteConfig.url}/operators`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     // Op4①②(2026-08-12): 事業者カテゴリ別一覧
     { url: `${siteConfig.url}/operators/makers`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
@@ -401,6 +403,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.6,
     }));
+  // 県別の蓄電所一覧便（2027-01）: /projects/prefecture/<県>（蓄電所が 1 件以上ある県だけ・県の決め方は /projects と同じ prefOf）。
+  //   lastModified はその県の蓄電所の updatedAt のうち、いちばん新しい日時
+  const projectPrefLatest = new Map<string, string>();
+  for (const p of projects) {
+    if (isListExcludedProject(p.slug)) continue;
+    const pref = prefOf(p.prefecture);
+    if (!pref) continue;
+    const cur = projectPrefLatest.get(pref);
+    if (!cur || p.updatedAt > cur) projectPrefLatest.set(pref, p.updatedAt);
+  }
+  const projectPrefUrls: MetadataRoute.Sitemap = Array.from(projectPrefLatest, ([pref, latest]) => ({
+    url: `${siteConfig.url}${projectsPrefPagePath(pref)}`,
+    lastModified: new Date(latest),
+    changeFrequency: 'weekly' as const,
+    priority: 0.6,
+  }));
   const newsUrls: MetadataRoute.Sitemap = news.map((n) => ({
     url: `${siteConfig.url}/news/${n.slug}`,
     lastModified: new Date(n.updatedAt),
@@ -555,5 +573,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...linkUrls,
     ...substationUrls,
     ...prefectureUrls,
+    ...projectPrefUrls,
   ];
 }

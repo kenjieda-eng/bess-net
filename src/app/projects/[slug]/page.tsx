@@ -24,6 +24,16 @@ import { siteConfig } from '@/lib/site-config';
 import { contactUrl } from '@/lib/contact-link';
 import { wrapArticleTables } from '@/lib/article-tables';
 import NextStepBox from '@/components/NextStepBox';
+// 県別の蓄電所一覧便（2027-01）: パンくずの県を、県の蓄電所一覧のページへつなぐ（build 時の件数で、蓄電所が 1 件以上ある県だけ）
+import { prefOf, projectsPrefPagePath } from '@/lib/projects-list';
+import projectsPrefCount from '@/lib/generated/projects-pref-count.json';
+
+const PREF_PROJECT_COUNT = projectsPrefCount as Record<string, number>;
+/** 県の蓄電所一覧のページがあるときだけ、その道を返す（無ければ null＝文字のまま） */
+function prefPagePathOf(prefecture: string | null | undefined): string | null {
+  const pref = prefOf(prefecture);
+  return pref && PREF_PROJECT_COUNT[pref] ? projectsPrefPagePath(pref) : null;
+}
 
 export const revalidate = 600;
 
@@ -159,7 +169,15 @@ export default async function ProjectDetailPage({
           <p className="article-breadcrumb">
             <Link href="/">トップ</Link> /{' '}
             <Link href="/projects">蓄電所一覧</Link>
-            {item.prefecture && ` / ${item.prefecture}`}
+            {item.prefecture &&
+              (prefPagePathOf(item.prefecture) ? (
+                <>
+                  {' / '}
+                  <Link href={prefPagePathOf(item.prefecture) as string}>{item.prefecture}</Link>
+                </>
+              ) : (
+                ` / ${item.prefecture}`
+              ))}
           </p>
 
           <h1 className="page-title">{item.name}</h1>

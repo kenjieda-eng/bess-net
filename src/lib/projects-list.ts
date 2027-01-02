@@ -288,6 +288,11 @@ export function serializeState(s: ListState): string {
 export function projectsPrefHref(pref: string): string {
   return PREF_SET.has(pref) ? `/projects?${serializeState({ ...EMPTY_STATE, status: [], mw: [], pref })}` : '/projects';
 }
+/** 県の蓄電所一覧のページ（/projects/prefecture/<県>・県別の蓄電所一覧便 2027-01）。47 都道府県の名前でなければ、県別の入口のページ。
+ *  県のページは、蓄電所が 1 件以上ある県にだけある（0 件の県は 404）。リンクを置く側で件数を確かめること */
+export function projectsPrefPagePath(pref: string): string {
+  return PREF_SET.has(pref) ? `/projects/prefecture/${encodeURIComponent(pref)}` : '/projects/prefecture';
+}
 
 // ───────────────────────── キーワード・絞り込み・並べ替え ─────────────────────────
 

@@ -8,7 +8,9 @@ import { contactUrl } from '@/lib/contact-link';
 import { jstDay, jaDayLabel } from '@/lib/page-dates';
 // 蓄電所一覧の検索便（2026-11-21）: 状態の並び・調査中・合計・数字の書式は src/lib/projects-list.ts の 1 か所（#119）。
 //   絞り込み・並べ替え・CSV はブラウザの部品 ProjectsBrowser（初めの状態で今と同じ 4 つの表を全行 描く）。
-import { fmtTotal, groupByStatus, isInvestigating, reliableCount, sumReliable, toListRow } from '@/lib/projects-list';
+import { fmtTotal, groupByStatus, isInvestigating, projectsPrefPagePath, reliableCount, sumReliable, toListRow } from '@/lib/projects-list';
+// 県別の蓄電所一覧便（2027-01）: 県のページへの入口（件数は同じ一覧から数える）
+import { prefCounts, regionRows } from '@/lib/projects-pref';
 import ProjectsBrowser from './ProjectsBrowser';
 
 // 「情報をお持ちの方は編集部まで」＝情報提供（position feedback）
@@ -45,6 +47,10 @@ export default async function ProjectsListPage() {
   // 蓄電所一覧便（2026-11-21）: 最終更新日＝掲載中の蓄電所の revisedAt のうち、いちばん新しい日（JST・詳細ページの「更新日」と同じ関数）
   const latestRevised = items.reduce((m, i) => (i.revisedAt && i.revisedAt > m ? i.revisedAt : m), '');
   const latestDay = jstDay(latestRevised);
+  // 県別の蓄電所一覧便（2027-01）: 蓄電所のある県だけを、地方ごとに県のページへつなぐ
+  const prefRegions = regionRows(prefCounts(items).counts)
+    .map((r) => ({ ...r, prefs: r.prefs.filter((x) => x.count > 0) }))
+    .filter((r) => r.prefs.length > 0);
 
   // 最終更新日と注記 2 つ（サーバーの JSX のまま。一覧があるときはブラウザの部品の children で渡す）
   const notes = (
@@ -124,6 +130,30 @@ export default async function ProjectsListPage() {
           ) : (
             // 並び（§1）: 絞り込みの箱 → 結果の行 → 表へ移動 → 最終更新日・注記 2 つ（children）→ 表
             <ProjectsBrowser rows={rows}>{notes}</ProjectsBrowser>
+          )}
+
+          {/* 県別の蓄電所一覧便（2027-01）: 都道府県から探す（県のページへ。絞り込みの部品とは別の、リンクだけの段） */}
+          {prefRegions.length > 0 && (
+            <section className="no-print" aria-labelledby="projects-by-pref" style={{ marginTop: 32 }} data-projects-pref-links="">
+              <h2 id="projects-by-pref" style={{ fontSize: 18, fontWeight: 700, margin: '0 0 6px' }}>都道府県から探す</h2>
+              <p style={{ margin: '0 0 10px', fontSize: 15, color: 'var(--color-muted)' }}>
+                県ごとの蓄電所の一覧を開きます。<Link href="/projects/prefecture">都道府県別の一覧 →</Link>
+              </p>
+              <dl style={{ margin: 0, fontSize: 15, lineHeight: 1.7 }}>
+                {prefRegions.map((r) => (
+                  <div key={r.key} style={{ display: 'flex', flexWrap: 'wrap', gap: '0 12px', margin: '0 0 4px' }}>
+                    <dt style={{ fontWeight: 700, minWidth: 88, padding: '6px 0' }}>{r.label}</dt>
+                    <dd style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: '0 14px', flex: 1, minWidth: 0 }}>
+                      {r.prefs.map((x) => (
+                        <Link key={x.pref} href={projectsPrefPagePath(x.pref)} style={{ display: 'inline-block', padding: '6px 2px', whiteSpace: 'nowrap' }}>
+                          {x.pref}（{x.count}）
+                        </Link>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
 
           <section style={{

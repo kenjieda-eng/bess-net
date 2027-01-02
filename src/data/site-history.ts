@@ -25,6 +25,17 @@ export const SITE_HISTORY_CATEGORIES: readonly SiteHistoryCategory[] = ['ペー�
 /** 新しい順（文案の並び） */
 export const SITE_HISTORY: readonly SiteHistoryItem[] = [
   {
+    id: "N22",
+    date: "2027-01-02",
+    category: "データベース",
+    title: "都道府県別の蓄電所一覧を公開",
+    summary: "全国の蓄電所（系統用蓄電池）の一覧を、都道府県ごとのページに分けました。県ごとに、計画中・建設中・稼働中の蓄電所の名前・所在地・出力・容量・事業者・運転開始の時期を一覧にしています。変電所の都道府県別のページとも行き来できます。",
+    links: [
+      { label: "都道府県別の蓄電所一覧", url: "/projects/prefecture" },
+    ],
+    ref: "県別の蓄電所一覧の追加（reports/projects-prefecture-pages-2027-01.md）",
+  },
+  {
     id: "N21",
     date: "2026-12-26",
     category: "ページ",
